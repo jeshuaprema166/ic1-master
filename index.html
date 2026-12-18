@@ -1,0 +1,3304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#c1121f">
+<title>🐼 IC1 Master — Integrated Chinese Vol. 1</title>
+<style>
+:root{
+  --bg:#f1f5f9; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --primary:#e07b18; --primary-dark:#b85f0f; --success:#16a34a; --danger:#dc2626;
+  --info:#0891b2; --radius:14px; --shadow:0 2px 8px rgba(0,0,0,.08);
+  --t1:#dc2626; --t2:#ea580c; --t3:#16a34a; --t4:#2563eb; --t5:#64748b;
+  --frozen:#bae6fd; --frozen-dark:#0c4a6e;
+}
+[data-theme="dark"]{
+  --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --border:#334155;
+  --shadow:0 2px 8px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;overflow-x:hidden}
+#app{min-height:100vh;display:flex;flex-direction:column;padding-bottom:78px}
+button{font-family:inherit}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#c1121f 0%,#e07b18 55%,#f59e0b 100%);
+  color:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.25);
+  position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{flex:1;min-width:0}
+.brand-text{font-size:1.55rem;font-weight:900;color:#ffe066;
+  text-shadow:1px 1px 0 #b45309,2px 2px 0 #92400e,3px 3px 4px rgba(0,0,0,.5),0 0 22px rgba(255,224,102,.55);
+  -webkit-text-stroke:.5px #92400e;letter-spacing:1px;display:inline-block;white-space:nowrap}
+.header-info{font-size:.75rem;text-align:right;color:#fef3c7;line-height:1.35;flex-shrink:0}
+.header-info .hi-name{font-weight:800;font-size:.85rem}
+.header-info .hi-lvl{opacity:.85}
+
+/* MAIN */
+main{flex:1;padding:14px;max-width:900px;margin:0 auto;width:100%}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);
+  border-top:1px solid var(--border);display:flex;justify-content:space-around;
+  padding:5px 2px max(5px,env(safe-area-inset-bottom));z-index:100;
+  box-shadow:0 -2px 12px rgba(0,0,0,.1)}
+.nav-btn{background:none;border:none;color:var(--muted);font-size:.66rem;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;
+  cursor:pointer;border-radius:10px;transition:all .18s;min-width:52px;flex:1;max-width:80px}
+.nav-btn .nav-icon{font-size:1.3rem;line-height:1}
+.nav-btn.active{color:var(--primary);background:rgba(224,123,24,.12)}
+.nav-btn:active{transform:scale(.94)}
+
+/* CARDS & BUTTONS */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow);margin-bottom:12px;border:1px solid var(--border)}
+.card h2{font-size:1.12rem;margin-bottom:10px}
+.card h3{font-size:1rem;margin-bottom:8px;color:var(--primary)}
+.btn{background:var(--card);color:var(--text);border:1px solid var(--border);
+  padding:10px 16px;border-radius:10px;font-size:.93rem;cursor:pointer;
+  transition:all .15s;font-weight:700;display:inline-flex;align-items:center;
+  gap:6px;justify-content:center}
+.btn:hover{background:var(--bg)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-success{background:var(--success);color:#fff;border-color:var(--success)}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn-block{width:100%;display:flex}
+.btn-sm{padding:6px 10px;font-size:.82rem;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--muted);font-size:.85rem}
+
+/* TONE COLORS */
+.t1{color:var(--t1);font-weight:600} .t2{color:var(--t2);font-weight:600}
+.t3{color:var(--t3);font-weight:600} .t4{color:var(--t4);font-weight:600}
+.t5{color:var(--t5);font-weight:600}
+
+/* CHINESE TEXT */
+.zh{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  font-size:1.3rem;letter-spacing:.04em;line-height:1.5}
+.py{font-size:.88rem;margin-top:3px;line-height:1.5}
+.es{font-size:.88rem;color:var(--muted);margin-top:2px;font-style:italic}
+
+/* DIALOG */
+.dlg-block{margin-bottom:14px}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dlg-title{font-weight:800;color:var(--primary);font-size:1.02rem}
+.dlg-line{padding:11px 12px;margin-bottom:8px;background:var(--bg);border-radius:10px;
+  border-left:4px solid var(--primary);cursor:pointer;transition:all .15s}
+.dlg-line:hover{transform:translateX(2px)}
+.dlg-role{font-weight:800;color:var(--primary);font-size:.82rem;margin-bottom:3px}
+.dlg-actions{display:flex;gap:4px;margin-top:4px}
+.ch.hl-now{background:#fde68a;color:#7c2d12;border-radius:4px;padding:0 2px;
+  animation:pulse .3s ease}
+.ch.hl-done{color:#0ea5e9}
+@keyframes pulse{from{transform:scale(1.15)}to{transform:scale(1)}}
+.audio-btn{background:none;border:none;font-size:1rem;cursor:pointer;padding:4px 8px;
+  border-radius:6px;transition:all .15s}
+.audio-btn:hover{background:rgba(224,123,24,.15)}
+
+/* FORMULA / TRAPS */
+.formula{background:linear-gradient(135deg,#fef3c7,#fed7aa);
+  border-left:4px solid var(--primary);padding:10px 14px;border-radius:8px;
+  font-family:'Courier New',monospace;font-weight:700;font-size:1rem;
+  margin:10px 0;color:#78350f;word-break:break-word}
+[data-theme="dark"] .formula{background:linear-gradient(135deg,#4a2c0a,#7a1e0a);color:#fde68a}
+.traps{background:#fef2f2;border-left:4px solid var(--danger);padding:10px 14px;
+  border-radius:8px;margin:10px 0;font-size:.88rem;line-height:1.55}
+[data-theme="dark"] .traps{background:#3f1d1d}
+.traps strong{color:var(--danger)}
+.example-box{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0;
+  display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:all .15s}
+.example-box:hover{background:#e2e8f0}
+[data-theme="dark"] .example-box:hover{background:#334155}
+
+/* EXERCISES */
+.ex-wrap{background:var(--card);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:12px}
+.ex-progress{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;font-size:.82rem;color:var(--muted);font-weight:600}
+.ex-progress-bar{height:6px;background:var(--border);border-radius:3px;
+  overflow:hidden;margin-bottom:14px}
+.ex-progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#f59e0b);
+  transition:width .35s ease}
+.ex-tag{display:inline-block;background:rgba(224,123,24,.15);color:var(--primary);
+  font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:12px;
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.ex-q{font-size:1.02rem;font-weight:700;margin-bottom:12px;line-height:1.55}
+.ex-q .q-zh{font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+.ex-options{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ex-option{background:var(--bg);border:2px solid var(--border);padding:11px 14px;
+  border-radius:10px;cursor:pointer;text-align:left;font-size:.94rem;
+  transition:all .15s;color:var(--text);line-height:1.5;font-weight:500}
+.ex-option:hover:not(:disabled){border-color:var(--primary);background:#fff}
+[data-theme="dark"] .ex-option:hover:not(:disabled){background:#334155}
+.ex-option:disabled{cursor:default;opacity:.85}
+.ex-option.correct{background:#dcfce7;border-color:var(--success);color:#166534;font-weight:700}
+.ex-option.wrong{background:#fee2e2;border-color:var(--danger);color:#991b1b;font-weight:700}
+[data-theme="dark"] .ex-option.correct{background:#14532d;color:#bbf7d0}
+[data-theme="dark"] .ex-option.wrong{background:#7f1d1d;color:#fecaca}
+.ex-feedback{padding:11px 14px;border-radius:10px;margin:12px 0;
+  font-size:.88rem;line-height:1.6;animation:fadeIn .2s}
+.ex-feedback.ok{background:#dcfce7;border-left:4px solid var(--success);color:#166534}
+.ex-feedback.bad{background:#fee2e2;border-left:4px solid var(--danger);color:#991b1b}
+[data-theme="dark"] .ex-feedback.ok{background:#14532d;color:#bbf7d0}
+[data-theme="dark"] .ex-feedback.bad{background:#7f1d1d;color:#fecaca}
+.ex-feedback .fb-title{font-weight:800;display:block;margin-bottom:4px}
+.ex-actions{display:flex;gap:8px;justify-content:space-between;
+  margin-top:12px;flex-wrap:wrap}
+.ex-actions .spacer{flex:1}
+.ex-hint-used{opacity:.5;pointer-events:none}
+
+/* ORDER EXERCISE */
+.order-answer{min-height:54px;background:var(--bg);border:2px dashed var(--border);
+  border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;
+  align-content:flex-start}
+.order-pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.word-chip{background:var(--card);border:2px solid var(--border);padding:8px 14px;
+  border-radius:10px;cursor:pointer;font-size:1.05rem;transition:all .15s;
+  color:var(--text);font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-weight:600}
+.word-chip:hover{border-color:var(--primary);transform:translateY(-1px)}
+.word-chip.used{opacity:.28;pointer-events:none}
+.word-chip.in-answer{background:#fed7aa;border-color:var(--primary);color:#7c2d12}
+[data-theme="dark"] .word-chip.in-answer{background:#7c2d12;color:#fed7aa}
+
+/* MATCH EXERCISE */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.match-item{background:var(--bg);border:2px solid var(--border);padding:10px;
+  border-radius:10px;cursor:pointer;font-size:.92rem;transition:all .15s;
+  color:var(--text);text-align:left;font-weight:500;min-height:48px}
+.match-item.selected{border-color:var(--primary);background:#fed7aa;color:#7c2d12}
+[data-theme="dark"] .match-item.selected{background:#7c2d12;color:#fed7aa}
+.match-item.matched{background:#dcfce7;border-color:var(--success);opacity:.55;
+  pointer-events:none}
+[data-theme="dark"] .match-item.matched{background:#14532d}
+
+/* FLASHCARDS */
+.flashcard{perspective:1200px;margin:12px 0}
+.fc-inner{position:relative;width:100%;min-height:230px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:22px;border-radius:var(--radius);text-align:center;overflow:hidden}
+.fc-front{background:linear-gradient(135deg,#fef3c7,#fed7aa);color:#7c2d12;
+  border:2px solid var(--primary)}
+.fc-back{background:var(--card);color:var(--text);transform:rotateY(180deg);
+  border:2px solid var(--primary)}
+[data-theme="dark"] .fc-front{background:linear-gradient(135deg,#7c2d12,#92400e);color:#fef3c7}
+.fc-front .big{font-size:3rem;font-family:'PingFang SC','Microsoft YaHei',sans-serif;
+  font-weight:700;line-height:1.2}
+.fc-back .big{font-size:1.6rem;font-weight:800;margin-bottom:6px}
+.fc-back .py{font-size:1rem}
+.fc-back .pos{font-size:.8rem;color:var(--muted);font-style:italic}
+.fc-controls{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fc-rating{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.fc-rate{padding:10px 4px;border-radius:10px;border:2px solid;background:var(--card);
+  cursor:pointer;font-size:.74rem;font-weight:800;transition:all .15s;color:var(--text);
+  display:flex;flex-direction:column;align-items:center;gap:2px}
+.fc-rate:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.fc-rate.again{border-color:#dc2626;color:#dc2626}
+.fc-rate.hard{border-color:#f59e0b;color:#f59e0b}
+.fc-rate.good{border-color:#16a34a;color:#16a34a}
+.fc-rate.easy{border-color:#0891b2;color:#0891b2}
+.fc-rate .fc-emoji{font-size:1.15rem}
+
+/* DASHBOARD */
+.greeting{margin-bottom:12px}
+.greeting h1{font-size:1.4rem;line-height:1.25}
+.greeting p{color:var(--muted);font-size:.85rem;margin-top:2px}
+.level-card{background:var(--card);border-radius:var(--radius);padding:14px;
+  margin-bottom:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.level-bar{height:8px;background:var(--border);border-radius:4px;
+  overflow:hidden;margin:8px 0 4px}
+.level-bar-fill{height:100%;background:linear-gradient(90deg,#e07b18,#f59e0b);
+  transition:width .4s ease;border-radius:4px}
+.level-info{display:flex;justify-content:space-between;font-size:.82rem;
+  font-weight:700;color:var(--muted)}
+.streak-banner{background:linear-gradient(135deg,#fff7ed,#ffedd5);
+  border:2px solid #fb923c;border-radius:var(--radius);padding:14px;
+  margin-bottom:12px;display:flex;justify-content:space-around;text-align:center;gap:6px}
+[data-theme="dark"] .streak-banner{background:linear-gradient(135deg,#431407,#7c2d12)}
+.streak-item{flex:1}
+.streak-item .num{font-size:1.5rem;font-weight:900;color:#ea580c;line-height:1.1}
+.streak-item .lbl{font-size:.7rem;color:#9a3412;font-weight:700;margin-top:2px;text-transform:uppercase;letter-spacing:.3px}
+[data-theme="dark"] .streak-item .lbl{color:#fdba74}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.quick-btn{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);
+  padding:14px 12px;text-align:left;cursor:pointer;transition:all .15s;
+  display:flex;flex-direction:column;gap:5px;color:var(--text);box-shadow:var(--shadow);
+  position:relative;overflow:hidden}
+.quick-btn:hover{border-color:var(--primary);transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.quick-btn .qb-icon{font-size:1.7rem;line-height:1}
+.quick-btn .qb-label{font-weight:800;font-size:.92rem}
+.quick-btn .qb-sub{font-size:.72rem;color:var(--muted);font-weight:600}
+.quick-btn .qb-badge{position:absolute;top:10px;right:10px;background:var(--danger);
+  color:#fff;font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:10px;min-width:20px;text-align:center}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:12px;
+  text-align:center;border:1px solid var(--border)}
+.stat-card .s-val{font-size:1.4rem;font-weight:900;color:var(--primary);line-height:1.1}
+.stat-card .s-lbl{font-size:.72rem;color:var(--muted);font-weight:700;
+  margin-top:2px;text-transform:uppercase;letter-spacing:.3px}
+
+/* MODULES */
+.mod-card{background:var(--card);border-radius:var(--radius);padding:14px;
+  margin-bottom:10px;cursor:pointer;border:1px solid var(--border);
+  border-left:6px solid var(--primary);transition:all .18s;
+  box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.mod-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.mod-icon{font-size:1.8rem;flex-shrink:0;width:42px;text-align:center}
+.mod-body{flex:1;min-width:0}
+.mod-body h3{font-size:1.02rem;margin-bottom:2px;line-height:1.25}
+.mod-body .mod-sub{color:var(--muted);font-size:.8rem}
+.mod-progress{height:6px;background:var(--border);border-radius:3px;
+  overflow:hidden;margin-top:8px}
+.mod-progress-fill{height:100%;transition:width .35s ease;border-radius:3px}
+
+/* HEATMAP */
+.heatmap-wrap{overflow-x:auto;padding-bottom:4px}
+.heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);
+  gap:3px;padding:6px 0;width:max-content}
+.hm-cell{width:12px;height:12px;border-radius:2px;background:var(--border)}
+.hm-cell.active{background:#fb923c}
+.hm-cell.active.intense{background:#dc2626}
+.hm-cell.frozen{background:var(--frozen)}
+.hm-cell.future{background:transparent}
+[data-theme="dark"] .hm-cell.frozen{background:var(--frozen-dark)}
+.hm-legend{display:flex;gap:10px;font-size:.74rem;color:var(--muted);
+  flex-wrap:wrap;margin-top:8px;align-items:center;font-weight:600}
+.hm-legend .hm-cell{width:14px;height:14px}
+
+/* SVG CHART */
+.chart-wrap{overflow-x:auto;padding:8px 0}
+.chart-wrap svg{display:block}
+
+/* TABLE */
+.guide-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.guide-table th,.guide-table td{padding:8px 6px;text-align:left;
+  border-bottom:1px solid var(--border);vertical-align:top}
+.guide-table th{background:var(--bg);font-weight:800;font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.3px;color:var(--muted)}
+.guide-table td.zh-cell{font-family:'PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:1.05rem;font-weight:600}
+.guide-table tr:active{background:var(--bg)}
+.guide-table .mini-play{background:none;border:none;cursor:pointer;
+  font-size:.9rem;padding:2px 6px;border-radius:4px}
+.guide-table .mini-play:hover{background:rgba(224,123,24,.15)}
+.guide-section{margin-bottom:18px}
+.guide-section h3{color:var(--primary);margin-bottom:8px;font-size:1rem;
+  padding-bottom:6px;border-bottom:2px solid var(--primary)}
+
+/* AUTHOR FOOTER */
+.author-footer{text-align:center;padding:14px 8px 10px;font-family:Helvetica,Arial,sans-serif;
+  line-height:1.55;margin-top:8px}
+.af-line{font-size:11px;color:#5a6473}
+.af-brand{font-size:12.5px;color:#e07b18;font-weight:bold}
+.af-prof{font-size:12px;color:#4b5563;font-weight:bold}
+.af-telf{font-size:11px;color:#5a6473}
+.af-email{font-size:12px;color:#0891b2}
+[data-theme="dark"] .af-line,[data-theme="dark"] .af-telf{color:#94a3b8}
+[data-theme="dark"] .af-prof{color:#cbd5e1}
+
+/* TOAST */
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:.9rem;
+  font-weight:700;opacity:0;transition:all .3s;z-index:1000;max-width:92vw;
+  text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  animation:fadeIn .18s}
+.modal{background:var(--card);border-radius:var(--radius);padding:20px;
+  max-width:480px;width:100%;max-height:88vh;overflow-y:auto;
+  box-shadow:0 12px 48px rgba(0,0,0,.45);border:1px solid var(--border)}
+.modal h3{margin-bottom:12px;font-size:1.12rem;color:var(--text)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal p{font-size:.92rem;line-height:1.6;color:var(--text)}
+
+/* INPUTS */
+input[type=text],input[type=email],select,textarea{width:100%;padding:10px 12px;
+  border:2px solid var(--border);border-radius:10px;background:var(--card);
+  color:var(--text);font-size:.94rem;font-family:inherit;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)}
+label{display:block;font-size:.82rem;font-weight:700;margin-bottom:5px;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.field{margin-bottom:12px}
+
+/* SETTINGS */
+.setting-row{display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--border);gap:10px}
+.setting-row:last-child{border-bottom:none}
+.setting-row>div{flex:1;min-width:0}
+.setting-row label{margin:0;color:var(--text);font-weight:600;font-size:.92rem;
+  text-transform:none;letter-spacing:0}
+.setting-row .sub{font-size:.76rem;color:var(--muted);margin-top:2px}
+.switch{position:relative;width:46px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch-slider{position:absolute;cursor:pointer;inset:0;background:var(--border);
+  border-radius:26px;transition:.3s}
+.switch-slider:before{content:'';position:absolute;height:20px;width:20px;
+  left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;
+  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked+.switch-slider{background:var(--primary)}
+.switch input:checked+.switch-slider:before{transform:translateX(20px)}
+
+/* CERTIFICATE */
+.certificate{background:linear-gradient(135deg,#fef3c7,#fff 60%,#fef3c7);
+  border:4px double #e07b18;border-radius:var(--radius);padding:22px;
+  text-align:center;margin:14px 0;color:#78350f;position:relative;
+  box-shadow:0 4px 24px rgba(224,123,24,.2)}
+.certificate::before{content:'🐼';position:absolute;font-size:3rem;
+  opacity:.08;top:50%;left:50%;transform:translate(-50%,-50%)}
+.certificate h2{color:#b45309;font-size:1.4rem;margin-bottom:6px}
+.certificate .cert-sub{font-size:.82rem;color:#a16207;margin-bottom:10px}
+.certificate .cert-name{font-size:1.25rem;font-weight:900;color:#7c2d12;margin:8px 0}
+.certificate .cert-score{font-size:2.2rem;font-weight:900;color:#16a34a;margin:6px 0}
+.certificate .cert-date{font-size:.78rem;color:#a16207}
+
+/* AVATAR */
+.avatar{width:38px;height:38px;border-radius:50%;display:inline-flex;
+  align-items:center;justify-content:center;font-weight:800;color:#fff;
+  font-size:1.05rem;flex-shrink:0}
+.profile-row{display:flex;align-items:center;gap:10px;padding:10px 0;
+  border-bottom:1px solid var(--border)}
+.profile-row:last-child{border-bottom:none}
+.profile-row .pr-name{font-weight:800;font-size:.94rem}
+.profile-row .pr-mail{font-size:.78rem;color:var(--muted)}
+.profile-row .pr-actions{margin-left:auto;display:flex;gap:6px}
+
+/* MISC */
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.74rem;
+  font-weight:700;background:rgba(224,123,24,.15);color:var(--primary)}
+.pill-ok{background:rgba(22,163,74,.15);color:var(--success)}
+.pill-danger{background:rgba(220,38,38,.15);color:var(--danger)}
+.empty-state{text-align:center;padding:36px 20px;color:var(--muted)}
+.empty-state .es-icon{font-size:3rem;margin-bottom:10px;opacity:.6}
+.empty-state p{font-size:.92rem;margin-bottom:14px}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.center{text-align:center}
+.mt-8{margin-top:8px} .mt-12{margin-top:12px} .mt-16{margin-top:16px}
+.mb-8{margin-bottom:8px} .mb-12{margin-bottom:12px} .mb-16{margin-bottom:16px}
+
+/* LIST */
+.list-item{display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--bg);border-radius:10px;margin-bottom:6px;cursor:pointer;
+  transition:all .15s;border-left:3px solid transparent}
+.list-item:hover{border-left-color:var(--primary);background:#e2e8f0}
+[data-theme="dark"] .list-item:hover{background:#334155}
+
+/* GRAMMAR POINT */
+.gram-point{margin-bottom:16px}
+.gram-point .gp-title{font-weight:800;font-size:.98rem;color:var(--primary);
+  margin-bottom:6px}
+.gram-point .gp-expl{font-size:.9rem;line-height:1.6;margin-bottom:8px}
+.gram-point .gp-expl .zh{font-size:1rem}
+
+/* RESPONSIVE */
+@media (min-width:700px){
+  .quick-grid{grid-template-columns:repeat(4,1fr)}
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .ex-wrap{padding:20px}
+  main{padding:18px}
+}
+@media (max-width:420px){
+  .brand-text{font-size:1.25rem}
+  .header-info{font-size:.68rem}
+  .nav-btn{font-size:.6rem;min-width:44px;padding:5px 2px}
+  .nav-btn .nav-icon{font-size:1.1rem}
+  .zh{font-size:1.15rem}
+  .fc-front .big{font-size:2.5rem}
+  .quick-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .quick-btn{padding:12px 10px}
+  .ex-wrap{padding:14px}
+  .stat-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .stat-card .s-val{font-size:1.2rem}
+}
+</style>
+</head>
+<body data-theme="light">
+<div id="app">
+  <header class="header">
+    <div class="brand"><span class="brand-text">🐼 IC1 Master</span></div>
+    <div class="header-info" id="headerInfo"></div>
+  </header>
+  <main id="main"></main>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   IC1 MASTER — Integrated Chinese Vol. 1 (4th Ed., Simplified)
+   Arquitectura basada en PrepChina · Prof. Jesús Pulido
+   ============================================================ */
+
+/* ===== UTILIDADES ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const dateStr=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);
+const uid=pre=>pre+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+const hslColor=str=>{let h=0;for(const c of String(str))h=(h*31+c.charCodeAt(0))%360;return `hsl(${h},65%,52%)`;};
+const avatarInitial=n=>String(n||'?').trim().charAt(0).toUpperCase()||'?';
+
+/* ===== TONOS Y PINYIN ===== */
+const TONE_MAP={'ā':'1','ē':'1','ī':'1','ō':'1','ū':'1','ǖ':'1',
+  'á':'2','é':'2','í':'2','ó':'2','ú':'2','ǘ':'2',
+  'ǎ':'3','ě':'3','ǐ':'3','ǒ':'3','ǔ':'3','ǚ':'3',
+  'à':'4','è':'4','ì':'4','ò':'4','ù':'4','ǜ':'4'};
+const PY_SYL_RE=/(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+(?:ng|n|r)?/gi;
+function getTone(syl){for(const ch of syl){if(TONE_MAP[ch])return TONE_MAP[ch];}return '5';}
+function colorPinyin(str){
+  if(!str)return '';
+  return String(str).replace(/\S+/g,word=>{
+    let out='',last=0,m;
+    PY_SYL_RE.lastIndex=0;
+    while((m=PY_SYL_RE.exec(word))!==null){
+      if(m.index>last)out+=esc(word.slice(last,m.index));
+      out+=`<span class="t${getTone(m[0])}">${esc(m[0])}</span>`;
+      last=m.index+m[0].length;
+    }
+    if(last<word.length)out+=esc(word.slice(last));
+    return out;
+  });
+}
+
+/* ===== STORAGE Y PERFILES ===== */
+const STORAGE_KEY='ic1_master_v1';
+function getStore(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch{return {};}}
+function setStore(s){localStorage.setItem(STORAGE_KEY,JSON.stringify(s));}
+function newProfileData(name,email){
+  const base={
+    id:uid('p'),name:name||'Estudiante',email:email||'',
+    created:new Date().toISOString(),
+    xp:0,firstActiveDay:null,activeDays:[],frozenDays:[],
+    streak:0,bestStreak:0,achievements:[],
+    srs:{},exStats:{},moduleProgress:{},
+    settings:{showPinyin:true,showTranslation:true,darkMode:false,timer:false,sound:true,voiceRate:1},
+    lastLesson:'l1',lastExercise:null,
+    wrongExIds:[],lastDailyDate:null,
+    history:{}, // { date: { attempts, correct } }
+    totalAttempts:0, totalCorrect:0
+  };
+  return base;
+}
+function ensureStore(){
+  const s=getStore();
+  if(!s.profiles||!s.profiles.length){
+    const p=newProfileData('Estudiante','');
+    s.profiles=[p]; s.currentProfile=p.id; setStore(s);
+  }
+  return s;
+}
+function getProfile(){
+  const s=ensureStore();
+  return s.profiles.find(p=>p.id===s.currentProfile)||s.profiles[0];
+}
+function getAllProfiles(){return ensureStore().profiles;}
+function saveProfile(p){
+  const s=ensureStore();
+  const i=s.profiles.findIndex(x=>x.id===p.id);
+  if(i>=0)s.profiles[i]=p;else s.profiles.push(p);
+  setStore(s);
+}
+function updateProfile(fn){
+  const p=getProfile();
+  fn(p);
+  saveProfile(p);
+  return p;
+}
+function switchProfile(id){
+  const s=ensureStore();
+  if(s.profiles.find(p=>p.id===id)){s.currentProfile=id;setStore(s);return true;}
+  return false;
+}
+function createAndSwitchProfile(name,email){
+  const s=ensureStore();
+  const p=newProfileData(name,email);
+  s.profiles.push(p); s.currentProfile=p.id; setStore(s);
+  return p;
+}
+function deleteCurrentProfile(){
+  const s=ensureStore();
+  if(s.profiles.length<=1)return false;
+  s.profiles=s.profiles.filter(p=>p.id!==s.currentProfile);
+  s.currentProfile=s.profiles[0].id;
+  setStore(s); return true;
+}
+function importProfileJSON(obj){
+  if(!obj||!obj.id||!Array.isArray(obj.activeDays))return false;
+  const s=ensureStore();
+  obj.id=uid('p');
+  obj.imported=true;
+  s.profiles.push(obj);
+  setStore(s);
+  return obj.id;
+}
+function exportProfileJSON(){
+  const p=getProfile();
+  return JSON.stringify(p,null,2);
+}
+
+/* ===== RACHAS Y ACTIVIDAD ===== */
+function recordActivity(){
+  updateProfile(p=>{
+    const today=todayStr();
+    if(!p.firstActiveDay)p.firstActiveDay=today;
+    if(!p.activeDays.includes(today)){
+      p.activeDays.push(today);
+      p.activeDays.sort();
+    }
+    // Recompute frozen days
+    const start=new Date(p.firstActiveDay+'T00:00:00');
+    const end=new Date(today+'T00:00:00');
+    p.frozenDays=[];
+    for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+      const ds=dateStr(d);
+      if(!p.activeDays.includes(ds))p.frozenDays.push(ds);
+    }
+  });
+}
+function getStreakInfo(){
+  const p=getProfile();
+  const active=p.activeDays||[];
+  const frozen=p.frozenDays||[];
+  const daysSinceStart=p.firstActiveDay?daysBetween(p.firstActiveDay,todayStr())+1:0;
+  return{
+    activeDays:active.length,
+    frozenDays:frozen.length,
+    daysSinceStart,
+    streak:p.streak||0,
+    bestStreak:p.bestStreak||0
+  };
+}
+
+/* ===== XP Y NIVELES ===== */
+function getXPForLevel(level){return ((level-1)*level/2)*100;}
+function getLevelInfo(xp){
+  let level=1;
+  while(getXPForLevel(level+1)<=xp)level++;
+  const curr=getXPForLevel(level);
+  const next=getXPForLevel(level+1);
+  return{level,curr,next,progress:Math.min(100,(xp-curr)/(next-curr)*100),toNext:next-xp,total:xp};
+}
+function addXP(amount){
+  updateProfile(p=>{p.xp=(p.xp||0)+amount;});
+}
+
+/* ===== TTS (SpeechSynthesis) ===== */
+const ttsAvailable=(typeof speechSynthesis!=='undefined'&&'speechSynthesis'in window);
+let ttsVoice=null;
+function loadTTSVoices(){
+  if(!ttsAvailable)return;
+  const vs=speechSynthesis.getVoices();
+  ttsVoice=vs.find(v=>v.lang==='zh-CN')||vs.find(v=>v.lang&&v.lang.startsWith('zh'))||null;
+}
+if(ttsAvailable){
+  loadTTSVoices();
+  if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=loadTTSVoices;
+}
+function inIframe(){try{return window.self!==window.top;}catch{return true;}}
+let ttsTimer=null;
+function stopTTS(){
+  if(ttsAvailable)speechSynthesis.cancel();
+  if(ttsTimer){clearTimeout(ttsTimer);ttsTimer=null;}
+  $$('.ch.hl-now,.ch.hl-done').forEach(el=>el.classList.remove('hl-now','hl-done'));
+}
+function speak(text,opts={}){
+  if(!ttsAvailable){showToast('🔇 TTS no disponible en este navegador');return;}
+  if(!text)return;
+  stopTTS();
+  const rate=opts.rate||(getProfile().settings?.voiceRate||1);
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='zh-CN';
+  if(ttsVoice)u.voice=ttsVoice;
+  u.rate=rate;
+  if(opts.onEnd)u.onend=opts.onEnd;
+  try{speechSynthesis.speak(u);}catch(e){}
+  // Resaltado carácter por carácter
+  if(opts.chars&&opts.chars.length){
+    const chars=opts.chars;
+    const msPerChar=Math.max(180,320/rate);
+    let i=0;
+    const step=()=>{
+      chars.forEach((el,idx)=>{
+        el.classList.remove('hl-now');
+        if(idx<i)el.classList.add('hl-done');
+      });
+      if(i>=chars.length){ttsTimer=null;return;}
+      chars[i].classList.add('hl-now');
+      i++;
+      ttsTimer=setTimeout(step,msPerChar);
+    };
+    step();
+  }
+}
+
+/* ===== SONIDO (Web Audio API) ===== */
+let audioCtx=null;
+function playSound(type){
+  const p=getProfile();
+  if(!p.settings||p.settings.sound===false)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const o=audioCtx.createOscillator();
+    const g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    const now=audioCtx.currentTime;
+    if(type==='success'){
+      o.frequency.setValueAtTime(784,now);
+      o.frequency.linearRampToValueAtTime(1046,now+0.14);
+      o.type='sine';
+      g.gain.setValueAtTime(0.12,now);
+      g.gain.exponentialRampToValueAtTime(0.001,now+0.28);
+      o.start(now);o.stop(now+0.3);
+    }else{
+      o.frequency.setValueAtTime(220,now);
+      o.frequency.linearRampToValueAtTime(165,now+0.18);
+      o.type='square';
+      g.gain.setValueAtTime(0.09,now);
+      g.gain.exponentialRampToValueAtTime(0.001,now+0.28);
+      o.start(now);o.stop(now+0.3);
+    }
+  }catch(e){}
+}
+
+/* ===== SRS SM-2 ===== */
+function cardKey(lessonId,zh){return 'card_'+lessonId+'_'+zh;}
+function getCardState(cardId){
+  const p=getProfile();
+  return p.srs[cardId]||{ease:2.5,interval:0,reps:0,due:null,last:null};
+}
+function rateCard(cardId,quality){
+  // quality: 0=again,1=hard,2=good,3=easy
+  updateProfile(p=>{
+    const s=p.srs[cardId]||{ease:2.5,interval:0,reps:0,due:null,last:null};
+    if(quality===0){
+      s.reps=0; s.interval=10/(60*24); // 10 min
+      s.ease=Math.max(1.3,s.ease-0.2);
+    }else if(quality===1){
+      s.reps=s.reps+1;
+      s.interval=Math.max(1,s.interval*1.2);
+      s.ease=Math.max(1.3,s.ease-0.15);
+    }else if(quality===2){
+      s.reps=s.reps+1;
+      s.interval=s.interval<1?1:s.interval*s.ease;
+    }else{
+      s.reps=s.reps+1;
+      s.interval=s.interval<1?4:s.interval*s.ease*1.3;
+      s.ease=s.ease+0.15;
+    }
+    s.due=Date.now()+s.interval*86400000;
+    s.last=Date.now();
+    p.srs[cardId]=s;
+  });
+}
+function getDueCards(){
+  const p=getProfile();
+  const now=Date.now();
+  return Object.entries(p.srs)
+    .filter(([k,v])=>v.due&&v.due<=now)
+    .map(([k])=>k.replace(/^card_/,''))
+    .map(k=>{const i=k.indexOf('_');return i>0?{lessonId:k.slice(0,i),zh:k.slice(i+1)}:null;})
+    .filter(Boolean);
+}
+function getNewCardCount(lessonId){
+  const p=getProfile();
+  const lesson=(typeof LESSONS!=='undefined')?LESSONS.find(l=>l.id===lessonId):null;
+  if(!lesson||!lesson.vocab)return 0;
+  return lesson.vocab.filter(v=>!p.srs[cardKey(lessonId,v.zh)]).length;
+}
+
+/* ===== TOAST Y MODAL ===== */
+let toastEl=null;
+function showToast(msg,dur=2200){
+  if(!toastEl){toastEl=document.createElement('div');toastEl.className='toast';document.body.appendChild(toastEl);}
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastEl._t);
+  toastEl._t=setTimeout(()=>toastEl.classList.remove('show'),dur);
+}
+function showModal(html){
+  const o=document.createElement('div');
+  o.className='modal-overlay';
+  o.innerHTML=`<div class="modal">${html}</div>`;
+  o.addEventListener('click',e=>{if(e.target===o)o.remove();});
+  document.body.appendChild(o);
+  return o;
+}
+function closeModal(el){const m=el?.closest?.('.modal-overlay');if(m)m.remove();}
+function confirmDialog(msg,onYes){
+  const m=showModal(
+    `<h3>Confirmar</h3><p>${esc(msg)}</p>
+     <div class="modal-actions">
+       <button class="btn" data-act="modal-close">Cancelar</button>
+       <button class="btn btn-primary" data-act="modal-yes">Confirmar</button>
+     </div>`);
+  m.addEventListener('click',e=>{
+    const act=e.target.dataset.act;
+    if(act==='modal-yes'){m.remove();onYes&&onYes();}
+    else if(act==='modal-close')m.remove();
+  });
+}
+
+/* ===== SISTEMA GLOBAL DE ACCIONES ===== */
+const ACTIONS={};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const act=el.dataset.act;
+  if(act==='modal-close'){closeModal(el);return;}
+  if(ACTIONS[act]){
+    try{ACTIONS[act](el,e);}catch(err){console.error('[ACTION '+act+']',err);showToast('⚠️ Error en acción');}
+  }
+});
+
+/* Acciones básicas */
+ACTIONS.speak=el=>{
+  const txt=el.dataset.text||el.dataset.zh||el.textContent||'';
+  if(txt)speak(txt);
+};
+ACTIONS['speak-slow']=el=>{
+  const txt=el.dataset.text||'';
+  if(txt)speak(txt,{rate:0.65});
+};
+
+/* ===== TEMA ===== */
+function applyTheme(){
+  const p=getProfile();
+  document.body.dataset.theme=p.settings?.darkMode?'dark':'light';
+}
+function setTheme(dark){
+  updateProfile(p=>{p.settings=p.settings||{};p.settings.darkMode=!!dark;});
+  applyTheme();
+}
+
+/* ===== INICIALIZACIÓN DE CSS VAR EN LOAD ===== */
+function bootTheme(){applyTheme();}
+
+/* ===== CACHE DE EJERCICIOS ===== */
+let EX_CACHE=null;
+function buildExCache(){
+  EX_CACHE={};
+  if(typeof LESSONS==='undefined')return;
+  LESSONS.forEach(L=>{
+    (L.exercises||[]).forEach((ex,idx)=>{
+      ex._id=(L.id||'x')+'_ex_'+idx;
+      ex._lessonId=L.id;
+      EX_CACHE[ex._id]=ex;
+    });
+  });
+}
+function findExById(id){
+  if(!EX_CACHE)buildExCache();
+  return EX_CACHE[id]||null;
+}
+
+/* ===== REGISTRO DE ESTADÍSTICAS DE EJERCICIO ===== */
+function updateExerciseStats(exId,correct){
+  updateProfile(p=>{
+    p.exStats[exId]=p.exStats[exId]||{attempts:0,correct:0};
+    p.exStats[exId].attempts++;
+    if(correct)p.exStats[exId].correct++;
+    p.totalAttempts=(p.totalAttempts||0)+1;
+    if(correct)p.totalCorrect=(p.totalCorrect||0)+1;
+    // History daily
+    const t=todayStr();
+    p.history=p.history||{};
+    p.history[t]=p.history[t]||{attempts:0,correct:0};
+    p.history[t].attempts++;
+    if(correct)p.history[t].correct++;
+    // Wrong list
+    if(!correct&&!p.wrongExIds.includes(exId))p.wrongExIds.push(exId);
+    // Combo
+    if(correct){p.streak=(p.streak||0)+1;if(p.streak>(p.bestStreak||0))p.bestStreak=p.streak;}
+    else{p.streak=0;}
+  });
+}
+
+/* ===== MÓDULO PROGRESO ===== */
+function bumpModuleProgress(moduleId,correct){
+  updateProfile(p=>{
+    p.moduleProgress[moduleId]=p.moduleProgress[moduleId]||{attempts:0,correct:0};
+    p.moduleProgress[moduleId].attempts++;
+    if(correct)p.moduleProgress[moduleId].correct++;
+  });
+}
+function getModuleMastery(moduleId){
+  const p=getProfile();
+  const m=p.moduleProgress[moduleId];
+  if(!m||!m.attempts)return 0;
+  return Math.round((m.correct/m.attempts)*100);
+}
+
+/* ===== LOGROS ===== */
+const ACHIEVEMENTS=[
+  {id:'first_correct',icon:'🎯',name:'Primer acierto',desc:'Responde correctamente tu primer ejercicio',check:p=>(p.totalCorrect||0)>=1},
+  {id:'combo10',icon:'🔥',name:'Combo x10',desc:'10 aciertos consecutivos',check:p=>(p.bestStreak||0)>=10},
+  {id:'combo30',icon:'⚡',name:'Combo x30',desc:'30 aciertos consecutivos',check:p=>(p.bestStreak||0)>=30},
+  {id:'correct100',icon:'💯',name:'100 aciertos',desc:'100 respuestas correctas acumuladas',check:p=>(p.totalCorrect||0)>=100},
+  {id:'streak7',icon:'📅',name:'Racha 7 días',desc:'Practica 7 días activos',check:p=>(p.activeDays||[]).length>=7},
+  {id:'streak30',icon:'🏅',name:'Racha 30 días',desc:'Practica 30 días activos',check:p=>(p.activeDays||[]).length>=30},
+  {id:'survivor',icon:'🧊',name:'Superviviente',desc:'Al menos 1 día congelado y 2 días activos',check:p=>(p.frozenDays||[]).length>=1&&(p.activeDays||[]).length>=2},
+  {id:'master_l1',icon:'🀄',name:'Dominio Lección 1',desc:'≥80% en Lección 1',check:p=>getModuleMastery('l1')>=80},
+  {id:'master_l2',icon:'🀄',name:'Dominio Lección 2',desc:'≥80% en Lección 2',check:p=>getModuleMastery('l2')>=80},
+  {id:'master_l3',icon:'🀄',name:'Dominio Lección 3',desc:'≥80% en Lección 3',check:p=>getModuleMastery('l3')>=80},
+  {id:'master_l4',icon:'🀄',name:'Dominio Lección 4',desc:'≥80% en Lección 4',check:p=>getModuleMastery('l4')>=80},
+];
+function checkAchievements(){
+  const p=getProfile();
+  const unlocked=[];
+  ACHIEVEMENTS.forEach(a=>{
+    if(!(p.achievements||[]).includes(a.id)&&a.check(p)){
+      unlocked.push(a);
+    }
+  });
+  if(unlocked.length){
+    updateProfile(pp=>{pp.achievements=(pp.achievements||[]).concat(unlocked.map(a=>a.id));});
+    unlocked.forEach(a=>showToast(`${a.icon} ¡Logro: ${a.name}!`));
+  }
+  return unlocked;
+}
+
+/* ===== NAVEGACIÓN (placeholder — se rellena en Parte 3) ===== */
+let CURRENT_SCREEN='dashboard';
+function goScreen(name,opts){ 
+  CURRENT_SCREEN=name;
+  if(typeof renderScreen==='function')renderScreen(name,opts);
+}
+
+/* ===== PARCHE: los renderers completos llegan en Parte 3 ===== */
+
+/* === FIN PARTE 1/3 ===
+   CONTINÚA INMEDIATAMENTE CON LA PARTE 2/3 (DATOS: BASICS + LESSONS L1-L4)
+   NO CIERRES EL <script> NI EL </body> AQUÍ.
+*
+/* === INICIO PARTE 2 === */
+/* ============================================================
+   PARTE 3/3 — MOTOR DE EJERCICIOS, PANTALLAS, INIT
+   ============================================================ */
+
+/* ---------- ESTADO GLOBAL ---------- */
+let SESSION = null;
+let EX_SUBMITTED = false;
+let MATCH_STATE = null;
+let FLASHCARD_QUEUE = [];
+let FLASHCARD_INDEX = 0;
+let FLASHCARD_FLIPPED = false;
+let CURRENT_LESSON_ID = 'l1';
+let LESSON_TAB = 'dialogues';
+let STATS_RANGE = 7;
+let EXAM_CFG = {lessons:['l1','l2','l3','l4'], count:15, timer:false};
+
+/* ---------- HELPERS ---------- */
+function normalizeZh(s){return String(s==null?'':s).trim().replace(/[。，！？、\s]/g,'').toLowerCase();}
+function getModule(id){
+  if(id==='basics')return {...BASICS,id:'basics',num:0};
+  return LESSONS.find(L=>L.id===id)||null;
+}
+function MODULES(){return [{id:'basics',icon:'🧱',title:'Basics',titleZh:'Fundamentos',color:'#0d9488'},...LESSONS.map(L=>({id:L.id,icon:L.icon,title:'Lección '+L.num+': '+L.title,titleZh:L.titleZh,color:L.color}))];}
+function esc2(s){return esc(String(s==null?'':s));}
+function formatOption(opt,type){if(!opt)return'';if(type==='pinyin')return colorPinyin(opt);return esc(String(opt));}
+
+/* ---------- GENERADOR COMBINATORIO ---------- */
+function makeGeneratorExercise(gen){
+  if(!gen||!gen.fill)return null;
+  const vals={};
+  for(const k in gen.fill){if(k==='?')continue;vals[k]=pick(gen.fill[k]);}
+  let correct=gen.answer||gen.template;
+  for(const k in vals)correct=correct.replace(new RegExp('\\{'+k+'\\}','g'),vals[k]);
+  if(gen.fill['?'])correct=correct.replace(/\{\?\}/g,pick(gen.fill['?']));
+  const keys=Object.keys(gen.fill).filter(k=>k!=='?'&&gen.fill[k].length>1);
+  if(!keys.length)return null;
+  const wrongSet=new Set();let attempts=0;
+  while(wrongSet.size<3&&attempts<25){
+    attempts++;
+    const k=pick(keys);
+    const wrongVal=pick(gen.fill[k].filter(v=>v!==vals[k]));
+    if(wrongVal===vals[k])continue;
+    let w=gen.answer||gen.template;
+    for(const kk in vals){
+      if(kk===k)w=w.replace(new RegExp('\\{'+kk+'\\}','g'),wrongVal);
+      else w=w.replace(new RegExp('\\{'+kk+'\\}','g'),vals[kk]);
+    }
+    if(gen.fill['?'])w=w.replace(/\{\?\}/g,pick(gen.fill['?']));
+    if(w!==correct)wrongSet.add(w);
+  }
+  if(wrongSet.size<3)return null;
+  const options=shuffle([correct,...wrongSet]);
+  return{type:'mcq',tag:gen.tag||'Generador',q:'Elige la opción correcta:',options,answer:options.indexOf(correct),explain:gen.explanation||'',_generated:true};
+}
+
+/* ============================================================
+   MOTOR DE SESIÓN
+   ============================================================ */
+function startSession(exercises,opts={}){
+  if(!exercises||!exercises.length){showToast('⚠️ No hay ejercicios disponibles');return;}
+  SESSION={
+    exercises:shuffle(exercises),
+    index:0,correct:0,wrong:0,
+    mode:opts.mode||'practice',
+    sourceId:opts.sourceId||null,
+    sourceName:opts.sourceName||'Práctica',
+    startTime:Date.now(),
+    timeLimit:opts.timeLimit||null,
+    timerInterval:null,
+    finished:false
+  };
+  EX_SUBMITTED=false;
+  CURRENT_SCREEN='session';
+  renderSession();
+}
+function renderSession(){
+  if(!SESSION){goScreen('dashboard');return;}
+  const main=$('#main');
+  const timerHTML=SESSION.timeLimit?`<span class="pill" id="sessionTimer">⏱️ --:--</span>`:'';
+  main.innerHTML=`
+    <section class="screen active">
+      <div class="row-between mb-8">
+        <div><strong style="font-size:.92rem">${esc(SESSION.sourceName)}</strong></div>
+        <div class="row" style="gap:6px">${timerHTML}<button class="btn btn-sm" data-act="abort-session" title="Salir">✕</button></div>
+      </div>
+      <div id="exWrap" class="ex-wrap"></div>
+    </section>`;
+  if(SESSION.timeLimit){
+    clearInterval(SESSION.timerInterval);
+    SESSION.timerInterval=setInterval(()=>{
+      const rem=Math.max(0,SESSION.timeLimit-(Date.now()-SESSION.startTime));
+      const el=$('#sessionTimer');
+      if(el){const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);el.textContent=`⏱️ ${m}:${String(s).padStart(2,'0')}`;}
+      if(rem<=0){clearInterval(SESSION.timerInterval);finishSession(true);}
+    },500);
+  }
+  renderExercise();
+}
+function renderExercise(){
+  if(!SESSION)return;
+  if(SESSION.index>=SESSION.exercises.length){finishSession();return;}
+  EX_SUBMITTED=false;
+  const ex=SESSION.exercises[SESSION.index];
+  const wrap=$('#exWrap');
+  const total=SESSION.exercises.length;
+  const pct=Math.round((SESSION.index/total)*100);
+  const isManual=(ex.type==='order'||ex.type==='translate');
+  let bodyHTML='';
+  if(['mcq','fill','pinyin','listen','error'].includes(ex.type)){
+    const qText=formatQuestion(ex);
+    bodyHTML=`
+      <div class="ex-tag">${esc(ex.tag||ex.type)}</div>
+      <div class="ex-q">${qText}</div>
+      <div class="ex-options" data-options>
+        ${ex.options.map((opt,i)=>`<button class="ex-option" data-act="answer-mcq" data-opt="${i}">${formatOption(opt,ex.type)}</button>`).join('')}
+      </div>
+      ${ex.type==='listen'?`<div class="row" style="margin-bottom:8px"><button class="btn btn-sm" data-act="play-current-audio">🔊 Escuchar de nuevo</button></div>`:''}
+    `;
+  }else if(ex.type==='order'){
+    bodyHTML=`
+      <div class="ex-tag">${esc(ex.tag||'Ordenar')}</div>
+      <div class="ex-q">${esc(ex.q)}</div>
+      <div class="order-answer" id="orderAnswer"></div>
+      <div class="order-pool" id="orderPool">
+        ${shuffle(ex.tokens.map((t,i)=>({t,i}))).map(({t,i})=>`<button class="word-chip" data-act="order-place" data-token="${i}">${esc(t)}</button>`).join('')}
+      </div>
+    `;
+  }else if(ex.type==='translate'){
+    bodyHTML=`
+      <div class="ex-tag">${esc(ex.tag||'Traducir')}</div>
+      <div class="ex-q">${esc(ex.q)}</div>
+      <input type="text" id="translateInput" placeholder="Escribe tu respuesta..." autocomplete="off" autocorrect="off" spellcheck="false" style="margin-bottom:10px">
+    `;
+  }else if(ex.type==='match'){
+    const lefts=shuffle(ex.pairs.map((p,i)=>({...p,i})));
+    const rights=shuffle(ex.pairs.map((p,i)=>({...p,i})));
+    bodyHTML=`
+      <div class="ex-tag">${esc(ex.tag||'Emparejar')}</div>
+      <div class="ex-q">${esc(ex.q)}</div>
+      <div class="match-grid">
+        <div id="matchLeft">${lefts.map(p=>`<button class="match-item" data-act="match-click" data-side="left" data-idx="${p.i}">${esc(p.a)}</button>`).join('')}</div>
+        <div id="matchRight">${rights.map(p=>`<button class="match-item" data-act="match-click" data-side="right" data-idx="${p.i}">${esc(p.b)}</button>`).join('')}</div>
+      </div>
+      <div class="muted center" style="font-size:.82rem;margin-top:8px">Toca un elemento de cada columna para emparejar.</div>
+    `;
+    MATCH_STATE={left:null,matched:0,pairs:ex.pairs.length};
+  }
+  wrap.innerHTML=`
+    <div class="ex-progress">
+      <span>Ejercicio ${SESSION.index+1} de ${total}</span>
+      <span>✅ ${SESSION.correct} · ❌ ${SESSION.wrong}</span>
+    </div>
+    <div class="ex-progress-bar"><div class="ex-progress-fill" style="width:${pct}%"></div></div>
+    ${bodyHTML}
+    <div id="exFeedback"></div>
+    <div class="ex-actions">
+      <button class="btn btn-sm" data-act="hint" id="hintBtn">💡 Pista</button>
+      <div class="spacer"></div>
+      ${isManual?`<button class="btn btn-primary" data-act="check" id="checkBtn">✅ Comprobar</button>`:''}
+      <button class="btn btn-primary" data-act="next" id="nextBtn" style="display:none">Siguiente →</button>
+    </div>`;
+  if(ex.type==='listen'&&ttsAvailable){setTimeout(()=>speak(ex.audioText),400);}
+  if(ex.type==='translate'){setTimeout(()=>$('#translateInput')?.focus(),150);}
+}
+function formatQuestion(ex){
+  if(ex.type==='listen')return '🔊 Escucha y elige la frase correcta:';
+  if(ex.type==='error'){
+    const sent=(ex.sentence||[]).map((t,i)=>`<span data-idx="${i}">${esc(t)}</span>`).join(' ');
+    return `${esc(ex.q)}<div class="mt-8" style="font-size:1.1rem;padding:10px;background:var(--bg);border-radius:8px">${sent}</div>`;
+  }
+  return esc(ex.q);
+}
+function submitAnswer(ex,userVal,isCorrect){
+  if(EX_SUBMITTED)return;
+  EX_SUBMITTED=true;
+  if(isCorrect)SESSION.correct++;else SESSION.wrong++;
+  updateExerciseStats(ex._id,isCorrect);
+  if(ex._lessonId)bumpModuleProgress(ex._lessonId,isCorrect);
+  addXP(isCorrect?10:2);
+  recordActivity();
+  if(isCorrect)playSound('success');else playSound('fail');
+  checkAchievements();
+  const fb=$('#exFeedback');
+  const explain=ex.explain||ex.explanation||'';
+  let correctText='';
+  if(ex.type==='order')correctText=(ex.answer||[]).map(i=>ex.tokens[i]).join(' ');
+  else if(ex.type==='translate')correctText=ex.answer||'';
+  else if(ex.options)correctText=ex.options[ex.answer]||'';
+  let extra='';
+  if(!isCorrect&&ex.type==='translate'&&ex.accept)extra=`<div class="muted" style="font-size:.8rem">Aceptadas: ${ex.accept.join(', ')}</div>`;
+  fb.innerHTML=`<div class="ex-feedback ${isCorrect?'ok':'bad'}">
+    <span class="fb-title">${isCorrect?'✅ ¡Correcto!':'❌ Incorrecto'}</span>
+    ${!isCorrect&&correctText?`<div><strong>Respuesta:</strong> ${esc(correctText)}</div>`:''}
+    ${explain?`<div style="margin-top:6px">${esc(explain)}</div>`:''}
+    ${extra}
+  </div>`;
+  const cb=$('#checkBtn');if(cb)cb.style.display='none';
+  const nb=$('#nextBtn');if(nb)nb.style.display='inline-flex';
+  const hb=$('#hintBtn');if(hb){hb.disabled=true;}
+  $$('.ex-option').forEach(b=>b.disabled=true);
+  const ti=$('#translateInput');if(ti)ti.disabled=true;
+}
+function finishSession(timeUp=false){
+  if(!SESSION||SESSION.finished)return;
+  SESSION.finished=true;
+  if(SESSION.timerInterval)clearInterval(SESSION.timerInterval);
+  const total=SESSION.correct+SESSION.wrong;
+  const score=total?Math.round((SESSION.correct/total)*100):0;
+  const passed=score>=80;
+  let cert='';
+  if(passed){
+    const p=getProfile();
+    const date=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});
+    cert=`<div class="certificate">
+      <h2>🎓 Certificado</h2>
+      <div class="cert-sub">${SESSION.mode==='exam'?'Examen':'Sesión'} · Integrated Chinese Vol. 1</div>
+      <div class="cert-name">${esc(p.name)}</div>
+      ${p.email?`<div class="cert-sub">${esc(p.email)}</div>`:''}
+      <div class="cert-score">${score}%</div>
+      <div class="cert-date">${date}</div>
+    </div>`;
+  }
+  $('#main').innerHTML=`<section class="screen active">
+    <div class="ex-wrap">
+      <h2 style="text-align:center">${timeUp?'⏰ Tiempo agotado':'🎉 Sesión completada'}</h2>
+      <p class="muted center mb-16">${esc(SESSION.sourceName)}</p>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="s-val">${SESSION.correct}</div><div class="s-lbl">Aciertos</div></div>
+        <div class="stat-card"><div class="s-val">${SESSION.wrong}</div><div class="s-lbl">Fallos</div></div>
+        <div class="stat-card"><div class="s-val">${score}%</div><div class="s-lbl">Precisión</div></div>
+        <div class="stat-card"><div class="s-val">${SESSION.correct*10+SESSION.wrong*2}</div><div class="s-lbl">XP ganados</div></div>
+      </div>
+      ${cert}
+      <button class="btn btn-primary btn-block mt-16" data-act="nav" data-screen="dashboard">🏠 Volver al inicio</button>
+      <button class="btn btn-block mt-8" data-act="nav" data-screen="modules">📚 Ir a Módulos</button>
+    </div>
+  </section>`;
+  SESSION=null;
+  CURRENT_SCREEN='session';
+  updateBottomNav();
+  checkAchievements();
+}
+
+/* ---------- ACCIONES DE EJERCICIO ---------- */
+ACTIONS['answer-mcq']=el=>{
+  if(!SESSION||EX_SUBMITTED)return;
+  const ex=SESSION.exercises[SESSION.index];
+  const idx=parseInt(el.dataset.opt);
+  const isCorrect=idx===ex.answer;
+  $$('.ex-option').forEach(b=>b.disabled=true);
+  el.classList.add(isCorrect?'correct':'wrong');
+  if(!isCorrect){const correctBtn=$$('.ex-option')[ex.answer];if(correctBtn)correctBtn.classList.add('correct');}
+  submitAnswer(ex,idx,isCorrect);
+};
+ACTIONS['order-place']=el=>{
+  if(!SESSION||EX_SUBMITTED)return;
+  const idx=parseInt(el.dataset.token);
+  const ex=SESSION.exercises[SESSION.index];
+  const tokenText=ex.tokens[idx];
+  const answerEl=$('#orderAnswer');
+  const chip=document.createElement('button');
+  chip.className='word-chip in-answer';
+  chip.dataset.token=idx;
+  chip.textContent=tokenText;
+  chip.dataset.act='order-remove';
+  answerEl.appendChild(chip);
+  el.classList.add('used');
+};
+ACTIONS['order-remove']=el=>{
+  if(EX_SUBMITTED)return;
+  const idx=parseInt(el.dataset.token);
+  const pool=$('#orderPool');
+  const origBtn=[...pool.querySelectorAll('.word-chip')].find(c=>parseInt(c.dataset.token)===idx&&c.classList.contains('used'));
+  if(origBtn)origBtn.classList.remove('used');
+  el.remove();
+};
+ACTIONS['match-click']=el=>{
+  if(!SESSION||EX_SUBMITTED||!MATCH_STATE)return;
+  if(el.classList.contains('matched'))return;
+  const side=el.dataset.side;
+  const idx=parseInt(el.dataset.idx);
+  if(side==='left'){
+    $$('.match-item.selected').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    MATCH_STATE.left={idx,el};
+  }else{
+    if(!MATCH_STATE.left){el.classList.add('selected');MATCH_STATE.left={idx:-1,el};return;}
+    const leftIdx=MATCH_STATE.left.idx;
+    if(leftIdx===idx){
+      MATCH_STATE.left.el.classList.remove('selected');
+      MATCH_STATE.left.el.classList.add('matched');
+      el.classList.add('matched');
+      MATCH_STATE.matched++;
+      MATCH_STATE.left=null;
+      if(MATCH_STATE.matched===MATCH_STATE.pairs){
+        const ex=SESSION.exercises[SESSION.index];
+        submitAnswer(ex,'all_matched',true);
+      }
+    }else{
+      MATCH_STATE.left.el.classList.add('wrong');
+      el.classList.add('wrong');
+      const leftEl=MATCH_STATE.left.el;
+      MATCH_STATE.left=null;
+      setTimeout(()=>{leftEl.classList.remove('wrong','selected');el.classList.remove('wrong','selected');},550);
+    }
+  }
+};
+ACTIONS['check']=()=>{
+  if(!SESSION||EX_SUBMITTED)return;
+  const ex=SESSION.exercises[SESSION.index];
+  if(ex.type==='order'){
+    const answerEl=$('#orderAnswer');
+    const chosen=[...answerEl.querySelectorAll('.word-chip')].map(el=>parseInt(el.dataset.token));
+    if(chosen.length!==ex.tokens.length){showToast('📝 Coloca todas las palabras');return;}
+    const isCorrect=JSON.stringify(chosen)===JSON.stringify(ex.answer);
+    submitAnswer(ex,chosen,isCorrect);
+  }else if(ex.type==='translate'){
+    const input=$('#translateInput');
+    const val=(input?.value||'').trim();
+    if(!val){showToast('✍️ Escribe tu respuesta');return;}
+    const norm=normalizeZh(val);
+    const accepts=[ex.answer,...(ex.accept||[])].map(normalizeZh);
+    const isCorrect=accepts.includes(norm);
+    submitAnswer(ex,val,isCorrect);
+  }
+};
+ACTIONS['next']=()=>{
+  if(!SESSION)return;
+  SESSION.index++;
+  renderExercise();
+};
+ACTIONS['hint']=()=>{
+  if(!SESSION||EX_SUBMITTED)return;
+  const ex=SESSION.exercises[SESSION.index];
+  const hb=$('#hintBtn');if(hb){hb.classList.add('ex-hint-used');hb.disabled=true;}
+  if(['mcq','fill','pinyin','listen','error'].includes(ex.type)){
+    const opts=$$('.ex-option');
+    const wrong=opts.find((o,i)=>i!==ex.answer&&!o.disabled);
+    if(wrong){wrong.style.opacity='0.25';wrong.disabled=true;}
+  }else if(ex.type==='translate'){
+    const a=ex.answer||'';
+    showToast(`💡 Empieza con: ${a.slice(0,2)}...`);
+  }else if(ex.type==='order'){
+    const firstIdx=ex.answer[0];
+    const pool=$('#orderPool');
+    const chip=[...pool.querySelectorAll('.word-chip')].find(c=>parseInt(c.dataset.token)===firstIdx&&!c.classList.contains('used'));
+    if(chip)chip.click();
+  }else if(ex.type==='match'){
+    showToast('💡 Empareja primero los caracteres chinos con su pinyin.');
+  }
+};
+ACTIONS['play-current-audio']=()=>{
+  if(!SESSION)return;
+  const ex=SESSION.exercises[SESSION.index];
+  if(ex&&ex.audioText)speak(ex.audioText);
+};
+ACTIONS['abort-session']=()=>{
+  confirmDialog('¿Salir de la sesión? Se perderá el progreso de esta sesión.',()=>{
+    if(SESSION&&SESSION.timerInterval)clearInterval(SESSION.timerInterval);
+    SESSION=null;
+    goScreen('modules');
+  });
+};
+
+/* ============================================================
+   PRÁCTICA POR MÓDULO
+   ============================================================ */
+function startModulePractice(moduleId){
+  const mod=getModule(moduleId);
+  if(!mod||!mod.exercises||!mod.exercises.length){showToast('⚠️ Este módulo no tiene práctica');return;}
+  const fixed=mod.exercises.map((ex,i)=>({...ex,_lessonId:moduleId,_id:moduleId+'_ex_'+i}));
+  const generated=[];
+  (mod.generators||[]).forEach((gen,gi)=>{
+    for(let i=0;i<4;i++){
+      const gx=makeGeneratorExercise(gen);
+      if(gx){gx._lessonId=moduleId;gx._id='gen_'+moduleId+'_'+gi+'_'+Math.random().toString(36).slice(2,7);generated.push(gx);}
+    }
+  });
+  const mix=shuffle([...fixed,...shuffle(generated).slice(0,15)]);
+  startSession(mix,{mode:'practice',sourceId:moduleId,sourceName:'📝 Práctica · '+(mod.title||'')});
+}
+function startAdaptivePractice(){
+  const mastery=LESSONS.map(L=>({id:L.id,m:getModuleMastery(L.id)}));
+  mastery.sort((a,b)=>a.m-b.m);
+  const weakest=mastery.slice(0,2);
+  let exs=[];
+  weakest.forEach(w=>{
+    const L=LESSONS.find(l=>l.id===w.id);
+    if(L){const fixed=(L.exercises||[]).map((ex,i)=>({...ex,_lessonId:L.id,_id:L.id+'_ex_'+i}));exs.push(...shuffle(fixed).slice(0,8));}
+  });
+  if(!exs.length){showToast('⚠️ Aún no hay práctica disponible');return;}
+  startSession(shuffle(exs),{mode:'adaptive',sourceName:'🧠 Práctica inteligente'});
+}
+function startListenMode(){
+  const allListen=[];
+  LESSONS.forEach(L=>{(L.exercises||[]).forEach((ex,i)=>{if(ex.type==='listen')allListen.push({...ex,_lessonId:L.id,_id:L.id+'_ex_'+i});});});
+  if(!allListen.length){showToast('⚠️ No hay ejercicios de escucha');return;}
+  startSession(shuffle(allListen),{mode:'listen',sourceName:'🎧 Modo escucha'});
+}
+function startErrorReview(){
+  const p=getProfile();
+  const wrong=p.wrongExIds||[];
+  if(!wrong.length){showToast('🎉 No tienes errores pendientes');return;}
+  const exs=wrong.map(id=>findExById(id)).filter(Boolean);
+  if(!exs.length){showToast('⚠️ No se encontraron los ejercicios');return;}
+  startSession(shuffle(exs),{mode:'review',sourceName:'🔁 Repaso de errores'});
+}
+
+/* ============================================================
+   PANTALLAS
+   ============================================================ */
+function renderScreen(name,opts={}){
+  const main=$('#main');
+  let html='';
+  if(name==='dashboard')html=dashboardHTML();
+  else if(name==='modules')html=modulesHTML();
+  else if(name==='lesson')html=lessonHTML(opts.lessonId||CURRENT_LESSON_ID);
+  else if(name==='review')html=reviewHTML();
+  else if(name==='exam')html=examHTML();
+  else if(name==='guide')html=guideHTML();
+  else if(name==='stats')html=statsHTML();
+  else if(name==='settings')html=settingsHTML();
+  else html='<section class="screen active"><div class="empty-state"><p>Pantalla desconocida</p></div></section>';
+  main.innerHTML=html;
+  updateHeader();
+  updateBottomNav();
+  window.scrollTo(0,0);
+}
+function updateHeader(){
+  const p=getProfile();
+  const lvl=getLevelInfo(p.xp||0);
+  const h=$('#headerInfo');
+  if(h)h.innerHTML=`<div class="hi-name">${esc(p.name)}</div><div class="hi-lvl">Nv ${lvl.level} · ${p.xp||0} XP</div>`;
+}
+function updateBottomNav(){
+  const nav=$('#bottomNav');
+  const items=[
+    {id:'dashboard',icon:'🏠',label:'Inicio'},
+    {id:'modules',icon:'📚',label:'Módulos'},
+    {id:'review',icon:'🔁',label:'Repaso'},
+    {id:'exam',icon:'🎓',label:'Examen'},
+    {id:'guide',icon:'📖',label:'Guía'},
+    {id:'stats',icon:'📊',label:'Stats'}
+  ];
+  nav.innerHTML=items.map(s=>`<button class="nav-btn ${CURRENT_SCREEN===s.id?'active':''}" data-act="nav" data-screen="${s.id}"><span class="nav-icon">${s.icon}</span><span>${s.label}</span></button>`).join('');
+}
+ACTIONS['nav']=el=>{
+  const target=el.dataset.screen;
+  if(SESSION&&!SESSION.finished){
+    confirmDialog('¿Salir de la sesión actual? Perderás el progreso.',()=>{
+      if(SESSION&&SESSION.timerInterval)clearInterval(SESSION.timerInterval);
+      SESSION=null;
+      goScreen(target);
+    });
+    return;
+  }
+  goScreen(target);
+};
+
+/* ---------- DASHBOARD ---------- */
+function dashboardHTML(){
+  const p=getProfile();
+  const lvl=getLevelInfo(p.xp||0);
+  const st=getStreakInfo();
+  const dueCount=getDueCards().length;
+  const newCards=LESSONS.reduce((s,L)=>s+(L.vocab||[]).filter(v=>!p.srs[cardKey(L.id,v.zh)]).length,0);
+  const totalDue=dueCount+newCards;
+  const lastL=p.lastLesson||'l1';
+  const lastMod=getModule(lastL);
+  const attempts=p.totalAttempts||0;
+  const correct=p.totalCorrect||0;
+  const acc=attempts?Math.round(correct/attempts*100):0;
+  return `<section class="screen active">
+    <div class="greeting">
+      <h1>¡Hola, ${esc(p.name)}! 👋</h1>
+      <p>${p.email?esc(p.email)+' · ':''}Sigue avanzando en Integrated Chinese 1</p>
+    </div>
+    <button class="btn btn-primary btn-block mb-12" data-act="continue-lesson" style="padding:14px;font-size:1rem">
+      ▶️ Continuar · ${lastMod?'Lección '+lastMod.num+' ('+lastMod.title+')':'Lección 1'}
+    </button>
+    <div class="level-card">
+      <div class="level-info"><span>Nivel ${lvl.level}</span><span>${lvl.toNext} XP para Nv ${lvl.level+1}</span></div>
+      <div class="level-bar"><div class="level-bar-fill" style="width:${lvl.progress}%"></div></div>
+      <div class="muted" style="font-size:.78rem;margin-top:2px">${p.xp||0} XP totales</div>
+    </div>
+    <div class="streak-banner">
+      <div class="streak-item"><div class="num">${st.activeDays}</div><div class="lbl">Días activos</div></div>
+      <div class="streak-item"><div class="num">${st.frozenDays}</div><div class="lbl">Congelados</div></div>
+      <div class="streak-item"><div class="num">${st.streak}</div><div class="lbl">Combo</div></div>
+      <div class="streak-item"><div class="num">${st.bestStreak}</div><div class="lbl">Mejor</div></div>
+    </div>
+    <div class="quick-grid">
+      <button class="quick-btn" data-act="adaptive">
+        <span class="qb-icon">🧠</span><span class="qb-label">Práctica inteligente</span><span class="qb-sub">Refuerza tus puntos débiles</span>
+      </button>
+      <button class="quick-btn" data-act="listen-mode">
+        <span class="qb-icon">🎧</span><span class="qb-label">Modo escucha</span><span class="qb-sub">Solo ejercicios de audio</span>
+      </button>
+      <button class="quick-btn" data-act="nav" data-screen="flashcards">
+        <span class="qb-icon">🎴</span><span class="qb-label">Flashcards SRS</span><span class="qb-sub">${totalDue} pendientes</span>
+        ${totalDue>0?`<span class="qb-badge">${totalDue}</span>`:''}
+      </button>
+      <button class="quick-btn" data-act="nav" data-screen="exam">
+        <span class="qb-icon">🎯</span><span class="qb-label">Quiz personalizado</span><span class="qb-sub">Tú eliges lecciones</span>
+      </button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="s-val">${attempts}</div><div class="s-lbl">Intentos</div></div>
+      <div class="stat-card"><div class="s-val">${correct}</div><div class="s-lbl">Aciertos</div></div>
+      <div class="stat-card"><div class="s-val">${acc}%</div><div class="s-lbl">Precisión</div></div>
+      <div class="stat-card"><div class="s-val">${st.bestStreak}</div><div class="s-lbl">Mejor combo</div></div>
+    </div>
+    <div class="card">
+      <h2>📚 Módulos disponibles</h2>
+      ${MODULES().slice(0,5).map(m=>{
+        const mastery=m.id==='basics'?0:getModuleMastery(m.id);
+        return `<div class="list-item" data-act="open-module" data-id="${m.id}">
+          <span style="font-size:1.4rem">${m.icon}</span>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:.92rem">${esc(m.title)}</div>
+            <div class="muted" style="font-size:.75rem">${esc(m.titleZh||'')}</div>
+          </div>
+          <span class="pill ${mastery>=80?'pill-ok':''}">${mastery}%</span>
+        </div>`;
+      }).join('')}
+    </div>
+    ${authorFooter()}
+  </section>`;
+}
+
+/* ---------- MÓDULOS ---------- */
+function modulesHTML(){
+  const list=MODULES();
+  return `<section class="screen active">
+    <h2 class="mb-12">📚 Módulos</h2>
+    ${list.map(m=>{
+      const mastery=m.id==='basics'?0:getModuleMastery(m.id);
+      return `<div class="mod-card" data-act="open-module" data-id="${m.id}" style="border-left-color:${m.color}">
+        <div class="mod-icon">${m.icon}</div>
+        <div class="mod-body">
+          <h3>${esc(m.title)}</h3>
+          <div class="mod-sub">${esc(m.titleZh||'')}</div>
+          <div class="mod-progress"><div class="mod-progress-fill" style="width:${mastery}%;background:${m.color}"></div></div>
+        </div>
+        <span class="pill ${mastery>=80?'pill-ok':''}">${mastery}%</span>
+      </div>`;
+    }).join('')}
+    ${authorFooter()}
+  </section>`;
+}
+ACTIONS['open-module']=el=>{
+  const id=el.dataset.id;
+  if(id==='basics')goScreen('lesson',{lessonId:'basics'});
+  else goScreen('lesson',{lessonId:id});
+};
+
+/* ---------- LECCIÓN (DETALLE) ---------- */
+function lessonHTML(moduleId){
+  const mod=getModule(moduleId);
+  if(!mod)return '<section class="screen active"><div class="empty-state"><p>Módulo no encontrado</p></div></section>';
+  CURRENT_LESSON_ID=moduleId;
+  updateProfile(p=>{p.lastLesson=moduleId;});
+  const mastery=getModuleMastery(moduleId);
+  let tabsHTML='';
+  let contentHTML='';
+  if(moduleId==='basics'){
+    tabsHTML='';
+    contentHTML=basicsContentHTML();
+  }else{
+    const tabs=[
+      {id:'dialogues',icon:'💬',label:'Diálogos'},
+      {id:'vocab',icon:'📝',label:'Vocab'},
+      {id:'grammar',icon:'📐',label:'Gramática'},
+      {id:'cultural',icon:'🌏',label:'Cultural'}
+    ];
+    tabsHTML=`<div class="row mb-12" style="overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:4px">
+      ${tabs.map(t=>`<button class="btn btn-sm ${LESSON_TAB===t.id?'btn-primary':''}" data-act="lesson-tab" data-tab="${t.id}" style="flex-shrink:0">${t.icon} ${t.label}</button>`).join('')}
+    </div>`;
+    if(LESSON_TAB==='dialogues')contentHTML=dialoguesHTML(mod);
+    else if(LESSON_TAB==='vocab')contentHTML=vocabHTML(mod);
+    else if(LESSON_TAB==='grammar')contentHTML=grammarHTML(mod);
+    else if(LESSON_TAB==='cultural')contentHTML=culturalHTML(mod);
+  }
+  return `<section class="screen active">
+    <button class="btn btn-sm mb-12" data-act="nav" data-screen="modules">← Módulos</button>
+    <div class="card" style="border-left:6px solid ${mod.color||'#e07b18'}">
+      <div class="row-between">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:2rem">${mod.icon}</span>
+          <div>
+            <h2 style="margin:0">${esc(mod.title||'Basics')}</h2>
+            <div class="muted" style="font-size:.82rem">${esc(mod.titleZh||'')} ${mod.num?('· Lección '+mod.num):''}</div>
+          </div>
+        </div>
+      </div>
+      ${mod.overview?`<p style="margin-top:10px;font-size:.9rem">${esc(mod.overview)}</p>`:''}
+      <div class="mod-progress" style="margin-top:12px"><div class="mod-progress-fill" style="width:${mastery}%;background:${mod.color||'#e07b18'}"></div></div>
+      <div class="muted" style="font-size:.75rem;margin-top:4px">Dominio: ${mastery}%</div>
+      <button class="btn btn-primary btn-block mt-12" data-act="start-practice" data-id="${moduleId}">▶️ Empezar práctica (${(mod.exercises||[]).length} ejercicios)</button>
+    </div>
+    ${tabsHTML}
+    ${contentHTML}
+    ${authorFooter()}
+  </section>`;
+}
+ACTIONS['lesson-tab']=el=>{
+  LESSON_TAB=el.dataset.tab;
+  renderScreen('lesson',{lessonId:CURRENT_LESSON_ID});
+};
+ACTIONS['start-practice']=el=>{
+  startModulePractice(el.dataset.id);
+};
+
+/* ---------- BASICS CONTENT ---------- */
+function basicsContentHTML(){
+  return `<div class="card">
+    <h2>📚 Fundamentos</h2>
+    ${BASICS.sections.map((s,i)=>`
+      <div class="gram-point">
+        <div class="gp-title">${esc(s.title)}</div>
+        <div class="gp-expl">${s.content}</div>
+      </div>
+    `).join('')}
+  </div>
+  <div class="card">
+    <h2>💬 Expresiones útiles</h2>
+    <table class="guide-table">
+      <thead><tr><th>Chino</th><th>Pinyin</th><th>Español</th><th></th></tr></thead>
+      <tbody>
+      ${BASICS.usefulExpressions.map(e=>`
+        <tr>
+          <td class="zh-cell">${esc(e.zh)}</td>
+          <td>${colorPinyin(e.py)}</td>
+          <td>${esc(e.es)}</td>
+          <td><button class="mini-play" data-act="speak" data-text="${esc(e.zh)}">🔊</button></td>
+        </tr>
+      `).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ---------- DIÁLOGOS ---------- */
+function dialoguesHTML(mod){
+  if(!mod.dialogues||!mod.dialogues.length)return'<div class="card"><p class="muted">Sin diálogos.</p></div>';
+  return mod.dialogues.map(d=>`
+    <div class="card">
+      <div class="dlg-head">
+        <div class="dlg-title">${esc(d.title)}</div>
+        <button class="btn btn-sm" data-act="play-dialogue" data-dialogue="${esc(d.id)}">🔊 Reproducir</button>
+      </div>
+      <p class="muted mb-8" style="font-size:.82rem">${esc(d.context||'')}</p>
+      ${d.lines.map((l,i)=>`
+        <div class="dlg-line" data-act="speak-line" data-text="${esc(l.zh)}" data-dialogue="${esc(d.id)}" data-line="${i}">
+          <div class="dlg-role">${esc(l.role)}</div>
+          <div class="zh">${esc(l.zh)}</div>
+          <div class="py">${colorPinyin(l.py)}</div>
+          <div class="es">${esc(l.es)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+ACTIONS['speak-line']=el=>{
+  const txt=el.dataset.text;
+  if(!txt)return;
+  const chars=[...el.querySelectorAll('.ch')];
+  if(chars.length){
+    speak(txt,{chars});
+  }else{
+    const zhEl=el.querySelector('.zh');
+    if(zhEl){
+      const text=zhEl.textContent;
+      zhEl.innerHTML=text.split('').map(c=>`<span class="ch">${esc(c)}</span>`).join('');
+      const newChars=[...zhEl.querySelectorAll('.ch')];
+      speak(text,{chars:newChars});
+    }else speak(txt);
+  }
+};
+ACTIONS['play-dialogue']=el=>{
+  const did=el.dataset.dialogue;
+  if(typeof LESSONS==='undefined')return;
+  const mod=Object.values(LESSONS).find(l=>(l.dialogues||[]).some(d=>d.id===did));
+  const dlg=mod?.dialogues?.find(d=>d.id===did);
+  if(!dlg)return;
+  const full=dlg.lines.map(l=>l.zh).join('，');
+  speak(full);
+};
+
+/* ---------- VOCABULARIO ---------- */
+function vocabHTML(mod){
+  const vocab=mod.vocab||[];
+  if(!vocab.length)return'<div class="card"><p class="muted">Sin vocabulario.</p></div>';
+  return `<div class="card">
+    <div class="row-between mb-8"><h2 style="margin:0">📝 Vocabulario (${vocab.length})</h2></div>
+    <table class="guide-table">
+      <thead><tr><th>Chino</th><th>Pinyin</th><th>Pos.</th><th>Español</th><th></th></tr></thead>
+      <tbody>
+      ${vocab.map(v=>`
+        <tr>
+          <td class="zh-cell">${esc(v.zh)}</td>
+          <td>${colorPinyin(v.py)}</td>
+          <td><span class="muted" style="font-size:.75rem">${esc(v.pos)}</span></td>
+          <td>${esc(v.es)}</td>
+          <td><button class="mini-play" data-act="speak" data-text="${esc(v.zh)}">🔊</button></td>
+        </tr>
+      `).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ---------- GRAMÁTICA ---------- */
+function grammarHTML(mod){
+  const gram=mod.grammar||[];
+  if(!gram.length)return'<div class="card"><p class="muted">Sin gramática.</p></div>';
+  return gram.map(g=>`
+    <div class="card">
+      <div class="gp-title" style="color:${mod.color||'#e07b18'};font-size:1rem;font-weight:800;margin-bottom:8px">${esc(g.title)}</div>
+      <div class="formula">${esc(g.formula)}</div>
+      <div class="gp-expl">${esc(g.expl)}</div>
+      <div class="mt-8" style="font-weight:700;font-size:.85rem;color:var(--muted)">Ejemplos:</div>
+      ${g.examples.map(ex=>`
+        <div class="example-box" data-act="speak" data-text="${esc(ex.zh)}">
+          <div class="zh">${esc(ex.zh)}</div>
+          <div class="py">${colorPinyin(ex.py)}</div>
+          <div class="es">${esc(ex.es)}</div>
+        </div>
+      `).join('')}
+      ${g.traps?`<div class="traps"><strong>⚠️ Trampa frecuente:</strong> ${esc(g.traps)}</div>`:''}
+    </div>
+  `).join('');
+}
+
+/* ---------- CULTURAL ---------- */
+function culturalHTML(mod){
+  const cul=mod.cultural||[];
+  if(!cul.length)return'<div class="card"><p class="muted">Sin contenido cultural.</p></div>';
+  return cul.map(c=>`
+    <div class="card">
+      <h3 style="color:${mod.color||'#e07b18'}">🌏 ${esc(c.title)}</h3>
+      <p style="font-size:.92rem;line-height:1.65">${esc(c.content)}</p>
+    </div>
+  `).join('');
+}
+
+/* ---------- REPASO ---------- */
+function reviewHTML(){
+  const p=getProfile();
+  const wrong=(p.wrongExIds||[]).length;
+  const due=getDueCards().length;
+  const newCards=LESSONS.reduce((s,L)=>s+(L.vocab||[]).filter(v=>!p.srs[cardKey(L.id,v.zh)]).length,0);
+  return `<section class="screen active">
+    <h2 class="mb-12">🔁 Repaso</h2>
+    <div class="card">
+      <h3>❌ Repaso de errores</h3>
+      <p class="muted">Ejercicios que has fallado anteriormente (${wrong} pendientes)</p>
+      <button class="btn btn-primary btn-block mt-8" data-act="review-errors" ${wrong?'':'disabled'}>Repasar errores</button>
+    </div>
+    <div class="card">
+      <h3>🎴 Flashcards SRS</h3>
+      <p class="muted">${due} tarjetas vencidas · ${newCards} nuevas disponibles</p>
+      <button class="btn btn-primary btn-block mt-8" data-act="nav" data-screen="flashcards">Abrir flashcards</button>
+    </div>
+    <div class="card">
+      <h3>🧠 Práctica inteligente</h3>
+      <p class="muted">Refuerza los módulos con menor dominio</p>
+      <button class="btn btn-primary btn-block mt-8" data-act="adaptive">Iniciar práctica</button>
+    </div>
+    <div class="card">
+      <h3>🎧 Modo escucha</h3>
+      <p class="muted">Solo ejercicios de audio</p>
+      <button class="btn btn-primary btn-block mt-8" data-act="listen-mode">Escuchar</button>
+    </div>
+    ${authorFooter()}
+  </section>`;
+}
+ACTIONS['review-errors']=()=>startErrorReview();
+ACTIONS['adaptive']=()=>startAdaptivePractice();
+ACTIONS['listen-mode']=()=>startListenMode();
+
+/* ---------- EXAMEN ---------- */
+function examHTML(){
+  const lessons=LESSONS.map(L=>({id:L.id,title:'L'+L.num+': '+L.title,icon:L.icon,sel:EXAM_CFG.lessons.includes(L.id)}));
+  return `<section class="screen active">
+    <h2 class="mb-12">🎓 Examen / Quiz personalizado</h2>
+    <div class="card">
+      <h3>1. Selecciona lecciones</h3>
+      ${lessons.map(l=>`
+        <label style="display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--text);font-size:.92rem">
+          <input type="checkbox" data-exam-lesson="${l.id}" ${l.sel?'checked':''} style="width:20px;height:20px;flex-shrink:0">
+          <span>${l.icon}</span><span>${esc(l.title)}</span>
+        </label>
+      `).join('')}
+    </div>
+    <div class="card">
+      <h3>2. Número de preguntas</h3>
+      <select id="examCount">
+        ${[5,10,15,20,30].map(n=>`<option value="${n}" ${EXAM_CFG.count===n?'selected':''}>${n} preguntas</option>`).join('')}
+      </select>
+    </div>
+    <div class="card">
+      <h3>3. Temporizador</h3>
+      <div class="setting-row">
+        <div><label style="color:var(--text)">Activar temporizador</label><div class="sub">1 minuto por pregunta</div></div>
+        <div class="switch"><input type="checkbox" id="examTimer" ${EXAM_CFG.timer?'checked':''}><span class="switch-slider"></span></div>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block" data-act="start-exam" style="padding:14px;font-size:1rem">🎓 Comenzar examen</button>
+    ${authorFooter()}
+  </section>`;
+}
+ACTIONS['start-exam']=()=>{
+  const lessons=[...document.querySelectorAll('[data-exam-lesson]:checked')].map(el=>el.dataset.examLesson);
+  if(!lessons.length){showToast('⚠️ Selecciona al menos una lección');return;}
+  const count=parseInt($('#examCount').value);
+  const timer=$('#examTimer').checked;
+  let pool=[];
+  lessons.forEach(id=>{
+    const L=LESSONS.find(l=>l.id===id);
+    if(L)(L.exercises||[]).forEach((ex,i)=>pool.push({...ex,_lessonId:L.id,_id:L.id+'_ex_'+i}));
+  });
+  if(!pool.length){showToast('⚠️ No hay ejercicios');return;}
+  const selected=shuffle(pool).slice(0,Math.min(count,pool.length));
+  startSession(selected,{
+    mode:'exam',
+    sourceName:'🎓 Examen · '+lessons.length+' lección(es)',
+    timeLimit:timer?count*60000:null
+  });
+};
+
+/* ---------- GUÍA ---------- */
+function guideHTML(){
+  const allVocab=[];
+  LESSONS.forEach(L=>{(L.vocab||[]).forEach(v=>allVocab.push({...v,lesson:L.num}));});
+  return `<section class="screen active">
+    <h2 class="mb-12">📖 Guía de referencia</h2>
+    <div class="card">
+      <h3>Expresiones útiles</h3>
+      <input type="text" id="guideSearch" placeholder="🔍 Buscar..." oninput="filterGuide(this.value)" style="margin-bottom:10px">
+      <table class="guide-table" id="guideTable">
+        <thead><tr><th>Chino</th><th>Pinyin</th><th>Español</th><th></th></tr></thead>
+        <tbody>
+        ${BASICS.usefulExpressions.map(e=>`
+          <tr data-search="${esc((e.zh+' '+e.py+' '+e.es).toLowerCase())}">
+            <td class="zh-cell">${esc(e.zh)}</td>
+            <td>${colorPinyin(e.py)}</td>
+            <td>${esc(e.es)}</td>
+            <td><button class="mini-play" data-act="speak" data-text="${esc(e.zh)}">🔊</button></td>
+          </tr>
+        `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Vocabulario completo (${allVocab.length})</h3>
+      <table class="guide-table">
+        <thead><tr><th>Lecc.</th><th>Chino</th><th>Pinyin</th><th>Español</th><th></th></tr></thead>
+        <tbody>
+        ${allVocab.slice(0,200).map(v=>`
+          <tr>
+            <td><span class="pill">L${v.lesson}</span></td>
+            <td class="zh-cell">${esc(v.zh)}</td>
+            <td>${colorPinyin(v.py)}</td>
+            <td>${esc(v.es)}</td>
+            <td><button class="mini-play" data-act="speak" data-text="${esc(v.zh)}">🔊</button></td>
+          </tr>
+        `).join('')}
+        </tbody>
+      </table>
+    </div>
+    ${authorFooter()}
+  </section>`;
+}
+function filterGuide(q){
+  q=(q||'').toLowerCase();
+  document.querySelectorAll('#guideTable tbody tr').forEach(tr=>{
+    const s=tr.dataset.search||'';
+    tr.style.display=s.includes(q)?'':'none';
+  });
+}
+window.filterGuide=filterGuide;
+
+/* ---------- STATS ---------- */
+function statsHTML(){
+  const p=getProfile();
+  const st=getStreakInfo();
+  const attempts=p.totalAttempts||0;
+  const correct=p.totalCorrect||0;
+  const acc=attempts?Math.round(correct/attempts*100):0;
+  return `<section class="screen active">
+    <h2 class="mb-12">📊 Estadísticas</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="s-val">${attempts}</div><div class="s-lbl">Intentos</div></div>
+      <div class="stat-card"><div class="s-val">${correct}</div><div class="s-lbl">Aciertos</div></div>
+      <div class="stat-card"><div class="s-val">${acc}%</div><div class="s-lbl">Precisión</div></div>
+      <div class="stat-card"><div class="s-val">${st.bestStreak}</div><div class="s-lbl">Mejor combo</div></div>
+      <div class="stat-card"><div class="s-val">${st.streak}</div><div class="s-lbl">Combo actual</div></div>
+      <div class="stat-card"><div class="s-val">${st.activeDays}</div><div class="s-lbl">Días activos</div></div>
+      <div class="stat-card"><div class="s-val">${st.frozenDays}</div><div class="s-lbl">Congelados</div></div>
+      <div class="stat-card"><div class="s-val">${st.daysSinceStart}</div><div class="s-lbl">Días desde inicio</div></div>
+    </div>
+    <div class="card">
+      <div class="row-between mb-8">
+        <h3 style="margin:0">📈 Precisión diaria</h3>
+        <div class="row">
+          <button class="btn btn-sm ${STATS_RANGE===7?'btn-primary':''}" data-act="stats-range" data-range="7">7d</button>
+          <button class="btn btn-sm ${STATS_RANGE===30?'btn-primary':''}" data-act="stats-range" data-range="30">30d</button>
+        </div>
+      </div>
+      ${renderChart(STATS_RANGE)}
+    </div>
+    <div class="card">
+      <h3>🗓️ Últimas 12 semanas</h3>
+      ${renderHeatmap()}
+      <div class="hm-legend">
+        <span><span class="hm-cell active" style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fb923c"></span> Activo</span>
+        <span><span class="hm-cell active intense" style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#dc2626"></span> Intenso</span>
+        <span><span class="hm-cell frozen" style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#bae6fd"></span> Congelado</span>
+        <span><span class="hm-cell" style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#e2e8f0"></span> Sin actividad</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🎯 Puntos débiles</h3>
+      ${renderWeakPoints()}
+    </div>
+    <div class="card">
+      <h3>📚 Progreso por módulo</h3>
+      ${LESSONS.map(L=>{
+        const m=getModuleMastery(L.id);
+        return `<div class="mb-8">
+          <div class="row-between" style="font-size:.85rem"><span>${L.icon} L${L.num}: ${esc(L.title)}</span><span>${m}%</span></div>
+          <div class="mod-progress"><div class="mod-progress-fill" style="width:${m}%;background:${L.color}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${authorFooter()}
+  </section>`;
+}
+function renderHeatmap(){
+  const p=getProfile();
+  const active=new Set(p.activeDays||[]);
+  const frozen=new Set(p.frozenDays||[]);
+  const history=p.history||{};
+  const today=new Date();today.setHours(0,0,0,0);
+  const start=new Date(today);
+  start.setDate(start.getDate()-83);
+  start.setDate(start.getDate()-start.getDay());
+  const cells=[];
+  const d=new Date(start);
+  while(d<=today){
+    const ds=dateStr(d);
+    let cls='hm-cell';
+    if(active.has(ds)){
+      const h=history[ds];
+      const inten=h?Math.min(1,h.attempts/15):0.3;
+      cls+=' active'+(inten>0.7?' intense':'');
+    }else if(frozen.has(ds))cls+=' frozen';
+    else cls+=' future';
+    cells.push({cls,ds});
+    d.setDate(d.getDate()+1);
+  }
+  return `<div class="heatmap-wrap"><div class="heatmap">${cells.map(c=>`<div class="${c.cls}" title="${c.ds}"></div>`).join('')}</div></div>`;
+}
+function renderChart(range){
+  const p=getProfile();
+  const history=p.history||{};
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=[];
+  for(let i=range-1;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const ds=dateStr(d);
+    const h=history[ds];
+    days.push({ds,acc:h&&h.attempts?Math.round(h.correct/h.attempts*100):null});
+  }
+  const activeDays=days.filter(d=>d.acc!==null);
+  if(activeDays.length===0)return'<div class="empty-state"><p>Aún no hay actividad. ¡Empieza a practicar!</p></div>';
+  if(activeDays.length===1)return`<div class="center muted" style="padding:20px">Solo 1 día con actividad (${activeDays[0].acc}%)</div>`;
+  const w=320,h=180,padL=30,padB=24,padT=14,padR=8;
+  const plotW=w-padL-padR,plotH=h-padT-padB;
+  const stepX=range>1?plotW/(range-1):0;
+  let path='',dots='';
+  days.forEach((d,i)=>{
+    if(d.acc===null)return;
+    const x=padL+i*stepX;
+    const y=padT+plotH*(1-d.acc/100);
+    path+=(path?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#e07b18"/>`;
+  });
+  let lines='';
+  [0,25,50,75,100].forEach(v=>{
+    const y=padT+plotH*(1-v/100);
+    lines+=`<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    lines+=`<text x="${padL-4}" y="${y+3}" font-size="9" fill="#64748b" text-anchor="end">${v}</text>`;
+  });
+  let xl='';
+  const ls=Math.max(1,Math.floor(range/6));
+  days.forEach((d,i)=>{
+    if(i%ls===0||i===range-1){
+      const x=padL+i*stepX;
+      xl+=`<text x="${x.toFixed(1)}" y="${h-6}" font-size="8" fill="#64748b" text-anchor="middle">${d.ds.slice(5)}</text>`;
+    }
+  });
+  return `<div class="chart-wrap"><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    ${lines}
+    <path d="${path}" fill="none" stroke="#e07b18" stroke-width="2"/>
+    ${dots}${xl}
+  </svg></div>`;
+}
+ACTIONS['stats-range']=el=>{
+  STATS_RANGE=parseInt(el.dataset.range);
+  renderScreen('stats');
+};
+function renderWeakPoints(){
+  const p=getProfile();
+  const exStats=Object.entries(p.exStats||{})
+    .map(([id,s])=>({id,attempts:s.attempts,correct:s.correct,acc:s.attempts?Math.round(s.correct/s.attempts*100):0}))
+    .filter(e=>e.attempts>=2&&e.acc<70)
+    .sort((a,b)=>a.acc-b.acc)
+    .slice(0,5);
+  if(!exStats.length)return'<p class="muted">Aún no tienes suficientes datos. ¡Sigue practicando!</p>';
+  return exStats.map(e=>{
+    const ex=findExById(e.id);
+    const q=ex?(ex.q||'').slice(0,40):e.id;
+    return `<div class="list-item" style="cursor:default">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:.85rem">${esc(q)}...</div>
+        <div class="muted" style="font-size:.75rem">${e.attempts} intentos · ${e.acc}% precisión</div>
+      </div>
+      <span class="pill pill-danger">${e.acc}%</span>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- FLASHCARDS ---------- */
+ACTIONS['open-flashcards']=()=>goScreen('flashcards');
+function renderScreenFlashcards(){
+  const due=getDueCards();
+  const p=getProfile();
+  const allCards=[];
+  LESSONS.forEach(L=>{(L.vocab||[]).forEach(v=>allCards.push({lessonId:L.id,vocab:v,key:cardKey(L.id,v.zh)}));});
+  const dueCards=allCards.filter(c=>{const s=p.srs[c.key];return s&&s.due&&s.due<=Date.now();});
+  const newCards=allCards.filter(c=>!p.srs[c.key]);
+  let queue=[...dueCards];
+  if(queue.length<10)queue=queue.concat(shuffle(newCards).slice(0,10-queue.length));
+  queue=queue.slice(0,20);
+  if(!queue.length){
+    $('#main').innerHTML=`<section class="screen active"><div class="empty-state">
+      <div class="es-icon">🎉</div><p>¡Todo al día! No hay tarjetas pendientes.</p>
+      <button class="btn btn-primary" data-act="nav" data-screen="dashboard">🏠 Volver</button>
+    </div>${authorFooter()}</section>`;
+    updateBottomNav();
+    return;
+  }
+  FLASHCARD_QUEUE=queue;FLASHCARD_INDEX=0;FLASHCARD_FLIPPED=false;
+  renderFlashcardCurrent();
+}
+function renderFlashcardCurrent(){
+  if(FLASHCARD_INDEX>=FLASHCARD_QUEUE.length){
+    $('#main').innerHTML=`<section class="screen active">
+      <div class="card center"><h2>🎉 Sesión completa</h2>
+      <p class="muted">Estudiaste ${FLASHCARD_QUEUE.length} tarjetas.</p>
+      <button class="btn btn-primary btn-block mt-16" data-act="nav" data-screen="dashboard">🏠 Volver al inicio</button></div>
+      ${authorFooter()}</section>`;
+    updateBottomNav();
+    return;
+  }
+  const c=FLASHCARD_QUEUE[FLASHCARD_INDEX];
+  const v=c.vocab;
+  const prog=`${FLASHCARD_INDEX+1}/${FLASHCARD_QUEUE.length}`;
+  $('#main').innerHTML=`<section class="screen active">
+    <div class="row-between mb-8"><h2 style="font-size:1rem;margin:0">🎴 Flashcards SRS</h2><span class="pill">${prog}</span></div>
+    <div class="flashcard" id="fcCard"><div class="fc-inner">
+      <div class="fc-face fc-front">
+        <div class="big">${esc(v.zh)}</div>
+        <div class="mt-8" style="font-size:.82rem;opacity:.7">Toca para revelar</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="big">${esc(v.zh)}</div>
+        <div class="py">${colorPinyin(v.py)}</div>
+        <div class="pos">${esc(v.pos)}</div>
+        <div class="mt-8" style="font-size:1.05rem;font-weight:700">${esc(v.es)}</div>
+      </div>
+    </div></div>
+    <div class="row center" style="justify-content:center;gap:8px">
+      <button class="btn" data-act="fc-speak">🔊 Escuchar</button>
+      <button class="btn btn-primary" data-act="fc-flip" id="fcFlipBtn">👁️ Revelar</button>
+    </div>
+    <div class="fc-rating" id="fcRating" style="display:none">
+      <button class="fc-rate again" data-act="fc-rate" data-q="0"><span class="fc-emoji">😵</span><span>Otra vez</span></button>
+      <button class="fc-rate hard" data-act="fc-rate" data-q="1"><span class="fc-emoji">🤔</span><span>Difícil</span></button>
+      <button class="fc-rate good" data-act="fc-rate" data-q="2"><span class="fc-emoji">😊</span><span>Bien</span></button>
+      <button class="fc-rate easy" data-act="fc-rate" data-q="3"><span class="fc-emoji">🚀</span><span>Fácil</span></button>
+    </div>
+    ${authorFooter()}
+  </section>`;
+  updateBottomNav();
+}
+ACTIONS['fc-flip']=()=>{
+  const card=$('#fcCard');if(!card)return;
+  card.classList.toggle('flipped');
+  FLASHCARD_FLIPPED=card.classList.contains('flipped');
+  if(FLASHCARD_FLIPPED){
+    const fb=$('#fcFlipBtn');if(fb)fb.style.display='none';
+    const r=$('#fcRating');if(r)r.style.display='grid';
+  }
+};
+ACTIONS['fc-speak']=()=>{
+  if(FLASHCARD_INDEX>=FLASHCARD_QUEUE.length)return;
+  speak(FLASHCARD_QUEUE[FLASHCARD_INDEX].vocab.zh);
+};
+ACTIONS['fc-rate']=el=>{
+  if(FLASHCARD_INDEX>=FLASHCARD_QUEUE.length)return;
+  const q=parseInt(el.dataset.q);
+  const c=FLASHCARD_QUEUE[FLASHCARD_INDEX];
+  rateCard(c.key,q);
+  addXP([2,5,10,10][q]);
+  recordActivity();
+  FLASHCARD_INDEX++;FLASHCARD_FLIPPED=false;
+  renderFlashcardCurrent();
+};
+
+/* ---------- AJUSTES ---------- */
+function settingsHTML(){
+  const p=getProfile();
+  return `<section class="screen active">
+    <h2 class="mb-12">⚙️ Ajustes</h2>
+    <div class="card">
+      <h3>👤 Perfil</h3>
+      <div class="row" style="gap:10px;margin-bottom:10px">
+        <div class="avatar" style="background:${hslColor(p.name+p.email)}">${avatarInitial(p.name)}</div>
+        <div style="flex:1">
+          <div style="font-weight:800">${esc(p.name)}</div>
+          <div class="muted" style="font-size:.82rem">${esc(p.email||'sin correo')}</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm" data-act="edit-profile">✏️ Editar</button>
+        <button class="btn btn-sm" data-act="switch-profile">🔄 Cambiar</button>
+        <button class="btn btn-sm btn-danger" data-act="delete-profile" ${getAllProfiles().length<=1?'disabled':''}>🗑️ Borrar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💾 Respaldo</h3>
+      <button class="btn btn-sm btn-block mb-8" data-act="export-json">📤 Exportar JSON</button>
+      <button class="btn btn-sm btn-block" data-act="import-json">📥 Importar JSON</button>
+    </div>
+    <div class="card">
+      <h3>👁️ Visualización</h3>
+      <div class="setting-row"><div><label>Mostrar pinyin</label><div class="sub">En ejercicios y vocabulario</div></div>
+        <div class="switch"><input type="checkbox" data-setting="showPinyin" ${p.settings.showPinyin?'checked':''}><span class="switch-slider"></span></div></div>
+      <div class="setting-row"><div><label>Mostrar traducción</label><div class="sub">Traducción al español</div></div>
+        <div class="switch"><input type="checkbox" data-setting="showTranslation" ${p.settings.showTranslation?'checked':''}><span class="switch-slider"></span></div></div>
+      <div class="setting-row"><div><label>Modo oscuro</label><div class="sub">Interfaz oscura</div></div>
+        <div class="switch"><input type="checkbox" data-setting="darkMode" ${p.settings.darkMode?'checked':''}><span class="switch-slider"></span></div></div>
+    </div>
+    <div class="card">
+      <h3>🔊 Audio</h3>
+      <div class="setting-row"><div><label>Sonido al responder</label><div class="sub">Feedback sonoro</div></div>
+        <div class="switch"><input type="checkbox" data-setting="sound" ${p.settings.sound!==false?'checked':''}><span class="switch-slider"></span></div></div>
+      <div class="mt-8">
+        <label>Velocidad de voz</label>
+        <input type="range" id="voiceRate" min="0.5" max="1.5" step="0.1" value="${p.settings.voiceRate||1}" style="width:100%">
+        <div class="muted" style="font-size:.78rem">${p.settings.voiceRate||1}x</div>
+      </div>
+      <button class="btn btn-sm btn-block mt-8" data-act="test-voice">🔊 Probar voz</button>
+    </div>
+    <div class="card">
+      <h3>⚠️ Zona peligrosa</h3>
+      <button class="btn btn-sm btn-danger btn-block" data-act="reset-progress">🔄 Reiniciar progreso</button>
+      <p class="muted mt-8" style="font-size:.78rem">Se borrarán todos tus XP, rachas y estadísticas.</p>
+    </div>
+    ${authorFooter()}
+  </section>`;
+}
+ACTIONS['edit-profile']=()=>{
+  const p=getProfile();
+  const m=showModal(`<h3>Editar perfil</h3>
+    <div class="field"><label>Nombre</label><input type="text" id="epName" value="${esc(p.name)}"></div>
+    <div class="field"><label>Correo</label><input type="email" id="epEmail" value="${esc(p.email||'')}"></div>
+    <div class="modal-actions">
+      <button class="btn" data-act="modal-close">Cancelar</button>
+      <button class="btn btn-primary" data-act="save-profile">Guardar</button>
+    </div>`);
+};
+ACTIONS['save-profile']=()=>{
+  const name=$('#epName').value.trim()||'Estudiante';
+  const email=$('#epEmail').value.trim();
+  updateProfile(p=>{p.name=name;p.email=email;});
+  closeModal($('.modal'));
+  renderScreen('settings');
+  updateHeader();
+};
+ACTIONS['switch-profile']=()=>{
+  const profiles=getAllProfiles();
+  const m=showModal(`<h3>Cambiar perfil</h3>
+    ${profiles.map(p=>`<div class="profile-row">
+      <div class="avatar" style="background:${hslColor(p.name+p.email)}">${avatarInitial(p.name)}</div>
+      <div style="flex:1"><div class="pr-name">${esc(p.name)}</div><div class="pr-mail">${esc(p.email||'—')}</div></div>
+      <button class="btn btn-sm btn-primary" data-act="do-switch" data-id="${p.id}">Usar</button>
+    </div>`).join('')}
+    <div class="divider"></div>
+    <h3 style="font-size:1rem">Nuevo perfil</h3>
+    <div class="field"><label>Nombre</label><input type="text" id="npName"></div>
+    <div class="field"><label>Correo</label><input type="email" id="npEmail"></div>
+    <div class="modal-actions">
+      <button class="btn" data-act="modal-close">Cerrar</button>
+      <button class="btn btn-primary" data-act="create-profile">Crear</button>
+    </div>`);
+};
+ACTIONS['do-switch']=el=>{
+  switchProfile(el.dataset.id);
+  closeModal($('.modal'));
+  renderScreen('dashboard');
+  updateHeader();
+};
+ACTIONS['create-profile']=()=>{
+  const name=$('#npName').value.trim();
+  if(!name){showToast('⚠️ Ingresa un nombre');return;}
+  const email=$('#npEmail').value.trim();
+  createAndSwitchProfile(name,email);
+  closeModal($('.modal'));
+  renderScreen('dashboard');
+  updateHeader();
+};
+ACTIONS['delete-profile']=()=>{
+  if(getAllProfiles().length<=1){showToast('⚠️ Debe quedar al menos 1 perfil');return;}
+  confirmDialog('¿Borrar este perfil? Se perderán todos sus datos.',()=>{
+    deleteCurrentProfile();
+    renderScreen('dashboard');
+    updateHeader();
+  });
+};
+ACTIONS['export-json']=()=>{
+  const json=exportProfileJSON();
+  const m=showModal(`<h3>Exportar perfil</h3>
+    <p class="muted" style="font-size:.82rem">Copia este JSON y guárdalo en un lugar seguro.</p>
+    <textarea id="expJson" rows="10" readonly style="font-family:monospace;font-size:.75rem;width:100%">${esc(json)}</textarea>
+    <div class="modal-actions">
+      <button class="btn" data-act="modal-close">Cerrar</button>
+      <button class="btn btn-primary" data-act="copy-json">📋 Copiar</button>
+    </div>`);
+};
+ACTIONS['copy-json']=()=>{
+  const ta=$('#expJson');
+  if(ta){ta.select();try{document.execCommand('copy');showToast('✅ Copiado');}catch{showToast('⚠️ Copia manualmente');}}
+};
+ACTIONS['import-json']=()=>{
+  const m=showModal(`<h3>Importar perfil</h3>
+    <p class="muted" style="font-size:.82rem">Pega un JSON exportado previamente.</p>
+    <textarea id="impJson" rows="10" placeholder="Pega el JSON aquí..." style="font-family:monospace;font-size:.75rem;width:100%"></textarea>
+    <div class="modal-actions">
+      <button class="btn" data-act="modal-close">Cancelar</button>
+      <button class="btn btn-primary" data-act="do-import">Importar</button>
+    </div>`);
+};
+ACTIONS['do-import']=()=>{
+  const txt=$('#impJson').value.trim();
+  if(!txt){showToast('⚠️ Pega un JSON');return;}
+  try{
+    const obj=JSON.parse(txt);
+    confirmDialog('¿Importar este perfil? Se creará como nuevo perfil, no sobrescribirá el actual.',()=>{
+      const id=importProfileJSON(obj);
+      if(id){switchProfile(id);closeModal($('.modal'));renderScreen('dashboard');updateHeader();showToast('✅ Perfil importado');}
+      else showToast('⚠️ JSON inválido');
+    });
+  }catch{showToast('⚠️ JSON inválido');}
+};
+document.addEventListener('change',e=>{
+  const sw=e.target.closest('[data-setting]');
+  if(sw){
+    const key=sw.dataset.setting;
+    const val=sw.checked;
+    updateProfile(p=>{p.settings=p.settings||{};p.settings[key]=val;});
+    if(key==='darkMode')applyTheme();
+    return;
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='voiceRate'){
+    const val=parseFloat(e.target.value);
+    updateProfile(p=>{p.settings=p.settings||{};p.settings.voiceRate=val;});
+    const d=e.target.parentElement.querySelector('.muted');
+    if(d)d.textContent=val+'x';
+  }
+});
+ACTIONS['test-voice']=()=>{
+  if(!ttsAvailable){showToast('🔇 TTS no disponible');return;}
+  speak('你好，我是你的老师。');
+};
+ACTIONS['reset-progress']=()=>{
+  confirmDialog('¿Reiniciar TODO tu progreso? Esta acción no se puede deshacer.',()=>{
+    updateProfile(p=>{
+      p.xp=0;p.streak=0;p.bestStreak=0;p.activeDays=[];p.frozenDays=[];p.firstActiveDay=null;
+      p.srs={};p.exStats={};p.moduleProgress={};p.wrongExIds=[];p.history={};
+      p.totalAttempts=0;p.totalCorrect=0;p.achievements=[];
+    });
+    renderScreen('dashboard');
+    updateHeader();
+    showToast('🔄 Progreso reiniciado');
+  });
+};
+
+/* ============================================================
+   AUTORÍA
+   ============================================================ */
+function authorFooter(){
+  return `<div class="author-footer">
+    <div class="af-line">Creación y Diseño con IA por:</div>
+    <div class="af-brand">Producciones e Inversiones Sathya</div>
+    <div class="af-prof">Prof. Jesús Pulido</div>
+    <div class="af-telf">Tlfs: +58 424 728.3199 / 416 291.6426</div>
+    <div class="af-email">E-mail: jeshua166@gmail.com</div>
+  </div>`;
+}
+
+/* ---------- CONTINUAR LECCIÓN ---------- */
+ACTIONS['continue-lesson']=()=>{
+  const p=getProfile();
+  goScreen('lesson',{lessonId:p.lastLesson||'l1'});
+};
+
+/* ---------- HOOK DE FLASHCARDS EN RENDERSCREEN ---------- */
+const _origRenderScreen=renderScreen;
+renderScreen=function(name,opts){
+  if(name==='flashcards'){CURRENT_SCREEN='flashcards';renderScreenFlashcards();updateHeader();updateBottomNav();window.scrollTo(0,0);return;}
+  if(name==='session'){renderSession();updateHeader();updateBottomNav();return;}
+  _origRenderScreen(name,opts);
+};
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  bootTheme();
+  updateHeader();
+  updateBottomNav();
+  // Si es la primera vez, pedir nombre
+  const s=ensureStore();
+  const p=getProfile();
+  if(p.name==='Estudiante'&&!p.email&&(p.totalAttempts||0)===0){
+    setTimeout(()=>{
+      const m=showModal(`<h3>🐼 ¡Bienvenido a IC1 Master!</h3>
+        <p style="font-size:.9rem;line-height:1.6">Integrated Chinese Vol. 1 · 4ª Edición · Simplified Characters</p>
+        <div class="field mt-12"><label>¿Cómo te llamas?</label><input type="text" id="wName" placeholder="Tu nombre"></div>
+        <div class="field"><label>Correo (opcional)</label><input type="email" id="wEmail" placeholder="correo@ejemplo.com"></div>
+        <div class="modal-actions">
+          <button class="btn" data-act="skip-welcome">Saltar</button>
+          <button class="btn btn-primary" data-act="do-welcome">¡Empezar!</button>
+        </div>`);
+    },300);
+  }
+  goScreen('dashboard');
+}
+ACTIONS['do-welcome']=()=>{
+  const name=$('#wName').value.trim()||'Estudiante';
+  const email=$('#wEmail').value.trim();
+  updateProfile(p=>{p.name=name;p.email=email;});
+  closeModal($('.modal'));
+  updateHeader();
+  renderScreen('dashboard');
+};
+ACTIONS['skip-welcome']=()=>closeModal($('.modal'));
+
+/* Detectar iframe para avisar sobre TTS */
+if(inIframe()&&ttsAvailable){
+  setTimeout(()=>{if(!sessionStorage.getItem('ic1_iframe_warned')){sessionStorage.setItem('ic1_iframe_warned','1');showToast('⚠️ Vista previa en iframe: la voz puede no funcionar. Abre en pestaña nueva.');}},2000);
+}
+
+/* Lanzar init cuando el DOM esté listo */
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+
+/* === FIN PARTE 3/3 — APP COMPLETA === */
+
+
+
+/* === INICIO PARTE 3 === */
+/* ============================================================
+   PARTE 2/3 — DATOS: BASICS + LESSONS (L1–L4)
+   Integrated Chinese Vol. 1 (4th Ed., Simplified Characters)
+   ============================================================ */
+
+/* ---------- BASICS (Foundations) ---------- */
+const BASICS = {
+  title:'Basics — Fundamentos del Chino Mandarín',
+  icon:'🧱',
+  color:'#0d9488',
+  sections:[
+    {
+      id:'mandarin', title:'1. Mandarín y dialectos',
+      content:`<p>El <strong>mandarín (普通话 pǔtōnghuà)</strong> es la lengua oficial de China y Taiwán, basada en el dialecto de Beijing. El chino tiene <em>muchos dialectos</em> (吴, 粤, 闽, 客, etc.) que son mutuamente ininteligibles en el habla, pero comparten el mismo sistema de escritura.</p>
+      <p>Se estima que más de <strong>1.100 millones de personas</strong> hablan mandarín como lengua materna. Es una de las 6 lenguas oficiales de la ONU.</p>
+      <p>En este curso usarás el <strong>chino simplificado (简体字 jiǎntǐzì)</strong>, oficial en China continental y Singapur (vs. el chino tradicional 繁體字 fántǐzì, usado en Taiwán, Hong Kong y Macao).</p>`
+    },
+    {
+      id:'pinyin', title:'2. Estructura silábica y Pinyin',
+      content:`<p>El <strong>Pinyin</strong> (拼音 pīnyīn) es el sistema oficial de romanización. Cada sílaba china tiene tres componentes:</p>
+      <ul style="margin:8px 0 8px 18px;line-height:1.8">
+        <li><strong>Inicial</strong> (声母 shēngmǔ) — consonante al inicio: b, p, m, f, d, t, n, l, g, k, h, j, q, x, zh, ch, sh, r, z, c, s</li>
+        <li><strong>Final</strong> (韵母 yùnmǔ) — vocal(es) tras la inicial: a, o, e, i, u, ü, ai, ei, ao, ou, an, en, ang, eng, etc.</li>
+        <li><strong>Tono</strong> (声调 shēngdiào) — 4 tonos + tono neutro</li>
+      </ul>
+      <h3 style="margin-top:12px">Los 4 tonos + neutro</h3>
+      <p>El tono es <strong>significativo</strong> (cambia el significado):</p>
+      <ul style="margin:8px 0 8px 18px;line-height:1.8">
+        <li><span style="color:#dc2626;font-weight:700">1er tono (¯)</span> — agudo y constante: <strong style="color:#dc2626">mā</strong> (妈 mamá)</li>
+        <li><span style="color:#ea580c;font-weight:700">2º tono (´)</span> — ascendente: <strong style="color:#ea580c">má</strong> (麻 cáñamo)</li>
+        <li><span style="color:#16a34a;font-weight:700">3er tono (ˇ)</span> — cae y sube (grave): <strong style="color:#16a34a">mǎ</strong> (马 caballo)</li>
+        <li><span style="color:#2563eb;font-weight:700">4º tono (ˋ)</span> — descendente: <strong style="color:#2563eb">mà</strong> (骂 regañar)</li>
+        <li><span style="color:#64748b;font-weight:700">Neutro (·)</span> — sin acento, corto y suave: <strong style="color:#64748b">ma</strong> (吗 partícula interrogativa)</li>
+      </ul>
+      <h3 style="margin-top:12px">Cambios de tono importantes</h3>
+      <ul style="margin:8px 0 8px 18px;line-height:1.8">
+        <li><strong>3er tono + 3er tono → 2º + 3º:</strong> 你好 <em>nǐ hǎo</em> → se pronuncia <strong>ní hǎo</strong></li>
+        <li><strong>一 (yī)</strong> cambia a yí (ante 4º) y yì (ante 1º/2º/3º)</li>
+        <li><strong>不 (bù)</strong> cambia a <strong>bú</strong> ante 4º tono (不是 bú shì)</li>
+      </ul>
+      <h3 style="margin-top:12px">Iniciales difíciles</h3>
+      <p><strong>zh/ch/sh</strong> — retroflejas (lengua curvada hacia atrás). <strong>j/q/x</strong> — palatales, labios estirados como sonrisa. <strong>r</strong> — como la «r» inglesa con más vibración retrofleja.</p>
+      <h3 style="margin-top:12px">Finales difíciles</h3>
+      <p><strong>ü</strong> (boca en «u», lengua en «i»), <strong>-n/-ng</strong> (n = alveolar; ng = velar), <strong>-i</strong> después de zh/ch/sh/r/z/c/s suena como "z" inglesa (vs. -i después de otros = "i").</p>`
+    },
+    {
+      id:'writing', title:'3. Sistema de escritura',
+      content:`<p>Los <strong>caracteres chinos (汉字 hànzì)</strong> son logogramas — cada uno representa una <em>sílaba y un morfema</em>, no una palabra completa necesariamente.</p>
+      <p>Cada carácter se compone de <strong>radicales (部首 bùshǒu)</strong> que sugieren su significado y/o sonido. Ej: 好 (hǎo) = 女 (mujer) + 子 (niño) — mujer con niño = bueno.</p>
+      <h3 style="margin-top:12px">Orden de trazos (笔顺 bǐshùn)</h3>
+      <p>Reglas fundamentales:</p>
+      <ol style="margin:8px 0 8px 18px;line-height:1.8">
+        <li>De arriba hacia abajo</li>
+        <li>De izquierda a derecha</li>
+        <li>Horizontal antes que vertical (cuando se cruzan)</li>
+        <li>Trazo envolvente al final</li>
+        <li>Punto y trazo descendente al final de un componente</li>
+      </ol>
+      <p>Total de trazos básicos: <strong>8</strong> (横 héng, 竖 shù, 撇 piě, 捺 nà, 点 diǎn, 提 tí, 折 zhé, 钩 gōu).</p>
+      <p>En IC1 (Vol. 1) aprenderás <strong>~250–350 caracteres</strong> activos, con los cuales puedes leer y escribir cientos de palabras.</p>`
+    },
+    {
+      id:'grammar', title:'4. Características gramaticales clave',
+      content:`<ul style="margin:8px 0 8px 18px;line-height:1.9">
+        <li><strong>Orden SVO estricto:</strong> sujeto + verbo + objeto. Ej: 我喝茶 (Yo bebo té).</li>
+        <li><strong>No hay conjugación verbal:</strong> los verbos no cambian por persona, número ni tiempo. El tiempo se marca con partículas (了, 过, 着) y adverbios (昨天, 明天).</li>
+        <li><strong>No hay género ni número:</strong> 他 (él) y 她 (ella) suenan igual (tā); 他们 (ellos) añade 们.</li>
+        <li><strong>Clasificadores (量词 liàngcí):</strong> entre número/demostrativo y sustantivo. 一个人 (yí gè rén), 两本书 (liǎng běn shū).</li>
+        <li><strong>Preguntas con partícula:</strong> añadir 吗 (ma) al final convierte la oración en pregunta: 你是学生吗？ = ¿Eres estudiante?</li>
+        <li><strong>Preguntas con pronombre interrogativo:</strong> el pronombre (什么, 谁, 哪, 几, 怎么) se coloca <em>en el lugar donde estaría la respuesta</em>. Ej: 你叫什么名字？ = ¿Cómo te llamas?</li>
+        <li><strong>Adjetivos como predicados:</strong> 我很好 (Estoy bien) — sin cópula "ser".</li>
+        <li><strong>Verbo "ser" (是) vs "tener" (有):</strong> 是 para identidad (soy estudiante), 有 para posesión (tengo un hermano).</li>
+      </ul>`
+    }
+  ],
+  usefulExpressions:[
+    {zh:'你好', py:'nǐ hǎo', es:'Hola'},
+    {zh:'谢谢', py:'xièxie', es:'Gracias'},
+    {zh:'不客气', py:'bú kèqi', es:'De nada'},
+    {zh:'对不起', py:'duìbuqǐ', es:'Perdón / Lo siento'},
+    {zh:'没关系', py:'méi guānxi', es:'No importa / Está bien'},
+    {zh:'再见', py:'zàijiàn', es:'Adiós'},
+    {zh:'请问', py:'qǐng wèn', es:'Disculpe, ¿puedo preguntar?'},
+    {zh:'谢谢，你呢？', py:'Xièxie, nǐ ne?', es:'Gracias, ¿y tú?'},
+    {zh:'认识你很高兴', py:'Rènshi nǐ hěn gāoxìng', es:'Encantado(a) de conocerte'},
+    {zh:'我也是', py:'wǒ yě shì', es:'Yo también'},
+    {zh:'不好意思', py:'bù hǎoyìsi', es:'Disculpe / Perdón (menos formal)'},
+    {zh:'没问题', py:'méi wèntí', es:'Sin problema'},
+    {zh:'我明白了', py:'wǒ míngbai le', es:'Entiendo / Ya entendí'},
+    {zh:'我听不懂', py:'wǒ tīng bu dǒng', es:'No entiendo (al escuchar)'},
+    {zh:'请再说一遍', py:'qǐng zài shuō yí biàn', es:'Por favor, repítelo'},
+    {zh:'慢一点儿', py:'màn yìdiǎnr', es:'Más despacio'},
+    {zh:'欢迎', py:'huānyíng', es:'Bienvenido/a'},
+    {zh:'恭喜', py:'gōngxǐ', es:'Enhorabuena / Felicidades'},
+    {zh:'新年快乐', py:'xīnnián kuàilè', es:'Feliz Año Nuevo'},
+    {zh:'生日快乐', py:'shēngrì kuàilè', es:'Feliz cumpleaños'}
+  ],
+  exercises:[
+    {type:'mcq', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 你好?', options:['nǐ hǎo','nì hǎo','nī hǎo','nǐ hào'], answer:0,
+     explain:'你好 se escribe 你好 (nǐ hǎo) — saludo estándar. En práctica, 3º+3º se pronuncia ní hǎo.'},
+    {type:'mcq', tag:'Tonos', q:'¿Cuántos tonos tiene el chino mandarín (sin contar el neutro)?', options:['2','3','4','5'], answer:2,
+     explain:'Son 4 tonos + 1 tono neutro. Cada tono puede cambiar el significado radicalmente: mā/má/mǎ/mà/ma.'},
+    {type:'mcq', tag:'Escritura', q:'¿Qué tipo de caracteres usa este curso?', options:['Chino tradicional','Chino simplificado','Hiragana','Hanja'], answer:1,
+     explain:'IC1 4ª ed. Simplified Characters usa 简体字 (jiǎntǐzì) — chino simplificado, oficial en China continental y Singapur.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es el orden básico de la oración en chino?', options:['Sujeto-Objeto-Verbo','Verbo-Sujeto-Objeto','Sujeto-Verbo-Objeto','Objeto-Sujeto-Verbo'], answer:2,
+     explain:'Chino es SVO (Sujeto-Verbo-Objeto): 我 (yo) 吃 (como) 饭 (comida).'},
+    {type:'mcq', tag:'Gramática', q:'¿Cómo se convierte 你是学生 en pregunta?', options:['Añadir 吗 al final: 你是学生吗？','Añadir 呢 al inicio: 呢你是学生？','Cambiar el orden: 学生是你吗？','Añadir 谁: 你是学生谁？'], answer:0,
+     explain:'La partícula 吗 (ma) al final convierte cualquier declaración en pregunta sí/no: 你是学生吗？ = ¿Eres estudiante?'},
+    {type:'mcq', tag:'Escritura', q:'¿Qué es un radical (部首)?', options:['Un tipo de verbo','Un componente que sugiere el significado de un carácter','Un signo de puntuación','Un tono especial'], answer:1,
+     explain:'Los radicales son componentes que indican la categoría semántica del carácter. Ej: 氵 (agua) en 河 (río), 江 (río grande), 海 (mar).'},
+    {type:'mcq', tag:'Pinyin', q:'¿Cómo se pronuncia 不 (bù) antes de una sílaba de 4º tono?', options:['bù','bǔ','bú','bū'], answer:2,
+     explain:'不 cambia a 2º tono (bú) ante 4º tono: 不是 = bú shì, 不是学生 = bú shì xuéshēng.'},
+    {type:'mcq', tag:'Pinyin', q:'¿Cuál es la regla del 3er tono cuando se combinan dos 3ers tonos?', options:['Se mantienen ambos en 3er tono','El primero cambia a 2º tono','El segundo cambia a 2º tono','Ambos cambian a 1er tono'], answer:1,
+     explain:'3er + 3er → 2º + 3º. Ej: 你好 nǐ hǎo → ní hǎo; 很好 hěn hǎo → hén hǎo.'},
+    {type:'fill', tag:'Expresiones', q:'— 谢谢！\n— ___ 客气。', options:['不','没','别','无'], answer:0,
+     explain:'不客气 (bú kèqi) = "De nada". Es la respuesta estándar a 谢谢.'},
+    {type:'fill', tag:'Expresiones', q:'— 对不起！\n— ___ 关系。', options:['不','没','别','无'], answer:1,
+     explain:'没关系 (méi guānxi) = "No importa / Está bien". Se usa como respuesta a 对不起.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Yo bebo té"', tokens:['我','喝','茶'], answer:[0,1,2],
+     explain:'我 (sujeto) + 喝 (verbo beber) + 茶 (objeto té) → 我喝茶. Orden SVO básico.', translate:'I drink tea.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Ella es profesora"', tokens:['她','是','老师'], answer:[0,1,2],
+     explain:'她 (sujeto) + 是 (ser) + 老师 (profesora) → 她是老师. El verbo 是 es fundamental para identidad.', translate:'She is a teacher.'},
+    {type:'translate', tag:'Traducción', q:'Traduce al chino: "Gracias"', answer:'谢谢', accept:['谢谢。','谢谢你','谢谢您'], explain:'谢谢 (xièxie) = gracias. Puedes añadir 你/您 (tú/usted formal) para "gracias a ti/usted".'},
+    {type:'translate', tag:'Traducción', q:'Traduce al chino: "Adiós"', answer:'再见', accept:['再见。','再见！'], explain:'再见 (zàijiàn) = adiós, literalmente "volver a ver".'},
+    {type:'listen', tag:'Escucha', audioText:'请问', options:['请问','请坐','请客','请进'], answer:0,
+     explain:'Se escuchó 请问 (qǐng wèn) — "Disculpe, ¿puedo preguntar?". Es la fórmula cortés para iniciar una pregunta.'},
+    {type:'listen', tag:'Escucha', audioText:'认识你很高兴', options:['认识你很高兴','我很高兴','你不高兴','认识他很高兴'], answer:0,
+     explain:'Se escuchó 认识你很高兴 (rènshi nǐ hěn gāoxìng) — "Encantado de conocerte".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 老师?', options:['lǎo shī','láo shī','lǎo shí','lào shī'], answer:0,
+     explain:'老师 = lǎo shī (3er tono + 1er tono). Significa "profesor(a)".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 学生?', options:['xué shēng','xuě shēng','xué shèng','xùe shēng'], answer:0,
+     explain:'学生 = xué shēng (2º tono + 1er tono). Significa "estudiante".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué carácter sobra o es incorrecto?', sentence:['我','不','是','吗','学生'], options:['我','不','是','吗'], answer:3,
+     explain:'La oración correcta es 我不是学生 (no soy estudiante). El 吗 solo va al final de preguntas: 你是学生吗？'},
+    {type:'pinyin', tag:'Tonos', q:'¿Qué tono tiene la sílaba "mǎ" (马)?', options:['1er tono','2º tono','3er tono','4º tono'], answer:2,
+     explain:'mǎ tiene 3er tono (verde) — cae y sube. 马 = caballo.'},
+    {type:'pinyin', tag:'Tonos', q:'¿Qué tono tiene la sílaba "mà" (骂)?', options:['1er tono','2º tono','3er tono','4º tono'], answer:3,
+     explain:'mà tiene 4º tono (azul) — descendente. 骂 = regañar.'},
+    {type:'translate', tag:'Traducción', q:'Traduce al chino: "Encantado de conocerte"', answer:'认识你很高兴', accept:['认识你很高兴。','很高兴认识你','很高兴认识你。'], explain:'认识你很高兴 (Rènshi nǐ hěn gāoxìng). También válido: 很高兴认识你.'},
+  ]
+};
+
+/* ---------- LECCIONES ---------- */
+const LESSONS = [
+
+/* ============================================================
+   LECCIÓN 1 — GREETINGS
+   ============================================================ */
+{
+  id:'l1', num:1, title:'Greetings', titleZh:'问候', icon:'👋', color:'#2563eb',
+  overview:'Aprende a saludar, presentarte, decir tu nombre y apellido, preguntar de dónde es alguien, y usar formas de cortesía.',
+  dialogues:[
+    {
+      id:'l1d1', title:'Diálogo 1: Exchanging Greetings',
+      context:'Dos estudiantes se conocen por primera vez.',
+      lines:[
+        {role:'Wáng', zh:'你好！', py:'Nǐ hǎo!', es:'¡Hola!'},
+        {role:'Lǐ', zh:'你好！', py:'Nǐ hǎo!', es:'¡Hola!'},
+        {role:'Wáng', zh:'我姓王，请问你贵姓？', py:'Wǒ xìng Wáng, qǐng wèn nǐ guì xìng?', es:'Me apellido Wang. ¿Cuál es su honorable apellido?'},
+        {role:'Lǐ', zh:'我姓李。我叫李明。', py:'Wǒ xìng Lǐ. Wǒ jiào Lǐ Míng.', es:'Me apellido Li. Me llamo Li Ming.'},
+        {role:'Wáng', zh:'我叫王小明。认识你很高兴。', py:'Wǒ jiào Wáng Xiǎomíng. Rènshi nǐ hěn gāoxìng.', es:'Yo me llamo Wang Xiaoming. Encantado de conocerte.'},
+        {role:'Lǐ', zh:'认识你，我也很高兴。', py:'Rènshi nǐ, wǒ yě hěn gāoxìng.', es:'Encantado de conocerte también.'}
+      ]
+    },
+    {
+      id:'l1d2', title:'Diálogo 2: Where Are You From?',
+      context:'Dos estudiantes extranjeros conversan en China.',
+      lines:[
+        {role:'Lǐ', zh:'请问，你是哪国人？', py:'Qǐng wèn, nǐ shì nǎ guó rén?', es:'Disculpa, ¿de qué país eres?'},
+        {role:'Wáng', zh:'我是美国人。', py:'Wǒ shì Měiguó rén.', es:'Soy estadounidense.'},
+        {role:'Lǐ', zh:'真的吗？我也是美国人。', py:'Zhēn de ma? Wǒ yě shì Měiguó rén.', es:'¿De verdad? Yo también soy estadounidense.'},
+        {role:'Wáng', zh:'你是学生吗？', py:'Nǐ shì xuésheng ma?', es:'¿Eres estudiante?'},
+        {role:'Lǐ', zh:'是，我是学生。你是学生吗？', py:'Shì, wǒ shì xuésheng. Nǐ shì xuésheng ma?', es:'Sí, soy estudiante. ¿Y tú eres estudiante?'},
+        {role:'Wáng', zh:'我不是学生，我是老师。', py:'Wǒ bú shì xuésheng, wǒ shì lǎoshī.', es:'Yo no soy estudiante, soy profesor.'},
+        {role:'Lǐ', zh:'啊，老师好！', py:'À, lǎoshī hǎo!', es:'¡Ah, hola profesor!'}
+      ]
+    }
+  ],
+  vocab:[
+    {zh:'你', py:'nǐ', pos:'pron.', es:'tú', en:'you'},
+    {zh:'好', py:'hǎo', pos:'adj.', es:'bueno; bien', en:'good; well'},
+    {zh:'请问', py:'qǐng wèn', pos:'expr.', es:'disculpe, ¿puedo preguntar?', en:'excuse me, may I ask?'},
+    {zh:'贵姓', py:'guì xìng', pos:'n.', es:'(su honorable) apellido', en:'(honorable) surname'},
+    {zh:'我', py:'wǒ', pos:'pron.', es:'yo', en:'I'},
+    {zh:'姓', py:'xìng', pos:'v./n.', es:'apellidarse; apellido', en:'to be surnamed; surname'},
+    {zh:'叫', py:'jiào', pos:'v.', es:'llamarse', en:'to be called'},
+    {zh:'什么', py:'shénme', pos:'pron.', es:'qué', en:'what'},
+    {zh:'名字', py:'míngzi', pos:'n.', es:'nombre (de pila)', en:'(given) name'},
+    {zh:'是', py:'shì', pos:'v.', es:'ser', en:'to be'},
+    {zh:'哪', py:'nǎ', pos:'pron.', es:'cuál, qué', en:'which'},
+    {zh:'国', py:'guó', pos:'n.', es:'país', en:'country'},
+    {zh:'人', py:'rén', pos:'n.', es:'persona', en:'person'},
+    {zh:'美国', py:'Měiguó', pos:'pn.', es:'Estados Unidos', en:'USA'},
+    {zh:'中国', py:'Zhōngguó', pos:'pn.', es:'China', en:'China'},
+    {zh:'学生', py:'xuésheng', pos:'n.', es:'estudiante', en:'student'},
+    {zh:'老师', py:'lǎoshī', pos:'n.', es:'profesor(a)', en:'teacher'},
+    {zh:'吗', py:'ma', pos:'part.', es:'(partícula interrogativa)', en:'(question particle)'},
+    {zh:'也', py:'yě', pos:'adv.', es:'también', en:'also'},
+    {zh:'呢', py:'ne', pos:'part.', es:'¿y...?', en:'(follow-up particle)'},
+    {zh:'谁', py:'shéi', pos:'pron.', es:'quién', en:'who'},
+    {zh:'先生', py:'xiānsheng', pos:'n.', es:'señor', en:'Mr., sir'},
+    {zh:'小姐', py:'xiǎojiě', pos:'n.', es:'señorita', en:'Miss'},
+    {zh:'太太', py:'tàitai', pos:'n.', es:'señora', en:'Mrs., madam'},
+    {zh:'认识', py:'rènshi', pos:'v.', es:'conocer', en:'to know (someone)'},
+    {zh:'高兴', py:'gāoxìng', pos:'adj.', es:'contento, feliz', en:'happy, glad'},
+    {zh:'真的', py:'zhēn de', pos:'expr.', es:'¿de verdad?', en:'really?'},
+    {zh:'啊', py:'à', pos:'part.', es:'ah (interjección)', en:'ah (exclamation)'}
+  ],
+  grammar:[
+    {title:'1. Preguntas con 吗 (ma)',
+     formula:'Declaración + 吗？',
+     expl:'Añade la partícula 吗 al final de una oración declarativa para convertirla en pregunta de sí/no. No cambia el orden de las palabras.',
+     examples:[
+       {zh:'你是学生。', py:'Nǐ shì xuésheng.', es:'Eres estudiante.'},
+       {zh:'你是学生吗？', py:'Nǐ shì xuésheng ma?', es:'¿Eres estudiante?'},
+       {zh:'他是老师吗？', py:'Tā shì lǎoshī ma?', es:'¿Es él profesor?'}
+     ],
+     traps:'Nunca combines 吗 con palabras interrogativas (什么, 谁, 哪). "你是谁吗？" es INCORRECTO. Usa "你是谁？"'},
+    {title:'2. Preguntas con pronombre interrogativo (什么, 谁, 哪)',
+     formula:'… + pronombre interrogativo + … (posición de la respuesta)',
+     expl:'El pronombre interrogativo ocupa el lugar donde aparecería la respuesta. No se mueve al inicio como en español.',
+     examples:[
+       {zh:'你叫什么名字？', py:'Nǐ jiào shénme míngzi?', es:'¿Cómo te llamas? (lit. te llamas-qué-nombre)'},
+       {zh:'他是谁？', py:'Tā shì shéi?', es:'¿Quién es él?'},
+       {zh:'你是哪国人？', py:'Nǐ shì nǎ guó rén?', es:'¿De qué país eres?'}
+     ],
+     traps:'No confundas con inglés: no se dice "什么你叫". El interrogativo permanece en el lugar del objeto.'},
+    {title:'3. Apellido y nombre: 姓, 叫, 名字',
+     formula:'我姓 + Apellido · 我叫 + Nombre completo · 我姓…，叫…',
+     expl:'姓 (xìng) = apellidarse. 叫 (jiào) = llamarse (nombre completo). 名字 = nombre (de pila). En chino, primero va el apellido y luego el nombre.',
+     examples:[
+       {zh:'我姓王。', py:'Wǒ xìng Wáng.', es:'Me apellido Wang.'},
+       {zh:'我叫王小明。', py:'Wǒ jiào Wáng Xiǎomíng.', es:'Me llamo Wang Xiaoming (apellido Wang, nombre Xiaoming).'},
+       {zh:'请问你贵姓？', py:'Qǐng wèn nǐ guì xìng?', es:'¿Su honorable apellido? (cortés)'}
+     ],
+     traps:'贵姓 es una forma muy cortés. Nunca lo uses para ti mismo: NO se dice "我贵姓王".'},
+    {title:'4. 也 (yě) — también',
+     formula:'Sujeto + 也 + Verbo + Objeto',
+     expl:'也 va SIEMPRE entre el sujeto y el verbo/predicado. Nunca al inicio ni al final de la frase.',
+     examples:[
+       {zh:'我是美国人。他也是美国人。', py:'Wǒ shì Měiguó rén. Tā yě shì Měiguó rén.', es:'Soy americano. Él también es americano.'},
+       {zh:'我也很高兴。', py:'Wǒ yě hěn gāoxìng.', es:'Yo también estoy muy contento.'}
+     ],
+     traps:'No digas "我是也学生" ni "我是学生也". 也 siempre va entre sujeto y verbo.'},
+    {title:'5. 呢 (ne) — ¿y tú? / ¿y...?',
+     formula:'Frase + 呢？',
+     expl:'呢 sirve para devolver una pregunta o preguntar por la otra persona. En lugar de repetir la pregunta entera, solo se añade 呢.',
+     examples:[
+       {zh:'你是学生吗？', py:'Nǐ shì xuésheng ma?', es:'¿Eres estudiante?'},
+       {zh:'是，我是不…… (respuesta) 你呢？', py:'Shì, wǒ shì. Nǐ ne?', es:'Sí. ¿Y tú?'},
+       {zh:'我是中国人。你呢？', py:'Wǒ shì Zhōngguó rén. Nǐ ne?', es:'Soy chino. ¿Y tú?'}
+     ],
+     traps:'呢 NO convierte una oración en pregunta general como 吗. Solo se usa para "¿y tú?" o "¿y sobre X?".'},
+    {title:'6. Adjetivos con 很 (hěn)',
+     formula:'Sujeto + 很 + Adjetivo',
+     expl:'En chino, los adjetivos son predicados. Sin 很, la oración suena incompleta o comparativa. 很 funciona como un nexo suave, a veces traducido como "muy" pero a menudo sin ese sentido literal.',
+     examples:[
+       {zh:'我很好。', py:'Wǒ hěn hǎo.', es:'Estoy bien.'},
+       {zh:'认识你很高兴。', py:'Rènshi nǐ hěn gāoxìng.', es:'Encantado de conocerte.'}
+     ],
+     traps:'No uses 是 con adjetivos: "我是高兴" ✗. Debe ser "我很高兴" ✓.'}
+  ],
+  cultural:[
+    {title:'El nombre chino',
+     content:'En chino el apellido va primero. Los apellidos comunes son 王 Wáng, 李 Lǐ, 张 Zhāng, 刘 Liú, 陈 Chén, 杨 Yáng. Los nombres de pila suelen tener 1–2 caracteres y expresan ideales o virtudes.'},
+    {title:'Formas de cortesía',
+     content:'Para preguntar el nombre cortésmente: 请问你贵姓？ (¿su honorable apellido?) o 请问你叫什么名字？ (¿cómo te llamas?). 您 (nín) es "usted" formal; 你 (nǐ) es "tú" informal.'},
+    {title:'Saludos y jerarquía',
+     content:'En China se valora el respeto a los mayores. 老师好 (lǎoshī hǎo) es un saludo respetuoso con profesores. 先生/小姐/太太 (Sr./Srta./Sra.) se usan solos o con apellido: 王先生, 李小姐, 张太太.'}
+  ],
+  exercises:[
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 学生?', options:['profesor','estudiante','nombre','país'], answer:1,
+     explain:'学生 (xuésheng) = estudiante. 老师 = profesor, 名字 = nombre, 国 = país.'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 老师?', options:['estudiante','profesor','doctor','señor'], answer:1,
+     explain:'老师 (lǎoshī) = profesor(a). Compuesta de 老 (viejo) + 师 (maestro) — "maestro venerable".'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Cómo se dice "Estados Unidos" en chino?', options:['中国','美国','英国','法国'], answer:1,
+     explain:'美国 (Měiguó) = Estados Unidos. Literalmente "país hermoso". 中国 = China (país del centro).'},
+    {type:'mcq', tag:'Gramática', q:'¿Qué significa la partícula 吗?', options:['¡Oye!','¿Y tú?','(partícula interrogativa de sí/no)','por favor'], answer:2,
+     explain:'吗 convierte declaraciones en preguntas de sí/no. Se coloca SIEMPRE al final: 你是学生吗？'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la traducción de "我是美国人"?', options:['Soy chino.','Eres americano.','Soy americano.','Él es americano.'], answer:2,
+     explain:'我 (yo) + 是 (soy) + 美国人 (persona estadounidense) = Soy americano(a).'},
+    {type:'mcq', tag:'Gramática', q:'¿Dónde debe colocarse 也 (yě) en la oración?', options:['Al inicio','Al final','Entre el sujeto y el verbo','Antes del sujeto'], answer:2,
+     explain:'也 va entre el sujeto y el verbo/predicado. Ej: 我也是学生. NUNCA al inicio ni al final.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál oración es CORRECTA?', options:['我姓王吗你？','你姓什么王？','请问你贵姓？','贵姓请问你？'], answer:2,
+     explain:'请问你贵姓？ (Qǐng wèn nǐ guì xìng?) = "Disculpe, ¿su honorable apellido?" — forma muy cortés y correcta.'},
+    {type:'mcq', tag:'Gramática', q:'¿Qué significa 呢 cuando se usa al final de la oración?', options:['¿De verdad?','¿Y tú? / ¿Y...?','Por favor','Gracias'], answer:1,
+     explain:'呢 al final equivale a "¿y tú?" o "¿y sobre X?". Ej: 我很好。你呢？ = Estoy bien. ¿Y tú?'},
+    {type:'fill', tag:'Gramática', q:'你___学生吗？ (¿Eres estudiante?)', options:['是','有','叫','姓'], answer:0,
+     explain:'是 (shì) = ser. 你是学生吗？ = ¿Eres estudiante? Oración de sí/no con 吗.'},
+    {type:'fill', tag:'Gramática', q:'我___中国人，他是美国人。 (Yo soy chino, él es americano.)', options:['是','有','叫','也'], answer:0,
+     explain:'是 para identidad: 我是中国人. Aquí no lleva 也 porque no es "también".'},
+    {type:'fill', tag:'Gramática', q:'我___王，我叫王小明。 (Me apellido Wang, me llamo Wang Xiaoming.)', options:['姓','叫','是','有'], answer:0,
+     explain:'姓 (xìng) = apellidarse. 我姓王 = Me apellido Wang. Luego 叫 para el nombre completo.'},
+    {type:'fill', tag:'Vocabulario', q:'中国___，美国___', options:['人, 人','国, 国','姓, 姓','人, 国'], answer:0,
+     explain:'中国人 (persona china) y 美国人 (persona estadounidense) usan 人 (persona) como sufijo.'},
+    {type:'fill', tag:'Cortesía', q:'请问你___姓？ (¿Su honorable apellido?)', options:['贵','大','好','名'], answer:0,
+     explain:'贵姓 (guì xìng) — "honorable apellido". 贵 significa "precioso, honorable". Es la fórmula de cortesía para preguntar el apellido.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Eres estudiante?"', tokens:['你','是','学生','吗'], answer:[0,1,2,3],
+     explain:'你 (sujeto) + 是 (verbo) + 学生 (predicado) + 吗 (partícula interrogativa) = 你是学生吗？', translate:'Are you a student?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Cómo te llamas?"', tokens:['你','叫','什么','名字'], answer:[0,1,2,3],
+     explain:'你叫 + 什么名字 = 你叫什么名字？ El interrogativo 什么 va donde iría la respuesta (el nombre).', translate:'What is your name?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "También soy estadounidense."', tokens:['我','也','是','美国人'], answer:[0,1,2,3],
+     explain:'我 (sujeto) + 也 (adv. también) + 是 (verbo ser) + 美国人 (predicado). 也 va entre sujeto y verbo.', translate:'I am also American.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿De qué país eres?"', tokens:['你','是','哪','国','人'], answer:[0,1,2,3,4],
+     explain:'你 (sujeto) + 是 (verbo) + 哪国人 (de qué país) = 你是哪国人？ El interrogativo 哪 va donde iría la nacionalidad.', translate:'What country are you from?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Encantado de conocerte."', tokens:['认识','你','很','高兴'], answer:[0,1,2,3],
+     explain:'认识你 (conocerte) + 很 (muy) + 高兴 (contento) = 认识你很高兴. Nota: el adjetivo 高兴 usa 很 como nexo.', translate:'Nice to meet you.'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Eres estudiante?"', answer:'你是学生吗', accept:['你是学生吗？','你是学生吗?'], explain:'你是学生 + 吗 (partícula interrogativa).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Cómo te llamas?"', answer:'你叫什么名字', accept:['你叫什么名字？','你叫什么名字?'], explain:'你 + 叫 + 什么 + 名字 = literalmente "tú llamas qué nombre".'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Soy estadounidense"', answer:'我是美国人', accept:['我是美国人。'], explain:'我 (yo) + 是 (soy) + 美国人 (estadounidense).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Y tú?"', answer:'你呢', accept:['你呢？','你呢?'], explain:'你 (tú) + 呢 (partícula de seguimiento).'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "我姓王"', answer:'Me apellido Wang', accept:['Me apellido Wang.','Mi apellido es Wang','Mi apellido es Wang.'], explain:'姓 (xìng) significa "apellidarse" — 我姓王 = "me apellido Wang" o "mi apellido es Wang".'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "他也是中国人"', answer:'Él también es chino', accept:['Él también es chino.','El tambien es chino.','Él también es chino'], explain:'他 (él) + 也 (también) + 是 (es) + 中国人 (chino).'},
+    {type:'listen', tag:'Escucha', audioText:'你是哪国人', options:['你是哪国人','你是哪国人吗','你是中国人','你是哪个人'], answer:0,
+     explain:'Se escuchó 你是哪国人 (nǐ shì nǎ guó rén) = "¿De qué país eres?".'},
+    {type:'listen', tag:'Escucha', audioText:'我不是学生', options:['我是学生','我不学生','我不是学生','你是学生'], answer:2,
+     explain:'Se escuchó 我不是学生 (wǒ bú shì xuésheng) = "No soy estudiante". 不 ante 4º tono cambia a 2º: bú shì.'},
+    {type:'listen', tag:'Escucha', audioText:'认识你很高兴', options:['认识你很高兴','我不认识你','我很高兴','你认识他'], answer:0,
+     explain:'Se escuchó 认识你很高兴 (rènshi nǐ hěn gāoxìng) = "Encantado de conocerte".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 什么?', options:['shén me','shěn me','shén mé','shèng me'], answer:0,
+     explain:'什么 = shén me (2º tono + neutro). Significa "qué".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 学生?', options:['xuēshēng','xuéshēng','xuěshēng','xuéshèng'], answer:1,
+     explain:'学生 = xuéshēng (2º tono + 1er tono). Nota: "sheng" con "sh" retrofleja.'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 名字?', options:['míng zi','mìng zi','míng zǐ','mīng zi'], answer:0,
+     explain:'名字 = míng zi (2º tono + neutro). Significa "nombre de pila".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','是','也','美国人'], options:['我','是','也','美国人'], answer:1,
+     explain:'La posición correcta de 也 es antes del verbo: 我也是美国人. En la oración dada, 也 debería ir antes de 是.'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','不','是','学生','吗'], options:['我','不','是','学生'], answer:3,
+     explain:'La oración 我不 是学生吗 es incorrecta. Para afirmar negativamente: 我不是学生 (sin 吗). Para preguntar: 你不是学生吗？ (con 吗).'},
+    {type:'match', tag:'Vocabulario', q:'Empareja cada carácter con su pinyin',
+     pairs:[{a:'你好',b:'nǐ hǎo'},{a:'谢谢',b:'xièxie'},{a:'学生',b:'xuésheng'},{a:'老师',b:'lǎoshī'},{a:'中国人',b:'Zhōngguó rén'},{a:'名字',b:'míngzi'}]}
+  ],
+  generators:[
+    {tag:'Apellidos', template:'我姓{a}', fill:{a:['王','李','张','刘','陈','杨']}, answer:'我姓{a}',
+     explanation:'我姓 + [apellido] = "Me apellido X".'},
+    {tag:'Nacionalidades', template:'我是{a}人', fill:{a:['美国','中国','英国','法国','日本','韩国']}, answer:'我是{a}人',
+     explanation:'我 + 是 + [país] + 人 = "Soy de [país]".'},
+    {tag:'Identidad', template:'{a}是学生{?}', fill:{a:['我','他','她','你'], '?':['','吗？']}, answer:'{a}是学生{?}',
+     explanation:'Sujeto + 是 + 学生, opcionalmente con 吗 para pregunta.'}
+  ]
+},
+
+/* ============================================================
+   LECCIÓN 2 — FAMILY
+   ============================================================ */
+{
+  id:'l2', num:2, title:'Family', titleZh:'家庭', icon:'👨‍👩‍👧', color:'#16a34a',
+  overview:'Aprende a hablar de la familia: presentar miembros, contar cuántas personas hay, describir ocupaciones y usar clasificadores.',
+  dialogues:[
+    {
+      id:'l2d1', title:'Diálogo 1: Looking at a Family Photo',
+      context:'Li Ming muestra una foto familiar a Wang Xiaoming.',
+      lines:[
+        {role:'Wáng', zh:'这是谁？', py:'Zhè shì shéi?', es:'¿Quién es este/esta?'},
+        {role:'Lǐ', zh:'这是我爸爸，这是我妈妈。', py:'Zhè shì wǒ bàba, zhè shì wǒ māma.', es:'Este es mi papá, esta es mi mamá.'},
+        {role:'Wáng', zh:'那是谁？', py:'Nà shì shéi?', es:'¿Quién es aquel/aquella?'},
+        {role:'Lǐ', zh:'那是我哥哥，那是我妹妹。', py:'Nà shì wǒ gēge, nà shì wǒ mèimei.', es:'Aquel es mi hermano mayor, aquella es mi hermana menor.'},
+        {role:'Wáng', zh:'你哥哥做什么工作？', py:'Nǐ gēge zuò shénme gōngzuò?', es:'¿Qué trabajo hace tu hermano mayor?'},
+        {role:'Lǐ', zh:'他是医生。', py:'Tā shì yīshēng.', es:'Él es médico.'}
+      ]
+    },
+    {
+      id:'l2d2', title:'Diálogo 2: Discussing Family',
+      context:'Wang Xiaoming pregunta sobre la familia de Li Ming.',
+      lines:[
+        {role:'Wáng', zh:'你家有几口人？', py:'Nǐ jiā yǒu jǐ kǒu rén?', es:'¿Cuántas personas hay en tu familia?'},
+        {role:'Lǐ', zh:'我家有五口人：爸爸、妈妈、哥哥、妹妹和我。', py:'Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.', es:'Mi familia tiene cinco personas: papá, mamá, hermano mayor, hermana menor y yo.'},
+        {role:'Wáng', zh:'你有兄弟姐妹吗？', py:'Nǐ yǒu xiōngdì jiěmèi ma?', es:'¿Tienes hermanos?'},
+        {role:'Lǐ', zh:'我有一个哥哥，一个妹妹。', py:'Wǒ yǒu yí gè gēge, yí gè mèimei.', es:'Tengo un hermano mayor y una hermana menor.'},
+        {role:'Wáng', zh:'你爸爸妈妈做什么工作？', py:'Nǐ bàba māma zuò shénme gōngzuò?', es:'¿Qué trabajo hacen tus padres?'},
+        {role:'Lǐ', zh:'我爸爸是律师，我妈妈是大学老师。', py:'Wǒ bàba shì lǜshī, wǒ māma shì dàxué lǎoshī.', es:'Mi papá es abogado, mi mamá es profesora universitaria.'},
+        {role:'Wáng', zh:'你们家在中国吗？', py:'Nǐmen jiā zài Zhōngguó ma?', es:'¿Su familia está en China?'},
+        {role:'Lǐ', zh:'不，我们家在美国。', py:'Bù, wǒmen jiā zài Měiguó.', es:'No, nuestra familia está en Estados Unidos.'}
+      ]
+    }
+  ],
+  vocab:[
+    {zh:'家', py:'jiā', pos:'n.', es:'familia; casa', en:'family; home'},
+    {zh:'有', py:'yǒu', pos:'v.', es:'tener; haber', en:'to have'},
+    {zh:'几', py:'jǐ', pos:'pron.', es:'cuántos (≤10)', en:'how many'},
+    {zh:'口', py:'kǒu', pos:'mw.', es:'(clasificador para miembros de familia)', en:'(measure word for family members)'},
+    {zh:'哥哥', py:'gēge', pos:'n.', es:'hermano mayor', en:'older brother'},
+    {zh:'姐姐', py:'jiějie', pos:'n.', es:'hermana mayor', en:'older sister'},
+    {zh:'弟弟', py:'dìdi', pos:'n.', es:'hermano menor', en:'younger brother'},
+    {zh:'妹妹', py:'mèimei', pos:'n.', es:'hermana menor', en:'younger sister'},
+    {zh:'爸爸', py:'bàba', pos:'n.', es:'papá', en:'dad'},
+    {zh:'妈妈', py:'māma', pos:'n.', es:'mamá', en:'mom'},
+    {zh:'儿子', py:'érzi', pos:'n.', es:'hijo', en:'son'},
+    {zh:'女儿', py:'nǚ ér', pos:'n.', es:'hija', en:'daughter'},
+    {zh:'个', py:'gè', pos:'mw.', es:'(clasificador general)', en:'(general measure word)'},
+    {zh:'和', py:'hé', pos:'conj.', es:'y', en:'and'},
+    {zh:'都', py:'dōu', pos:'adv.', es:'todos, ambos', en:'all, both'},
+    {zh:'还', py:'hái', pos:'adv.', es:'también, además', en:'also, still'},
+    {zh:'只', py:'zhǐ', pos:'adv.', es:'solo, únicamente', en:'only'},
+    {zh:'做', py:'zuò', pos:'v.', es:'hacer; trabajar', en:'to do; to work'},
+    {zh:'工作', py:'gōngzuò', pos:'n./v.', es:'trabajo; trabajar', en:'job; to work'},
+    {zh:'医生', py:'yīshēng', pos:'n.', es:'médico', en:'doctor'},
+    {zh:'律师', py:'lǜshī', pos:'n.', es:'abogado', en:'lawyer'},
+    {zh:'工程师', py:'gōngchéngshī', pos:'n.', es:'ingeniero', en:'engineer'},
+    {zh:'大学', py:'dàxué', pos:'n.', es:'universidad', en:'university, college'},
+    {zh:'中学生', py:'zhōngxuéshēng', pos:'n.', es:'estudiante de secundaria', en:'high school student'},
+    {zh:'这', py:'zhè', pos:'pron.', es:'este/esta/esto', en:'this'},
+    {zh:'那', py:'nà', pos:'pron.', es:'ese/esa/eso, aquel', en:'that'},
+    {zh:'在', py:'zài', pos:'v./prep.', es:'estar en; en', en:'to be at; at'},
+    {zh:'兄弟姐妹', py:'xiōngdì jiěmèi', pos:'n.', es:'hermanos (en general)', en:'siblings'},
+    {zh:'你们', py:'nǐmen', pos:'pron.', es:'ustedes', en:'you (plural)'},
+    {zh:'我们', py:'wǒmen', pos:'pron.', es:'nosotros', en:'we'},
+    {zh:'不', py:'bù', pos:'adv.', es:'no', en:'not'},
+    {zh:'两', py:'liǎng', pos:'num.', es:'dos (con clasificador)', en:'two (before measure word)'}
+  ],
+  grammar:[
+    {title:'1. 有 (yǒu) — tener / haber',
+     formula:'Sujeto + 有 + (Número + Clasificador) + Objeto',
+     expl:'有 expresa posesión o existencia. Para negar se usa 没有 (méiyǒu), NO 不有. Para preguntar se usa 有没有 o 有…吗.',
+     examples:[
+       {zh:'我有一个哥哥。', py:'Wǒ yǒu yí gè gēge.', es:'Tengo un hermano mayor.'},
+       {zh:'你有妹妹吗？', py:'Nǐ yǒu mèimei ma?', es:'¿Tienes hermana menor?'},
+       {zh:'我没有姐姐。', py:'Wǒ méiyǒu jiějie.', es:'No tengo hermana mayor.'}
+     ],
+     traps:'NUNCA digas "我不有". La negación de 有 es 没有 (méiyǒu).'},
+    {title:'2. 几口人 — contar miembros de familia',
+     formula:'Sujeto + 家 + 有 + 几口人？ / 有 + Número + 口人',
+     expl:'El clasificador 口 (kǒu) se usa específicamente para contar miembros de familia. Alternativamente se usa 个 (gè) — más coloquial.',
+     examples:[
+       {zh:'你家有几口人？', py:'Nǐ jiā yǒu jǐ kǒu rén?', es:'¿Cuántas personas hay en tu familia?'},
+       {zh:'我家有四口人。', py:'Wǒ jiā yǒu sì kǒu rén.', es:'Mi familia tiene cuatro personas.'},
+       {zh:'我家有五个人。', py:'Wǒ jiā yǒu wǔ gè rén.', es:'Mi familia tiene cinco personas (más coloquial).'}
+     ],
+     traps:'几 se usa para números ≤10; para >10 usa 多少 (duōshao). 口 es clasificador especial para miembros de familia; 个 es general.'},
+    {title:'3. El posesivo 的 (de) — omitido con parientes',
+     formula:'Poseedor + 的 + Posesión (pero con familia: 我 + 爸爸, sin 的)',
+     expl:'Normalmente se usa 的 entre poseedor y posesión (我的书 = mi libro). PERO con parientes cercanos y partes del cuerpo, 的 se omite en lenguaje cotidiano: 我爸爸 (mi papá), 我妹妹 (mi hermana menor).',
+     examples:[
+       {zh:'这是我爸爸。', py:'Zhè shì wǒ bàba.', es:'Este es mi papá.'},
+       {zh:'我的书在哪儿？', py:'Wǒ de shū zài nǎr?', es:'¿Dónde está mi libro? (con 的 porque no es pariente)'},
+       {zh:'我妈妈的妹妹是我姨妈。', py:'Wǒ māma de mèimei shì wǒ yímā.', es:'La hermana menor de mi mamá es mi tía.'}
+     ],
+     traps:'Con parientes puedes omitir 的. Con objetos no: NO "我书" (incorrecto en la mayoría de casos), SÍ "我的书".'},
+    {title:'4. 这 (zhè) / 那 (nà) — este / ese-aquel',
+     formula:'这/那 + Clasificador + Sustantivo',
+     expl:'这 (este/esta) y 那 (ese/aquel) son demostrativos. Pueden usarse solos (este es X) o con clasificador (este libro, esta persona).',
+     examples:[
+       {zh:'这是谁？', py:'Zhè shì shéi?', es:'¿Quién es este/esta?'},
+       {zh:'那是我哥哥。', py:'Nà shì wǒ gēge.', es:'Aquel es mi hermano mayor.'},
+       {zh:'这个人是我爸爸。', py:'Zhè ge rén shì wǒ bàba.', es:'Esta persona es mi papá.'}
+     ],
+     traps:'Usa 这/那 + 是 para presentar (Esto es X). Con clasificador: 这个人, 那本书. No confundas con 这儿/那儿 (aquí/allí).'},
+    {title:'5. Oraciones con 都 (dōu) — todos / ambos',
+     formula:'Sujeto plural + 都 + Verbo',
+     expl:'都 va antes del verbo y significa "todos/ambas". Es obligatorio cuando se habla de un sujeto plural.',
+     examples:[
+       {zh:'我爸爸和我妈妈都是老师。', py:'Wǒ bàba hé wǒ māma dōu shì lǎoshī.', es:'Mi papá y mi mamá son ambos profesores.'},
+       {zh:'他们都是学生。', py:'Tāmen dōu shì xuésheng.', es:'Todos ellos son estudiantes.'},
+       {zh:'我们都在中国。', py:'Wǒmen dōu zài Zhōngguó.', es:'Todos nosotros estamos en China.'}
+     ],
+     traps:'No uses 都 con sujeto singular: "他都很好" ✗ — solo con plurales. La negación es 都不 (todos no) o 不都 (no todos).'},
+    {title:'6. Ocupaciones y 做工作',
+     formula:'Sujeto + 是 + [ocupación] / Sujeto + 做什么工作？',
+     expl:'Para decir tu ocupación usa 是 + ocupación (soy médico → 我是医生). Para preguntar: 做什么工作 (¿qué trabajo haces?). NUNCA uses 是 con 做工作.',
+     examples:[
+       {zh:'你是做什么工作的？', py:'Nǐ shì zuò shénme gōngzuò de?', es:'¿A qué te dedicas?'},
+       {zh:'我爸爸是医生。', py:'Wǒ bàba shì yīshēng.', es:'Mi papá es médico.'},
+       {zh:'我妈妈在大学工作。', py:'Wǒ māma zài dàxué gōngzuò.', es:'Mi mamá trabaja en la universidad.'}
+     ],
+     traps:'No digas "我爸爸做医生" ✗ — 做 significa "hacer", para ocupación usa 是. Puedes decir 我爸爸做工作 "hace un trabajo" (más genérico).'},
+    {title:'7. Números y clasificadores 两 vs 二',
+     formula:'二 (èr) — contando; 两 (liǎng) — dos + clasificador',
+     expl:'二 se usa en conteo simple y teléfonos; 两 (liǎng) se usa antes de clasificador (dos hermanos → 两个哥哥). Regla: 两 + clasificador + sustantivo.',
+     examples:[
+       {zh:'我有一个哥哥，两个妹妹。', py:'Wǒ yǒu yí gè gēge, liǎng gè mèimei.', es:'Tengo un hermano y dos hermanas menores.'},
+       {zh:'我们班有二十个学生。', py:'Wǒmen bān yǒu èrshí gè xuésheng.', es:'Nuestra clase tiene veinte estudiantes.'}
+     ],
+     traps:'NUNCA digas "二个哥哥" ✗. Con clasificador siempre 两个. Para contar en serie 1,2,3 → 一, 二, 三.'}
+  ],
+  cultural:[
+    {title:'La familia china y el respeto jerárquico',
+     content:'La familia china tradicional es patriarcal y jerárquica. El padre y el hijo mayor tienen un rol especial. Se distingue con precisión entre hermanos mayores/menores (哥哥/弟弟, 姐姐/妹妹).'},
+    {title:'El término 独生子女 (hijo único)',
+     content:'La política del hijo único (1979–2015) cambió la estructura familiar china. Muchos jóvenes urbanos no tienen hermanos. En 2015 se permitieron dos hijos, y en 2021 tres.'},
+    {title:'Ocupaciones y prestigio',
+     content:'En China, ser médico, ingeniero o funcionario es prestigioso. Ser profesor universitario (大学老师) es especialmente valorado. Los nombres de profesión suelen terminar en -师 (医生 médico, 老师 profesor, 工程师 ingeniero, 律师 abogado).'}
+  ],
+  exercises:[
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 哥哥?', options:['hermano menor','hermano mayor','hermana mayor','papá'], answer:1,
+     explain:'哥哥 (gēge) = hermano mayor. 弟弟 = hermano menor, 姐姐 = hermana mayor.'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 妹妹?', options:['hermana mayor','hermana menor','hija','prima'], answer:1,
+     explain:'妹妹 (mèimei) = hermana menor. 姐姐 = hermana mayor.'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 医生?', options:['profesor','médico','abogado','ingeniero'], answer:1,
+     explain:'医生 (yīshēng) = médico. 老师 = profesor, 律师 = abogado, 工程师 = ingeniero.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la negación correcta de 我有哥哥?', options:['我不有哥哥','我无有哥哥','我没有哥哥','我别哥哥'], answer:2,
+     explain:'La negación de 有 es 没有 (méiyǒu). NUNCA "不有". → 我没有哥哥 = No tengo hermano mayor.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cómo se dice "Mi familia tiene 4 personas"?', options:['我家是四口人','我家四口人','我家有四口人','我家在四口人'], answer:2,
+     explain:'Sujeto + 有 + número + 口人 → 我家有四口人. El clasificador 口 es específico para familia.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la posición correcta de 都 (dōu)?', options:['Al inicio de la oración','Al final','Antes del verbo','Después del objeto'], answer:2,
+     explain:'都 va antes del verbo: 我们都是学生. NUNCA al inicio ni al final.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la forma correcta de "dos hermanos mayores"?', options:['二个哥哥','两个哥哥','二哥哥','两哥哥'], answer:1,
+     explain:'Con clasificador se usa 两 (liǎng), no 二 (èr): 两个哥哥. 二 se usa solo para contar (二, 三, 四...) o en números compuestos (二十).'},
+    {type:'mcq', tag:'Gramática', q:'¿Qué clasificador es más apropiado para miembros de familia?', options:['个','口','只','本'], answer:1,
+     explain:'口 (kǒu) es el clasificador específico para miembros de familia: 五口人. 个 también se usa pero es más general.'},
+    {type:'fill', tag:'Gramática', q:'你家有___口人？ (¿Cuántas personas hay en tu familia?)', options:['几','多少','几个','多'], answer:0,
+     explain:'几 (jǐ) = "cuántos" para números ≤10. 多少 (duōshao) se usa para >10. 你家有几口人？ = frase estándar.'},
+    {type:'fill', tag:'Gramática', q:'我爸爸是医生，我妈妈___是医生。 (Mi papá es médico, mi mamá también es médica.)', options:['都','也','还','只'], answer:1,
+     explain:'也 (yě) = también. 都 sería "ambos son médicos" (necesitaría sujeto plural 我爸爸妈妈都是医生).'},
+    {type:'fill', tag:'Gramática', q:'我爸爸和我妈妈___是老师。 (Mi papá y mi mamá son AMBOS profesores.)', options:['也','都','只','还'], answer:1,
+     explain:'都 (dōu) = ambos/todos, obligatorio con sujetos plurales.'},
+    {type:'fill', tag:'Gramática', q:'我___一个哥哥。 (Yo NO tengo hermano mayor.)', options:['不有','没有','无有','别'], answer:1,
+     explain:'Negación de 有 = 没有. Nunca 不有.'},
+    {type:'fill', tag:'Vocabulario', q:'你哥哥做___工作？ (¿Qué trabajo hace tu hermano?)', options:['什么','谁','哪','几'], answer:0,
+     explain:'什么 (shénme) = qué. 做什么工作 = "qué trabajo hace".'},
+    {type:'fill', tag:'Gramática', q:'这是我___爸爸。 (Este es mi papá.)', options:['的','地','得','之'], answer:0,
+     explain:'En principio se podría usar 的, pero con parientes cercanos se omite en chino coloquial: 我爸爸 = mi papá. 我的爸爸 también es correcto pero suena más distante/formal.'},
+    {type:'fill', tag:'Gramática', q:'我们家___中国。 (Nuestra familia está en China.)', options:['在','是','有','去'], answer:0,
+     explain:'在 (zài) = estar en. 我们家在中国 = Nuestra familia está en China.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Mi familia tiene cinco personas."', tokens:['我家','有','五','口','人'], answer:[0,1,2,3,4],
+     explain:'我家 (sujeto) + 有 (tener) + 五口人 (cinco personas) = 我家有五口人.', translate:'My family has five people.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Tienes hermanos?"', tokens:['你','有','兄弟','姐妹','吗'], answer:[0,1,2,3,4],
+     explain:'你 (sujeto) + 有 (verbo) + 兄弟姐妹 (hermanos) + 吗 (partícula) = 你有兄弟姐妹吗？', translate:'Do you have siblings?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Ambos son profesores."', tokens:['他们','都','是','老师'], answer:[0,1,2,3],
+     explain:'他们 (sujeto plural) + 都 (ambos) + 是 (verbo) + 老师 (profesores) = 他们都是老师.', translate:'They are both teachers.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Mi papá es abogado."', tokens:['我','爸爸','是','律师'], answer:[0,1,2,3],
+     explain:'我爸爸 (sujeto) + 是 (verbo) + 律师 (abogado) = 我爸爸是律师.', translate:'My dad is a lawyer.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Quién es aquel/ella?"', tokens:['那','是','谁'], answer:[0,1,2],
+     explain:'那是 (aquel es) + 谁 (quién) = 那是谁？', translate:'Who is that?'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Mi familia tiene cuatro personas."', answer:'我家有四口人', accept:['我家有四口人。','我们家有四口人'], explain:'我家 (mi familia) + 有 (tiene) + 四口人 (4 personas).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Tienes hermano mayor?"', answer:'你有哥哥吗', accept:['你有哥哥吗？','你有哥哥吗?'], explain:'你 + 有 + 哥哥 + 吗？ = ¿Tienes hermano mayor?'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Él es médico."', answer:'他是医生', accept:['他是医生。'], explain:'他 (él) + 是 (es) + 医生 (médico).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Mi papá y mi mamá son ambos profesores."', answer:'我爸爸和我妈妈都是老师', accept:['我爸爸妈妈都是老师','我爸爸和我妈妈都是老师。','我爸爸妈妈都是老师。'], explain:'我爸爸和我妈妈 (sujeto plural) + 都 (ambos) + 是 (son) + 老师 (profesores).'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "我有一个姐姐，没有妹妹"', answer:'Tengo una hermana mayor, no tengo hermana menor', accept:['Tengo una hermana mayor y no hermana menor','Tengo una hermana mayor, no tengo hermana menor'], explain:'我 + 有 + 一个 + 姐姐 (hermana mayor) + 没有 + 妹妹 (hermana menor).'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "我哥哥是工程师"', answer:'Mi hermano mayor es ingeniero', accept:['Mi hermano mayor es ingeniero.','Mi hermano mayor es ingeniero'], explain:'我哥哥 (mi hermano mayor) + 是 (es) + 工程师 (ingeniero).'},
+    {type:'listen', tag:'Escucha', audioText:'你家有几口人', options:['你家有几口人','你家有几个人吗','你家是几口人','你家有几口人吗'], answer:0,
+     explain:'Se escuchó 你家有几口人 (nǐ jiā yǒu jǐ kǒu rén) = "¿Cuántas personas hay en tu familia?".'},
+    {type:'listen', tag:'Escucha', audioText:'我有一个哥哥', options:['我有一个哥哥','我有一个弟弟','我没有哥哥','你有几个哥哥'], answer:0,
+     explain:'Se escuchó 我有一个哥哥 (wǒ yǒu yí gè gēge) = "Tengo un hermano mayor".'},
+    {type:'listen', tag:'Escucha', audioText:'我爸爸是医生', options:['我爸爸是医生','我爸爸是律师','他爸爸是医生','我妈妈是医生'], answer:0,
+     explain:'Se escuchó 我爸爸是医生 (wǒ bàba shì yīshēng) = "Mi papá es médico".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 哥哥?', options:['gē ge','gé ge','gě ge','gè ge'], answer:0,
+     explain:'哥哥 = gēge (1er tono + neutro).'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 妹妹?', options:['mèi mei','méi mei','měi mei','meì mei'], answer:0,
+     explain:'妹妹 = mèimei (4º tono + neutro).'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 医生?', options:['yī shēng','yí shēng','yǐ shēng','yì shēng'], answer:0,
+     explain:'医生 = yīshēng (1er tono + 1er tono). Literalmente "maestro de la medicina".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 律师?', options:['lǜ shī','lù shī','lǔ shī','lǚ shī'], answer:0,
+     explain:'律师 = lǜshī (4º tono + 1er tono). Nota la diéresis en lǜ (se pronuncia "lyu").'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 姐姐?', options:['jiě jie','jié jie','jǐe jie','jìe jie'], answer:0,
+     explain:'姐姐 = jiějie (3er tono + neutro).'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','不','有','妹妹'], options:['我','不','有','妹妹'], answer:1,
+     explain:'La negación de 有 es 没有, no 不有. → 我没有妹妹 = "No tengo hermana menor".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','爸爸','是','做','医生'], options:['我','爸爸','是','做'], answer:3,
+     explain:'Para ocupación se usa 是 + ocupación, no 做 + ocupación. → 我爸爸是医生. 做 significa "hacer/trabajar" (我爸爸在医院工作).'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','有','二','个','哥哥'], options:['我','有','二','个','哥哥'], answer:2,
+     explain:'Con clasificador se usa 两 (liǎng), no 二 (èr): 我有两个哥哥. 二 solo se usa contando (二、三、四...).'},
+    {type:'match', tag:'Vocabulario', q:'Empareja cada miembro de familia con su pinyin',
+     pairs:[{a:'爸爸',b:'bàba'},{a:'妈妈',b:'māma'},{a:'哥哥',b:'gēge'},{a:'姐姐',b:'jiějie'},{a:'弟弟',b:'dìdi'},{a:'妹妹',b:'mèimei'}]},
+    {type:'match', tag:'Profesiones', q:'Empareja cada ocupación con su español',
+     pairs:[{a:'医生',b:'médico'},{a:'老师',b:'profesor'},{a:'律师',b:'abogado'},{a:'工程师',b:'ingeniero'},{a:'学生',b:'estudiante'},{a:'中学生',b:'estudiante de secundaria'}]}
+  ],
+  generators:[
+    {tag:'Contar familia', template:'我家有{n}口人', fill:{n:['三','四','五','六','七','八']}, answer:'我家有{n}口人',
+     explanation:'我家 + 有 + [número] + 口人 = "Mi familia tiene N personas".'},
+    {tag:'Hermanos', template:'我有{n}个{fam}', fill:{n:['一','两','三','四'], fam:['哥哥','姐姐','弟弟','妹妹']}, answer:'我有{n}个{fam}',
+     explanation:'我有 + [número] + 个 + [familiar] = "Tengo N [familiar]".'},
+    {tag:'Presentar', template:'这是我{fam}，他是{job}', fill:{fam:['爸爸','哥哥','弟弟'], job:['医生','老师','律师','工程师']}, answer:'这是我{fam}，他是{job}',
+     explanation:'这是我 + [pariente] + 他是 + [ocupación].'},
+    {tag:'Negar', template:'我没有{fam}', fill:{fam:['哥哥','姐姐','弟弟','妹妹']}, answer:'我没有{fam}',
+     explanation:'我没有 + [pariente] = "No tengo [pariente]".'}
+  ]
+},
+
+/* ============================================================
+   LECCIÓN 3 — TIME AND DATE
+   ============================================================ */
+{
+  id:'l3', num:3, title:'Time and Date', titleZh:'时间和日期', icon:'📅', color:'#ea580c',
+  overview:'Aprende a decir fechas, días de la semana, horas, planear eventos y hacer invitaciones.',
+  dialogues:[
+    {
+      id:'l3d1', title:'Diálogo 1: Out for a Birthday Dinner',
+      context:'Amigos hablan sobre el cumpleaños de una amiga.',
+      lines:[
+        {role:'Lǐ', zh:'今天几月几号？', py:'Jīntiān jǐ yuè jǐ hào?', es:'¿Qué fecha es hoy?'},
+        {role:'Wáng', zh:'今天五月八号，星期四。', py:'Jīntiān wǔ yuè bā hào, xīngqī sì.', es:'Hoy es 8 de mayo, jueves.'},
+        {role:'Lǐ', zh:'明天是几月几号？', py:'Míngtiān shì jǐ yuè jǐ hào?', es:'¿Qué fecha es mañana?'},
+        {role:'Wáng', zh:'明天是五月九号，星期五。', py:'Míngtiān shì wǔ yuè jiǔ hào, xīngqī wǔ.', es:'Mañana es 9 de mayo, viernes.'},
+        {role:'Lǐ', zh:'明天是我妹妹的生日。', py:'Míngtiān shì wǒ mèimei de shēngrì.', es:'Mañana es el cumpleaños de mi hermana menor.'},
+        {role:'Wáng', zh:'是吗？你妹妹几岁？', py:'Shì ma? Nǐ mèimei jǐ suì?', es:'¿En serio? ¿Cuántos años tiene tu hermana menor?'},
+        {role:'Lǐ', zh:'她今年十八岁。', py:'Tā jīnnián shíbā suì.', es:'Ella tiene 18 años este año.'}
+      ]
+    },
+    {
+      id:'l3d2', title:'Diálogo 2: Dinner Invitation',
+      context:'Wang invita a Li a cenar.',
+      lines:[
+        {role:'Wáng', zh:'你明天晚上有空吗？', py:'Nǐ míngtiān wǎnshang yǒu kòng ma?', es:'¿Estás libre mañana por la noche?'},
+        {role:'Lǐ', zh:'有空。什么事？', py:'Yǒu kòng. Shénme shì?', es:'Estoy libre. ¿Qué pasa?'},
+        {role:'Wáng', zh:'我想请你吃饭。', py:'Wǒ xiǎng qǐng nǐ chī fàn.', es:'Quiero invitarte a comer.'},
+        {role:'Lǐ', zh:'太好了！几点？', py:'Tài hǎo le! Jǐ diǎn?', es:'¡Genial! ¿A qué hora?'},
+        {role:'Wáng', zh:'晚上七点半，怎么样？', py:'Wǎnshang qī diǎn bàn, zěnmeyàng?', es:'¿Qué tal a las 7:30 de la noche?'},
+        {role:'Lǐ', zh:'没问题。在哪儿？', py:'Méi wèntí. Zài nǎr?', es:'Sin problema. ¿Dónde?'},
+        {role:'Wáng', zh:'在学校附近的饭馆。', py:'Zài xuéxiào fùjìn de fànguǎn.', es:'En el restaurante cerca de la escuela.'},
+        {role:'Lǐ', zh:'好，谢谢你！', py:'Hǎo, xièxie nǐ!', es:'Bien, ¡gracias!'}
+      ]
+    }
+  ],
+  vocab:[
+    {zh:'今天', py:'jīntiān', pos:'n.', es:'hoy', en:'today'},
+    {zh:'明天', py:'míngtiān', pos:'n.', es:'mañana', en:'tomorrow'},
+    {zh:'昨天', py:'zuótiān', pos:'n.', es:'ayer', en:'yesterday'},
+    {zh:'月', py:'yuè', pos:'n.', es:'mes', en:'month'},
+    {zh:'号', py:'hào', pos:'n.', es:'día del mes (fecha)', en:'day of the month'},
+    {zh:'星期', py:'xīngqī', pos:'n.', es:'semana', en:'week'},
+    {zh:'星期一', py:'xīngqī yī', pos:'n.', es:'lunes', en:'Monday'},
+    {zh:'星期二', py:'xīngqī èr', pos:'n.', es:'martes', en:'Tuesday'},
+    {zh:'星期三', py:'xīngqī sān', pos:'n.', es:'miércoles', en:'Wednesday'},
+    {zh:'星期四', py:'xīngqī sì', pos:'n.', es:'jueves', en:'Thursday'},
+    {zh:'星期五', py:'xīngqī wǔ', pos:'n.', es:'viernes', en:'Friday'},
+    {zh:'星期六', py:'xīngqī liù', pos:'n.', es:'sábado', en:'Saturday'},
+    {zh:'星期天', py:'xīngqī tiān', pos:'n.', es:'domingo', en:'Sunday'},
+    {zh:'生日', py:'shēngrì', pos:'n.', es:'cumpleaños', en:'birthday'},
+    {zh:'快乐', py:'kuàilè', pos:'adj.', es:'feliz', en:'happy'},
+    {zh:'岁', py:'suì', pos:'mw.', es:'años de edad', en:'years old'},
+    {zh:'今年', py:'jīnnián', pos:'n.', es:'este año', en:'this year'},
+    {zh:'晚上', py:'wǎnshang', pos:'n.', es:'noche', en:'evening'},
+    {zh:'上午', py:'shàngwǔ', pos:'n.', es:'mañana (AM, hasta el mediodía)', en:'morning (AM)'},
+    {zh:'下午', py:'xiàwǔ', pos:'n.', es:'tarde (PM)', en:'afternoon (PM)'},
+    {zh:'中午', py:'zhōngwǔ', pos:'n.', es:'mediodía', en:'noon'},
+    {zh:'什么时候', py:'shénme shíhou', pos:'expr.', es:'¿cuándo?', en:'when'},
+    {zh:'时间', py:'shíjiān', pos:'n.', es:'tiempo', en:'time'},
+    {zh:'现在', py:'xiànzài', pos:'n.', es:'ahora', en:'now'},
+    {zh:'点', py:'diǎn', pos:'mw.', es:'hora (en punto)', en:'o\'clock'},
+    {zh:'分', py:'fēn', pos:'mw.', es:'minuto', en:'minute'},
+    {zh:'半', py:'bàn', pos:'num.', es:'medio, media', en:'half'},
+    {zh:'刻', py:'kè', pos:'mw.', es:'cuarto (de hora)', en:'quarter (of hour)'},
+    {zh:'差', py:'chà', pos:'v.', es:'faltar', en:'to lack; to be short of'},
+    {zh:'钟头', py:'zhōngtóu', pos:'n.', es:'hora (duración)', en:'hour (duration)'},
+    {zh:'请', py:'qǐng', pos:'v.', es:'invitar; por favor', en:'to invite; please'},
+    {zh:'吃', py:'chī', pos:'v.', es:'comer', en:'to eat'},
+    {zh:'饭', py:'fàn', pos:'n.', es:'comida (arroz)', en:'meal; rice'},
+    {zh:'有空', py:'yǒu kòng', pos:'expr.', es:'estar libre, tener tiempo', en:'to be free; to have time'},
+    {zh:'事', py:'shì', pos:'n.', es:'asunto, cosa', en:'matter, thing'},
+    {zh:'想', py:'xiǎng', pos:'v.', es:'querer, desear', en:'to want to'},
+    {zh:'怎么样', py:'zěnmeyàng', pos:'expr.', es:'¿qué tal? ¿cómo?', en:'how about? how is it?'},
+    {zh:'没问题', py:'méi wèntí', pos:'expr.', es:'sin problema', en:'no problem'},
+    {zh:'在', py:'zài', pos:'prep.', es:'en (lugar)', en:'at, in'},
+    {zh:'哪儿', py:'nǎr', pos:'pron.', es:'dónde', en:'where'},
+    {zh:'学校', py:'xuéxiào', pos:'n.', es:'escuela', en:'school'},
+    {zh:'附近', py:'fùjìn', pos:'n.', es:'cerca, cercanía', en:'nearby'},
+    {zh:'饭馆', py:'fànguǎn', pos:'n.', es:'restaurante', en:'restaurant'},
+    {zh:'太…了', py:'tài…le', pos:'expr.', es:'demasiado… (¡qué…!)', en:'too… (exclamatory)'}
+  ],
+  grammar:[
+    {title:'1. Fecha: 几月几号',
+     formula:'___年___月___号 / 今天几月几号？',
+     expl:'En chino la fecha sigue el orden de mayor a menor: año → mes → día. Para preguntar la fecha: 今天几月几号？ (¿qué fecha es hoy?). Se responde con números: 五月八号 (8 de mayo).',
+     examples:[
+       {zh:'今天几月几号？', py:'Jīntiān jǐ yuè jǐ hào?', es:'¿Qué fecha es hoy?'},
+       {zh:'今天五月八号。', py:'Jīntiān wǔ yuè bā hào.', es:'Hoy es 8 de mayo.'},
+       {zh:'明天九月二十号。', py:'Míngtiān jiǔ yuè èrshí hào.', es:'Mañana es 20 de septiembre.'}
+     ],
+     traps:'号 (hào) es coloquial para "día del mes"; 日 (rì) es más formal ( usado en documentos). En chino NO se dice "八号五月"; el mes siempre va primero.'},
+    {title:'2. Días de la semana: 星期 + número',
+     formula:'星期 + 一/二/三/四/五/六/天',
+     expl:'Los días de la semana en chino se forman con 星期 + número. Lunes = 星期一 (día 1), domingo = 星期天 (día del cielo) o 星期日.',
+     examples:[
+       {zh:'今天星期几？', py:'Jīntiān xīngqī jǐ?', es:'¿Qué día de la semana es hoy?'},
+       {zh:'今天星期四。', py:'Jīntiān xīngqī sì.', es:'Hoy es jueves.'},
+       {zh:'星期六我有空。', py:'Xīngqī liù wǒ yǒu kòng.', es:'El sábado estoy libre.'}
+     ],
+     traps:'星期 + número no siempre coincide con el orden español: 星期一 = lunes (no domingo). 星期天/星期日 = domingo (ambos válidos).'},
+    {title:'3. Decir la hora: 点, 半, 刻, 分, 差',
+     formula:'___点___分 / ___点半 / ___点一刻 / ___点三刻 / 差___分___点',
+     expl:'点 (diǎn) = hora en punto. 分 (fēn) = minutos. 半 (bàn) = y media (30 min). 一刻 = y cuarto (15 min). 三刻 = menos cuarto (45 min). 差 + N + 分 + H = faltan N minutos para H.',
+     examples:[
+       {zh:'现在几点？', py:'Xiànzài jǐ diǎn?', es:'¿Qué hora es?'},
+       {zh:'现在两点半。', py:'Xiànzài liǎng diǎn bàn.', es:'Son las 2:30.'},
+       {zh:'七点一刻。', py:'Qī diǎn yí kè.', es:'Las 7:15.'},
+       {zh:'差五分八点。', py:'Chà wǔ fēn bā diǎn.', es:'Faltan 5 minutos para las 8 (7:55).'}
+     ],
+     traps:'Con 点 se usa 两 (no 二): 两点 (las 2). 分 no se usa con 点: no digas "两点 30 分" — mejor "两点半" o "两点三十分".'},
+    {title:'4. 什么时候 (shénme shíhou) — ¿cuándo?',
+     formula:'Sujeto + 什么时候 + Verbo',
+     expl:'什么时候 = "cuándo". Se coloca en la posición del adverbio temporal: entre el sujeto y el verbo, o al inicio de la oración.',
+     examples:[
+       {zh:'你什么时候有空？', py:'Nǐ shénme shíhou yǒu kòng?', es:'¿Cuándo estás libre?'},
+       {zh:'我们什么时候去？', py:'Wǒmen shénme shíhou qù?', es:'¿Cuándo vamos?'},
+       {zh:'什么时候是你的生日？', py:'Shénme shíhou shì nǐ de shēngrì?', es:'¿Cuándo es tu cumpleaños?'}
+     ],
+     traps:'No confundas 什么时候 (cuándo) con 什么时候几 (¿cuándo cuánto? — sin sentido). Para preguntar la hora usa 几点 (qué hora).'},
+    {title:'5. 请 (qǐng) — invitar / por favor',
+     formula:'请 + Persona + Verbo / 请 + Verbo (cortesía)',
+     expl:'请 tiene dos usos: (1) invitar a alguien: 我请你吃饭 = "te invito a comer"; (2) por favor: 请坐 = "siéntate, por favor".',
+     examples:[
+       {zh:'我想请你吃饭。', py:'Wǒ xiǎng qǐng nǐ chī fàn.', es:'Quiero invitarte a comer.'},
+       {zh:'请坐！', py:'Qǐng zuò!', es:'¡Siéntate, por favor!'},
+       {zh:'请问，你叫什么名字？', py:'Qǐng wèn, nǐ jiào shénme míngzi?', es:'Disculpe, ¿cómo se llama?'}
+     ],
+     traps:'请 + 人 + 吃饭 = invitar a alguien a comer. 请 + 人 + Verbo = pedir/invitar a alguien a hacer algo. No confundas con 让 (ràng) = dejar/hacer que.'},
+    {title:'6. 有空 (yǒu kòng) — estar libre / tener tiempo',
+     formula:'Sujeto + (时间) + 有空 / 有时间',
+     expl:'有空 = "tener tiempo libre". Alternativa: 有时间. Negación: 没空 (méi kòng). Pregunta: 你有空吗？ = ¿estás libre?',
+     examples:[
+       {zh:'你明天有空吗？', py:'Nǐ míngtiān yǒu kòng ma?', es:'¿Estás libre mañana?'},
+       {zh:'我明天没有空。', py:'Wǒ míngtiān méiyǒu kòng.', es:'Mañana no estoy libre.'},
+       {zh:'我周末有空。', py:'Wǒ zhōumò yǒu kòng.', es:'El fin de semana estoy libre.'}
+     ],
+     traps:'Negación de 有空 es 没有空 o 没空 (no 不有空). 有空 = tengo tiempo libre; 有时间 = tengo tiempo (disponible).'},
+    {title:'7. Orden de adverbios temporales',
+     formula:'Sujeto + [tiempo específico] + [adverbio] + Verbo',
+     expl:'En chino, las expresiones de tiempo van entre el sujeto y el verbo, ordenadas de lo más específico a lo más general (o según la convención común). Con 什么时候, va en la posición de adverbio.',
+     examples:[
+       {zh:'我明天晚上有空。', py:'Wǒ míngtiān wǎnshang yǒu kòng.', es:'Mañana por la noche estoy libre.'},
+       {zh:'我们明天上午九点上课。', py:'Wǒmen míngtiān shàngwǔ jiǔ diǎn shàng kè.', es:'Tenemos clase mañana a las 9 AM.'}
+     ],
+     traps:'No pongas el tiempo al final como en español: "我有空明天" ✗. Debe ser "我明天有空" ✓.'}
+  ],
+  cultural:[
+    {title:'El cumpleaños en China',
+     content:'En China el cumpleaños se celebra con fideos largos (长寿面 chángshòumiàn) que simbolizan longevidad. Se cantan "生日快乐" (shēngrì kuàilè). Los cumpleaños de mayores son muy importantes; los de niños son celebraciones familiares.'},
+    {title:'Horas del día en chino',
+     content:'El día se divide en: 早上 (zǎoshang, temprano AM), 上午 (shàngwǔ, AM), 中午 (zhōngwǔ, mediodía), 下午 (xiàwǔ, PM), 晚上 (wǎnshang, noche). 晚上 = desde el atardecer hasta la medianoche.'},
+    {title:'Formato de fecha en chino',
+     content:'El formato estándar es AAAAMMDD (año-mes-día). Ej: 2024年5月8日 = 8 de mayo de 2024. En conversación: 二〇二四年五月八号. Los años se leen dígito por dígito (2024 = èr líng èr sì).'}
+  ],
+  exercises:[
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 今天?', options:['mañana','ayer','hoy','pasado mañana'], answer:2,
+     explain:'今天 (jīntiān) = hoy. 明天 = mañana, 昨天 = ayer.'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Cómo se dice "jueves"?', options:['星期三','星期四','星期五','星期天'], answer:1,
+     explain:'星期四 (xīngqī sì) = jueves (día 4). 星期三 = miércoles, 星期五 = viernes.'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 生日?', options:['día','mes','cumpleaños','fiesta'], answer:2,
+     explain:'生日 (shēngrì) = cumpleaños. Literalmente 生 (nacer/vida) + 日 (día).'},
+    {type:'mcq', tag:'Gramática', q:'¿Cómo se dice "8 de mayo"?', options:['五月八号','八号五月','八月五号','八五月号'], answer:0,
+     explain:'Formato chino: mes + día → 五月八号 (wǔ yuè bā hào). NUNCA al revés.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la forma correcta de decir "las 2:30"?', options:['二点半','两点半','二点三十分','两点半吗'], answer:1,
+     explain:'Con 点 se usa 两 (no 二). "Dos y media" = 两点半. Para 2:00 = 两点.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cómo se dice "las 7:15"?', options:['七点一刻','七点十五','七点十五分','七点三刻'], answer:0,
+     explain:'一刻 = y cuarto (15 min). 七点一刻 = las 7:15. 七点三刻 = las 7:45. Para decir 7:15 también vale 七点十五分 pero menos natural.'},
+    {type:'mcq', tag:'Gramática', q:'¿Qué significa 差五分八点?', options:['Las 8:05','Las 8:55','Faltan 5 min para las 8 (7:55)','Las 8 menos 5'], answer:2,
+     explain:'差 + N + 分 + H = "faltan N minutos para H". 差五分八点 = 7:55.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la negación correcta de 有空?', options:['不有空','没有空','不有','无空'], answer:1,
+     explain:'Negación de 有 = 没有: 没有空 o 没空. Nunca 不有空.'},
+    {type:'fill', tag:'Gramática', q:'今天___月几号？ (¿Qué fecha es hoy?)', options:['几','多少','哪','什么'], answer:0,
+     explain:'几 (jǐ) = "cuánto/cuál número" para números ≤10. 今天几月几号？ = frase estándar para preguntar la fecha.'},
+    {type:'fill', tag:'Gramática', q:'今天星期___？ (¿Qué día de la semana es hoy?)', options:['几','多少','哪','什么'], answer:0,
+     explain:'几 (jǐ) se usa con 星期 para preguntar "qué día de la semana": 星期几.'},
+    {type:'fill', tag:'Gramática', q:'现在___点？ (¿Qué hora es ahora?)', options:['几','多少','哪','什么'], answer:0,
+     explain:'现在几点？ = "¿Qué hora es?" Es la pregunta estándar.'},
+    {type:'fill', tag:'Gramática', q:'我请你___饭。 (Te invito a comer.)', options:['吃','做','喝','买'], answer:0,
+     explain:'请 + 人 + 吃 + 饭 = "invitar a alguien a comer". Frase fija.'},
+    {type:'fill', tag:'Gramática', q:'我想请你吃___。 (Quiero invitarte a comer.)', options:['饭','水','茶','菜'], answer:0,
+     explain:'吃饭 = "comer" (comida en general, no solo arroz). 想 + 请 + 人 + 吃饭 = querer invitar a alguien a comer.'},
+    {type:'fill', tag:'Vocabulario', q:'你明天___有空？ (¿Cuándo estás libre mañana?) — ¡Ojo! usa el interrogativo correcto', options:['什么时候','几点','哪天','谁'], answer:0,
+     explain:'什么时候 (shénme shíhou) = cuándo. Pregunta por tiempo general. 几点 = "a qué hora" (más específico).'},
+    {type:'fill', tag:'Gramática', q:'七点___，怎么样？ (¿Qué tal a las 7:30?)', options:['半','刻','分','差'], answer:0,
+     explain:'点半 = "y media". 七点半 = 7:30. 一刻 = y cuarto, 三刻 = y tres cuartos.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Hoy es 8 de mayo, jueves."', tokens:['今天','五月','八号','星期','四'], answer:[0,1,2,3,4],
+     explain:'今天 (hoy) + 五月八号 (8 de mayo) + 星期四 (jueves). Orden: sujeto-tiempo-fecha-día.', translate:'Today is May 8th, Thursday.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Estás libre mañana por la noche?"', tokens:['你','明天','晚上','有空','吗'], answer:[0,1,2,3,4],
+     explain:'你 (sujeto) + 明天晚上 (tiempo) + 有空 (libre) + 吗 (partícula). = 你明天晚上有空吗？', translate:'Are you free tomorrow evening?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Quiero invitarte a comer."', tokens:['我','想','请','你','吃饭'], answer:[0,1,2,3,4],
+     explain:'我 (yo) + 想 (quiero) + 请 (invitar) + 你 (te) + 吃饭 (comer). = 我想请你吃饭.', translate:'I want to invite you to eat.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Qué tal a las 7:30?"', tokens:['晚上','七点半','怎么样'], answer:[0,1,2],
+     explain:'晚上七点半 (las 7:30 PM) + 怎么样 (¿qué tal?). = 晚上七点半，怎么样？', translate:'How about 7:30 PM?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Está en el restaurante cerca de la escuela."', tokens:['在','学校','附近','的','饭馆'], answer:[0,1,2,3,4],
+     explain:'在 (en) + 学校附近的 (cerca de la escuela) + 饭馆 (restaurante). = 在学校附近的饭馆.', translate:'At the restaurant near the school.'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Qué fecha es hoy?"', answer:'今天几月几号', accept:['今天几月几号？','今天几月几号?'], explain:'今天 (hoy) + 几月几号 (qué mes qué día) = frase estándar para la fecha.'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Hoy es 8 de mayo, jueves."', answer:'今天五月八号，星期四', accept:['今天五月八号星期四','今天五月八号，星期四。'], explain:'Mes primero, día después: 五月八号. Día de la semana: 星期四.'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Estás libre mañana por la noche?"', answer:'你明天晚上有空吗', accept:['你明天晚上有空吗？','你明天晚上有空吗?'], explain:'你 + 明天晚上 (tiempo) + 有空 + 吗.'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Quiero invitarte a comer."', answer:'我想请你吃饭', accept:['我想请你吃饭。'], explain:'我想 (quiero) + 请你 (invitarte) + 吃饭 (comer).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿A qué hora?"', answer:'几点', accept:['几点？','几点?'], explain:'几点 (jǐ diǎn) = "qué hora". Para "¿Qué hora es?" usa 现在几点？.'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "现在三点半"', answer:'Son las 3:30', accept:['Son las 3:30','Son las tres y media','Son las tres y media.'], explain:'现在 (ahora) + 三点半 (3:30).'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "差十分八点"', answer:'Faltan 10 minutos para las 8 (7:50)', accept:['Faltan diez minutos para las 8','7:50','Faltan 10 min para las 8'], explain:'差 + 十分 + 八点 = "faltan 10 min para las 8" = 7:50.'},
+    {type:'listen', tag:'Escucha', audioText:'今天几月几号', options:['今天几月几号','今天几号','今天星期几','今天什么日子'], answer:0,
+     explain:'Se escuchó 今天几月几号 (jīntiān jǐ yuè jǐ hào) = "¿Qué fecha es hoy?".'},
+    {type:'listen', tag:'Escucha', audioText:'我想请你吃饭', options:['我想请你吃饭','我想请你喝茶','我想吃饭','我请你吃'], answer:0,
+     explain:'Se escuchó 我想请你吃饭 (wǒ xiǎng qǐng nǐ chī fàn) = "Quiero invitarte a comer".'},
+    {type:'listen', tag:'Escucha', audioText:'你明天晚上有空吗', options:['你明天晚上有空吗','你明天上午有空吗','你昨天有空吗','你明天有课吗'], answer:0,
+     explain:'Se escuchó 你明天晚上有空吗 = "¿Estás libre mañana por la noche?".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 今天?', options:['jīntiān','jīntián','jìntiān','jíntiān'], answer:0,
+     explain:'今天 = jīntiān (1er tono + 1er tono). Significa "hoy".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 生日?', options:['shēngrì','shéngrì','shěngrì','shèngrì'], answer:0,
+     explain:'生日 = shēngrì (1er tono + 4º tono). Significa "cumpleaños".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 晚上?', options:['wǎnshang','wánshang','wànshang','wānshang'], answer:0,
+     explain:'晚上 = wǎnshang (3er tono + neutro). Significa "noche".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['今天','八号','五月'], options:['今天','八号','五月'], answer:1,
+     explain:'En chino el mes va ANTES que el día: 五月八号 (no 八号五月). → 今天五月八号 = "Hoy es 8 de mayo".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['现在','二','点','半'], options:['现在','二','点','半'], answer:1,
+     explain:'Con 点 se usa 两 (no 二): 现在两点半 = "Son las 2:30".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','请','你','去','饭吃'], options:['请','你','去','饭吃'], answer:3,
+     explain:'请 + 人 + 吃饭 (no 饭吃). → 我请你吃饭 = "Te invito a comer".'},
+    {type:'match', tag:'Días', q:'Empareja cada día con su español',
+     pairs:[{a:'星期一',b:'lunes'},{a:'星期二',b:'martes'},{a:'星期三',b:'miércoles'},{a:'星期四',b:'jueves'},{a:'星期五',b:'viernes'},{a:'星期六',b:'sábado'},{a:'星期天',b:'domingo'}]},
+    {type:'match', tag:'Vocabulario', q:'Empareja cada palabra con su español',
+     pairs:[{a:'今天',b:'hoy'},{a:'明天',b:'mañana'},{a:'昨天',b:'ayer'},{a:'生日',b:'cumpleaños'},{a:'现在',b:'ahora'},{a:'饭馆',b:'restaurante'}]}
+  ],
+  generators:[
+    {tag:'Fecha', template:'今天是{a}月{b}号', fill:{a:['一','二','三','四','五','六','七','八','九','十','十一','十二'], b:['一','二','三','四','五','六','七','八','九','十','二十','三十']}, answer:'今天是{a}月{b}号',
+     explanation:'今天 + 是 + [mes] 月 + [día] 号 = "Hoy es [fecha]".'},
+    {tag:'Semana', template:'今天是星期{x}', fill:{x:['一','二','三','四','五','六','天']}, answer:'今天是星期{x}',
+     explanation:'今天 + 是 + 星期 + [día] = "Hoy es [día de la semana]".'},
+    {tag:'Hora', template:'现在{s}点{t}', fill:{s:['一','两','三','四','五','六','七','八','九','十','十一','十二'], t:['半','一刻','三刻','']}, answer:'现在{s}点{t}',
+     explanation:'现在 + [hora] + 点 + [minuto] = "Son las [hora]".'},
+    {tag:'Invitación', template:'我请你{a}{b}', fill:{a:['吃','喝'], b:['饭','茶','咖啡']}, answer:'我请你{a}{b}',
+     explanation:'我 + 请 + 你 + [verbo] + [objeto] = "Te invito a [V] [N]".'}
+  ]
+},
+
+/* ============================================================
+   LECCIÓN 4 — HOBBIES
+   ============================================================ */
+{
+  id:'l4', num:4, title:'Hobbies', titleZh:'爱好', icon:'🎨', color:'#7c3aed',
+  overview:'Aprende a hablar de pasatiempos, deportes, música y expresar gustos con 喜欢.',
+  dialogues:[
+    {
+      id:'l4d1', title:'Diálogo 1: Discussing Hobbies',
+      context:'Dos amigos conversan sobre sus pasatiempos.',
+      lines:[
+        {role:'Wáng', zh:'你有什么爱好？', py:'Nǐ yǒu shénme àihào?', es:'¿Cuáles son tus pasatiempos?'},
+        {role:'Lǐ', zh:'我喜欢看电影、听音乐和看书。', py:'Wǒ xǐhuan kàn diànyǐng, tīng yīnyuè hé kàn shū.', es:'Me gusta ver películas, escuchar música y leer libros.'},
+        {role:'Wáng', zh:'我也喜欢听音乐。你平时喜欢做什么？', py:'Wǒ yě xǐhuan tīng yīnyuè. Nǐ píngshí xǐhuan zuò shénme?', es:'A mí también me gusta escuchar música. ¿Qué te gusta hacer normalmente?'},
+        {role:'Lǐ', zh:'我周末喜欢去图书馆看书。你呢？', py:'Wǒ zhōumò xǐhuan qù túshūguǎn kàn shū. Nǐ ne?', es:'Los fines de semana me gusta ir a la biblioteca a leer. ¿Y tú?'},
+        {role:'Wáng', zh:'我喜欢运动，尤其是打篮球。', py:'Wǒ xǐhuan yùndòng, yóuqí shì dǎ lánqiú.', es:'Me gusta el deporte, especialmente jugar al baloncesto.'},
+        {role:'Lǐ', zh:'太好了！我也喜欢运动。', py:'Tài hǎo le! Wǒ yě xǐhuan yùndòng.', es:'¡Genial! A mí también me gusta el deporte.'}
+      ]
+    },
+    {
+      id:'l4d2', title:'Diálogo 2: Let\'s Play Ball',
+      context:'Wang invita a Li a jugar baloncesto.',
+      lines:[
+        {role:'Wáng', zh:'你喜欢打什么球？', py:'Nǐ xǐhuan dǎ shénme qiú?', es:'¿A qué deporte de pelota te gusta jugar?'},
+        {role:'Lǐ', zh:'我喜欢打篮球和打乒乓球。你呢？', py:'Wǒ xǐhuan dǎ lánqiú hé dǎ pīngpāngqiú. Nǐ ne?', es:'Me gusta jugar al baloncesto y al ping-pong. ¿Y tú?'},
+        {role:'Wáng', zh:'我喜欢踢足球。', py:'Wǒ xǐhuan tī zúqiú.', es:'Me gusta jugar al fútbol.'},
+        {role:'Lǐ', zh:'我们星期六下午去打篮球，怎么样？', py:'Wǒmen xīngqī liù xiàwǔ qù dǎ lánqiú, zěnmeyàng?', es:'¿Qué tal si vamos a jugar baloncesto el sábado por la tarde?'},
+        {role:'Wáng', zh:'好啊！你打篮球打得怎么样？', py:'Hǎo a! Nǐ dǎ lánqiú dǎ de zěnmeyàng?', es:'¡Bien! ¿Cómo juegas al baloncesto?'},
+        {role:'Lǐ', zh:'我打得还可以。', py:'Wǒ dǎ de hái kěyǐ.', es:'Juego regular, más o menos bien.'}
+      ]
+    }
+  ],
+  vocab:[
+    {zh:'爱好', py:'àihào', pos:'n.', es:'pasatiempo, afición', en:'hobby'},
+    {zh:'喜欢', py:'xǐhuan', pos:'v.', es:'gustar', en:'to like'},
+    {zh:'电影', py:'diànyǐng', pos:'n.', es:'película', en:'movie'},
+    {zh:'看', py:'kàn', pos:'v.', es:'ver, leer', en:'to watch, to read'},
+    {zh:'听', py:'tīng', pos:'v.', es:'escuchar', en:'to listen'},
+    {zh:'音乐', py:'yīnyuè', pos:'n.', es:'música', en:'music'},
+    {zh:'书', py:'shū', pos:'n.', es:'libro', en:'book'},
+    {zh:'打球', py:'dǎ qiú', pos:'v.o.', es:'jugar a la pelota', en:'to play ball'},
+    {zh:'唱歌', py:'chàng gē', pos:'v.o.', es:'cantar', en:'to sing'},
+    {zh:'跳舞', py:'tiào wǔ', pos:'v.o.', es:'bailar', en:'to dance'},
+    {zh:'弹吉他', py:'tán jítā', pos:'v.o.', es:'tocar la guitarra', en:'to play guitar'},
+    {zh:'画画', py:'huà huà', pos:'v.o.', es:'pintar, dibujar', en:'to paint, to draw'},
+    {zh:'游泳', py:'yóuyǒng', pos:'v.', es:'nadar', en:'to swim'},
+    {zh:'旅游', py:'lǚyóu', pos:'v.', es:'viajar', en:'to travel'},
+    {zh:'睡觉', py:'shuìjiào', pos:'v.o.', es:'dormir', en:'to sleep'},
+    {zh:'打篮球', py:'dǎ lánqiú', pos:'v.o.', es:'jugar al baloncesto', en:'to play basketball'},
+    {zh:'打网球', py:'dǎ wǎngqiú', pos:'v.o.', es:'jugar al tenis', en:'to play tennis'},
+    {zh:'踢足球', py:'tī zúqiú', pos:'v.o.', es:'jugar al fútbol', en:'to play soccer'},
+    {zh:'打乒乓球', py:'dǎ pīngpāngqiú', pos:'v.o.', es:'jugar al ping-pong', en:'to play table tennis'},
+    {zh:'运动', py:'yùndòng', pos:'v./n.', es:'hacer deporte; deporte', en:'to exercise; sports'},
+    {zh:'场', py:'chǎng', pos:'mw.', es:'(clasificador para eventos deportivos)', en:'(measure word for sports games)'},
+    {zh:'多久', py:'duōjiǔ', pos:'expr.', es:'¿cuánto tiempo?', en:'how long'},
+    {zh:'平时', py:'píngshí', pos:'n.', es:'normalmente, de costumbre', en:'normally, usually'},
+    {zh:'周末', py:'zhōumò', pos:'n.', es:'fin de semana', en:'weekend'},
+    {zh:'有时候', py:'yǒushíhou', pos:'adv.', es:'a veces', en:'sometimes'},
+    {zh:'图书馆', py:'túshūguǎn', pos:'n.', es:'biblioteca', en:'library'},
+    {zh:'去', py:'qù', pos:'v.', es:'ir', en:'to go'},
+    {zh:'运动', py:'yùndòng', pos:'n.', es:'deporte', en:'sports'},
+    {zh:'尤其', py:'yóuqí', pos:'adv.', es:'especialmente, sobre todo', en:'especially'},
+    {zh:'和', py:'hé', pos:'conj.', es:'y', en:'and'},
+    {zh:'还可以', py:'hái kěyǐ', pos:'expr.', es:'regular, más o menos bien', en:'okay, so-so'},
+    {zh:'啊', py:'a', pos:'part.', es:'(partícula exclamativa)', en:'(exclamatory particle)'},
+    {zh:'好', py:'hǎo', pos:'adj.', es:'bien, bueno', en:'good'},
+    {zh:'去', py:'qù', pos:'v.', es:'ir', en:'to go'}
+  ],
+  grammar:[
+    {title:'1. 喜欢 (xǐhuan) + Verbo / Sustantivo',
+     formula:'Sujeto + 喜欢 + Verbo (+ Objeto) / Sujeto + 喜欢 + Sustantivo',
+     expl:'喜欢 = gustar. Puede ir seguido de un verbo (喜欢看电影 = me gusta ver películas) o de un sustantivo (喜欢音乐 = me gusta la música). Negación: 不喜欢.',
+     examples:[
+       {zh:'我喜欢看电影。', py:'Wǒ xǐhuan kàn diànyǐng.', es:'Me gusta ver películas.'},
+       {zh:'你喜欢什么运动？', py:'Nǐ xǐhuan shénme yùndòng?', es:'¿Qué deporte te gusta?'},
+       {zh:'我不喜欢打网球。', py:'Wǒ bù xǐhuan dǎ wǎngqiú.', es:'No me gusta jugar al tenis.'}
+     ],
+     traps:'喜欢 + Verbo (sin 去 ni nada): 我喜欢看电影, no 我喜欢去看电影 (aunque 去看 también posible, es menos natural).'},
+    {title:'2. 打 vs 踢 vs 其他 verbos deportivos',
+     formula:'打 + [deportes de pelota con mano/raqueta] · 踢 + [fútbol] · 其他 verbos específicos',
+     expl:'En chino cada deporte tiene su verbo específico: 打篮球, 打网球, 打乒乓球, 打羽毛球 (con mano/raqueta); 踢足球 (con pie); 游泳 (nadar); 跑步 (correr); 打太极 (taichi).',
+     examples:[
+       {zh:'我喜欢打篮球。', py:'Wǒ xǐhuan dǎ lánqiú.', es:'Me gusta jugar al baloncesto.'},
+       {zh:'他喜欢踢足球。', py:'Tā xǐhuan tī zúqiú.', es:'A él le gusta jugar al fútbol.'},
+       {zh:'她喜欢打乒乓球。', py:'Tā xǐhuan dǎ pīngpāngqiú.', es:'A ella le gusta jugar al ping-pong.'}
+     ],
+     traps:'NUNCA digas "踢篮球" ✗ ni "打足球" ✗. 踢 = patear (fútbol). 打 = golpear con mano/raqueta. 游泳 es verbo, no lleva 打/踢.'},
+    {title:'3. 平时 / 周末 / 有时候 — expresiones de frecuencia',
+     formula:'Sujeto + 平时/周末/有时候 + Verbo',
+     expl:'平时 = normalmente. 周末 = fin de semana. 有时候 = a veces. Van entre sujeto y verbo (posición de adverbio temporal).',
+     examples:[
+       {zh:'我平时喜欢看书。', py:'Wǒ píngshí xǐhuan kàn shū.', es:'Normalmente me gusta leer.'},
+       {zh:'我周末喜欢去图书馆。', py:'Wǒ zhōumò xǐhuan qù túshūguǎn.', es:'Los fines de semana me gusta ir a la biblioteca.'},
+       {zh:'我有时候去跳舞。', py:'Wǒ yǒushíhou qù tiàowǔ.', es:'A veces voy a bailar.'}
+     ],
+     traps:'周末 puede ir al inicio o entre sujeto y verbo. 平时 y 有时候 típicamente entre sujeto y verbo.'},
+    {title:'4. 还是 vs 或者 (shì 或 zhě) — o (pregunta vs afirmación)',
+     formula:'Pregunta: A 还是 B? · Afirmación: A 或者 B',
+     expl:'还是 (háishì) = "o" en PREGUNTAS (elección). 或者 (huòzhě) = "o" en AFIRMACIONES. En español ambos son "o", pero en chino se distinguen.',
+     examples:[
+       {zh:'你喜欢篮球还是足球？', py:'Nǐ xǐhuan lánqiú háishì zúqiú?', es:'¿Te gusta el baloncesto o el fútbol? (pregunta)'},
+       {zh:'我喜欢篮球或者足球。', py:'Wǒ xǐhuan lánqiú huòzhě zúqiú.', es:'Me gusta el baloncesto o el fútbol. (afirmación)'},
+       {zh:'你喝茶还是咖啡？', py:'Nǐ hē chá háishì kāfēi?', es:'¿Bebes té o café?'}
+     ],
+     traps:'En pregunta, SIEMPRE 还是 (nunca 或者). En afirmación, SIEMPRE 或者 (nunca 还是, salvo casos muy específicos).'},
+    {title:'5. 多久 (duōjiǔ) — ¿cuánto tiempo?',
+     formula:'Sujeto + Verbo + 多久？ / Verbo + 多久 + 了？',
+     expl:'多久 = "cuánto tiempo". Pregunta por la duración de una acción o situación.',
+     examples:[
+       {zh:'你学中文学了多久？', py:'Nǐ xué Zhōngwén xué le duōjiǔ?', es:'¿Cuánto tiempo has estudiado chino?'},
+       {zh:'你打篮球打多久了？', py:'Nǐ dǎ lánqiú dǎ duōjiǔ le?', es:'¿Cuánto tiempo llevas jugando al baloncesto?'}
+     ],
+     traps:'"多久" no confundir con "几点" (qué hora). 多久 = duración; 几点 = hora específica.'},
+    {title:'6. 怎么样 (zěnmeyàng) — ¿qué tal? / cómo',
+     formula:'Frase + 怎么样？',
+     expl:'怎么样 = "¿qué tal?" o "¿cómo?". Se usa para pedir opinión o hacer sugerencias.',
+     examples:[
+       {zh:'我们星期六去打篮球，怎么样？', py:'Wǒmen xīngqī liù qù dǎ lánqiú, zěnmeyàng?', es:'¿Qué tal si vamos a jugar baloncesto el sábado?'},
+       {zh:'你打篮球打得怎么样？', py:'Nǐ dǎ lánqiú dǎ de zěnmeyàng?', es:'¿Cómo juegas al baloncesto? (¿qué tal juegas?)'},
+       {zh:'这个电影怎么样？', py:'Zhè ge diànyǐng zěnmeyàng?', es:'¿Qué tal esta película?'}
+     ],
+     traps:'Para preguntar "cómo estás" se usa 你好吗？ (nǐ hǎo ma), no 你怎么样？ (aunque puede usarse en contexto informal).'},
+    {title:'7. 喜欢 + V + 得 + 怎么样 — preguntar habilidad',
+     formula:'Sujeto + V + O + V + 得 + 怎么样？',
+     expl:'Para preguntar "¿qué tan bien haces X?", el verbo se duplica con 得: 打篮球打得怎么样 (¿cómo juegas al baloncesto?). Respuesta: 打得很好/还可以/不好.',
+     examples:[
+       {zh:'你打篮球打得怎么样？', py:'Nǐ dǎ lánqiú dǎ de zěnmeyàng?', es:'¿Cómo juegas al baloncesto?'},
+       {zh:'我打得还可以。', py:'Wǒ dǎ de hái kěyǐ.', es:'Juego regular, más o menos bien.'},
+       {zh:'她唱得很好。', py:'Tā chàng de hěn hǎo.', es:'Ella canta muy bien.'}
+     ],
+     traps:'Estructura: V + 得 + adverbio (bien/mal). Ej: 吃得好 (come bien), 睡得不好 (duerme mal), 写得漂亮 (escribe bonito).'}
+  ],
+  cultural:[
+    {title:'Deportes populares en China',
+     content:'El deporte nacional es el tenis de mesa (乒乓球 pīngpāngqiú). El baloncesto (篮球) es extremadamente popular entre jóvenes. El fútbol (足球) también es popular como espectáculo, aunque China no ha destacado internacionalmente. El taichí (太极拳) y las artes marciales (武术) son tradicionales.'},
+    {title:'El fútbol y la cultura',
+     content:'En China, el fútbol es el deporte más seguido como espectáculo (liga europea, Copa del Mundo). En las escuelas, el baloncesto y el ping-pong son los más practicados.'},
+    {title:'Pasatiempos tradicionales',
+     content:'Además de deportes, los chinos disfrutan: 书法 (shūfǎ, caligrafía), 围棋 (wéiqí, Go), 象棋 (xiàngqí, ajedrez chino), 喝茶 (hē chá, beber té), 打麻将 (dǎ májiàng). Los jóvenes prefieren películas, música, videojuegos y viajes.'}
+  ],
+  exercises:[
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 爱好?', options:['amor','pasatiempo','trabajo','deporte'], answer:1,
+     explain:'爱好 (àihào) = pasatiempo, hobby. "你有什么爱好？" = "¿Cuáles son tus pasatiempos?".'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué significa 看电影?', options:['mirar película','ver película','escuchar música','leer libro'], answer:1,
+     explain:'看电影 (kàn diànyǐng) = ver películas. 看 = ver/leer. 电影 = película.'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué verbo se usa para 篮球 (baloncesto)?', options:['踢','打','看','跳'], answer:1,
+     explain:'打篮球 (dǎ lánqiú) — baloncesto usa 打 (golpear con mano). Para fútbol se usa 踢 (patear).'},
+    {type:'mcq', tag:'Vocabulario', q:'¿Qué verbo se usa para 足球 (fútbol)?', options:['打','踢','看','跳'], answer:1,
+     explain:'踢足球 (tī zúqiú) — fútbol usa 踢 (patear).'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuándo se usa 还是 y cuándo 或者?', options:['Son sinónimos','还是 en pregunta, 或者 en afirmación','或者 en pregunta, 还是 en afirmación','Solo 还是 es chino'], answer:1,
+     explain:'还是 = "o" en preguntas (elección). 或者 = "o" en afirmaciones. Son distintos en chino.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cuál es la oración CORRECTA?', options:['你喜欢篮球或者足球？','你喜欢篮球还是足球？','你喜欢篮球吗还是足球？','你喜欢篮球、足球？'], answer:1,
+     explain:'En pregunta de elección se usa 还是: 你喜欢篮球还是足球？ (¿Baloncesto o fútbol?). 或者 es para afirmaciones.'},
+    {type:'mcq', tag:'Gramática', q:'¿Cómo se pregunta "¿Cuánto tiempo llevas estudiando chino?"', options:['你学中文几点？','你学中文学了多久？','你学中文什么时候？','你学中文多久吗？'], answer:1,
+     explain:'多久 = cuánto tiempo. 你学中文学了多久？ = "¿Cuánto tiempo has estudiado chino?". El verbo se repite con 了.'},
+    {type:'mcq', tag:'Gramática', q:'¿Qué significa 你打篮球打得怎么样?', options:['¿Te gusta el baloncesto?','¿Cómo juegas al baloncesto? (nivel)','¿Cuándo juegas?','¿Cuánto tiempo juegas?'], answer:1,
+     explain:'V + 得 + 怎么样 = "¿qué tal [V]?". Pregunta por habilidad. Respuesta: 打得很好/还可以/不好.'},
+    {type:'fill', tag:'Gramática', q:'我___看电影，非常喜欢。 (Me gusta ver películas.)', options:['喜欢','想','要','能'], answer:0,
+     explain:'喜欢 (xǐhuan) = gustar. 我喜欢看电影 = "me gusta ver películas".'},
+    {type:'fill', tag:'Gramática', q:'你星期___去打篮球？ (¿Qué día de la semana vas a jugar baloncesto?)', options:['六','天','几','号'], answer:2,
+     explain:'星期几 = "qué día de la semana". 星期六 = sábado (específico, no interrogativo).'},
+    {type:'fill', tag:'Gramática', q:'我___打篮球，喜欢踢足球。 (No me gusta jugar baloncesto, me gusta jugar fútbol.)', options:['不','没','别','无'], answer:0,
+     explain:'Negación de 喜欢 es 不喜欢. 我不喜欢打篮球 = "no me gusta el baloncesto".'},
+    {type:'fill', tag:'Gramática', q:'你平时喜欢___什么？ (¿Qué te gusta hacer normalmente?)', options:['做','吃','看','去'], answer:0,
+     explain:'喜欢 + 做 + 什么 = "¿qué te gusta hacer?". 做 = hacer.'},
+    {type:'fill', tag:'Gramática', q:'你喜欢篮球___足球？ (¿Te gusta el baloncesto o el fútbol?)', options:['或者','还是','和','跟'], answer:1,
+     explain:'En pregunta de elección se usa 还是. 你喜欢篮球还是足球？'},
+    {type:'fill', tag:'Vocabulario', q:'我们星期六___打篮球吧。 (Vamos a jugar baloncesto el sábado.)', options:['去','来','在','到'], answer:0,
+     explain:'去 = ir. 我们去打篮球 = "vamos a jugar baloncesto".'},
+    {type:'fill', tag:'Gramática', q:'你打篮球打得___？ (¿Cómo juegas al baloncesto?)', options:['怎么样','什么','谁','哪'], answer:0,
+     explain:'V + 得 + 怎么样 = "¿cómo [V]?". Pregunta por el nivel/habilidad.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Me gusta ver películas, escuchar música y leer."', tokens:['我','喜欢','看电影','听音乐','和','看书'], answer:[0,1,2,3,4,5],
+     explain:'我 + 喜欢 + 看电影 + 听音乐 + 和 + 看书. Nota: 和 antes del último verbo.', translate:'I like watching movies, listening to music, and reading.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "Los fines de semana me gusta ir a la biblioteca."', tokens:['我','周末','喜欢','去','图书馆'], answer:[0,1,2,3,4],
+     explain:'我 (sujeto) + 周末 (tiempo) + 喜欢 (gustar) + 去 (ir) + 图书馆 (biblioteca).', translate:'On weekends I like to go to the library.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Qué deporte te gusta?"', tokens:['你','喜欢','什么','运动'], answer:[0,1,2,3],
+     explain:'你 + 喜欢 + 什么 + 运动. 什么 va donde iría la respuesta.', translate:'What sport do you like?'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "A mí también me gusta el deporte."', tokens:['我','也','喜欢','运动'], answer:[0,1,2,3],
+     explain:'我 + 也 (también) + 喜欢 + 运动. 也 va entre sujeto y verbo.', translate:'I also like sports.'},
+    {type:'order', tag:'Oraciones', q:'Ordena: "¿Qué tal si vamos a jugar baloncesto el sábado?"', tokens:['我们','星期六','去','打篮球','怎么样'], answer:[0,1,2,3,4],
+     explain:'我们 (nosotros) + 星期六 (sábado) + 去 (ir) + 打篮球 (jugar baloncesto) + 怎么样 (¿qué tal?).', translate:'How about we go play basketball on Saturday?'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Me gusta ver películas."', answer:'我喜欢看电影', accept:['我喜欢看电影。'], explain:'我 (yo) + 喜欢 (gustar) + 看电影 (ver películas).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "¿Qué deporte te gusta?"', answer:'你喜欢什么运动', accept:['你喜欢什么运动？','你喜欢什么运动?'], explain:'你 (tú) + 喜欢 (gustar) + 什么 (qué) + 运动 (deporte).'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Me gusta jugar al baloncesto."', answer:'我喜欢打篮球', accept:['我喜欢打篮球。'], explain:'我 + 喜欢 + 打篮球 (jugar baloncesto). 打 = jugar con mano/raqueta.'},
+    {type:'translate', tag:'Traducción ES→ZH', q:'Traduce al chino: "Los fines de semana me gusta leer."', answer:'我周末喜欢看书', accept:['我周末喜欢看书。','我周末喜欢读书'], explain:'我 (yo) + 周末 (fines de semana) + 喜欢 (gustar) + 看书 (leer).'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "你打篮球打得怎么样？"', answer:'¿Cómo juegas al baloncesto?', accept:['¿Qué tal juegas al baloncesto?','¿Cómo juegas baloncesto?'], explain:'V + 得 + 怎么样 = "¿qué tal/cómo [V]?". Pregunta por habilidad.'},
+    {type:'translate', tag:'Traducción ZH→ES', q:'Traduce al español: "我打得还可以。"', answer:'Juego regular, más o menos bien', accept:['Juego regular','Más o menos bien','Regular'], explain:'打得还可以 = "juego regular" (ni muy bien ni muy mal).'},
+    {type:'listen', tag:'Escucha', audioText:'你有什么爱好', options:['你有什么爱好','你喜欢什么','你有什么爱好吗','你爱好什么'], answer:0,
+     explain:'Se escuchó 你有什么爱好 (nǐ yǒu shénme àihào) = "¿Cuáles son tus pasatiempos?".'},
+    {type:'listen', tag:'Escucha', audioText:'我喜欢打篮球', options:['我喜欢打篮球','我喜欢打网球','我喜欢踢足球','我喜欢看篮球'], answer:0,
+     explain:'Se escuchó 我喜欢打篮球 (wǒ xǐhuan dǎ lánqiú) = "Me gusta jugar al baloncesto".'},
+    {type:'listen', tag:'Escucha', audioText:'你平时喜欢做什么', options:['你平时喜欢做什么','你周末喜欢做什么','你喜欢做什么','你平时做什么'], answer:0,
+     explain:'Se escuchó 你平时喜欢做什么 (nǐ píngshí xǐhuan zuò shénme) = "¿Qué te gusta hacer normalmente?".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 喜欢?', options:['xǐ huan','xī huān','xì huan','xǐ huān'], answer:0,
+     explain:'喜欢 = xǐhuan (3er tono + neutro). Significa "gustar".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 篮球?', options:['lán qiú','lǎn qiú','làn qiú','lán qiù'], answer:0,
+     explain:'篮球 = lánqiú (2º tono + 2º tono). Significa "baloncesto".'},
+    {type:'pinyin', tag:'Pinyin', q:'¿Cuál es el pinyin correcto de 足球?', options:['zú qiú','zǔ qiú','zù qiú','zhú qiú'], answer:0,
+     explain:'足球 = zúqiú (2º tono + 2º tono). Significa "fútbol".'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['我','喜欢','踢','篮球'], options:['我','喜欢','踢','篮球'], answer:2,
+     explain:'篮球 (baloncesto) requiere 打, no 踢. → 我喜欢打篮球. 踢 se usa para 足球.'},
+    {type:'error', tag:'Detectar error', q:'¿Qué parte de la oración es incorrecta?', sentence:['你','喜欢','篮球','或者','足球','吗'], options:['喜欢','篮球','或者','吗'], answer:2,
+     explain:'En pregunta de elección se usa 还是, no 或者. → 你喜欢篮球还是足球？ (sin 吗 al final, 还是 ya indica pregunta).'},
+    {type:'match', tag:'Deportes', q:'Empareja cada deporte con su español',
+     pairs:[{a:'篮球',b:'baloncesto'},{a:'足球',b:'fútbol'},{a:'网球',b:'tenis'},{a:'乒乓球',b:'ping-pong'},{a:'游泳',b:'nadar'},{a:'滑雪',b:'esquiar'}]},
+    {type:'match', tag:'Pasatiempos', q:'Empareja cada pasatiempo con su español',
+     pairs:[{a:'看电影',b:'ver películas'},{a:'听音乐',b:'escuchar música'},{a:'看书',b:'leer libros'},{a:'唱歌',b:'cantar'},{a:'跳舞',b:'bailar'},{a:'画画',b:'pintar'}]}
+  ],
+  generators:[
+    {tag:'Gustos', template:'我喜欢{v}', fill:{v:['看电影','听音乐','看书','唱歌','跳舞','游泳','旅游']}, answer:'我喜欢{v}',
+     explanation:'我 + 喜欢 + [verbo] = "Me gusta [V]".'},
+    {tag:'Deportes', template:'我喜欢{a}{b}', fill:{a:['打','踢'], b:['篮球','足球','网球','乒乓球']}, answer:'我喜欢{a}{b}',
+     explanation:'V + 球: 打篮球/网球/乒乓球 (con mano/raqueta), 踢足球 (con pie).'},
+    {tag:'Frecuencia', template:'我{a}喜欢{b}', fill:{a:['平时','周末','有时候'], b:['看电影','打篮球','看书','听音乐']}, answer:'我{a}喜欢{b}',
+     explanation:'Sujeto + [frecuencia] + 喜欢 + [V] = "Normalmente/los fines de semana/a veces me gusta [V]".'},
+    {tag:'Elección', template:'你喜欢{a}还是{b}', fill:{a:['篮球','足球','网球','乒乓球'], b:['篮球','足球','网球','乒乓球']}, answer:'你喜欢{a}还是{b}',
+     explanation:'Pregunta de elección: A 还是 B? = "¿A o B?".'}
+  ]
+}
+];
+
+/* === FIN PARTE 2/3 ===
+   CONTINÚA CON PARTE 3/3: MOTOR DE RENDERIZADO + PANTALLAS + INIT + CIERRE
+   NO CIERRES EL <script> AQUÍ.
+*/
+</script>
+</body>
+</html>
