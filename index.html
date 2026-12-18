@@ -599,7 +599,6 @@ function resolveSelectedVoice(){
   return list.find(v=>v.lang.toLowerCase()==='zh-cn')||list[0]||null;
 }
 if(ttsAvailable){
-  loadTTSVoices();
   if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=loadTTSVoices;
 }
 function inIframe(){try{return window.self!==window.top;}catch{return true;}}
@@ -2369,8 +2368,9 @@ function authorFooter(){
 /* ============================================================
    6. INICIALIZACIÓN
    ============================================================ */
-function init(){
+  function init(){
   buildExCache();
+  if(ttsAvailable) loadTTSVoices();
   applyDisplayPrefs();
   updateHeader();
   updateBottomNav();
