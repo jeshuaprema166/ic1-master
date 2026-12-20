@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC1 Master — Bloque B (Lecciones 5, 6 y 7)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --jade: #10b981;
+      --jade-dark: #059669;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --t1: #f87171; /* 1er tono */
+      --t2: #4ade80; /* 2do tono */
+      --t3: #60a5fa; /* 3er tono */
+      --t4: #c084fc; /* 4to tono */
+      --t0: #94a3b8; /* neutro */
+      --radius: 14px;
+    }
+    html.light {
+      --bg: #f1f5f2;
+      --bg-card: #ffffff;
+      --bg-soft: #e7ede9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --t1: #dc2626;
+      --t2: #16a34a;
+      --t3: #2563eb;
+      --t4: #9333ea;
+      --t0: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+    a { color: var(--jade); text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    html.light .topbar { background: rgba(241, 245, 242, 0.94); }
+    .btn-back {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 14px; border-radius: 999px;
+      font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-back:hover { border-color: var(--jade); color: var(--jade); }
+    .brand { text-align: center; flex: 1; min-width: 180px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .brand small { color: var(--jade); font-size: 0.78rem; display: block; }
+    .xp-pill {
+      background: linear-gradient(135deg, var(--amber-dark), var(--amber));
+      color: #0f172a; padding: 7px 13px; border-radius: 999px;
+      font-weight: 800; font-size: 0.85rem;
+    }
+
+    /* Main Layout */
+    .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+    /* Lesson Tabs */
+    .lesson-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .lesson-tab {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 10px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.92rem; transition: 0.2s;
+    }
+    .lesson-tab.active {
+      background: var(--jade); border-color: var(--jade); color: #052e16;
+    }
+
+    /* Dialogue Selector (D1 vs D2/Narrativa) */
+    .sub-selector {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+      background: var(--bg-soft); padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .sub-btn {
+      flex: 1; min-width: 160px; padding: 9px 12px; border-radius: 9px;
+      font-weight: 700; font-size: 0.88rem; color: var(--text-muted);
+      transition: 0.2s;
+    }
+    .sub-btn.active {
+      background: var(--bg-card); color: var(--amber);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* Inner Section Tabs */
+    .sec-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sec-tab {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 14px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .sec-tab.active { background: var(--amber); color: #0f172a; border-color: var(--amber); }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .card h3 { font-size: 1.05rem; color: var(--jade); margin-bottom: 10px; }
+    .muted { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Dialogue Lines */
+    .dlg-line {
+      background: var(--bg-soft); border-left: 4px solid var(--jade);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .speaker { font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 4px; }
+    .hanzi { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.5px; }
+    .pinyin { font-size: 0.95rem; color: var(--jade); margin-top: 2px; }
+    .es { font-size: 0.9rem; color: var(--text-muted); margin-top: 3px; }
+    .hide-pinyin .pinyin { display: none; }
+    .hide-es .es { display: none; }
+    .btn-speak {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; font-size: 1rem; flex-shrink: 0;
+    }
+    .btn-speak:hover { border-color: var(--jade); }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+    }
+    .vocab-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; gap: 8px;
+    }
+    .vocab-cat { font-size: 0.72rem; color: var(--amber); font-weight: 700; text-transform: uppercase; }
+
+    /* Grammar & Practice */
+    .grammar-box {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    }
+    .grammar-box h4 { color: var(--amber); margin-bottom: 6px; font-size: 1rem; }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 10px; margin-top: 8px; font-size: 0.95rem;
+    }
+    .quiz-opt.correct { border-color: var(--jade); background: rgba(16,185,129,0.2); }
+    .quiz-opt.wrong { border-color: #ef4444; background: rgba(239,68,68,0.2); }
+
+    /* Resources */
+    .res-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;
+    }
+    .res-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .res-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px; background: rgba(245,158,11,0.2); color: var(--amber);
+      width: fit-content;
+    }
+    .btn-primary {
+      background: var(--jade); color: #052e16; font-weight: 800;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-amber {
+      background: var(--amber); color: #0f172a; font-weight: 800;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.88rem;
+    }
+    .btn-danger {
+      background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid #ef4444;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.8rem;
+    }
+
+    /* Form Controls */
+    input, select {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: 9px 12px; font-size: 0.92rem; margin-top: 4px;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+
+    /* Switches (Ajustes) */
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background: #475569;
+      border-radius: 999px; transition: 0.25s;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: var(--jade); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Flashcard */
+    .fc-box {
+      background: var(--bg-soft); border: 2px solid var(--border);
+      border-radius: 16px; padding: 34px 20px; text-align: center;
+      min-height: 210px; display: flex; flex-direction: column; justify-content: center;
+      cursor: pointer; margin-bottom: 12px;
+    }
+    .fc-box .hanzi { font-size: 2.6rem; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 6px;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.72rem; color: var(--text-muted); padding: 4px 10px; border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--jade); font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="btn-back">← Ir a Bloque A</a>
+    <div class="brand">
+      <h1>🐼 IC1 Master · Bloque B</h1>
+      <small>Lecciones 5, 6 y 7 — Integrated Chinese V.1</small>
+    </div>
+    <div class="xp-pill" id="xpBadge">⭐ 0 XP</div>
+  </header>
+
+  <main class="container" id="appRoot"></main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="lessons" onclick="setView('lessons')">📚<span>Lecciones</span></button>
+    <button class="nav-btn" data-view="flashcards" onclick="setView('flashcards')">🎴<span>Flashcards</span></button>
+    <button class="nav-btn" data-view="resources" onclick="setView('resources')">🗂️<span>Recursos</span></button>
+    <button class="nav-btn" data-view="settings" onclick="setView('settings')">⚙️<span>Ajustes</span></button>
+  </nav>
+
+  <script>
+    // AQUÍ IRÁ LA PARTE 2 (DATOS DE L5, L6 Y L7) Y LA PARTE 3 (LÓGICA Y AJUSTES)
+  </script>
+</body>
+</html>
