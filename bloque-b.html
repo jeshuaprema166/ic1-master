@@ -45,7 +45,7 @@
   }
   .topbar {
     background: var(--card);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--accent-soft);
     padding: 12px 16px;
     display: flex;
     align-items: center;
@@ -66,8 +66,18 @@
     font-weight: 700;
   }
   .brand { text-align: center; }
-  .brand h1 { font-size: 17px; }
-  .brand p { font-size: 11px; color: var(--muted); }
+  .brand h1 {
+    font-size: 21px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    letter-spacing: -0.2px;
+  }
+  .brand h1 .logo-panda { font-size: 26px; line-height: 1; }
+  .brand p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .brand p strong { color: var(--text); font-weight: 800; }
   .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .pill-amber {
     background: var(--amber);
@@ -194,8 +204,8 @@
     cursor: pointer;
     margin-bottom: 12px;
   }
-  .flashcard .zh { font-size: 36px; margin-bottom: 6px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 12px; }
+  .flashcard .zh { font-size: 30px; margin-bottom: 6px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
   input, select {
     padding: 8px 10px;
@@ -226,6 +236,7 @@
   .bnav { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
   .bnav.active { color: var(--accent); }
   .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-weight: 700; margin-left: 6px; }
+  .badge-teal { background: var(--accent-soft); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -233,8 +244,8 @@
 <header class="topbar">
   <a href="index.html" class="btn-back">← Bloque A</a>
   <div class="brand">
-    <h1>🐼 IC1 Master · Bloque B (L5–L7)</h1>
-    <p>Integrated Chinese Vol. 1 · Prof. Jesús Pulido V.</p>
+    <h1><span class="logo-panda">🐼</span> IC1 Master · Bloque B (L5–L7)</h1>
+    <p><strong>Integrated Chinese Vol. 1</strong> · Yuehua Liu &amp; Tao-chung Yao</p>
   </div>
   <div class="top-actions">
     <span class="pill-info" id="xpBadge">XP: 0</span>
@@ -301,6 +312,8 @@ let currentLesson = 'l5';
 let currentTab = 'dialogue1';
 let cardIdx = 0;
 let showBack = false;
+let activeDeckIdx = -1; // -1 = mazo oficial de la lección; >=0 = índice de recurso .json en state.resources[lesson]
+let pendingJsonCards = null;
 
 function loadState() {
   try {
@@ -366,14 +379,14 @@ function importBackup(ev) {
     try {
       state = Object.assign({ xp:0, theme:'light', rate:0.9, voiceURI:'', resources:{l5:[],l6:[],l7:[]} }, JSON.parse(r.result));
       saveState(); applyTheme(state.theme); document.getElementById('xpBadge').textContent = 'XP: ' + state.xp;
-      render(); alert('Respaldo restaurado.');
+      render(); alert('Respaldo restaurado correctamente.');
     } catch (e) { alert('Archivo JSON inválido.'); }
   };
   r.readAsText(f);
 }
 
 function getLesson(id) { return (window.IC1_LESSONS && window.IC1_LESSONS[id]) || null; }
-function setLesson(id) { currentLesson = id; cardIdx = 0; showBack = false; render(); }
+function setLesson(id) { currentLesson = id; cardIdx = 0; showBack = false; activeDeckIdx = -1; render(); }
 function setTab(t) {
   currentTab = t;
   document.querySelectorAll('.bnav').forEach(b => b.classList.remove('active'));
@@ -381,18 +394,76 @@ function setTab(t) {
   if (nav) nav.classList.add('active');
   renderMain();
 }
+
+function normalizeJsonDeck(parsed) {
+  const arr = Array.isArray(parsed) ? parsed : (parsed.cards || parsed.flashcards || parsed.items || []);
+  return arr.map(item => ({
+    front: item.front || item.question || item.q || item.term || item.zh || '',
+    py: item.pinyin || item.py || '',
+    back: item.back || item.answer || item.a || item.definition || item.es || ''
+  })).filter(c => c.front || c.back);
+}
+
+function handleJsonFile(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const cards = normalizeJsonDeck(parsed);
+      if (!cards.length) {
+        alert('El archivo JSON no contiene tarjetas reconocibles (front/back o question/answer).');
+        return;
+      }
+      pendingJsonCards = cards;
+      const lbl = document.getElementById('jsonStatus');
+      if (lbl) lbl.textContent = `✅ ${f.name} listo (${cards.length} tarjetas)`;
+      const tInput = document.getElementById('resTitle');
+      if (tInput && !tInput.value.trim()) tInput.value = f.name.replace(/\.json$/i, '');
+      const sel = document.getElementById('resType');
+      if (sel) sel.value = 'NotebookLM (.json)';
+    } catch (e) {
+      alert('No se pudo leer el archivo JSON. Verifica el formato.');
+    }
+  };
+  reader.readAsText(f);
+}
+
 function addResource() {
   const title = document.getElementById('resTitle').value.trim();
   const url = document.getElementById('resUrl').value.trim();
   const type = document.getElementById('resType').value;
-  if (!title || !url) { alert('Completa título y enlace.'); return; }
+  if (!title) { alert('Escribe un título para el recurso.'); return; }
+  if (!url && !pendingJsonCards) {
+    alert('Pega un enlace (Drive, YouTube, etc.) o selecciona un archivo .json de NotebookLM.');
+    return;
+  }
   state.resources[currentLesson] = state.resources[currentLesson] || [];
-  state.resources[currentLesson].push({ title, url, type });
-  saveState(); renderMain();
+  state.resources[currentLesson].push({
+    title,
+    url: url || '',
+    type,
+    cards: pendingJsonCards || null
+  });
+  pendingJsonCards = null;
+  saveState();
+  renderMain();
 }
+
+function openJsonDeck(idx) {
+  activeDeckIdx = idx;
+  cardIdx = 0;
+  showBack = false;
+  setTab('flashcards');
+}
+
 function delResource(idx) {
+  if (!confirm('¿Eliminar este recurso de la lección?')) return;
   state.resources[currentLesson].splice(idx, 1);
-  saveState(); renderMain();
+  if (activeDeckIdx === idx) activeDeckIdx = -1;
+  saveState();
+  renderMain();
 }
 
 function renderSidebar() {
@@ -400,10 +471,11 @@ function renderSidebar() {
   sb.innerHTML = META.map(m => {
     const l = getLesson(m.id);
     const count = l ? ((l.vocabPart1?.length||0) + (l.vocabPart2?.length||0)) : 0;
+    const resCount = (state.resources[m.id] || []).length;
     return `
       <div class="side-card ${m.id===currentLesson?'active':''}" onclick="setLesson('${m.id}')">
         <h3>${m.short}</h3>
-        <small>${l ? `✅ Cargada · ${count} vocab · ${l.grammar?.length||0} gramática` : `⏳ Pendiente de subir ${m.file}`}</small>
+        <small>${l ? `✅ ${count} vocab · ${l.grammar?.length||0} gram${resCount ? ` · 📎 ${resCount}` : ''}` : `⏳ Pendiente de subir ${m.file}`}</small>
       </div>
     `;
   }).join('');
@@ -414,7 +486,7 @@ function renderMain() {
   const l = getLesson(currentLesson);
   const meta = META.find(m => m.id === currentLesson);
   if (!l) {
-    panel.innerHTML = `<h2>${meta.short}</h2><div class="note-box">Aún no se ha subido el archivo <strong>${meta.file}</strong> al repositorio. Apenas lo agregues, aparecerá aquí íntegro con todos sus diálogos, vocabulario y gramática.</div>`;
+    panel.innerHTML = `<h2>${meta.short}</h2><div class="note-box">Aún no se ha subido el archivo <strong>${meta.file}</strong> al repositorio.</div>`;
     return;
   }
 
@@ -445,7 +517,7 @@ function renderMain() {
     body = `<p class="mission"><strong>${l.dialogue2.title}</strong></p>` +
       (l.dialogue2.paragraphs||[]).map(p => `
         <div class="item-card">
-          <div class="item-head"><span class="who">Narrativa completa</span><button class="btn-tts" onclick='speak(${JSON.stringify(p.zh)})'>🔊 Escuchar</button></div>
+          <div class="item-head"><span class="who">Narrativa / Diálogo 2</span><button class="btn-tts" onclick='speak(${JSON.stringify(p.zh)})'>🔊 Escuchar</button></div>
           <div class="zh">${p.zh}</div><div class="py" style="margin-top:8px">${p.py}</div><div class="es" style="margin-top:8px">${p.es}</div>
         </div>
       `).join('') +
@@ -469,36 +541,63 @@ function renderMain() {
     `).join('');
   } else if (currentTab === 'practice') {
     body = `<div class="grid-2">` + (l.practice||[]).map(p => `<div class="item-card"><h4 style="font-size:14px;margin-bottom:4px;">${p.title}</h4><div class="es">${p.desc}</div></div>`).join('') + `</div>` +
-      (l.extraDrinks ? `<h3 style="font-size:15px;margin:14px 0 6px;">How About You? (Bebidas)</h3><div class="grid-2">` + l.extraDrinks.map(d => `<div class="item-card"><strong>${d.zh}</strong> <span class="py">(${d.py})</span><div class="es">${d.es}</div></div>`).join('') + `</div>` : '');
+      (l.extraDrinks ? `<h3 style="font-size:15px;margin:14px 0 6px;">How About You?</h3><div class="grid-2">` + l.extraDrinks.map(d => `<div class="item-card"><strong>${d.zh}</strong> <span class="py">(${d.py})</span><div class="es">${d.es}</div></div>`).join('') + `</div>` : '');
   } else if (currentTab === 'culture') {
     body = (l.culture||[]).map(c => `<div class="item-card"><h4 style="font-size:14.5px;margin-bottom:4px;color:var(--accent)">${c.title}</h4><p style="font-size:13.5px;line-height:1.5;">${c.text}</p></div>`).join('');
   } else if (currentTab === 'flashcards') {
-    const deck = [...(l.vocabPart1||[]), ...(l.vocabPart2||[])];
+    const resList = state.resources[currentLesson] || [];
+    const customDeck = (activeDeckIdx >= 0 && resList[activeDeckIdx] && resList[activeDeckIdx].cards) ? resList[activeDeckIdx] : null;
+    const deck = customDeck
+      ? customDeck.cards
+      : [...(l.vocabPart1||[]), ...(l.vocabPart2||[])].map(v => ({ front: v.zh, py: v.py, back: v.es }));
     const c = deck[cardIdx % deck.length];
-    body = `
+    const jsonDecks = resList.map((r, i) => ({ r, i })).filter(x => x.r.cards && x.r.cards.length);
+    const switcher = jsonDecks.length ? `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn-sm ${activeDeckIdx===-1?'pill-amber':''}" onclick="activeDeckIdx=-1;cardIdx=0;showBack=false;renderMain();">Mazo oficial (${(l.vocabPart1?.length||0)+(l.vocabPart2?.length||0)})</button>
+        ${jsonDecks.map(x => `<button class="btn-sm ${activeDeckIdx===x.i?'pill-amber':''}" onclick="openJsonDeck(${x.i})">🧠 ${x.r.title} (${x.r.cards.length})</button>`).join('')}
+      </div>` : '';
+    body = switcher + `
       <div class="flashcard" onclick="showBack=!showBack;renderMain();">
-        <div class="zh">${c.zh}</div>
-        <div class="py">${showBack ? c.py : '(Toca para ver pinyin y significado)'}</div>
-        ${showBack ? `<div class="es" style="font-size:15px;color:var(--text);font-weight:700;margin-top:8px;">${c.es}</div>` : ''}
+        <div class="zh">${c.front}</div>
+        <div class="py">${showBack ? (c.py || '') : '(Toca para ver la respuesta)'}</div>
+        ${showBack ? `<div class="es" style="font-size:15px;color:var(--text);font-weight:700;margin-top:8px;">${c.back}</div>` : ''}
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-        <button class="btn-sm" onclick='speak(${JSON.stringify(c.zh)})'>🔊 Escuchar</button>
+        <button class="btn-sm" onclick='speak(${JSON.stringify(c.front)})'>🔊 Escuchar</button>
         <button class="pill-amber" onclick="cardIdx=(cardIdx+1)%${deck.length};showBack=false;addXp(5);renderMain();">Siguiente (${(cardIdx%deck.length)+1}/${deck.length}) +5 XP →</button>
       </div>`;
   } else if (currentTab === 'resources') {
     const list = state.resources[currentLesson] || [];
     body = `
-      <p class="mission">Anexa aquí tus enlaces externos (PDFs en Drive, infografías, audios o NotebookLM) para <strong>${l.short}</strong>. Se guardan en tu dispositivo.</p>
+      <p class="mission">Anexa enlaces externos (PDFs en Drive, infografías, audios, videos) o sube directamente <strong>Mazos de Flashcards de NotebookLM (.json)</strong> para <strong>${l.short}</strong>. Todo se guarda en tu dispositivo y no se borra al actualizar el código.</p>
       <div class="form-row">
-        <input id="resTitle" placeholder="Título (ej: PDF Diálogo L5)">
-        <input id="resUrl" placeholder="https://...">
-        <select id="resType"><option>PDF</option><option>Infografía</option><option>Audio</option><option>NotebookLM</option><option>Video</option></select>
+        <input id="resTitle" placeholder="Título del recurso o mazo">
+        <select id="resType">
+          <option value="NotebookLM (.json)">🧠 Mazo Flashcards NotebookLM (.json)</option>
+          <option value="PDF">📄 PDF / Presentación (Drive)</option>
+          <option value="Infografía">🖼️ Infografía</option>
+          <option value="Audio">🎧 Audio</option>
+          <option value="Video">🎬 Video (YouTube)</option>
+          <option value="Enlace">🔗 Enlace Web Externo</option>
+        </select>
+        <input id="resUrl" placeholder="Enlace https://... (opcional si subes .json)">
       </div>
-      <button class="pill-amber" onclick="addResource()" style="margin-bottom:14px;">+ Agregar recurso</button>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+        <label class="btn-sm" style="cursor:pointer;">📂 Seleccionar archivo .json de NotebookLM<input type="file" accept=".json" onchange="handleJsonFile(event)" style="display:none"></label>
+        <span id="jsonStatus" class="es" style="color:var(--accent);font-weight:700;"></span>
+        <button class="pill-amber" onclick="addResource()">+ Agregar recurso</button>
+      </div>
       <div class="grid-2">${list.length ? list.map((r,i) => `
         <div class="item-card">
-          <div class="item-head"><strong>${r.title}<span class="badge">${r.type}</span></strong><button class="btn-sm btn-danger" onclick="delResource(${i})">✕</button></div>
-          <a href="${r.url}" target="_blank" class="btn-sm" style="display:inline-block;margin-top:6px;text-decoration:none;">Abrir recurso ↗</a>
+          <div class="item-head">
+            <strong>${r.title}<span class="badge ${r.cards?'badge-teal':''}">${r.type}</span></strong>
+            <button class="btn-sm btn-danger" onclick="delResource(${i})">✕</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            ${r.cards ? `<button class="pill-amber" onclick="openJsonDeck(${i})">🗂️ Estudiar (${r.cards.length} tarjetas)</button>` : ''}
+            ${r.url ? `<a href="${r.url}" target="_blank" class="btn-sm" style="text-decoration:none;">Abrir enlace ↗</a>` : ''}
+          </div>
         </div>`).join('') : '<div class="es">Aún no has anexado recursos en esta lección.</div>'}
       </div>`;
   }
