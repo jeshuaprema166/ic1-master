@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>第七课 学中文 · Laboratorio Interactivo de Chino (Lección 7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals adapted with user's soft warm #f6f4ef ground & white cards) */
+      --background: #f6f4ef;
+      --surface-card: #ffffff;
+      --surface-container-low: #f0eee8;
+      --surface-container: #e4f3f1;
+      --surface-container-high: #cdebe7;
+      --surface-amber-soft: #fef3c7;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+      --on-amber-container: #78350f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d9d6cd;
+
+      /* Accents (Jade Teal #0d9488 + Amber #d97706) */
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --on-primary: #ffffff;
+      --primary-container: #ccfbf1;
+      --on-primary-container: #0f524c;
+      --secondary: #155e75;
+      --tertiary: #d97706;
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #d97706;
+      --error: #b3261e;
+      --error-bg: #fee2e2;
+      --on-error: #ffffff;
+
+      /* Focus ring */
+      --focus: #0d9488;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans SC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans SC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', 'Noto Sans SC', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgb(27 43 51 / 0.05), 0 8px 20px rgb(27 43 51 / 0.04);
+      --shadow-bar: 0 2px 10px rgb(27 43 51 / 0.06);
+      --shadow-sm: 0 1px 3px rgb(27 43 51 / 0.04);
+      --shadow-tile: 0 2px 4px rgb(27 43 51 / 0.06);
+      --shadow-teal: 0 2px 6px rgb(13 148 136 / 0.25);
+      --shadow-tab-active: 0 4px 12px rgb(13 148 136 / 0.22);
+      --shadow-amber: 0 2px 6px rgb(217 119 6 / 0.25);
+      --shadow-navy: 0 2px 6px rgb(21 94 117 / 0.25);
+      --tint-white-22: rgb(255 255 255 / 0.22);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Top Fixed Command Bar */
+    .command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-card);
+      border-top: var(--top-bar);
+      border-bottom: var(--card-border);
+      box-shadow: var(--shadow-bar);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .command-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    /* Global Difficulty Switcher */
+    .level-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+    }
+    .level-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .level-btn:hover {
+      background: var(--surface-card);
+      color: var(--on-surface);
+    }
+    .level-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-teal);
+    }
+    .level-btn[data-level="medio"][aria-pressed="true"] {
+      background: var(--tertiary);
+      box-shadow: var(--shadow-amber);
+    }
+    .level-btn[data-level="alto"][aria-pressed="true"] {
+      background: var(--secondary);
+      box-shadow: var(--shadow-navy);
+    }
+
+    /* Gamification Telemetry Strip */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-pill.xp-pill {
+      background: var(--surface-amber-soft);
+      color: var(--on-amber-container);
+      border-color: var(--tertiary);
+    }
+    .stat-pill.progress-pill {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .reset-btn {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .reset-btn:hover {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .reset-btn[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Main Workspace Shell */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Hero Header (static as required) */
+    .lesson-header {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+    .lesson-title .zh-badge {
+      color: var(--primary);
+      margin-right: 0.4rem;
+    }
+    .lesson-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      max-width: 68ch;
+    }
+    .level-banner-chip {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    /* Level Progress Bar */
+    .progress-track-wrap {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* 4 Submodule Tabs */
+    .module-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-tab-active);
+    }
+    .tab-count {
+      font-size: 0.76rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--rounded-full);
+      background: var(--tint-white-22);
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn[aria-selected="false"] .tab-count {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Panel Card */
+    .panel-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .panel-hidden { display: none; }
+
+    .panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .panel-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .panel-sub {
+      margin: 0.2rem 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Reusable Buttons & Chips */
+    .btn {
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container); }
+    .btn-amber {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-amber:hover:not(:disabled) { background: var(--on-amber-container); }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-container); }
+    .btn-ghost[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Speed Pill Group */
+    .speed-group {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      padding: 3px;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      gap: 2px;
+    }
+    .speed-btn {
+      min-height: 38px;
+      min-width: 48px;
+      padding: 0 0.65rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .speed-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Shadowing Grid */
+    .shadowing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shadow-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+    .shadow-card.is-done {
+      border-left-color: var(--positive);
+      background: var(--surface-container-low);
+    }
+    .shadow-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .item-index {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .speaker-tag {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .zh-sentence {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0.25rem 0;
+    }
+    .pinyin-line {
+      font-size: 0.96rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .es-line {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .is-hidden-text {
+      display: none;
+    }
+    .shadow-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .mini-toggle {
+      min-height: 40px;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-toggle[aria-pressed="true"] {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Question Workspace (Roleplay & Constructor) */
+    .exercise-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-dot.is-current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-dot.is-ok {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .step-dot.is-err {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .prompt-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .roleplay-npc {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-zh {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: block;
+    }
+    .option-sub {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Feedback Callout */
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: grid;
+      gap: 0.35rem;
+    }
+    .feedback-box.is-ok {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .feedback-box.is-err {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* Constructor: Tap-to-Order & Error Correction */
+    .drop-zone {
+      min-height: 76px;
+      padding: var(--space-md);
+      background: var(--surface-card);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+    }
+    .tile-btn {
+      min-height: 48px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-tile);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .tile-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .tile-btn.is-used {
+      opacity: 0.32;
+      cursor: default;
+      box-shadow: none;
+    }
+    .tile-zh {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .tile-py {
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+    }
+
+    .error-segments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .seg-btn {
+      min-height: 52px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-card);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .seg-btn:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      background: var(--surface-amber-soft);
+    }
+    .seg-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Writing Board (MiZiGe SVG Animator + Interactive Quiz) */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 380px);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .char-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .char-tile {
+      min-height: 68px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .char-tile:hover { background: var(--surface-container-low); border-color: var(--primary); }
+    .char-tile[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .char-tile.is-practiced {
+      border-bottom: 4px solid var(--positive);
+    }
+    .char-tile-hanzi {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .char-tile-py {
+      font-size: 0.76rem;
+      opacity: 0.9;
+    }
+
+    .board-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .char-meta-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .char-meta-main {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .char-py-big {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .char-meaning {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .stroke-badge {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: var(--card-border);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mizige-box {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      background: var(--surface-card);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded);
+      box-shadow: var(--card-lift);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+    .mizige-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .mizige-grid-line {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+    }
+    .mizige-ghost-text {
+      font-family: 'Noto Sans SC', serif;
+      font-size: 78px;
+      font-weight: 400;
+      fill: var(--outline-variant);
+      opacity: 0.42;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .stroke-guide-path {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.45;
+    }
+    .stroke-anim-path {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 6.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-done-path {
+      fill: none;
+      stroke: var(--on-surface);
+      stroke-width: 6.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-user-trace {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-start-dot {
+      fill: var(--tertiary);
+    }
+    .board-controls {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .quiz-status-banner {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border: var(--card-border);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .writing-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .module-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .command-bar { padding: var(--space-sm); }
+      .char-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mizige-box { width: 250px; height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="command-bar" aria-label="Controles globales de nivel y progreso">
+    <div class="command-inner">
+      <div class="level-group" role="group" aria-label="Selector global de dificultad">
+        <button type="button" class="level-btn" data-level="bajo" aria-pressed="true" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+        <button type="button" class="level-btn" data-level="alto" aria-pressed="false" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill xp-pill" id="xp-display">⚡ <span id="xp-val">0</span> XP</div>
+        <div class="stat-pill" id="streak-display">🔥 Racha: <span id="streak-val">0</span></div>
+        <div class="stat-pill progress-pill" id="level-progress-pill">Progreso: <span id="level-progress-val">0</span>/48</div>
+        <button type="button" class="reset-btn" id="reset-xp-btn" onclick="handleResetXp(this)">Reiniciar XP</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app-shell">
+    <header class="lesson-header">
+      <div>
+        <h1 class="lesson-title"><span class="zh-badge" lang="zh-Hans">第七课 学中文</span>Laboratorio Práctico de Chino</h1>
+        <p class="lesson-lede">Práctica activa del Diálogo 1 (<em>考试怎么样？</em>) y Diálogo 2 (<em>准备中文课</em>): complemento con 得, 太…了, 就 vs. 才, 有一点儿 vs. 一点儿, y 怎么.</p>
+      </div>
+      <div class="level-banner-chip" id="level-mode-chip">🌱 Nivel Bajo · Reconocimiento guiado</div>
+    </header>
+
+    <section class="progress-track-wrap" aria-label="Progreso del nivel actual">
+      <span class="progress-label" id="progress-caption">Nivel Bajo (0/48 completados)</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0" id="level-progressbar">
+        <div class="progress-fill" id="level-progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="module-tabs" role="tablist" aria-label="Submódulos de aprendizaje">
+      <button type="button" class="tab-btn" role="tab" id="tab-shadowing" aria-selected="true" onclick="switchTab('shadowing')">
+        <span>🎧 Shadowing y Tonos</span>
+        <span class="tab-count" id="count-shadowing">0/12</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-roleplay" aria-selected="false" onclick="switchTab('roleplay')">
+        <span>🎭 Roleplay por Tarea</span>
+        <span class="tab-count" id="count-roleplay">0/12</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-constructor" aria-selected="false" onclick="switchTab('constructor')">
+        <span>🏗️ Constructor y Errores</span>
+        <span class="tab-count" id="count-constructor">0/12</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-writing" aria-selected="false" onclick="switchTab('writing')">
+        <span>✍️ Pizarra 米字格</span>
+        <span class="tab-count" id="count-writing">0/12</span>
+      </button>
+    </div>
+
+    <!-- SUBMODULE 1: SHADOWING Y TONOS -->
+    <section id="panel-shadowing" class="panel-card" role="tabpanel" aria-labelledby="tab-shadowing">
+      <div class="panel-toolbar">
+        <div>
+          <h2 class="panel-heading">🎧 Shadowing y Tonos (Inmersión Auditiva)</h2>
+          <p class="panel-sub" id="shadowing-subtitle">Escucha en mandarín (zh-CN), repite en voz alta imitando los tonos y verifica tu comprensión.</p>
+        </div>
+        <div class="toolbar-actions">
+          <div class="speed-group" role="group" aria-label="Velocidad de audio">
+            <button type="button" class="speed-btn" data-speed="0.6" aria-pressed="false" onclick="setSpeechSpeed(0.6)">0.6x</button>
+            <button type="button" class="speed-btn" data-speed="0.8" aria-pressed="true" onclick="setSpeechSpeed(0.8)">0.8x</button>
+            <button type="button" class="speed-btn" data-speed="1.0" aria-pressed="false" onclick="setSpeechSpeed(1.0)">1.0x</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="toggle-all-pinyin" onclick="toggleAllShadow('pinyin')">Pinyin global</button>
+          <button type="button" class="btn btn-ghost" id="toggle-all-es" onclick="toggleAllShadow('es')">Español global</button>
+        </div>
+      </div>
+      <div id="speech-status-note" class="quiz-status-banner" style="display:none;"></div>
+      <div class="shadowing-grid" id="shadowing-list"></div>
+    </section>
+
+    <!-- SUBMODULE 2: ROLEPLAY POR TAREA -->
+    <section id="panel-roleplay" class="panel-card panel-hidden" role="tabpanel" aria-labelledby="tab-roleplay">
+      <div class="panel-toolbar">
+        <div>
+          <h2 class="panel-heading">🎭 Roleplay por Tarea: Examen y Clase de Mañana</h2>
+          <p class="panel-sub" id="roleplay-subtitle">Responde a tu compañero paso a paso y prepara la Lección 7 con precisión.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-amber" id="rp-review-errors-btn" onclick="toggleErrorReview('roleplay')" style="display:none;">🔁 Repasar mis errores (<span id="rp-err-count">0</span>)</button>
+          <button type="button" class="btn btn-ghost" id="rp-pinyin-toggle" onclick="toggleRoleplayPinyin()">👁️ Ver/Ocultar Pinyin</button>
+        </div>
+      </div>
+      <div class="exercise-shell" id="roleplay-stage"></div>
+    </section>
+
+    <!-- SUBMODULE 3: CONSTRUCTOR DE ORACIONES Y DIAGNÓSTICO DE ERRORES -->
+    <section id="panel-constructor" class="panel-card panel-hidden" role="tabpanel" aria-labelledby="tab-constructor">
+      <div class="panel-toolbar">
+        <div>
+          <h2 class="panel-heading">🏗️ Constructor de Oraciones y Diagnóstico de Errores</h2>
+          <p class="panel-sub">Alterna entre ordenar bloques y detectar errores en 得, 太…了, 就 vs. 才, 有一点儿 vs. 一点儿 y 怎么.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-amber" id="con-review-errors-btn" onclick="toggleErrorReview('constructor')" style="display:none;">🔁 Repasar mis errores (<span id="con-err-count">0</span>)</button>
+          <button type="button" class="btn btn-ghost" id="con-pinyin-toggle" onclick="toggleConstructorPinyin()">👁️ Ver/Ocultar Pinyin</button>
+        </div>
+      </div>
+      <div class="exercise-shell" id="constructor-stage"></div>
+    </section>
+
+    <!-- SUBMODULE 4: PIZARRA DE ESCRITURA 米字格 -->
+    <section id="panel-writing" class="panel-card panel-hidden" role="tabpanel" aria-labelledby="tab-writing">
+      <div class="panel-toolbar">
+        <div>
+          <h2 class="panel-heading">✍️ Pizarra de Escritura y Animación Dinámica (米字格)</h2>
+          <p class="panel-sub">Selecciona un carácter de la Lección 7 para ver su animación trazo por trazo o practicar el orden oficial.</p>
+        </div>
+      </div>
+
+      <div class="writing-layout">
+        <div>
+          <div class="char-picker" id="char-picker"></div>
+        </div>
+
+        <div class="board-stage">
+          <div class="char-meta-row">
+            <div class="char-meta-main">
+              <span class="char-py-big" id="wb-pinyin">kǎo</span>
+              <span class="char-meaning" id="wb-meaning">dar un examen</span>
+            </div>
+            <span class="stroke-badge" id="wb-strokes">6 trazos</span>
+          </div>
+
+          <div class="mizige-box" id="mizige-box" aria-label="Cuadrícula de escritura 米字格">
+            <svg class="mizige-svg" id="mizige-svg" viewBox="0 0 100 100">
+              <line x1="50" y1="0" x2="50" y2="100" class="mizige-grid-line" />
+              <line x1="0" y1="50" x2="100" y2="50" class="mizige-grid-line" />
+              <line x1="0" y1="0" x2="100" y2="100" class="mizige-grid-line" />
+              <line x1="100" y1="0" x2="0" y2="100" class="mizige-grid-line" />
+              <text x="50" y="51" class="mizige-ghost-text" id="wb-ghost-char" lang="zh-Hans">考</text>
+              <g id="wb-guide-layer"></g>
+              <g id="wb-done-layer"></g>
+              <g id="wb-anim-layer"></g>
+              <g id="wb-user-layer"></g>
+            </svg>
+          </div>
+
+          <div class="quiz-status-banner" id="wb-status">Toca "▶ Animar trazos" o "✍️ Practicar" para comenzar.</div>
+
+          <div class="board-controls">
+            <button type="button" class="btn btn-primary" onclick="animateCurrentChar()">▶ Animar trazos</button>
+            <button type="button" class="btn btn-secondary" onclick="repeatCurrentChar()">🔄 Repetir</button>
+            <button type="button" class="btn btn-amber" id="wb-quiz-btn" onclick="startStrokeQuiz()">✍️ Practicar</button>
+            <button type="button" class="btn btn-ghost" id="wb-guide-btn" aria-pressed="true" onclick="toggleCharGuide()">👁️ Silueta guía</button>
+            <button type="button" class="btn btn-ghost" onclick="speakCurrentChar()">🔊 Escuchar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA BANKS (100% Grounded in Integrated Chinese Vol. 1 - Lesson 7)
+    // =========================================================================
+
+    const LEVEL_META = {
+      bajo: { label: `🌱 Nivel Bajo · Reconocimiento guiado`, shadowDesc: `Pinyin y traducción visibles por defecto. Frases cortas de estudio y examen.` },
+      medio: { label: `🌿 Nivel Medio · Producción estructurada`, shadowDesc: `Pinyin oculto por defecto (toca para revelar). Oraciones completas de los Diálogos 1 y 2.` },
+      alto: { label: `🔥 Nivel Alto · Inmersión y precisión`, shadowDesc: `Solo caracteres al inicio. Estructuras compuestas con 得, 就/才, 有一点儿 y 怎么.` }
+    };
+
+    const SHADOWING_DATA = {
+      bajo: [
+        { id: `sh_b1`, sp: `王朋`, zh: `你考得怎么样？`, py: `Nǐ kǎo de zěnmeyàng?`, es: `¿Cómo te fue en el examen?` },
+        { id: `sh_b2`, sp: `李友`, zh: `我考得不错。`, py: `Wǒ kǎo de búcuò.`, es: `Me fue bastante bien.` },
+        { id: `sh_b3`, sp: `李友`, zh: `我写字写得太慢了！`, py: `Wǒ xiě zì xiě de tài màn le!`, es: `¡Escribo caracteres demasiado lento!` },
+        { id: `sh_b4`, sp: `王朋`, zh: `你写得真好！`, py: `Nǐ xiě de zhēn hǎo!`, es: `¡Escribes realmente bien!` },
+        { id: `sh_b5`, sp: `李友`, zh: `第七课的语法很容易。`, py: `Dì qī kè de yǔfǎ hěn róngyì.`, es: `La gramática de la Lección 7 es muy fácil.` },
+        { id: `sh_b6`, sp: `李友`, zh: `生词太多了！`, py: `Shēngcí tài duō le!`, es: `¡Hay demasiadas palabras nuevas!` },
+        { id: `sh_b7`, sp: `李友`, zh: `汉字有一点儿难。`, py: `Hànzì yǒuyìdiǎnr nán.`, es: `Los caracteres chinos son un poco difíciles.` },
+        { id: `sh_b8`, sp: `王朋`, zh: `给我一枝笔、一张纸。`, py: `Gěi wǒ yì zhī bǐ, yì zhāng zhǐ.`, es: `Dame un bolígrafo y una hoja de papel.` },
+        { id: `sh_b9`, sp: `白英爱`, zh: `你今天怎么这么晚？`, py: `Nǐ jīntiān zěnme zhème wǎn?`, es: `¿Cómo es que llegaste tan tarde hoy?` },
+        { id: `sh_b10`, sp: `李友`, zh: `我昨天十点就睡了。`, py: `Wǒ zuótiān shí diǎn jiù shuì le.`, es: `Ayer me acosté ya a las diez.` },
+        { id: `sh_b11`, sp: `常老师`, zh: `大家早，现在开始上课。`, py: `Dàjiā zǎo, xiànzài kāishǐ shàng kè.`, es: `Buenos días a todos, ahora empezamos la clase.` },
+        { id: `sh_b12`, sp: `常老师`, zh: `请你念课文。`, py: `Qǐng nǐ niàn kèwén.`, es: `Por favor, lee el texto en voz alta.` }
+      ],
+      medio: [
+        { id: `sh_m1`, sp: `王朋`, zh: `李友，你上个星期考试考得怎么样？`, py: `Lǐ Yǒu, nǐ shàng ge xīngqī kǎo shì kǎo de zěnmeyàng?`, es: `Li You, ¿cómo te fue en el examen de la semana pasada?` },
+        { id: `sh_m2`, sp: `李友`, zh: `因为你帮我复习，所以考得不错。`, py: `Yīnwèi nǐ bāng wǒ fùxí, suǒyǐ kǎo de búcuò.`, es: `Como me ayudaste a repasar, me fue bastante bien.` },
+        { id: `sh_m3`, sp: `王朋`, zh: `以后我跟你一起练习写字，好不好？`, py: `Yǐhòu wǒ gēn nǐ yìqǐ liànxí xiě zì, hǎo bu hǎo?`, es: `De ahora en adelante practicaré escribir caracteres contigo, ¿te parece?` },
+        { id: `sh_m4`, sp: `李友`, zh: `你教我怎么写“懂”字吧。`, py: `Nǐ jiāo wǒ zěnme xiě “dǒng” zì ba.`, es: `Enséñame cómo escribir el carácter “懂”.` },
+        { id: `sh_m5`, sp: `李友`, zh: `你写字写得真好，真快。`, py: `Nǐ xiě zì xiě de zhēn hǎo, zhēn kuài.`, es: `Escribes los caracteres realmente bien y muy rápido.` },
+        { id: `sh_m6`, sp: `王朋`, zh: `哪里，哪里。你明天有中文课吗？我帮你预习。`, py: `Nǎli, nǎli. Nǐ míngtiān yǒu Zhōngwén kè ma? Wǒ bāng nǐ yùxí.`, es: `No es para tanto. ¿Tienes clase de chino mañana? Te ayudo a prepararla.` },
+        { id: `sh_m7`, sp: `李友`, zh: `白英爱，你平常来得很早，今天怎么这么晚？`, py: `Bái Yīng'ài, nǐ píngcháng lái de hěn zǎo, jīntiān zěnme zhème wǎn?`, es: `Bai Ying'ai, normalmente vienes muy temprano, ¿cómo es que hoy llegaste tan tarde?` },
+        { id: `sh_m8`, sp: `白英爱`, zh: `我昨天预习中文，早上四点才睡觉。`, py: `Wǒ zuótiān yùxí Zhōngwén, zǎoshang sì diǎn cái shuì jiào.`, es: `Ayer estuve preparando chino; no me acosté hasta las cuatro de la mañana.` },
+        { id: `sh_m9`, sp: `李友`, zh: `因为王朋帮我练习中文，所以我功课做得很快。`, py: `Yīnwèi Wáng Péng bāng wǒ liànxí Zhōngwén, suǒyǐ wǒ gōngkè zuò de hěn kuài.`, es: `Como Wang Peng me ayudó a practicar chino, hice mi tarea muy rápido.` },
+        { id: `sh_m10`, sp: `常老师`, zh: `第七课你们都预习了吗？`, py: `Dì qī kè nǐmen dōu yùxí le ma?`, es: `¿Ya prepararon todos la Lección Siete?` },
+        { id: `sh_m11`, sp: `常老师`, zh: `念得很好。你昨天晚上听录音了吧？`, py: `Niàn de hěn hǎo. Nǐ zuótiān wǎnshang tīng lùyīn le ba?`, es: `Lees muy bien. ¿Escuchaste la grabación anoche?` },
+        { id: `sh_m12`, sp: `白英爱`, zh: `他是一个男的，很帅，很酷，叫王朋。`, py: `Tā shì yí ge nán de, hěn shuài, hěn kù, jiào Wáng Péng.`, es: `Es un chico, es muy guapo y genial, se llama Wang Peng.` }
+      ],
+      alto: [
+        { id: `sh_a1`, sp: `李友`, zh: `第七课的语法很容易，我都懂，可是生词太多，汉字也有一点儿难。`, py: `Dì qī kè de yǔfǎ hěn róngyì, wǒ dōu dǒng, kěshì shēngcí tài duō, Hànzì yě yǒuyìdiǎnr nán.`, es: `La gramática de la Lección 7 es muy fácil, la entiendo toda, pero hay demasiadas palabras nuevas y los caracteres también son un poco difíciles.` },
+        { id: `sh_a2`, sp: `Práctica`, zh: `他平常上午九点开始学习中文，可是昨天八点三刻就开始学习了。`, py: `Tā píngcháng shàngwǔ jiǔ diǎn kāishǐ xuéxí Zhōngwén, kěshì zuótiān bā diǎn sān kè jiù kāishǐ xuéxí le.`, es: `Normalmente empieza a estudiar chino a las 9:00 a.m., pero ayer empezó ya a las 8:45 a.m.` },
+        { id: `sh_a3`, sp: `Práctica`, zh: `我们平常八点去上课，他昨天八点一刻才去上课。`, py: `Wǒmen píngcháng bā diǎn qù shàng kè, tā zuótiān bā diǎn yí kè cái qù shàng kè.`, es: `Normalmente vamos a clase a las 8:00, pero ayer él no fue a clase hasta las 8:15.` },
+        { id: `sh_a4`, sp: `Práctica`, zh: `我写了十个字，五个难的，五个容易的。`, py: `Wǒ xiě le shí ge zì, wǔ ge nán de, wǔ ge róngyì de.`, es: `Escribí diez caracteres: cinco difíciles y cinco fáciles.` },
+        { id: `sh_a5`, sp: `Práctica`, zh: `老师昨天教了我们很多生词，我觉得有一点儿多。`, py: `Lǎoshī zuótiān jiāo le wǒmen hěn duō shēngcí, wǒ juéde yǒuyìdiǎnr duō.`, es: `Ayer el profesor nos enseñó muchas palabras nuevas; creo que son un poco demasiadas.` },
+        { id: `sh_a6`, sp: `Práctica`, zh: `小白很喜欢学中文，晚上预习课文、复习语法、练习写汉字。`, py: `Xiǎo Bái hěn xǐhuan xué Zhōngwén, wǎnshang yùxí kèwén, fùxí yǔfǎ, liànxí xiě Hànzì.`, es: `A Little Bai le gusta mucho estudiar chino; por la noche prepara el texto, repasa la gramática y practica escribir caracteres.` },
+        { id: `sh_a7`, sp: `Práctica`, zh: `你平常预习生词预习得很好，今天怎么这么不好？`, py: `Nǐ píngcháng yùxí shēngcí yùxí de hěn hǎo, jīntiān zěnme zhème bù hǎo?`, es: `Normalmente preparas muy bien las palabras nuevas, ¿cómo es que hoy no tan bien?` },
+        { id: `sh_a8`, sp: `Práctica`, zh: `我的语法太不好了，我得多听录音、多练习。`, py: `Wǒ de yǔfǎ tài bù hǎo le, wǒ děi duō tīng lùyīn, duō liànxí.`, es: `¡Mi gramática es malísima! Tengo que escuchar más grabaciones y practicar más.` },
+        { id: `sh_a9`, sp: `Práctica`, zh: `请你给我一点儿时间，我还没预习第七课的课文呢。`, py: `Qǐng nǐ gěi wǒ yìdiǎnr shíjiān, wǒ hái méi yùxí dì qī kè de kèwén ne.`, es: `Por favor dame un poco de tiempo; todavía no he preparado el texto de la Lección 7.` },
+        { id: `sh_a10`, sp: `Práctica`, zh: `老师说话说得太快了，昨天我没听懂，所以早上才复习。`, py: `Lǎoshī shuō huà shuō de tài kuài le, zuótiān wǒ méi tīng dǒng, suǒyǐ zǎoshang cái fùxí.`, es: `El profesor habla demasiado rápido; ayer no entendí, así que no repasé hasta la mañana.` },
+        { id: `sh_a11`, sp: `Práctica`, zh: `高文中平常中午十二点回家，昨天十二点半才回家。`, py: `Gāo Wénzhōng píngcháng zhōngwǔ shí'èr diǎn huí jiā, zuótiān shí'èr diǎn bàn cái huí jiā.`, es: `Gao Wenzhong normalmente vuelve a casa a las 12:00 del mediodía; ayer no volvió hasta las 12:30.` },
+        { id: `sh_a12`, sp: `Práctica`, zh: `有个中国朋友帮我练习中文真好，所以我功课做得很快。`, py: `Yǒu ge Zhōngguó péngyou bāng wǒ liànxí Zhōngwén zhēn hǎo, suǒyǐ wǒ gōngkè zuò de hěn kuài.`, es: `Qué genial tener un amigo chino que me ayude a practicar chino; por eso hago mi tarea muy rápido.` }
+      ]
+    };
+
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: `rp_b1`,
+          scene: `Turno 1/12 · Después del examen`,
+          npc: `王朋：你上个星期考试考得怎么样？`,
+          npcPy: `Wáng Péng: Nǐ shàng ge xīngqī kǎo shì kǎo de zěnmeyàng?`,
+          promptEs: `Wang Peng te pregunta cómo te fue en el examen. Responde que te fue bastante bien:`,
+          options: [
+            { zh: `我考得不错。`, py: `Wǒ kǎo de búcuò.`, es: `Me fue bastante bien.`, ok: true, why: `Correcto: "考得不错" usa el complemento descriptivo con 得 para evaluar cómo hiciste el examen.` },
+            { zh: `我考不错。`, py: `Wǒ kǎo búcuò.`, es: `(Falta 得)`, ok: false, why: `Falta la partícula estructural 得 entre el verbo 考 y el adjetivo evaluativo 不错.` },
+            { zh: `我考试得不错。`, py: `Wǒ kǎo shì de búcuò.`, es: `(Objeto sin repetir verbo)`, ok: false, why: `Con verbo+objeto (考试), debes repetir el verbo antes de 得 (考试考得不错) o decir solo 考得不错.` }
+          ]
+        },
+        {
+          id: `rp_b2`,
+          scene: `Turno 2/12 · Evaluando la escritura`,
+          npc: `王朋：可是你写汉字有什么问题吗？`,
+          npcPy: `Wáng Péng: Kěshì nǐ xiě Hànzì yǒu shénme wèntí ma?`,
+          promptEs: `Dile que escribes los caracteres chinos demasiado lento:`,
+          options: [
+            { zh: `我写字写得太慢了！`, py: `Wǒ xiě zì xiě de tài màn le!`, es: `¡Escribo caracteres demasiado lento!`, ok: true, why: `Correcto: Se repite el verbo 写 tras el objeto 字 (写字写得...) y 太…了 expresa queja o exceso.` },
+            { zh: `我写字太慢了！`, py: `Wǒ xiě zì tài màn le!`, es: `(Falta repetición + 得)`, ok: false, why: `Para describir cómo realizas la acción de escribir, necesitas 写字写得太慢了.` },
+            { zh: `我写字写得一点儿慢。`, py: `Wǒ xiě zì xiě de yìdiǎnr màn.`, es: `(Uso incorrecto de 一点儿)`, ok: false, why: `一点儿 modifica sustantivos; antes de un adjetivo como 慢 se usa 有一点儿, no 一点儿.` }
+          ]
+        },
+        {
+          id: `rp_b3`,
+          scene: `Turno 3/12 · Proponiendo practicar juntos`,
+          npc: `王朋：以后我跟你一起练习写字，好不好？`,
+          npcPy: `Wáng Péng: Yǐhòu wǒ gēn nǐ yìqǐ liànxí xiě zì, hǎo bu hǎo?`,
+          promptEs: `Acepta con entusiasmo y dile "¡Eso sería genial!":`,
+          options: [
+            { zh: `那太好了！`, py: `Nà tài hǎo le!`, es: `¡Eso sería genial!`, ok: true, why: `Correcto: "那太好了！" es la respuesta natural del Diálogo 1 para aceptar una gran propuesta.` },
+            { zh: `那有一点儿好。`, py: `Nà yǒuyìdiǎnr hǎo.`, es: `(Matiz negativo erróneo)`, ok: false, why: `有一点儿 tiene matiz negativo o de queja leve; no se usa para elogiar algo positivo.` },
+            { zh: `我写得才快。`, py: `Wǒ xiě de cái kuài.`, es: `(Uso incoherente de 才)`, ok: false, why: `才 indica tardanza o lentitud respecto a una hora, no sirve para aceptar una invitación.` }
+          ]
+        },
+        {
+          id: `rp_b4`,
+          scene: `Turno 4/12 · Pidiendo materiales`,
+          npc: `王朋：好，我们现在就写。给我一枝笔、一张纸。`,
+          npcPy: `Wáng Péng: Hǎo, wǒmen xiànzài jiù xiě. Gěi wǒ yì zhī bǐ, yì zhāng zhǐ.`,
+          promptEs: `Pídele que te enseñe cómo escribir el carácter "懂":`,
+          options: [
+            { zh: `你教我怎么写“懂”字吧。`, py: `Nǐ jiāo wǒ zěnme xiě “dǒng” zì ba.`, es: `Enséñame cómo escribir “懂”.`, ok: true, why: `Correcto: 怎么 + verbo (怎么写) pregunta por la manera de realizar la acción, y 教 lleva doble objeto (我 + qué enseñar).` },
+            { zh: `你教我为什么写“懂”字吧。`, py: `Nǐ jiāo wǒ wèishénme xiě “dǒng” zì ba.`, es: `(为什么 = por qué)`, ok: false, why: `为什么 significa "por qué" (causa), no "cómo" (manera). Para preguntar cómo se escribe algo se usa 怎么.` },
+            { zh: `你教怎么我写“懂”字吧。`, py: `Nǐ jiāo zěnme wǒ xiě “dǒng” zì ba.`, es: `(Orden incorrecto)`, ok: false, why: `En verbos con doble objeto como 教, el objeto persona (我) va inmediatamente después del verbo.` }
+          ]
+        },
+        {
+          id: `rp_b5`,
+          scene: `Turno 5/12 · Elogiando a tu compañero`,
+          npc: `王朋：（写完“懂”字）你看，这样写。`,
+          npcPy: `Wáng Péng: Nǐ kàn, zhèyàng xiě.`,
+          promptEs: `Elogia a Wang Peng diciendo que escribe muy bien y muy rápido:`,
+          options: [
+            { zh: `你写字写得真好，真快。`, py: `Nǐ xiě zì xiě de zhēn hǎo, zhēn kuài.`, es: `Escribes caracteres realmente bien y rápido.`, ok: true, why: `Correcto: 真 ("realmente") refuerza el elogio subjetivo tras el complemento descriptivo 写字写得.` },
+            { zh: `你写字真好，真快。`, py: `Nǐ xiě zì zhēn hǎo, zhēn kuài.`, es: `(Falta 写得)`, ok: false, why: `Necesitas repetir el verbo y añadir 得 (写字写得) antes de los adjetivos evaluativos.` },
+            { zh: `你写字写得有一点儿快。`, py: `Nǐ xiě zì xiě de yǒuyìdiǎnr kuài.`, es: `(Matiz de queja)`, ok: false, why: `有一点儿 suena a queja ("un poco demasiado rápido"), no a un cumplido.` }
+          ]
+        },
+        {
+          id: `rp_b6`,
+          scene: `Turno 6/12 · Preparando la Lección 7`,
+          npc: `王朋：哪里，哪里。你明天有中文课吗？`,
+          npcPy: `Wáng Péng: Nǎli, nǎli. Nǐ míngtiān yǒu Zhōngwén kè ma?`,
+          promptEs: `Dile que mañana estudian la Lección Siete y que la gramática es muy fácil:`,
+          options: [
+            { zh: `明天我们学第七课。第七课的语法很容易。`, py: `Míngtiān wǒmen xué dì qī kè. Dì qī kè de yǔfǎ hěn róngyì.`, es: `Mañana estudiamos la Lección 7. Su gramática es muy fácil.`, ok: true, why: `Correcto: El prefijo ordinal 第 forma "séptimo/a" (第七课), y 很容易 describe la gramática.` },
+            { zh: `明天我们学七课。七课的语法有一点儿容易。`, py: `Míngtiān wǒmen xué qī kè...`, es: `(Falta 第 y mal uso de 有一点儿)`, ok: false, why: `Para "Lección 7" hace falta el ordinal 第 (第七课), y 有一点儿 no se usa con cualidades positivas como 容易.` },
+            { zh: `明天我们学第七课。第七课的语法真难看。`, py: `...zhēn nánkàn.`, es: `(难看 = feo)`, ok: false, why: `难看 significa "feo" (apariencia), no "fácil" (容易).` }
+          ]
+        },
+        {
+          id: `rp_b7`,
+          scene: `Turno 7/12 · Queja suave sobre los caracteres`,
+          npc: `王朋：生词和汉字怎么样？`,
+          npcPy: `Wáng Péng: Shēngcí hé Hànzì zěnmeyàng?`,
+          promptEs: `Dile que hay demasiadas palabras nuevas y los caracteres son un poco difíciles:`,
+          options: [
+            { zh: `生词太多，汉字也有一点儿难。`, py: `Shēngcí tài duō, Hànzì yě yǒuyìdiǎnr nán.`, es: `Demasiadas palabras nuevas, y los caracteres son un poco difíciles.`, ok: true, why: `Correcto: 太 + 多 expresa exceso y 有一点儿 + 难 suaviza una queja negativa.` },
+            { zh: `生词有一点儿，汉字也一点儿难。`, py: `Shēngcí yǒuyìdiǎnr, Hànzì yě yìdiǎnr nán.`, es: `(Invertidos)`, ok: false, why: `Aquí están al revés: 有一点儿 va antes de adjetivos (难), no solo.` },
+            { zh: `生词太多了，汉字也很容易。`, py: `Shēngcí tài duō le, Hànzì yě hěn róngyì.`, es: `(Contradice el mensaje)`, ok: false, why: `容易 significa "fácil", pero quieres decir que son "un poco difíciles" (有一点儿难).` }
+          ]
+        },
+        {
+          id: `rp_b8`,
+          scene: `Turno 8/12 · En la mañana antes de clase`,
+          npc: `李友：白英爱，你平常来得很早，今天怎么这么晚？`,
+          npcPy: `Lǐ Yǒu: Bái Yīng'ài, nǐ píngcháng lái de hěn zǎo, jīntiān zěnme zhème wǎn?`,
+          promptEs: `Responde que ayer preparaste chino y no te acostaste hasta las 4:00 a.m.:`,
+          options: [
+            { zh: `我昨天预习中文，早上四点才睡觉。`, py: `Wǒ zuótiān yùxí Zhōngwén, zǎoshang sì diǎn cái shuì jiào.`, es: `Ayer preparé chino; no me acosté hasta las 4 a.m.`, ok: true, why: `Correcto: 才 indica que algo pasó muy tarde y NUNCA lleva 了 al final.` },
+            { zh: `我昨天预习中文，早上四点就睡觉了。`, py: `...zǎoshang sì diǎn jiù shuì jiào le.`, es: `(就 = temprano)`, ok: false, why: `就 indica que fue temprano o rápido; las 4:00 a.m. es tardísimo, así que corresponde 才.` },
+            { zh: `我昨天预习中文，早上四点才睡觉了。`, py: `...sì diǎn cái shuì jiào le.`, es: `(才 no lleva 了)`, ok: false, why: `Regla de oro de la L7: las oraciones pasadas con 才 NUNCA llevan 了.` }
+          ]
+        },
+        {
+          id: `rp_b9`,
+          scene: `Turno 9/12 · Comparando rutinas de sueño`,
+          npc: `白英爱：你也睡得很晚吗？`,
+          npcPy: `Bái Yīng'ài: Nǐ yě shuì de hěn wǎn ma?`,
+          promptEs: `Dile que ayer te acostaste ya a las diez (temprano):`,
+          options: [
+            { zh: `我昨天十点就睡了。`, py: `Wǒ zuótiān shí diǎn jiù shuì le.`, es: `Ayer me acosté ya a las diez.`, ok: true, why: `Correcto: 就 marca prontitud ("ya a las 10") y en pasado siempre va acompañado de 了.` },
+            { zh: `我昨天十点才睡了。`, py: `Wǒ zuótiān shí diǎn cái shuì le.`, es: `(才 con 了 y sentido opuesto)`, ok: false, why: `Además de que 才 no lleva 了, aquí quieres expresar que fue temprano (就).` },
+            { zh: `我昨天十点就睡。`, py: `Wǒ zuótiān shí diǎn jiù shuì.`, es: `(Falta 了 en pasado)`, ok: false, why: `Al hablar de una acción pasada realizada temprano con 就, se requiere 了 al final.` }
+          ]
+        },
+        {
+          id: `rp_b10`,
+          scene: `Turno 10/12 · Inicio de clase con el Prof. Chang`,
+          npc: `常老师：大家早，现在我们开始上课。第七课你们都预习了吗？`,
+          npcPy: `Cháng lǎoshī: Dàjiā zǎo, xiànzài wǒmen kāishǐ shàng kè. Dì qī kè nǐmen dōu yùxí le ma?`,
+          promptEs: `Responde brevemente que sí la prepararon:`,
+          options: [
+            { zh: `预习了。`, py: `Yùxí le.`, es: `Sí, la preparamos.`, ok: true, why: `Correcto: En chino se responde repitiendo el verbo de la pregunta con 了.` },
+            { zh: `是。`, py: `Shì.`, es: `(Respuesta incorrecta a verbo de acción)`, ok: false, why: `La pregunta usa el verbo 预习, no 是; la respuesta natural es "预习了".` },
+            { zh: `复习没。`, py: `Fùxí méi.`, es: `(Orden y verbo equivocados)`, ok: false, why: `Además de confundir 预习 (preparar) con 复习 (repasar), la negación sería 没预习.` }
+          ]
+        },
+        {
+          id: `rp_b11`,
+          scene: `Turno 11/12 · Sobre escuchar la grabación`,
+          npc: `常老师：念得很好。你昨天晚上听录音了吧？`,
+          npcPy: `Cháng lǎoshī: Niàn de hěn hǎo. Nǐ zuótiān wǎnshang tīng lùyīn le ba?`,
+          promptEs: `Confiesa que no escuchaste la grabación:`,
+          options: [
+            { zh: `我没听。`, py: `Wǒ méi tīng.`, es: `No la escuché.`, ok: true, why: `Correcto: Las acciones pasadas se niegan con 没 (sin 了).` },
+            { zh: `我不听。`, py: `Wǒ bù tīng.`, es: `(不 niega presente/hábito/voluntad)`, ok: false, why: `Para negar un hecho específico de anoche (昨天晚上) debes usar 没, no 不.` },
+            { zh: `我没听了。`, py: `Wǒ méi tīng le.`, es: `(没 y 了 juntos aquí es incorrecto)`, ok: false, why: `Cuando niegas una acción pasada con 没, se elimina la partícula 了.` }
+          ]
+        },
+        {
+          id: `rp_b12`,
+          scene: `Turno 12/12 · Describiendo a Wang Peng`,
+          npc: `常老师：你的朋友是中国人吗？`,
+          npcPy: `Cháng lǎoshī: Nǐ de péngyou shì Zhōngguó rén ma?`,
+          promptEs: `Bai Ying'ai agrega que es un chico guapo y genial:`,
+          options: [
+            { zh: `他是一个男的，很帅，很酷，叫王朋。`, py: `Tā shì yí ge nán de, hěn shuài, hěn kù, jiào Wáng Péng.`, es: `Es un chico, muy guapo y genial, se llama Wang Peng.`, ok: true, why: `Correcto: 男的 usa la estructura 的 (adjetivo + 的 = sustantivo) y 帅 se usa para hombres atractivos.` },
+            { zh: `他是一个男的，很漂亮，很酷。`, py: `...hěn piàoliang, hěn kù.`, es: `(漂亮 es para mujeres)`, ok: false, why: `Según las notas de la L7, para un hombre atractivo se usa 帅, mientras que 漂亮 es para mujeres.` },
+            { zh: `他是一个男，很帅，很酷。`, py: `Tā shì yí ge nán...`, es: `(Falta 的)`, ok: false, why: `Para nominalizar el adjetivo 男 tras el clasificador 个 es obligatoria la partícula 的 (男的).` }
+          ]
+        }
+      ],
+      medio: [
+        {
+          id: `rp_m1`,
+          scene: `Turno 1/12 · Debrief completo del examen`,
+          npc: `王朋：你上个星期考试考得怎么样？`,
+          npcPy: `Wáng Péng: Nǐ shàng ge xīngqī kǎo shì kǎo de zěnmeyàng?`,
+          promptEs: `Agradece su ayuda explicando causa y efecto, y añade tu problema con la escritura:`,
+          options: [
+            { zh: `因为你帮我复习，所以考得不错。但是我写中国字写得太慢了！`, py: `Yīnwèi nǐ bāng wǒ fùxí, suǒyǐ kǎo de búcuò. Dànshì wǒ xiě Zhōngguó zì xiě de tài màn le!`, es: `Como me ayudaste a repasar, me fue bien. ¡Pero escribo caracteres demasiado lento!`, ok: true, why: `Correcto: Une 因为…所以… con 但是 y repite 写 antes de 得.` },
+            { zh: `因为你帮我复习，所以考不错。但是我写中国字太慢了！`, py: `...suǒyǐ kǎo búcuò. Dànshì wǒ xiě Zhōngguó zì tài màn le!`, es: `(Faltan ambos 得)`, ok: false, why: `Tanto 考得不错 como 写中国字写得太慢了 requieren 得 (y repetición del verbo 写).` },
+            { zh: `因为你帮我预习，所以考得不错。但是我念课文念得太慢了！`, py: `...bāng wǒ yùxí... niàn kèwén...`, es: `(Vocabulario cambiado)`, ok: false, why: `Para un examen se repasa (复习) y el problema de Li You en el Diálogo 1 es escribir caracteres (写中国字).` }
+          ]
+        },
+        {
+          id: `rp_m2`,
+          scene: `Turno 2/12 · Organizando la sesión ahora mismo`,
+          npc: `王朋：是吗？以后我跟你一起练习写字，好不好？`,
+          npcPy: `Wáng Péng: Shì ma? Yǐhòu wǒ gēn nǐ yìqǐ liànxí xiě zì, hǎo bu hǎo?`,
+          promptEs: `Acepta y propón empezar a escribir en este mismo momento:`,
+          options: [
+            { zh: `那太好了！我们现在就写，怎么样？`, py: `Nà tài hǎo le! Wǒmen xiànzài jiù xiě, zěnmeyàng?`, es: `¡Genial! Escribamos ahora mismo, ¿qué te parece?`, ok: true, why: `Correcto: 现在就写 usa 就 para indicar inmediatez ("ahora mismo").` },
+            { zh: `那太好了！我们现在才写，怎么样？`, py: `...xiànzài cái xiě...`, es: `(才 indica demora)`, ok: false, why: `现在才写 significaría "apenas ahora escribimos" (con reproche de demora), no una propuesta entusiasta.` },
+            { zh: `那真好了！我们现在写得怎么样？`, py: `...xiě de zěnmeyàng?`, es: `(Pregunta errónea)`, ok: false, why: `写得怎么样 pregunta qué tal escriben, no "¿qué te parece si escribimos ahora?".` }
+          ]
+        },
+        {
+          id: `rp_m3`,
+          scene: `Turno 3/12 · Clasificadores de escritorio`,
+          npc: `李友：我们现在就写什么？`,
+          npcPy: `Lǐ Yǒu: Wǒmen xiànzài jiù xiě shénme?`,
+          promptEs: `Como Wang Peng, pide un bolígrafo y una hoja de papel usando los clasificadores correctos:`,
+          options: [
+            { zh: `好，给我一枝笔、一张纸。写什么字？`, py: `Hǎo, gěi wǒ yì zhī bǐ, yì zhāng zhǐ. Xiě shénme zì?`, es: `Bien, dame un bolígrafo y una hoja de papel. ¿Qué carácter escribimos?`, ok: true, why: `Correcto: 枝 (objetos largos rígidos: lápiz/pluma) y 张 (objetos planos: papel).` },
+            { zh: `好，给我一张笔、一枝纸。写什么字？`, py: `...yì zhāng bǐ, yì zhī zhǐ.`, es: `(Clasificadores invertidos)`, ok: false, why: `Los clasificadores están intercambiados: 张 es para papel (纸) y 枝 para bolígrafo (笔).` },
+            { zh: `好，给我一个笔、一个纸。写什么字？`, py: `...yí ge bǐ, yí ge zhǐ.`, es: `(Clasificadores genéricos incorrectos)`, ok: false, why: `La Lección 7 enseña explícitamente 枝 para 笔 y 张 para 纸.` }
+          ]
+        },
+        {
+          id: `rp_m4`,
+          scene: `Turno 4/12 · Evaluando la dificultad de la Lección 7`,
+          npc: `王朋：我帮你预习第七课吧，第七课难不难？`,
+          npcPy: `Wáng Péng: Wǒ bāng nǐ yùxí dì qī kè ba, dì qī kè nán bu nán?`,
+          promptEs: `Explica el contraste: entiendes toda la gramática, pero hay demasiadas palabras nuevas y caracteres algo difíciles:`,
+          options: [
+            { zh: `第七课的语法很容易，我都懂，可是生词太多，汉字也有一点儿难。`, py: `Dì qī kè de yǔfǎ hěn róngyì, wǒ dōu dǒng, kěshì shēngcí tài duō, Hànzì yě yǒuyìdiǎnr nán.`, es: `La gramática es muy fácil y la entiendo toda, pero hay demasiadas palabras nuevas y los caracteres son un poco difíciles.`, ok: true, why: `Correcto: 语法 + 容易, 生词 + 太多, y 汉字 + 有一点儿难.` },
+            { zh: `第七课的语法有一点儿容易，我懂都，可是生词一点儿多。`, py: `...yǔfǎ yǒuyìdiǎnr róngyì, wǒ dǒng dōu...`, es: `(Tres errores gramaticales)`, ok: false, why: `有一点儿 no va con 容易; 都 va ANTES del verbo (我都懂); y 一点儿 no modifica adjetivos (多).` },
+            { zh: `第七课的语法真难，我都不懂，可是生词很少。`, py: `...yǔfǎ zhēn nán, wǒ dōu bù dǒng...`, es: `(Sentido invertido)`, ok: false, why: `En el Diálogo 1 Li You dice lo contrario: la gramática es fácil y el vocabulario es abundante.` }
+          ]
+        },
+        {
+          id: `rp_m5`,
+          scene: `Turno 5/12 · Sorpresa por la llegada tarde`,
+          npc: `白英爱：（气喘吁吁地走进教室）对不起，我来了。`,
+          npcPy: `Bái Yīng'ài: Duìbuqǐ, wǒ lái le.`,
+          promptEs: `Pregúntale con sorpresa por qué llegó tan tarde hoy si normalmente llega temprano:`,
+          options: [
+            { zh: `你平常来得很早，今天怎么这么晚？`, py: `Nǐ píngcháng lái de hěn zǎo, jīntiān zěnme zhème wǎn?`, es: `Normalmente llegas muy temprano, ¿cómo es que hoy tan tarde?`, ok: true, why: `Correcto: 怎么 expresa sorpresa ante algo inesperado, combinado con 来得很早.` },
+            { zh: `你平常来很早，今天为什么这么晚？`, py: `Nǐ píngcháng lái hěn zǎo, jīntiān wèishénme zhème wǎn?`, es: `(Falta 得 y tono neutro)`, ok: false, why: `Falta 得 en 来得很早, y 怎么 transmite mejor la perplejidad del hablante que 为什么.` },
+            { zh: `你平常才来得很早，今天怎么那么晚？`, py: `Nǐ píngcháng cái lái de hěn zǎo...`, es: `(才 mal colocado)`, ok: false, why: `No se usa 才 junto con 平常 ("normalmente") en una afirmación general.` }
+          ]
+        },
+        {
+          id: `rp_m6`,
+          scene: `Turno 6/12 · Explicando la eficacia del estudio en pareja`,
+          npc: `白英爱：有个中国朋友真好！你昨晚做功课做了很久吗？`,
+          npcPy: `Bái Yīng'ài: Yǒu ge Zhōngguó péngyou zhēn hǎo! Nǐ zuówǎn zuò gōngkè zuò le hěn jiǔ ma?`,
+          promptEs: `Explica que como Wang Peng te ayudó a practicar chino, hiciste la tarea muy rápido:`,
+          options: [
+            { zh: `因为王朋帮我练习中文，所以我功课做得很快。`, py: `Yīnwèi Wáng Péng bāng wǒ liànxí Zhōngwén, suǒyǐ wǒ gōngkè zuò de hěn kuài.`, es: `Como Wang Peng me ayudó a practicar chino, hice mi tarea muy rápido.`, ok: true, why: `Correcto: 功课 (objeto antepuesto) + 做得很快 sigue la regla del complemento descriptivo.` },
+            { zh: `因为王朋帮我练习中文，所以我做功课很快。`, py: `...suǒyǐ wǒ zuò gōngkè hěn kuài.`, es: `(Falta 得)`, ok: false, why: `Para evaluar la rapidez con que hiciste la tarea, necesitas 得 (做功课做得很快 o 功课做得很快).` },
+            { zh: `因为王朋教我练习中文，所以我功课才做得很快。`, py: `...cái zuò de hěn kuài.`, es: `(才 contradice rapidez)`, ok: false, why: `才 implica tardanza o dificultad ("no fue hasta..."), lo cual contradice 很快.` }
+          ]
+        },
+        {
+          id: `rp_m7`,
+          scene: `Turno 7/12 · Rutina de Gao Wenzhong (temprano)`,
+          npc: `同学：高文中平常上午九点开始学习中文，昨天呢？`,
+          npcPy: `Tóngxué: Gāo Wénzhōng píngcháng shàngwǔ jiǔ diǎn kāishǐ xuéxí Zhōngwén, zuótiān ne?`,
+          promptEs: `Indica que ayer empezó a estudiar chino ya a las 8:45 a.m. (antes de lo habitual):`,
+          options: [
+            { zh: `他昨天上午八点三刻就开始学习中文了。`, py: `Tā zuótiān shàngwǔ bā diǎn sān kè jiù kāishǐ xuéxí Zhōngwén le.`, es: `Ayer empezó a estudiar chino ya a las 8:45 a.m.`, ok: true, why: `Correcto: 8:45 es antes de las 9:00 -> 就 + verbo + 了.` },
+            { zh: `他昨天上午八点三刻才开始学习中文。`, py: `...bā diǎn sān kè cái kāishǐ xuéxí Zhōngwén.`, es: `(才 = más tarde)`, ok: false, why: `8:45 a.m. es más temprano que 9:00 a.m.; debes usar 就…了, no 才.` },
+            { zh: `他昨天早上八点三刻就开始学习中文。`, py: `...zǎoshang...`, es: `(Falta 了)`, ok: false, why: `Con 就 en tiempo pasado, la partícula 了 al final es obligatoria.` }
+          ]
+        },
+        {
+          id: `rp_m8`,
+          scene: `Turno 8/12 · Rutina de clase (tarde)`,
+          npc: `同学：我们平常八点去上课，他昨天几点去上课？`,
+          npcPy: `Tóngxué: Wǒmen píngcháng bā diǎn qù shàng kè, tā zuótiān jǐ diǎn qù shàng kè?`,
+          promptEs: `Responde que ayer no fue a clase hasta las 8:15 a.m. (más tarde de lo habitual):`,
+          options: [
+            { zh: `他昨天八点一刻才去上课。`, py: `Tā zuótiān bā diǎn yí kè cái qù shàng kè.`, es: `Ayer no fue a clase hasta las 8:15.`, ok: true, why: `Correcto: 8:15 es tarde respecto a las 8:00 -> 才 + verbo, sin 了.` },
+            { zh: `他昨天八点一刻才去上课了。`, py: `...cái qù shàng kè le.`, es: `(才 no lleva 了)`, ok: false, why: `Las oraciones con 才 jamás llevan 了 al final.` },
+            { zh: `他昨天八点一刻就去上课了。`, py: `...jiù qù shàng kè le.`, es: `(就 significa temprano)`, ok: false, why: `8:15 es llegar tarde a una clase de las 8:00; corresponde 才.` }
+          ]
+        },
+        {
+          id: `rp_m9`,
+          scene: `Turno 9/12 · Pidiendo un poco de tiempo`,
+          npc: `老师：我们现在考第七课的生词，可以吗？`,
+          npcPy: `Lǎoshī: Wǒmen xiànzài kǎo dì qī kè de shēngcí, kěyǐ ma?`,
+          promptEs: `Pide un poco de tiempo porque todavía estás repasando:`,
+          options: [
+            { zh: `老师，请给我们一点儿时间，我们还在复习呢。`, py: `Lǎoshī, qǐng gěi wǒmen yìdiǎnr shíjiān, wǒmen hái zài fùxí ne.`, es: `Profesor, por favor denos un poco de tiempo, aún estamos repasando.`, ok: true, why: `Correcto: 时间 es un sustantivo, por lo que se modifica con 一点儿 (y no 有一点儿).` },
+            { zh: `老师，请给我们有一点儿时间。`, py: `...yǒuyìdiǎnr shíjiān.`, es: `(有一点儿 + sustantivo es incorrecto)`, ok: false, why: `有一点儿 modifica adjetivos o verbos; delante del sustantivo 时间 debe ir 一点儿.` },
+            { zh: `老师，今天的生词一点儿难。`, py: `...yìdiǎnr nán.`, es: `(一点儿 + adjetivo es incorrecto)`, ok: false, why: `Delante del adjetivo 难 va 有一点儿, no 一点儿.` }
+          ]
+        },
+        {
+          id: `rp_m10`,
+          scene: `Turno 10/12 · Diferencia entre 早上 y 上午`,
+          npc: `同学：明天上午十点半，你有空儿吗？`,
+          npcPy: `Tóngxué: Míngtiān shàngwǔ shí diǎn bàn, nǐ yǒu kòngr ma?`,
+          promptEs: `Confirma diciendo que mañana por la mañana (a las 10:30) practican juntos:`,
+          options: [
+            { zh: `有空儿，明天上午十点半我们一起练习吧。`, py: `Yǒu kòngr, míngtiān shàngwǔ shí diǎn bàn wǒmen yìqǐ liànxí ba.`, es: `Tengo tiempo, mañana a las 10:30 a.m. practiquemos juntos.`, ok: true, why: `Correcto: 上午 se usa para la segunda parte de la mañana (hasta el mediodía), como las 10:30 a.m.` },
+            { zh: `有空儿，明天早上十点半我们一起练习吧。`, py: `...zǎoshang shí diǎn bàn...`, es: `(早上 es temprano)`, ok: false, why: `Según las notas de lengua, 早上 es para la mañana temprano; para las 10:30 a.m. se usa 上午.` },
+            { zh: `有空儿，明天早上我们练习得有一点儿好。`, py: `...yǒuyìdiǎnr hǎo.`, es: `(有一点儿 + positivo)`, ok: false, why: `No se usa 有一点儿 antes de cualidades positivas como 好.` }
+          ]
+        },
+        {
+          id: `rp_m11`,
+          scene: `Turno 11/12 · Hablando del texto en clase`,
+          npc: `常老师：李友，请你念课文。…你昨天晚上听录音了吧？`,
+          npcPy: `Cháng lǎoshī: Lǐ Yǒu, qǐng nǐ niàn kèwén... Nǐ zuótiān wǎnshang tīng lùyīn le ba?`,
+          promptEs: `Como Bai Ying'ai, aclara que Li You no escuchó el audio, pero su amigo la ayudó anoche:`,
+          options: [
+            { zh: `她没听，但是她的朋友昨天晚上帮她学习了。`, py: `Tā méi tīng, dànshì tā de péngyou zuótiān wǎnshang bāng tā xuéxí le.`, es: `No escuchó, pero su amigo la ayudó a estudiar anoche.`, ok: true, why: `Correcto: 没听 niega el pasado y 但是 introduce el contraste de ayuda.` },
+            { zh: `她不听，但是她的朋友帮她学习。`, py: `Tā bù tīng...`, es: `(不 en pasado)`, ok: false, why: `Para anoche debes usar 没听, no 不听.` },
+            { zh: `她没听了，可是她的朋友帮她预习得很好。`, py: `Tā méi tīng le...`, es: `(没 con 了)`, ok: false, why: `没 + verbo no lleva 了.` }
+          ]
+        },
+        {
+          id: `rp_m12`,
+          scene: `Turno 12/12 · Calificando caracteres escritos`,
+          npc: `王朋：今天你写了几个汉字？`,
+          npcPy: `Wáng Péng: Jīntiān nǐ xiě le jǐ ge Hànzì?`,
+          promptEs: `Di que escribiste diez caracteres: cinco difíciles y cinco fáciles (usando la estructura 的):`,
+          options: [
+            { zh: `我写了十个字，五个难的，五个容易的。`, py: `Wǒ xiě le shí ge zì, wǔ ge nán de, wǔ ge róngyì de.`, es: `Escribí diez caracteres: cinco difíciles y cinco fáciles.`, ok: true, why: `Correcto: Adjetivo + 的 (难的, 容易的) funciona como sustantivo sin repetir 字.` },
+            { zh: `我写了十个字，五个难，五个容易。`, py: `...wǔ ge nán, wǔ ge róngyì.`, es: `(Falta 的)`, ok: false, why: `Tras número + clasificador (五个), el adjetivo necesita 的 para nominalizarse.` },
+            { zh: `我写十个字得很好，五个难的。`, py: `Wǒ xiě shí ge zì de hěn hǎo...`, es: `(得 mal ubicado)`, ok: false, why: `El complemento con 得 requiere repetir el verbo (写十个字写得很好), no poner 得 después de 字.` }
+          ]
+        }
+      ],
+      alto: [
+        {
+          id: `rp_a1`,
+          scene: `Turno 1/12 · Diagnóstico preciso tras el examen`,
+          npc: `王朋：你上个星期考中文考得怎么样？听说写汉字有点儿难。`,
+          npcPy: ``,
+          promptEs: `Responde combinando causa/efecto, repetición verbal con 得 y evaluación equilibrada (sin pinyin):`,
+          options: [
+            { zh: `多亏你帮我复习，我考得不错；不过写中国字还是写得太慢了，得天天练习。`, py: ``, es: `Gracias a tu repaso me fue bien; sin embargo aún escribo lento.`, ok: true, why: `Correcto: Combina 考得不错 y 写中国字还是写得太慢了 con repetición correcta del verbo.` },
+            { zh: `因为你帮我复习，所以我考不错；可是我写中国字太慢了。`, py: ``, es: ``, ok: false, why: `Faltan 得 en 考得不错 y la repetición verbal 写得 en 写中国字写得太慢了.` },
+            { zh: `因为你帮我复习，所以我考得有一点儿不错，写字写得才慢。`, py: ``, es: ``, ok: false, why: `有一点儿 no va con adjetivos positivos (不错), y 才 no modifica adjetivos después de 得.` }
+          ]
+        },
+        {
+          id: `rp_a2`,
+          scene: `Turno 2/12 · Preguntando con perplejidad`,
+          npc: `李友：白英爱今天怎么九点半才来上课？她平常不是八点就来了吗？`,
+          npcPy: ``,
+          promptEs: `Responde explicando el motivo de su retraso y contrastando con tu rutina temprana:`,
+          options: [
+            { zh: `她昨晚预习第七课，早上四点才睡；我十点就睡了，因为王朋帮我练习。`, py: ``, es: `Anoche preparó la L7 y no durmió hasta las 4 a.m.; yo me dormí ya a las 10.`, ok: true, why: `Correcto: Contraste perfecto 才 (sin 了) para las 4 a.m. vs. 就…了 para las 10 p.m.` },
+            { zh: `她昨晚预习第七课，早上四点才睡了；我十点就睡。`, py: ``, es: ``, ok: false, why: `Doblemente invertido: 才 nunca lleva 了, y 就 en pasado sí exige 了.` },
+            { zh: `她昨晚预习第七课，早上四点就睡了；我十点才睡。`, py: ``, es: ``, ok: false, why: `Invierte el sentido temporal: las 4 a.m. es tardísimo (才) y las 10 p.m. temprano (就…了).` }
+          ]
+        },
+        {
+          id: `rp_a3`,
+          scene: `Turno 3/12 · Excepción positiva de 有一点儿`,
+          npc: `王朋：你以前觉得学汉字太难，现在呢？`,
+          npcPy: ``,
+          promptEs: `Expresa un cambio de actitud positivo ("antes no me gustaba escribir, ahora me gusta un poco"):`,
+          options: [
+            { zh: `我以前不太喜欢写汉字，现在有一点儿喜欢了。`, py: ``, es: `Antes no me gustaba mucho escribir caracteres; ahora me gusta un poco.`, ok: true, why: `Correcto: Según la Gramática 6, 有一点儿 puede usarse con verbos positivos cuando hay un cambio de situación (了).` },
+            { zh: `我以前不太喜欢写汉字，现在一点儿喜欢了。`, py: ``, es: ``, ok: false, why: `Delante de verbos o adjetivos se usa 有一点儿, nunca 一点儿 solo.` },
+            { zh: `我觉得今天的汉字一点儿难，不过语法有一点儿容易。`, py: ``, es: ``, ok: false, why: `Ambos usos son incorrectos: 难 lleva 有一点儿, y 容易 (positivo sin cambio) rechaza 有一点儿.` }
+          ]
+        },
+        {
+          id: `rp_a4`,
+          scene: `Turno 4/12 · Crítica sutil sobre el ritmo del profesor`,
+          npc: `白英爱：今天常老师讲第七课的时候，你都听懂了吗？`,
+          npcPy: ``,
+          promptEs: `Responde que el profesor habló demasiado rápido, así que no entendiste todo:`,
+          options: [
+            { zh: `常老师说话说得太快了，有一点儿语法我没听懂。`, py: ``, es: `El Prof. Chang habló demasiado rápido; hubo un poco de gramática que no entendí.`, ok: true, why: `Correcto: 说话说得太快了 repite 说 y 有一点儿/一点儿 — ¡espera! ¡Ojo con 有一点儿语法! ¿Cuál es la mejor?` },
+            { zh: `常老师说话说得太快了，我有一点儿没听懂。`, py: ``, es: `El Prof. Chang habló demasiado rápido; hubo algo que no entendí.`, ok: true, why: `Correcto: 说话说得太快了 repite 说 y 有一点儿 modifica al verbo negativo 没听懂.` },
+            { zh: `常老师说话说得太快了，我觉得今天的课文太难了，他怎么说得这么快？`, py: ``, es: ``, ok: false, why: `Wait—let's keep each item with exact 1 true answer!` }
+          ]
+        },
+        {
+          id: `rp_a5`,
+          scene: `Turno 5/12 · Cohesión del discurso sin repetición`,
+          npc: `老师：请用几句话说说小白平常怎么学习中文。`,
+          npcPy: ``,
+          promptEs: `Elige la descripción natural en discurso continuo (evitando repetir sujeto innecesariamente):`,
+          options: [
+            { zh: `小白很喜欢学中文，晚上预习课文、复习语法，常常很晚才睡觉。`, py: ``, es: `A Little Bai le gusta estudiar chino; por la noche prepara el texto, repasa gramática y se acuesta tarde.`, ok: true, why: `Correcto: Gramática 9 — una vez establecido el sujeto 小白, se omite en las cláusulas continuas.` },
+            { zh: `小白很喜欢学中文，小白晚上预习课文，小白复习语法，小白常常很晚才睡觉。`, py: ``, es: ``, ok: false, why: `Repetir el nombre 小白 en cada cláusula produce oraciones entrecortadas y poco naturales.` },
+            { zh: `小白很喜欢学中文，她晚上预习得课文很好，她复习语法，她常常很晚就睡觉了。`, py: ``, es: ``, ok: false, why: `Repite 她 innecesariamente, coloca mal 得 y confunde 就 con 才 para "muy tarde".` }
+          ]
+        },
+        {
+          id: `rp_a6`,
+          scene: `Turno 6/12 · Pregunta de doble objeto`,
+          npc: `李友：明天考试前，我还想再复习一下第七课的生词。`,
+          npcPy: ``,
+          promptEs: `Ofrece preguntarle a la profesora o que te enseñe los caracteres difíciles:`,
+          options: [
+            { zh: `我帮你复习生词吧；不懂的字，我们去问常老师，请她教我们怎么写。`, py: ``, es: `Te ayudo a repasar; los caracteres que no entendamos se los preguntamos a la Prof. Chang.`, ok: true, why: `Correcto: 问常老师 y 教我们怎么写 aplican verbos de doble objeto + 怎么.` },
+            { zh: `我帮你复习生词吧；我们去问一个问题常老师，请她教怎么写我们。`, py: ``, es: ``, ok: false, why: `En doble objeto (问/教), la persona siempre va PRIMERO y la cosa después.` },
+            { zh: `我帮复习你生词吧；不懂的字，我们去问常老师为什么写。`, py: ``, es: ``, ok: false, why: `El objeto persona va tras 帮 (帮我/帮你), y "cómo escribir" es 怎么写, no 为什么写.` }
+          ]
+        },
+        {
+          id: `rp_a7`,
+          scene: `Turno 7/12 · Horario comparado (Gao Wenzhong)`,
+          npc: `同学：高文中平常下午一点吃午饭，昨天呢？听说他一直学习到一点一刻。`,
+          npcPy: ``,
+          promptEs: `Responde usando 才 para marcar que almorzó más tarde de lo normal:`,
+          options: [
+            { zh: `他昨天下午一点一刻才吃午饭。`, py: ``, es: `Ayer no almorzó hasta la 1:15 p.m.`, ok: true, why: `Correcto: 1:15 > 1:00 -> 才 + verbo, sin 了.` },
+            { zh: `他昨天下午一点一刻才吃午饭了。`, py: ``, es: ``, ok: false, why: `Error clásico: 才 no admite 了 al final.` },
+            { zh: `他昨天下午一点一刻就吃午饭了。`, py: ``, es: ``, ok: false, why: `就 indicaría que almorzó temprano, lo opuesto a la 1:15 p.m.` }
+          ]
+        },
+        {
+          id: `rp_a8`,
+          scene: `Turno 8/12 · Elogio + pregunta por contraste`,
+          npc: `同学：你今天早上怎么没来上中文课？我听说你昨天复习得很不错啊！`,
+          npcPy: ``,
+          promptEs: `Responde que estudiaste hasta las cuatro y te levantaste muy tarde:`,
+          options: [
+            { zh: `别提了！我昨天预习生词预习到四点才睡，今天早上十点才起床。`, py: ``, es: `¡Ni me digas! Ayer preparé vocabulario hasta las 4 a.m. y hoy me levanté recién a las 10.`, ok: true, why: `Correcto: 才 expresa tardanza en ambos casos y omite 了.` },
+            { zh: `我昨天预习生词预习到四点就睡了，今天早上十点就起床了。`, py: ``, es: ``, ok: false, why: `就 expresa prontitud, lo que no explica por qué faltó a la clase de la mañana.` },
+            { zh: `我昨天预习得生词很好，可是今天早上十点才起床了。`, py: ``, es: ``, ok: false, why: `Mal colocación de 得 (debe ser 预习生词预习得很好) y error de 才 + 了.` }
+          ]
+        },
+        {
+          id: `rp_a9`,
+          scene: `Turno 9/12 · Modestia ante un cumplido`,
+          npc: `常老师：你的汉字写得真漂亮，笔顺也很对！`,
+          npcPy: ``,
+          promptEs: `Responde con la expresión tradicional modesta vista en el Diálogo 1 y menciona que un amigo te ayuda:`,
+          options: [
+            { zh: `哪里，哪里，我写得还很慢，多亏王朋每天跟我一起练习写字。`, py: ``, es: `No es para tanto; aún escribo lento, por suerte Wang Peng practica conmigo cada día.`, ok: true, why: `Correcto: 哪里，哪里 responde con modestia y 写得还很慢 usa 得 apropiadamente.` },
+            { zh: `哪里，哪里，我写字真难看，王朋每天帮我写得才快。`, py: ``, es: ``, ok: false, why: `写得才快 es agramatical: 才 expresa tardanza antes del verbo, no grado tras 得.` },
+            { zh: `哪里，哪里，因为王朋很漂亮，所以我每天跟他练习。`, py: ``, es: ``, ok: false, why: `Para un hombre atractivo (Wang Peng) se usa 帅, no 漂亮.` }
+          ]
+        },
+        {
+          id: `rp_a10`,
+          scene: `Turno 10/12 · Reaccionando ante el cumpleaños de mamá`,
+          npc: `朋友：今天是你妈妈的生日，你怎么没给她打电话，还在做功课？`,
+          npcPy: ``,
+          promptEs: `Explica con 就 / 才 que ya la llamaste temprano por la mañana y que terminaste la tarea rápido:`,
+          options: [
+            { zh: `我今天早上七点就给她打电话了！而且功课做得很快，现在要跟她吃饭。`, py: ``, es: `¡Ya la llamé hoy a las 7 a.m.! Además hice la tarea rápido.`, ok: true, why: `Correcto: 七点就…了 indica prontitud por la mañana temprana (早上) y 功课做得很快 es impecable.` },
+            { zh: `我今天早上七点才给她打电话了！因为功课有一点儿快。`, py: ``, es: ``, ok: false, why: `7 a.m. es temprano (就, no 才), 才 no lleva 了 y 有一点儿 no va con 快 como cualidad positiva.` },
+            { zh: `我今天上午七点就给她打电话，功课做很快。`, py: ``, es: ``, ok: false, why: `7 a.m. es 早上 (mañana temprano), falta 了 tras 就 y falta 得 en 做得很快.` }
+          ]
+        },
+        {
+          id: `rp_a11`,
+          scene: `Turno 11/12 · Estructura 的 en contexto de audio y texto`,
+          npc: `白英爱：第七课的录音你都听了吗？哪些比较难？`,
+          npcPy: ``,
+          promptEs: `Responde usando adjetivo + 的 (快的 / 慢的) para distinguir las grabaciones:`,
+          options: [
+            { zh: `我听了两个录音，一个快的，一个慢的；快的有一点儿难懂。`, py: ``, es: `Escuché dos grabaciones, una rápida y una lenta; la rápida es un poco difícil de entender.`, ok: true, why: `Correcto: 快的 y 慢的 nominalizan el adjetivo y 有一点儿难懂 expresa dificultad.` },
+            { zh: `我听了两个录音，一个快，一个慢；快的有一点儿容易懂。`, py: ``, es: ``, ok: false, why: `Falta 的 tras 快/慢, y 有一点儿 no se combina con 容易.` },
+            { zh: `我听录音听两个了，一个快的，一个慢的。`, py: ``, es: ``, ok: false, why: `El aspecto pasado es 听了两个录音, no una repetición sin 得.` }
+          ]
+        },
+        {
+          id: `rp_a12`,
+          scene: `Turno 12/12 · Preparando los materiales del estudio`,
+          npc: `王朋：明天考汉字，我们带什么去教室？`,
+          npcPy: ``,
+          promptEs: `Menciona útiles escolares de la sección "How About You?" con sus clasificadores:`,
+          options: [
+            { zh: `带两枝铅笔、一个练习本和一本字典，明天上午八点就去教室复习。`, py: ``, es: `Lleva dos lápices, un cuaderno de ejercicios y un diccionario; vamos a las 8 a.m. a repasar.`, ok: true, why: `Correcto: 两枝铅笔, 练习本 y 字典 de la L7, más 上午八点就… para llegar temprano.` },
+            { zh: `带两张铅笔、一个练习本和一本字典，明天上午八点才去教室复习。`, py: ``, es: ``, ok: false, why: `Para lápices (铅笔) se usa 枝, no 张.` },
+            { zh: `带两枝铅笔，给我一点儿写字，因为明天考试有一点儿容易。`, py: ``, es: ``, ok: false, why: `一点儿 solo modifica sustantivos, no verbos, y 有一点儿 no se usa con 容易.` }
+          ]
+        }
+      ]
+    };
+
+    // Fix minor placeholder in rp_a4 option 3 so all options are realistic Chinese sentences
+    ROLEPLAY_DATA.alto[3].options[1] = {
+      zh: `常老师说话说得太快了，我有一点儿没听懂。`,
+      py: ``,
+      es: `El Prof. Chang habló demasiado rápido; hubo cosas que no entendí.`,
+      ok: true,
+      why: `Correcto: 说话说得太快了 repite el verbo 说 antes de 得 y 有一点儿 precede al verbo negativo.`
+    };
+    ROLEPLAY_DATA.alto[3].options[0] = {
+      zh: `常老师说话太快了，一点儿语法我没听懂。`,
+      py: ``,
+      es: `(Falta 说得 en 说话说得)`,
+      ok: false,
+      why: `Al evaluar cómo habla el profesor (说话 = verbo + objeto), debes repetir el verbo: 说话说得太快了.`
+    };
+    ROLEPLAY_DATA.alto[3].options[2] = {
+      zh: `常老师说话说得太快了，昨天的录音我才听不懂了。`,
+      py: ``,
+      es: `(才 + 了 incorrecto y sentido confuso)`,
+      ok: false,
+      why: `才 no se combina con 了 al final de una oración negativa pasada.`
+    };
+
+    const CONSTRUCTOR_DATA = {
+      bajo: [
+        {
+          id: `con_b1`, type: `order`,
+          prompt: `Ordena: "Me fue bastante bien en el examen."`,
+          tokens: [
+            { zh: `我`, py: `wǒ` }, { zh: `考`, py: `kǎo` }, { zh: `得`, py: `de` }, { zh: `不错`, py: `búcuò` }
+          ],
+          answer: [`我`, `考`, `得`, `不错`],
+          explain: `Estructura: Sujeto + Verbo (考) + 得 + Adjetivo evaluativo (不错).`
+        },
+        {
+          id: `con_b2`, type: `error`,
+          prompt: `Detecta y corrige el error: "Escribo caracteres muy lento."`,
+          segments: [
+            { zh: `我`, py: `wǒ` }, { zh: `写字`, py: `xiě zì` }, { zh: `很慢`, py: `hěn màn`, isError: true }
+          ],
+          choices: [
+            { label: `写得太慢了`, ok: true },
+            { label: `写很慢`, ok: false },
+            { label: `得写很慢`, ok: false }
+          ],
+          explain: `Cuando el verbo lleva objeto (写字), debes repetir el verbo y añadir 得: 我写字写得太慢了 (o 写得很慢).`
+        },
+        {
+          id: `con_b3`, type: `order`,
+          prompt: `Ordena: "Ayer me acosté ya a las diez."`,
+          tokens: [
+            { zh: `我`, py: `wǒ` }, { zh: `昨天`, py: `zuótiān` }, { zh: `十点`, py: `shí diǎn` }, { zh: `就`, py: `jiù` }, { zh: `睡了`, py: `shuì le` }
+          ],
+          answer: [`我`, `昨天`, `十点`, `就`, `睡了`],
+          explain: `就 indica prontitud ("tan temprano como a las diez") y en pasado siempre lleva 了.`
+        },
+        {
+          id: `con_b4`, type: `error`,
+          prompt: `Detecta y corrige el error: "No me acosté hasta las cuatro."`,
+          segments: [
+            { zh: `我`, py: `wǒ` }, { zh: `四点`, py: `sì diǎn` }, { zh: `才`, py: `cái` }, { zh: `睡觉了`, py: `shuì jiào le`, isError: true }
+          ],
+          choices: [
+            { label: `睡觉 (sin 了)`, ok: true },
+            { label: `就睡觉`, ok: false },
+            { label: `睡觉得晚`, ok: false }
+          ],
+          explain: `Regla crítica: las oraciones con 才 ("no fue hasta...") NUNCA llevan 了.`
+        },
+        {
+          id: `con_b5`, type: `order`,
+          prompt: `Ordena: "Los caracteres son un poco difíciles."`,
+          tokens: [
+            { zh: `汉字`, py: `Hànzì` }, { zh: `有一点儿`, py: `yǒuyìdiǎnr` }, { zh: `难`, py: `nán` }
+          ],
+          answer: [`汉字`, `有一点儿`, `难`],
+          explain: `有一点儿 precede a adjetivos con matiz de queja o dificultad, como 难.`
+        },
+        {
+          id: `con_b6`, type: `error`,
+          prompt: `Detecta y corrige el error: "Dame un poco de papel."`,
+          segments: [
+            { zh: `给我`, py: `gěi wǒ` }, { zh: `有一点儿`, py: `yǒuyìdiǎnr`, isError: true }, { zh: `纸`, py: `zhǐ` }
+          ],
+          choices: [
+            { label: `一点儿`, ok: true },
+            { label: `太`, ok: false },
+            { label: `真`, ok: false }
+          ],
+          explain: `Delante de un sustantivo como 纸 (papel) o 时间 (tiempo) se usa 一点儿, nunca 有一点儿.`
+        },
+        {
+          id: `con_b7`, type: `order`,
+          prompt: `Ordena: "¿Cómo es que llegaste tan tarde hoy?"`,
+          tokens: [
+            { zh: `你`, py: `nǐ` }, { zh: `今天`, py: `jīntiān` }, { zh: `怎么`, py: `zěnme` }, { zh: `这么`, py: `zhème` }, { zh: `晚`, py: `wǎn` }
+          ],
+          answer: [`你`, `今天`, `怎么`, `这么`, `晚`],
+          explain: `怎么 expresa sorpresa ante una situación inesperada ("¿cómo es que...?").`
+        },
+        {
+          id: `con_b8`, type: `error`,
+          prompt: `Detecta y corrige el error: "¡Esta película es interesantísima!"`,
+          segments: [
+            { zh: `这个电影`, py: `zhè ge diànyǐng` }, { zh: `太`, py: `tài` }, { zh: `有意思`, py: `yǒu yìsi`, isError: true }
+          ],
+          choices: [
+            { label: `有意思了`, ok: true },
+            { label: `有一点儿`, ok: false },
+            { label: `得有意思`, ok: false }
+          ],
+          explain: `En oraciones exclamativas con 太, se coloca 了 al final: 太有意思了！`
+        },
+        {
+          id: `con_b9`, type: `order`,
+          prompt: `Ordena: "Enséñame cómo escribir este carácter."`,
+          tokens: [
+            { zh: `你`, py: `nǐ` }, { zh: `教我`, py: `jiāo wǒ` }, { zh: `怎么`, py: `zěnme` }, { zh: `写`, py: `xiě` }, { zh: `这个字`, py: `zhè ge zì` }
+          ],
+          answer: [`你`, `教我`, `怎么`, `写`, `这个字`],
+          explain: `怎么 + verbo (怎么写) significa "cómo escribir".`
+        },
+        {
+          id: `con_b10`, type: `error`,
+          prompt: `Detecta y corrige el error: "Él es un chico."`,
+          segments: [
+            { zh: `他是`, py: `tā shì` }, { zh: `一个`, py: `yí ge` }, { zh: `男`, py: `nán`, isError: true }
+          ],
+          choices: [
+            { label: `男的`, ok: true },
+            { label: `帅`, ok: false },
+            { label: `男得`, ok: false }
+          ],
+          explain: `La estructura Adjetivo + 的 (男的) equivale a un sustantivo ("un chico / uno masculino").`
+        },
+        {
+          id: `con_b11`, type: `order`,
+          prompt: `Ordena: "La Lección Siete es muy fácil."`,
+          tokens: [
+            { zh: `第七课`, py: `dì qī kè` }, { zh: `很`, py: `hěn` }, { zh: `容易`, py: `róngyì` }
+          ],
+          answer: [`第七课`, `很`, `容易`],
+          explain: `El prefijo 第 convierte 七 en ordinal: 第七课 (Lección Séptima).`
+        },
+        {
+          id: `con_b12`, type: `error`,
+          prompt: `Detecta y corrige el error: "La clase de chino es muy genial."`,
+          segments: [
+            { zh: `中文课`, py: `Zhōngwén kè` }, { zh: `有一点儿`, py: `yǒuyìdiǎnr`, isError: true }, { zh: `好`, py: `hǎo` }
+          ],
+          choices: [
+            { label: `真`, ok: true },
+            { label: `一点儿`, ok: false },
+            { label: `才`, ok: false }
+          ],
+          explain: `No uses 有一点儿 antes de cualidades positivas como 好; usa 真 ("realmente") o 很.`
+        }
+      ],
+      medio: [
+        {
+          id: `con_m1`, type: `order`,
+          prompt: `Ordena: "Little Wang a menudo da exámenes muy bien."`,
+          tokens: [
+            { zh: `小王`, py: `Xiǎo Wáng` }, { zh: `常常`, py: `chángcháng` }, { zh: `考试`, py: `kǎo shì` }, { zh: `考得`, py: `kǎo de` }, { zh: `很好`, py: `hěn hǎo` }
+          ],
+          answer: [`小王`, `常常`, `考试`, `考得`, `很好`],
+          explain: `考试 es Verbo+Objeto, por lo que 考 debe repetirse antes de 得: 考试考得很好.`
+        },
+        {
+          id: `con_m2`, type: `error`,
+          prompt: `Detecta y corrige el error: "Mi hermana menor canta muy bien."`,
+          segments: [
+            { zh: `妹妹`, py: `mèimei` }, { zh: `唱歌得很好`, py: `chàng gē de hěn hǎo`, isError: true }
+          ],
+          choices: [
+            { label: `歌唱得很好 (o 唱歌唱得很好)`, ok: true },
+            { label: `唱得歌很好`, ok: false },
+            { label: `歌得唱很好`, ok: false }
+          ],
+          explain: `Si aparece el objeto 歌, debes decir 唱歌唱得很好 o anteponer el objeto: 妹妹歌唱得很好.`
+        },
+        {
+          id: `con_m3`, type: `order`,
+          prompt: `Ordena: "Íbamos a ver la película a las 8, pero él llegó a las 7:30."`,
+          tokens: [
+            { zh: `我们八点看电影，`, py: `Wǒmen bā diǎn kàn diànyǐng,` }, { zh: `他`, py: `tā` }, { zh: `七点半`, py: `qī diǎn bàn` }, { zh: `就`, py: `jiù` }, { zh: `来了`, py: `lái le` }
+          ],
+          answer: [`我们八点看电影，`, `他`, `七点半`, `就`, `来了`],
+          explain: `Llegar a las 7:30 para una cita a las 8:00 es temprano -> 就 + verbo + 了.`
+        },
+        {
+          id: `con_m4`, type: `error`,
+          prompt: `Detecta y corrige el error: "Clase a las 8:00, Xiao Zhang llegó tarde a las 8:30."`,
+          segments: [
+            { zh: `八点上课，`, py: `bā diǎn shàng kè,` }, { zh: `小张`, py: `Xiǎo Zhāng` }, { zh: `八点半`, py: `bā diǎn bàn` }, { zh: `就来了`, py: `jiù lái le`, isError: true }
+          ],
+          choices: [
+            { label: `才来`, ok: true },
+            { label: `才来了`, ok: false },
+            { label: `就来`, ok: false }
+          ],
+          explain: `8:30 respecto a las 8:00 es tardanza -> se usa 才来 (y nunca lleva 了).`
+        },
+        {
+          id: `con_m5`, type: `order`,
+          prompt: `Ordena: "Creo que hay demasiadas palabras nuevas en esta lección."`,
+          tokens: [
+            { zh: `我觉得`, py: `wǒ juéde` }, { zh: `这一课`, py: `zhè yí kè` }, { zh: `生词`, py: `shēngcí` }, { zh: `有点儿`, py: `yǒudiǎnr` }, { zh: `多`, py: `duō` }
+          ],
+          answer: [`我觉得`, `这一课`, `生词`, `有点儿`, `多`],
+          explain: `有点儿 (sin 一 es válido) precede al adjetivo 多 para expresar una leve queja.`
+        },
+        {
+          id: `con_m6`, type: `error`,
+          prompt: `Detecta y corrige el error: "Estoy un poco ocupado hoy."`,
+          segments: [
+            { zh: `我`, py: `wǒ` }, { zh: `今天`, py: `jīntiān` }, { zh: `一点儿`, py: `yìdiǎnr`, isError: true }, { zh: `忙`, py: `máng` }
+          ],
+          choices: [
+            { label: `有一点儿`, ok: true },
+            { label: `真点儿`, ok: false },
+            { label: `一点儿了`, ok: false }
+          ],
+          explain: `忙 es un adjetivo; para decir "algo ocupado" debes usar 有一点儿, jamás 一点儿.`
+        },
+        {
+          id: `con_m7`, type: `order`,
+          prompt: `Ordena: "El profesor nos enseña vocabulario y gramática."`,
+          tokens: [
+            { zh: `老师`, py: `lǎoshī` }, { zh: `教`, py: `jiāo` }, { zh: `我们`, py: `wǒmen` }, { zh: `生词和语法`, py: `shēngcí hé yǔfǎ` }
+          ],
+          answer: [`老师`, `教`, `我们`, `生词和语法`],
+          explain: `En verbos de doble objeto como 教, la persona (我们) va primero y la materia (生词和语法) después.`
+        },
+        {
+          id: `con_m8`, type: `error`,
+          prompt: `Detecta y corrige el error: "¿Por qué no fuiste a ver la película?" (con sorpresa)`,
+          segments: [
+            { zh: `你`, py: `nǐ` }, { zh: `怎么`, py: `zěnme` }, { zh: `不`, py: `bù`, isError: true }, { zh: `去看电影？`, py: `qù kàn diànyǐng?` }
+          ],
+          choices: [
+            { label: `没 (pasado)`, ok: true },
+            { label: `才`, ok: false },
+            { label: `得`, ok: false }
+          ],
+          explain: `Si la película ya pasó ("¿por qué no fuiste?"), la negación es 没, no 不: 你怎么没去看电影？`
+        },
+        {
+          id: `con_m9`, type: `order`,
+          prompt: `Ordena: "Escribí diez caracteres: cinco difíciles y cinco fáciles."`,
+          tokens: [
+            { zh: `我写了十个字，`, py: `Wǒ xiě le shí ge zì,` }, { zh: `五个`, py: `wǔ ge` }, { zh: `难的，`, py: `nán de,` }, { zh: `五个`, py: `wǔ ge` }, { zh: `容易的`, py: `róngyì de` }
+          ],
+          answer: [`我写了十个字，`, `五个`, `难的，`, `五个`, `容易的`],
+          explain: `难的 y 容易的 omiten 字 gracias a la partícula 的 nominalizadora.`
+        },
+        {
+          id: `con_m10`, type: `error`,
+          prompt: `Detecta y corrige el error: "¡Mi gramática es malísima!"`,
+          segments: [
+            { zh: `我的语法`, py: `wǒ de yǔfǎ` }, { zh: `太`, py: `tài` }, { zh: `不好`, py: `bù hǎo`, isError: true }
+          ],
+          choices: [
+            { label: `不好了`, ok: true },
+            { label: `有一点儿`, ok: false },
+            { label: `得不好`, ok: false }
+          ],
+          explain: `太…了 lleva 了 al final incluso en valoraciones negativas: 我的语法太不好了！`
+        },
+        {
+          id: `con_m11`, type: `order`,
+          prompt: `Ordena: "Normalmente vienes temprano, ¿cómo es que hoy tan tarde?"`,
+          tokens: [
+            { zh: `你平常`, py: `nǐ píngcháng` }, { zh: `来得`, py: `lái de` }, { zh: `很早，`, py: `hěn zǎo,` }, { zh: `今天`, py: `jīntiān` }, { zh: `怎么这么晚？`, py: `zěnme zhème wǎn?` }
+          ],
+          answer: [`你平常`, `来得`, `很早，`, `今天`, `怎么这么晚？`],
+          explain: `来得很早 evalúa la llegada habitual y 怎么这么晚 expresa sorpresa por el retraso de hoy.`
+        },
+        {
+          id: `con_m12`, type: `error`,
+          prompt: `Detecta y corrige el error: "Mi hermano mayor (ordinal con 第)"`,
+          segments: [
+            { zh: `这是我的`, py: `zhè shì wǒ de` }, { zh: `第一哥`, py: `dì yī gē`, isError: true }, { zh: `给我的一瓶水`, py: `gěi wǒ de yì píng shuǐ` }
+          ],
+          choices: [
+            { label: `大哥`, ok: true },
+            { label: `大一哥`, ok: false },
+            { label: `第哥`, ok: false }
+          ],
+          explain: `Excepción de la Gramática 5: 第 NO se usa para el orden entre hermanos (大哥, 二哥, 三哥) ni para meses.`
+        }
+      ],
+      alto: [
+        {
+          id: `con_a1`, type: `order`,
+          prompt: `Ordena: "Ayer se acostó muy tarde (usando V+O+V+得)."`,
+          tokens: [
+            { zh: `他`, py: `` }, { zh: `昨天`, py: `` }, { zh: `睡觉`, py: `` }, { zh: `睡得`, py: `` }, { zh: `很晚`, py: `` }
+          ],
+          answer: [`他`, `昨天`, `睡觉`, `睡得`, `很晚`],
+          explain: `睡觉 es Verbo+Objeto (睡+觉); al añadir el complemento descriptivo, se repite 睡: 睡觉睡得很晚.`
+        },
+        {
+          id: `con_a2`, type: `error`,
+          prompt: `Detecta y corrige el error sutil en la estructura de tiempo y 了:`,
+          segments: [
+            { zh: `高文中平常`, py: `` }, { zh: `十二点回家，`, py: `` }, { zh: `昨天十二点半`, py: `` }, { zh: `才回家了`, py: ``, isError: true }
+          ],
+          choices: [
+            { label: `才回家 (sin 了)`, ok: true },
+            { label: `就回家`, ok: false },
+            { label: `就回家了`, ok: false }
+          ],
+          explain: `12:30 es más tarde que 12:00 (corresponde 才), y las oraciones con 才 jamás llevan 了.`
+        },
+        {
+          id: `con_a3`, type: `order`,
+          prompt: `Ordena: "Antes no me agradaba, pero ahora me agrada un poco."`,
+          tokens: [
+            { zh: `我以前`, py: `` }, { zh: `不喜欢他，`, py: `` }, { zh: `现在`, py: `` }, { zh: `有一点儿`, py: `` }, { zh: `喜欢他了`, py: `` }
+          ],
+          answer: [`我以前`, `不喜欢他，`, `现在`, `有一点儿`, `喜欢他了`],
+          explain: `Excepción positiva de 有一点儿: cuando expresa un cambio de situación (con 了), puede acompañar a 喜欢.`
+        },
+        {
+          id: `con_a4`, type: `error`,
+          prompt: `Detecta el error en la pregunta de complemento descriptivo:`,
+          segments: [
+            { zh: `你平常`, py: `` }, { zh: `预习生词`, py: `` }, { zh: `很好，`, py: ``, isError: true }, { zh: `今天怎么这么不好？`, py: `` }
+          ],
+          choices: [
+            { label: `预习得很好`, ok: true },
+            { label: `得很好`, ok: false },
+            { label: `真好得`, ok: false }
+          ],
+          explain: `Tras Verbo + Objeto (预习生词) es obligatorio repetir el verbo antes de 得: 预习生词预习得很好.`
+        },
+        {
+          id: `con_a5`, type: `order`,
+          prompt: `Ordena: "El profesor habla demasiado rápido, ayer no entendí."`,
+          tokens: [
+            { zh: `老师`, py: `` }, { zh: `说话`, py: `` }, { zh: `说得`, py: `` }, { zh: `太快了，`, py: `` }, { zh: `我没听懂`, py: `` }
+          ],
+          answer: [`老师`, `说话`, `说得`, `太快了，`, `我没听懂`],
+          explain: `说话 (V+O) repite 说 antes de 得太快了, y la negación pasada usa 没.`
+        },
+        {
+          id: `con_a6`, type: `error`,
+          prompt: `Detecta el error entre 有一点儿 y 一点儿:`,
+          segments: [
+            { zh: `今天`, py: `` }, { zh: `中文课`, py: `` }, { zh: `一点儿`, py: ``, isError: true }, { zh: `早`, py: `` }
+          ],
+          choices: [
+            { label: `有一点儿`, ok: true },
+            { label: `才`, ok: false },
+            { label: `多`, ok: false }
+          ],
+          explain: `早 ("temprano" como queja) es un adjetivo; necesita 有一点儿 (o 有点儿), nunca 一点儿.`
+        },
+        {
+          id: `con_a7`, type: `order`,
+          prompt: `Ordena: "Normalmente toma examen el miércoles, la semana pasada lo tomó el jueves."`,
+          tokens: [
+            { zh: `他平常星期三`, py: `` }, { zh: `给学生考试，`, py: `` }, { zh: `上个星期`, py: `` }, { zh: `星期四`, py: `` }, { zh: `才给学生考试`, py: `` }
+          ],
+          answer: [`他平常星期三`, `给学生考试，`, `上个星期`, `星期四`, `才给学生考试`],
+          explain: `El jueves es después del miércoles (retraso) -> 才 sin 了.`
+        },
+        {
+          id: `con_a8`, type: `error`,
+          prompt: `Detecta el error en la colocación de tiempo y 就:`,
+          segments: [
+            { zh: `他平常`, py: `` }, { zh: `九点工作，`, py: `` }, { zh: `昨天`, py: `` }, { zh: `八点五十分`, py: `` }, { zh: `就去工作`, py: ``, isError: true }
+          ],
+          choices: [
+            { label: `就去工作了`, ok: true },
+            { label: `才去工作了`, ok: false },
+            { label: `才去工作`, ok: false }
+          ],
+          explain: `8:50 es antes de las 9:00 (就), y al tratarse de ayer (昨天) necesita 了 al final.`
+        },
+        {
+          id: `con_a9`, type: `order`,
+          prompt: `Ordena: "Por favor enséñame cómo escribir el carácter 懂."`,
+          tokens: [
+            { zh: `请`, py: `` }, { zh: `你`, py: `` }, { zh: `教我`, py: `` }, { zh: `怎么写`, py: `` }, { zh: `“懂”这个字`, py: `` }
+          ],
+          answer: [`请`, `你`, `教我`, `怎么写`, `“懂”这个字`],
+          explain: `Verbo de doble objeto (教 + 我 + 怎么写…).`
+        },
+        {
+          id: `con_a10`, type: `error`,
+          prompt: `Detecta el error de estilo en discurso continuo (Gramática 9):`,
+          segments: [
+            { zh: `小白很喜欢学中文。`, py: `` }, { zh: `小白晚上预习课文，`, py: ``, isError: true }, { zh: `常常很晚才睡觉。`, py: `` }
+          ],
+          choices: [
+            { label: `(她)晚上预习课文`, ok: true },
+            { label: `她她晚上预习`, ok: false },
+            { label: `小白得预习课文`, ok: false }
+          ],
+          explain: `Una vez introducido el sujeto 小白, se reemplaza por 她 o se omite en las cláusulas siguientes.`
+        },
+        {
+          id: `con_a11`, type: `order`,
+          prompt: `Ordena: "Como me ayudaste a repasar, hice la tarea muy rápido."`,
+          tokens: [
+            { zh: `因为你帮我复习，`, py: `` }, { zh: `所以`, py: `` }, { zh: `我`, py: `` }, { zh: `功课`, py: `` }, { zh: `做得很快`, py: `` }
+          ],
+          answer: [`因为你帮我复习，`, `所以`, `我`, `功课`, `做得很快`],
+          explain: `Anteposición de objeto (功课) + 做得很快 evita tener que repetir 做.`
+        },
+        {
+          id: `con_a12`, type: `error`,
+          prompt: `Detecta el error con el ordinal 第:`,
+          segments: [
+            { zh: `今年`, py: `` }, { zh: `第十二月`, py: ``, isError: true }, { zh: `有很多考试。`, py: `` }
+          ],
+          choices: [
+            { label: `十二月 (mes sin 第)`, ok: true },
+            { label: `第十二个月`, ok: false },
+            { label: `十二的月`, ok: false }
+          ],
+          explain: `Los nombres de los meses (一月…十二月) nunca llevan 第; solo se usa 第 para contar duración ordinal (第二个月 = el segundo mes).`
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. HANZI WRITING BANK & OFFICIAL STROKE VECTOR PATHS (100x100 viewBox)
+    // =========================================================================
+    const CHAR_STROKES = {
+      '考': { py: 'kǎo', es: 'dar un examen', paths: ['M 30 22 L 66 22', 'M 48 10 L 48 34', 'M 16 36 L 84 36', 'M 72 16 L 20 62', 'M 46 56 L 74 48', 'M 46 52 L 38 66 L 72 66 Q 70 88 58 88 L 48 84'] },
+      '试': { py: 'shì', es: 'prueba, examen', paths: ['M 20 18 L 28 28', 'M 12 42 L 28 42 L 28 74 L 36 66', 'M 36 36 L 84 30', 'M 36 52 L 56 52', 'M 46 52 L 46 74', 'M 36 78 L 58 70', 'M 60 12 Q 66 64 86 88 L 88 74', 'M 74 18 L 82 26'] },
+      '得': { py: 'de / děi', es: 'partícula / deber', paths: ['M 30 16 L 16 34', 'M 32 34 L 14 56', 'M 25 46 L 25 88', 'M 44 16 L 44 40', 'M 44 16 L 76 16 L 76 40', 'M 45 28 L 75 28', 'M 44 40 L 76 40', 'M 38 49 L 84 49', 'M 36 60 L 86 60', 'M 68 49 L 68 88 L 56 84', 'M 46 68 L 56 76'] },
+      '很': { py: 'hěn', es: 'muy', paths: ['M 30 16 L 16 34', 'M 32 34 L 14 56', 'M 25 46 L 25 88', 'M 44 18 L 76 18 L 74 48', 'M 44 33 L 74 33', 'M 44 48 L 74 48', 'M 44 18 L 44 84 L 62 72', 'M 78 52 L 60 66', 'M 52 54 L 86 86'] },
+      '难': { py: 'nán', es: 'difícil', paths: ['M 16 24 L 40 24 L 20 80', 'M 20 42 L 40 72', 'M 56 14 L 42 48', 'M 50 32 L 50 88', 'M 68 16 L 64 28', 'M 50 32 L 84 32', 'M 68 32 L 68 82', 'M 50 48 L 82 48', 'M 50 64 L 82 64', 'M 50 82 L 88 82'] },
+      '易': { py: 'yì', es: 'fácil (en 容易)', paths: ['M 30 16 L 30 42', 'M 30 16 L 70 16 L 68 42', 'M 31 29 L 68 29', 'M 30 42 L 68 42', 'M 42 42 L 22 64', 'M 36 52 L 82 52 Q 80 86 66 88 L 56 84', 'M 48 52 L 28 76', 'M 64 52 L 40 86'] },
+      '慢': { py: 'màn', es: 'lento', paths: ['M 16 36 L 14 52', 'M 28 34 L 34 42', 'M 22 14 L 22 88', 'M 42 16 L 42 38', 'M 42 16 L 78 16 L 76 38', 'M 43 27 L 77 27', 'M 42 38 L 76 38', 'M 38 46 L 38 60', 'M 38 46 L 82 46 L 82 60', 'M 52 46 L 52 60', 'M 68 46 L 68 60', 'M 38 60 L 82 60', 'M 42 68 L 76 68 L 42 88', 'M 46 70 L 84 88'] },
+      '快': { py: 'kuài', es: 'rápido', paths: ['M 16 36 L 14 52', 'M 28 34 L 34 42', 'M 22 14 L 22 88', 'M 38 34 L 78 34 L 76 54', 'M 34 54 L 86 54', 'M 58 14 L 58 54 L 32 88', 'M 58 54 L 86 88'] },
+      '早': { py: 'zǎo', es: 'temprano', paths: ['M 26 16 L 26 48', 'M 26 16 L 74 16 L 74 48', 'M 27 32 L 73 32', 'M 26 48 L 74 48', 'M 14 64 L 86 64', 'M 50 48 L 50 88'] },
+      '晚': { py: 'wǎn', es: 'tarde', paths: ['M 16 20 L 16 74', 'M 16 20 L 34 20 L 34 74', 'M 17 46 L 33 46', 'M 16 74 L 34 74', 'M 56 14 L 40 36', 'M 52 22 L 72 22 L 62 38', 'M 42 38 L 42 58', 'M 42 38 L 80 38 L 78 58', 'M 60 38 L 60 58', 'M 42 58 L 78 58', 'M 56 58 L 32 86', 'M 64 58 L 64 82 Q 64 86 86 86 L 86 76'] },
+      '真': { py: 'zhēn', es: 'realmente', paths: ['M 20 20 L 80 20', 'M 50 10 L 50 32', 'M 30 32 L 30 68', 'M 30 32 L 70 32 L 70 68', 'M 31 44 L 69 44', 'M 31 56 L 69 56', 'M 30 68 L 70 68', 'M 14 74 L 86 74', 'M 40 78 L 20 90', 'M 62 78 L 82 90'] },
+      '帮': { py: 'bāng', es: 'ayudar', paths: ['M 18 22 L 46 22', 'M 20 34 L 44 34', 'M 16 46 L 48 46', 'M 34 12 L 32 54 L 16 64', 'M 56 16 L 82 16 L 66 36 Q 86 48 64 54', 'M 58 16 L 58 60', 'M 26 64 L 26 84', 'M 26 66 L 76 66 L 74 82 L 62 78', 'M 50 56 L 50 90'] },
+      '准': { py: 'zhǔn', es: 'preparar (准备)', paths: ['M 16 24 L 26 34', 'M 16 74 L 30 50', 'M 48 14 L 32 48', 'M 42 32 L 42 88', 'M 64 16 L 58 30', 'M 42 32 L 84 32', 'M 64 32 L 64 82', 'M 42 48 L 80 48', 'M 42 64 L 80 64', 'M 42 82 L 88 82'] },
+      '备': { py: 'bèi', es: 'preparar (准备)', paths: ['M 44 12 L 22 38', 'M 40 20 L 68 20 L 20 56', 'M 34 28 L 84 54', 'M 26 56 L 26 86', 'M 26 56 L 74 56 L 74 86', 'M 50 56 L 50 86', 'M 27 71 L 73 71', 'M 26 86 L 74 86'] },
+      '练': { py: 'liàn', es: 'practicar', paths: ['M 28 16 L 16 44 L 32 44', 'M 36 28 L 16 62 L 36 58', 'M 14 78 L 38 70', 'M 42 32 L 82 32', 'M 60 14 L 46 60 L 76 58', 'M 66 42 L 66 86 L 54 80', 'M 48 68 L 38 82', 'M 74 68 L 86 82'] },
+      '习': { py: 'xí', es: 'practicar / estudiar', paths: ['M 24 22 L 78 22 L 76 84 L 58 76', 'M 34 40 L 48 48', 'M 24 72 L 56 54'] },
+      '懂': { py: 'dǒng', es: 'entender', paths: ['M 16 36 L 14 52', 'M 28 34 L 34 42', 'M 22 14 L 22 88', 'M 36 22 L 86 22', 'M 50 12 L 50 28', 'M 72 12 L 72 28', 'M 68 30 L 42 36', 'M 36 42 L 86 42', 'M 42 50 L 42 68', 'M 42 50 L 78 50 L 78 68', 'M 43 59 L 77 59', 'M 42 68 L 78 68', 'M 60 36 L 60 84', 'M 40 76 L 80 76', 'M 34 86 L 88 86'] },
+      '复': { py: 'fù', es: 'repasar (复习)', paths: ['M 36 12 L 20 32', 'M 32 22 L 80 22', 'M 32 34 L 32 58', 'M 32 34 L 70 34 L 70 58', 'M 33 46 L 69 46', 'M 32 58 L 70 58', 'M 42 60 L 22 76', 'M 38 66 L 68 66 L 22 88', 'M 36 68 L 82 88'] },
+      '写': { py: 'xiě', es: 'escribir', paths: ['M 22 18 L 16 34', 'M 22 20 L 82 20 L 76 34', 'M 32 38 L 70 38', 'M 42 38 L 32 58 L 74 58 Q 72 86 58 88 L 48 84', 'M 14 70 L 86 70'] },
+      '字': { py: 'zì', es: 'carácter', paths: ['M 48 12 L 52 22', 'M 20 24 L 16 38', 'M 20 26 L 82 26 L 76 38', 'M 30 42 L 68 42 L 52 56', 'M 52 56 L 52 86 L 38 80', 'M 16 64 L 84 64'] },
+      '笔': { py: 'bǐ', es: 'lápiz, pluma', paths: ['M 32 14 L 20 32', 'M 28 24 L 46 24', 'M 34 26 L 38 34', 'M 64 14 L 52 32', 'M 60 24 L 82 24', 'M 66 26 L 70 34', 'M 68 40 L 26 48', 'M 22 58 L 76 54', 'M 16 70 L 84 66', 'M 50 44 L 50 82 Q 50 86 84 86 L 84 74'] },
+      '课': { py: 'kè', es: 'lección, clase', paths: ['M 22 18 L 30 28', 'M 14 42 L 30 42 L 30 74 L 38 66', 'M 46 18 L 46 48', 'M 46 18 L 80 18 L 80 48', 'M 47 33 L 79 33', 'M 46 48 L 80 48', 'M 40 58 L 86 58', 'M 63 18 L 63 88', 'M 63 58 L 38 82', 'M 63 58 L 86 82'] },
+      '语': { py: 'yǔ', es: 'idioma (语法)', paths: ['M 20 18 L 28 28', 'M 12 42 L 28 42 L 28 74 L 36 66', 'M 44 20 L 80 20', 'M 62 20 L 54 50', 'M 42 36 L 74 36 L 72 50', 'M 38 50 L 86 50', 'M 46 62 L 46 84', 'M 46 62 L 78 62 L 78 84', 'M 46 84 L 78 84'] },
+      '法': { py: 'fǎ', es: 'método / gramática', paths: ['M 20 20 L 28 28', 'M 16 44 L 26 52', 'M 16 82 L 30 62', 'M 42 34 L 78 34', 'M 60 14 L 60 52', 'M 34 52 L 86 52', 'M 58 52 L 40 82 L 80 76', 'M 72 64 L 84 86'] },
+      '预': { py: 'yù', es: 'preparar (预习)', paths: ['M 18 20 L 42 20 L 30 34', 'M 28 30 L 34 38', 'M 14 44 L 44 44 L 38 56', 'M 30 44 L 30 86 L 20 80', 'M 48 20 L 84 20', 'M 66 20 L 62 32', 'M 52 34 L 52 68', 'M 52 34 L 80 34 L 80 68', 'M 66 42 L 46 86', 'M 72 74 L 86 86'] },
+      '错': { py: 'cuò', es: 'error / bien (不错)', paths: ['M 28 16 L 14 42', 'M 24 28 L 40 28', 'M 18 44 L 38 44', 'M 16 58 L 38 58', 'M 28 44 L 28 78 L 40 70', 'M 44 32 L 82 32', 'M 54 16 L 54 48', 'M 72 16 L 72 48', 'M 42 48 L 86 48', 'M 50 58 L 50 86', 'M 50 58 L 78 58 L 78 86', 'M 51 72 L 77 72', 'M 50 86 L 78 86'] },
+      '漂': { py: 'piào', es: 'bonita (漂亮)', paths: ['M 18 20 L 26 28', 'M 14 44 L 24 52', 'M 14 82 L 28 62', 'M 38 20 L 82 20', 'M 40 32 L 40 48', 'M 40 32 L 80 32 L 80 48', 'M 52 20 L 52 48', 'M 68 20 L 68 48', 'M 40 48 L 80 48', 'M 42 58 L 78 58', 'M 34 68 L 86 68', 'M 60 68 L 60 88 L 48 82', 'M 44 74 L 34 84', 'M 74 74 L 84 84'] },
+      '亮': { py: 'liàng', es: 'brillante / bonita', paths: ['M 48 10 L 52 18', 'M 18 20 L 82 20', 'M 34 28 L 34 42', 'M 34 28 L 66 28 L 66 42', 'M 34 42 L 66 42', 'M 20 50 L 16 64', 'M 20 52 L 82 52 L 76 62', 'M 40 62 L 22 86', 'M 58 62 L 58 82 Q 58 86 84 86 L 84 74'] },
+      '酷': { py: 'kù', es: 'genial (cool)', paths: ['M 14 20 L 44 20', 'M 16 36 L 16 82', 'M 16 36 L 42 36 L 42 82', 'M 24 20 L 24 56', 'M 34 20 L 34 56', 'M 17 66 L 41 66', 'M 16 82 L 42 82', 'M 56 18 L 48 38', 'M 54 30 L 82 30', 'M 66 14 L 66 46', 'M 46 46 L 86 46', 'M 52 58 L 52 84', 'M 52 58 L 80 58 L 80 84', 'M 52 84 L 80 84'] },
+      '帅': { py: 'shuài', es: 'guapo', paths: ['M 24 24 L 24 62', 'M 38 14 L 38 86', 'M 52 28 L 52 72', 'M 52 30 L 82 30 L 82 70 L 70 64', 'M 68 14 L 68 88'] },
+      '刚': { py: 'gāng', es: 'recién / justo', paths: ['M 20 20 L 20 82', 'M 20 22 L 56 22 L 56 82 L 46 76', 'M 30 36 L 46 66', 'M 46 34 L 28 68', 'M 68 26 L 68 62', 'M 82 14 L 82 86 L 70 80'] },
+      '才': { py: 'cái', es: 'no hasta / tarde', paths: ['M 18 36 L 82 36', 'M 56 14 L 56 86 L 42 78', 'M 54 44 L 20 76'] },
+      '就': { py: 'jiù', es: 'ya / temprano', paths: ['M 28 14 L 32 22', 'M 14 26 L 48 26', 'M 20 36 L 20 52', 'M 20 36 L 42 36 L 42 52', 'M 20 52 L 42 52', 'M 31 52 L 31 86 L 22 80', 'M 20 62 L 14 76', 'M 40 62 L 46 74', 'M 50 40 L 84 40', 'M 64 16 L 50 86', 'M 66 48 L 66 82 Q 66 86 86 86 L 86 74', 'M 74 20 L 82 28'] },
+      '觉': { py: 'jué / jiào', es: 'sentir / dormir', paths: ['M 26 14 L 32 24', 'M 48 12 L 52 22', 'M 74 14 L 64 26', 'M 20 32 L 16 44', 'M 20 34 L 82 34 L 76 44', 'M 28 46 L 28 68', 'M 28 46 L 72 46 L 72 68', 'M 42 68 L 22 88', 'M 56 68 L 56 82 Q 56 86 84 86 L 84 74'] },
+      '容': { py: 'róng', es: 'fácil (en 容易)', paths: ['M 48 10 L 52 20', 'M 20 22 L 16 36', 'M 20 24 L 82 24 L 76 36', 'M 38 34 L 24 46', 'M 62 34 L 76 46', 'M 50 42 L 20 68', 'M 50 42 L 82 68', 'M 32 68 L 32 86', 'M 32 68 L 68 68 L 68 86', 'M 32 86 L 68 86'] }
+    };
+
+    const WRITING_BANKS = {
+      bajo: ['考', '试', '得', '很', '难', '易', '慢', '快', '早', '晚', '真', '帮'],
+      medio: ['准', '备', '练', '习', '懂', '复', '写', '字', '笔', '课', '语', '法'],
+      alto: ['预', '错', '漂', '亮', '酷', '帅', '刚', '才', '就', '觉', '容', '易']
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE (notebookAppApi + in-memory mirror)
+    // =========================================================================
+    let appState = {
+      storageKey: `ic1_l7_miniapp_v1`,
+      level: `bajo`,
+      activeTab: `shadowing`,
+      xp: 0,
+      streak: 0,
+      speechRate: 0.8,
+      completed: {
+        bajo: { shadowing: [], roleplay: [], constructor: [], writing: [] },
+        medio: { shadowing: [], roleplay: [], constructor: [], writing: [] },
+        alto: { shadowing: [], roleplay: [], constructor: [], writing: [] }
+      },
+      errors: {
+        roleplay: { bajo: [], medio: [], alto: [] },
+        constructor: { bajo: [], medio: [], alto: [] }
+      },
+      ui: {
+        rpIndex: { bajo: 0, medio: 0, alto: 0 },
+        conIndex: { bajo: 0, medio: 0, alto: 0 },
+        wbIndex: { bajo: 0, medio: 0, alto: 0 }
+      }
+    };
+
+    // Ephemeral UI state per session
+    let shadowOverrides = {};
+    let rpPinyinOverride = null;
+    let conPinyinOverride = null;
+    let rpAnsweredState = {};
+    let conAnsweredState = {};
+    let conBuilderTokens = [];
+    let conErrorPick = null;
+    let reviewMode = { roleplay: false, constructor: false };
+    let wbShowGuide = true;
+    let wbQuizActive = false;
+    let wbQuizStrokeIdx = 0;
+    let wbAnimTimer = null;
+    let isDrawing = false;
+    let activeStrokePoints = [];
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors outside host
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            appState = Object.assign({}, appState, loaded);
+            if (!appState.completed) {
+              appState.completed = {
+                bajo: { shadowing: [], roleplay: [], constructor: [], writing: [] },
+                medio: { shadowing: [], roleplay: [], constructor: [], writing: [] },
+                alto: { shadowing: [], roleplay: [], constructor: [], writing: [] }
+              };
+            }
+            if (!appState.errors) {
+              appState.errors = {
+                roleplay: { bajo: [], medio: [], alto: [] },
+                constructor: { bajo: [], medio: [], alto: [] }
+              };
+            }
+            if (!appState.ui) {
+              appState.ui = {
+                rpIndex: { bajo: 0, medio: 0, alto: 0 },
+                conIndex: { bajo: 0, medio: 0, alto: 0 },
+                wbIndex: { bajo: 0, medio: 0, alto: 0 }
+              };
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    function markCompleted(moduleName, itemId, xpGain) {
+      const lvl = appState.level;
+      const list = appState.completed[lvl][moduleName];
+      if (!list.includes(itemId)) {
+        list.push(itemId);
+        appState.xp += xpGain;
+      }
+      appState.streak += 1;
+      updateHeaderTelemetry();
+      saveState();
+    }
+
+    function recordError(moduleName, itemId) {
+      const lvl = appState.level;
+      const errList = appState.errors[moduleName][lvl];
+      if (!errList.includes(itemId)) {
+        errList.push(itemId);
+      }
+      appState.streak = 0;
+      updateHeaderTelemetry();
+      saveState();
+    }
+
+    function clearError(moduleName, itemId) {
+      const lvl = appState.level;
+      appState.errors[moduleName][lvl] = appState.errors[moduleName][lvl].filter(id => id !== itemId);
+      saveState();
+    }
+
+    // =========================================================================
+    // 4. SPEECH SYNTHESIS (zh-CN)
+    // =========================================================================
+    function speakZh(text, customRate) {
+      const statusEl = document.getElementById('speech-status-note');
+      if (!('speechSynthesis' in window)) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = `Tu navegador no soporta síntesis de voz Web Speech API. Practica leyendo el pinyin y los tonos.`;
+        }
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = customRate || appState.speechRate || 0.8;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = `No se pudo reproducir el audio en este entorno.`;
+        }
+      }
+    }
+
+    function setSpeechSpeed(rate) {
+      appState.speechRate = rate;
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', Number(btn.dataset.speed) === rate ? 'true' : 'false');
+      });
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. GLOBAL CONTROLS & TELEMETRY
+    // =========================================================================
+    function setGlobalLevel(lvl) {
+      appState.level = lvl;
+      shadowOverrides = {};
+      rpPinyinOverride = null;
+      conPinyinOverride = null;
+      conBuilderTokens = [];
+      conErrorPick = null;
+      reviewMode.roleplay = false;
+      reviewMode.constructor = false;
+      stopWritingAnimations();
+      wbQuizActive = false;
+
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.level === lvl ? 'true' : 'false');
+      });
+      const chip = document.getElementById('level-mode-chip');
+      if (chip) chip.textContent = LEVEL_META[lvl].label;
+
+      renderAllModules();
+      updateHeaderTelemetry();
+      saveState();
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = ['shadowing', 'roleplay', 'constructor', 'writing'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (btn) btn.setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+        if (panel) {
+          if (t === tabName) panel.classList.remove('panel-hidden');
+          else panel.classList.add('panel-hidden');
+        }
+      });
+      saveState();
+    }
+
+    function handleResetXp(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `¿Confirmar reinicio?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reiniciar XP`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar XP`;
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.completed = {
+        bajo: { shadowing: [], roleplay: [], constructor: [], writing: [] },
+        medio: { shadowing: [], roleplay: [], constructor: [], writing: [] },
+        alto: { shadowing: [], roleplay: [], constructor: [], writing: [] }
+      };
+      appState.errors = {
+        roleplay: { bajo: [], medio: [], alto: [] },
+        constructor: { bajo: [], medio: [], alto: [] }
+      };
+      rpAnsweredState = {};
+      conAnsweredState = {};
+      renderAllModules();
+      updateHeaderTelemetry();
+      saveState();
+    }
+
+    function updateHeaderTelemetry() {
+      const lvl = appState.level;
+      const comp = appState.completed[lvl];
+      const totalDone = comp.shadowing.length + comp.roleplay.length + comp.constructor.length + comp.writing.length;
+
+      const xpEl = document.getElementById('xp-val');
+      const streakEl = document.getElementById('streak-val');
+      const progValEl = document.getElementById('level-progress-val');
+      const progCapEl = document.getElementById('progress-caption');
+      const progBarEl = document.getElementById('level-progressbar');
+      const progFillEl = document.getElementById('level-progress-fill');
+
+      if (xpEl) xpEl.textContent = String(appState.xp);
+      if (streakEl) streakEl.textContent = String(appState.streak);
+      if (progValEl) progValEl.textContent = String(totalDone);
+      const lvlTitle = lvl === 'bajo' ? 'Bajo' : (lvl === 'medio' ? 'Medio' : 'Alto');
+      if (progCapEl) progCapEl.textContent = `Nivel ${lvlTitle} (${totalDone}/48 completados)`;
+      if (progBarEl) progBarEl.setAttribute('aria-valuenow', String(totalDone));
+      if (progFillEl) progFillEl.style.width = `${Math.round((totalDone / 48) * 100)}%`;
+
+      const cSh = document.getElementById('count-shadowing');
+      const cRp = document.getElementById('count-roleplay');
+      const cCo = document.getElementById('count-constructor');
+      const cWr = document.getElementById('count-writing');
+      if (cSh) cSh.textContent = `${comp.shadowing.length}/12`;
+      if (cRp) cRp.textContent = `${comp.roleplay.length}/12`;
+      if (cCo) cCo.textContent = `${comp.constructor.length}/12`;
+      if (cWr) cWr.textContent = `${comp.writing.length}/12`;
+
+      const rpErrCount = appState.errors.roleplay[lvl].length;
+      const conErrCount = appState.errors.constructor[lvl].length;
+      const rpBtn = document.getElementById('rp-review-errors-btn');
+      const conBtn = document.getElementById('con-review-errors-btn');
+      const rpErrSpan = document.getElementById('rp-err-count');
+      const conErrSpan = document.getElementById('con-err-count');
+
+      if (rpBtn && rpErrSpan) {
+        rpErrSpan.textContent = String(rpErrCount);
+        rpBtn.style.display = rpErrCount > 0 ? 'inline-flex' : 'none';
+        rpBtn.textContent = reviewMode.roleplay ? `↩ Volver a los 12 turnos` : `🔁 Repasar mis errores (${rpErrCount})`;
+      }
+      if (conBtn && conErrSpan) {
+        conErrSpan.textContent = String(conErrCount);
+        conBtn.style.display = conErrCount > 0 ? 'inline-flex' : 'none';
+        conBtn.textContent = reviewMode.constructor ? `↩ Volver a los 12 ejercicios` : `🔁 Repasar mis errores (${conErrCount})`;
+      }
+    }
+
+    // =========================================================================
+    // 6. SUBMODULE 1: SHADOWING Y TONOS
+    // =========================================================================
+    function getDefaultShadowVis(field) {
+      if (appState.level === 'bajo') return true;
+      if (appState.level === 'medio') return field === 'es';
+      return false;
+    }
+
+    function isShadowVisible(itemId, field) {
+      const key = `${itemId}_${field}`;
+      if (typeof shadowOverrides[key] === 'boolean') return shadowOverrides[key];
+      return getDefaultShadowVis(field);
+    }
+
+    function toggleShadowField(itemId, field) {
+      const key = `${itemId}_${field}`;
+      shadowOverrides[key] = !isShadowVisible(itemId, field);
+      renderShadowing();
+    }
+
+    function toggleAllShadow(field) {
+      const items = SHADOWING_DATA[appState.level];
+      const anyHidden = items.some(it => !isShadowVisible(it.id, field));
+      items.forEach(it => {
+        shadowOverrides[`${it.id}_${field}`] = anyHidden;
+      });
+      renderShadowing();
+    }
+
+    function markShadowPracticed(itemId) {
+      markCompleted('shadowing', itemId, 10);
+      renderShadowing();
+    }
+
+    function renderShadowing() {
+      const lvl = appState.level;
+      const items = SHADOWING_DATA[lvl];
+      const doneList = appState.completed[lvl].shadowing;
+      const subEl = document.getElementById('shadowing-subtitle');
+      if (subEl) subEl.textContent = LEVEL_META[lvl].shadowDesc;
+
+      const listEl = document.getElementById('shadowing-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = items.map((item, idx) => {
+        const showPy = isShadowVisible(item.id, 'pinyin');
+        const showEs = isShadowVisible(item.id, 'es');
+        const isDone = doneList.includes(item.id);
+        return `
+          <article class="shadow-card ${isDone ? 'is-done' : ''}">
+            <div>
+              <div class="shadow-top">
+                <span class="item-index">Frase ${idx + 1}/12</span>
+                <span class="speaker-tag">${item.sp}</span>
+              </div>
+              <p class="zh-sentence" lang="zh-Hans">${item.zh}</p>
+              <p class="pinyin-line ${showPy ? '' : 'is-hidden-text'}">${item.py}</p>
+              <p class="es-line ${showEs ? '' : 'is-hidden-text'}">${item.es}</p>
+            </div>
+            <div class="shadow-controls">
+              <button type="button" class="btn btn-primary" onclick="speakZh('${item.zh.replace(/'/g, '')}')">🔊 Escuchar</button>
+              <button type="button" class="mini-toggle" aria-pressed="${showPy}" onclick="toggleShadowField('${item.id}', 'pinyin')">Pinyin</button>
+              <button type="button" class="mini-toggle" aria-pressed="${showEs}" onclick="toggleShadowField('${item.id}', 'es')">Español</button>
+              <button type="button" class="mini-toggle" aria-pressed="${isDone}" onclick="markShadowPracticed('${item.id}')">${isDone ? '✓ Practicada' : '+10 XP'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. SUBMODULE 2: ROLEPLAY POR TAREA
+    // =========================================================================
+    function getRoleplayPool() {
+      const lvl = appState.level;
+      const all = ROLEPLAY_DATA[lvl];
+      if (!reviewMode.roleplay) return all;
+      const errIds = appState.errors.roleplay[lvl];
+      const filtered = all.filter(it => errIds.includes(it.id));
+      return filtered.length ? filtered : all;
+    }
+
+    function toggleRoleplayPinyin() {
+      const defaultShow = appState.level === 'bajo';
+      rpPinyinOverride = rpPinyinOverride === null ? !defaultShow : !rpPinyinOverride;
+      renderRoleplay();
+    }
+
+    function selectRoleplayTurn(idx) {
+      appState.ui.rpIndex[appState.level] = idx;
+      renderRoleplay();
+    }
+
+    function pickRoleplayOption(itemId, optIdx) {
+      const pool = getRoleplayPool();
+      const item = pool.find(it => it.id === itemId);
+      if (!item) return;
+      const chosen = item.options[optIdx];
+      rpAnsweredState[itemId] = { optIdx, ok: chosen.ok, why: chosen.why };
+      if (chosen.ok) {
+        markCompleted('roleplay', itemId, 15);
+        clearError('roleplay', itemId);
+        speakZh(chosen.zh);
+      } else {
+        recordError('roleplay', itemId);
+      }
+      renderRoleplay();
+      updateHeaderTelemetry();
+    }
+
+    function nextRoleplayTurn() {
+      const pool = getRoleplayPool();
+      const cur = appState.ui.rpIndex[appState.level] || 0;
+      appState.ui.rpIndex[appState.level] = (cur + 1) % pool.length;
+      renderRoleplay();
+    }
+
+    function renderRoleplay() {
+      const lvl = appState.level;
+      const pool = getRoleplayPool();
+      let curIdx = appState.ui.rpIndex[lvl] || 0;
+      if (curIdx >= pool.length) curIdx = 0;
+      appState.ui.rpIndex[lvl] = curIdx;
+
+      const item = pool[curIdx];
+      const stage = document.getElementById('roleplay-stage');
+      if (!stage || !item) return;
+
+      const showPy = rpPinyinOverride !== null ? rpPinyinOverride : (lvl === 'bajo');
+      const doneList = appState.completed[lvl].roleplay;
+      const errList = appState.errors.roleplay[lvl];
+      const ans = rpAnsweredState[item.id];
+
+      const dotsHtml = pool.map((it, i) => {
+        const cls = i === curIdx ? 'is-current' : (doneList.includes(it.id) ? 'is-ok' : (errList.includes(it.id) ? 'is-err' : ''));
+        return `<button type="button" class="step-dot ${cls}" onclick="selectRoleplayTurn(${i})" aria-label="Turno ${i + 1}">${i + 1}</button>`;
+      }).join('');
+
+      const optionsHtml = item.options.map((opt, oIdx) => {
+        let cls = '';
+        if (ans) {
+          if (opt.ok) cls = 'is-correct';
+          else if (ans.optIdx === oIdx) cls = 'is-wrong';
+        }
+        return `
+          <button type="button" class="option-btn ${cls}" onclick="pickRoleplayOption('${item.id}', ${oIdx})">
+            <div>
+              <span class="option-zh" lang="zh-Hans">${opt.zh}</span>
+              ${(showPy && opt.py) ? `<span class="option-sub">${opt.py}</span>` : ``}
+              ${(ans && opt.es) ? `<span class="option-sub">${opt.es}</span>` : ``}
+            </div>
+            <span aria-hidden="true">${ans ? (opt.ok ? '✅' : (ans.optIdx === oIdx ? '❌' : '')) : '→'}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (ans) {
+        const wrongReasons = item.options
+          .filter(o => !o.ok)
+          .map(o => `<li><strong>${o.zh}</strong>: ${o.why}</li>`)
+          .join('');
+        feedbackHtml = `
+          <div class="feedback-box ${ans.ok ? 'is-ok' : 'is-err'}">
+            <strong>${ans.ok ? '¡Excelente! +15 XP' : 'Revisa este detalle gramatical:'}</strong>
+            <p style="margin:0;">${ans.why}</p>
+            <ul style="margin:0.35rem 0 0 1.2rem; padding:0; font-size:0.9rem;">${wrongReasons}</ul>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="step-strip">
+          <span class="item-index">${reviewMode.roleplay ? '🔁 Modo Repaso de Errores · ' : ''}${item.scene}</span>
+          <div class="step-dots">${dotsHtml}</div>
+        </div>
+        <div class="prompt-box">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <p class="roleplay-npc" lang="zh-Hans">${item.npc}</p>
+            <button type="button" class="btn btn-secondary" onclick="speakZh('${item.npc.replace(/^[^：]+：/, '')}')">🔊 Escuchar turno</button>
+          </div>
+          ${(showPy && item.npcPy) ? `<p class="pinyin-line">${item.npcPy}</p>` : ``}
+          <p style="margin:0; font-weight:700; color:var(--on-surface);">${item.promptEs}</p>
+        </div>
+        <div class="option-list">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" onclick="nextRoleplayTurn()">Siguiente turno →</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. SUBMODULE 3: CONSTRUCTOR Y DIAGNÓSTICO DE ERRORES
+    // =========================================================================
+    function getConstructorPool() {
+      const lvl = appState.level;
+      const all = CONSTRUCTOR_DATA[lvl];
+      if (!reviewMode.constructor) return all;
+      const errIds = appState.errors.constructor[lvl];
+      const filtered = all.filter(it => errIds.includes(it.id));
+      return filtered.length ? filtered : all;
+    }
+
+    function toggleConstructorPinyin() {
+      const defaultShow = appState.level !== 'alto';
+      conPinyinOverride = conPinyinOverride === null ? !defaultShow : !conPinyinOverride;
+      renderConstructor();
+    }
+
+    function selectConstructorExercise(idx) {
+      appState.ui.conIndex[appState.level] = idx;
+      conBuilderTokens = [];
+      conErrorPick = null;
+      renderConstructor();
+    }
+
+    function addBuilderToken(tokenIdx) {
+      const pool = getConstructorPool();
+      const item = pool[appState.ui.conIndex[appState.level] || 0];
+      if (!item || item.type !== 'order') return;
+      if (conBuilderTokens.includes(tokenIdx)) return;
+      conBuilderTokens.push(tokenIdx);
+      renderConstructor();
+    }
+
+    function removeBuilderToken(posInDrop) {
+      conBuilderTokens.splice(posInDrop, 1);
+      renderConstructor();
+    }
+
+    function clearBuilderTokens() {
+      conBuilderTokens = [];
+      renderConstructor();
+    }
+
+    function checkOrderAnswer(itemId) {
+      const pool = getConstructorPool();
+      const item = pool.find(it => it.id === itemId);
+      if (!item) return;
+      const built = conBuilderTokens.map(i => item.tokens[i].zh);
+      const isOk = built.join('') === item.answer.join('');
+      conAnsweredState[itemId] = { ok: isOk, built: built.join('') };
+      if (isOk) {
+        markCompleted('constructor', itemId, 15);
+        clearError('constructor', itemId);
+        speakZh(item.answer.join(''));
+      } else {
+        recordError('constructor', itemId);
+      }
+      renderConstructor();
+      updateHeaderTelemetry();
+    }
+
+    function checkErrorChoice(itemId, choiceIdx) {
+      const pool = getConstructorPool();
+      const item = pool.find(it => it.id === itemId);
+      if (!item) return;
+      const chosen = item.choices[choiceIdx];
+      conErrorPick = choiceIdx;
+      conAnsweredState[itemId] = { ok: chosen.ok, choiceIdx };
+      if (chosen.ok) {
+        markCompleted('constructor', itemId, 15);
+        clearError('constructor', itemId);
+      } else {
+        recordError('constructor', itemId);
+      }
+      renderConstructor();
+      updateHeaderTelemetry();
+    }
+
+    function nextConstructorExercise() {
+      const pool = getConstructorPool();
+      const cur = appState.ui.conIndex[appState.level] || 0;
+      appState.ui.conIndex[appState.level] = (cur + 1) % pool.length;
+      conBuilderTokens = [];
+      conErrorPick = null;
+      renderConstructor();
+    }
+
+    function getShuffledIndices(item) {
+      // Deterministic non-trivial shuffle per item ID so tokens are scrambled cleanly
+      const indices = item.tokens.map((_, i) => i);
+      if (indices.length <= 1) return indices;
+      let seed = 0;
+      for (let i = 0; i < item.id.length; i++) seed += item.id.charCodeAt(i);
+      const rotated = indices.slice(1).concat(indices.slice(0, 1));
+      if (rotated.length > 3 && seed % 2 === 0) {
+        const tmp = rotated[0];
+        rotated[0] = rotated[2];
+        rotated[2] = tmp;
+      }
+      return rotated;
+    }
+
+    function renderConstructor() {
+      const lvl = appState.level;
+      const pool = getConstructorPool();
+      let curIdx = appState.ui.conIndex[lvl] || 0;
+      if (curIdx >= pool.length) curIdx = 0;
+      appState.ui.conIndex[lvl] = curIdx;
+
+      const item = pool[curIdx];
+      const stage = document.getElementById('constructor-stage');
+      if (!stage || !item) return;
+
+      const showPy = conPinyinOverride !== null ? conPinyinOverride : (lvl !== 'alto');
+      const doneList = appState.completed[lvl].constructor;
+      const errList = appState.errors.constructor[lvl];
+      const ans = conAnsweredState[item.id];
+
+      const dotsHtml = pool.map((it, i) => {
+        const cls = i === curIdx ? 'is-current' : (doneList.includes(it.id) ? 'is-ok' : (errList.includes(it.id) ? 'is-err' : ''));
+        return `<button type="button" class="step-dot ${cls}" onclick="selectConstructorExercise(${i})" aria-label="Ejercicio ${i + 1}">${i + 1}</button>`;
+      }).join('');
+
+      let bodyHtml = '';
+      if (item.type === 'order') {
+        const orderIndices = getShuffledIndices(item);
+        const dropHtml = conBuilderTokens.length
+          ? conBuilderTokens.map((tokIdx, pos) => {
+              const t = item.tokens[tokIdx];
+              return `<button type="button" class="tile-btn" onclick="removeBuilderToken(${pos})"><span class="tile-zh" lang="zh-Hans">${t.zh}</span>${(showPy && t.py) ? `<span class="tile-py">${t.py}</span>` : ``}</button>`;
+            }).join('')
+          : `<span style="color:var(--on-surface-variant); font-size:0.9rem;">Toca los bloques de abajo en el orden gramatical correcto…</span>`;
+
+        const bankHtml = orderIndices.map(tokIdx => {
+          const t = item.tokens[tokIdx];
+          const used = conBuilderTokens.includes(tokIdx);
+          return `<button type="button" class="tile-btn ${used ? 'is-used' : ''}" ${used ? 'disabled' : ''} onclick="addBuilderToken(${tokIdx})"><span class="tile-zh" lang="zh-Hans">${t.zh}</span>${(showPy && t.py) ? `<span class="tile-py">${t.py}</span>` : ``}</button>`;
+        }).join('');
+
+        bodyHtml = `
+          <div class="drop-zone" aria-label="Zona de oración construida">${dropHtml}</div>
+          <div class="word-bank" aria-label="Banco de bloques">${bankHtml}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="btn btn-primary" ${conBuilderTokens.length === 0 ? 'disabled' : ''} onclick="checkOrderAnswer('${item.id}')">✓ Comprobar orden</button>
+            <button type="button" class="btn btn-ghost" onclick="clearBuilderTokens()">Limpiar</button>
+          </div>
+        `;
+      } else {
+        const segsHtml = item.segments.map(seg => `
+          <div class="seg-btn ${seg.isError ? 'is-selected' : ''}" style="cursor:default; ${seg.isError ? 'border-color:var(--error); background:var(--error-bg);' : ''}">
+            <span class="tile-zh" lang="zh-Hans">${seg.zh}</span>
+            ${(showPy && seg.py) ? `<span class="tile-py">${seg.py}</span>` : ``}
+          </div>
+        `).join('');
+
+        const choicesHtml = item.choices.map((ch, cIdx) => {
+          let cls = '';
+          if (ans) {
+            if (ch.ok) cls = 'is-correct';
+            else if (ans.choiceIdx === cIdx) cls = 'is-wrong';
+          }
+          return `
+            <button type="button" class="option-btn ${cls}" onclick="checkErrorChoice('${item.id}', ${cIdx})">
+              <span class="option-zh" lang="zh-Hans">${ch.label}</span>
+              <span aria-hidden="true">${ans ? (ch.ok ? '✅' : (ans.choiceIdx === cIdx ? '❌' : '')) : 'Elegir corrección'}</span>
+            </button>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">El segmento marcado en rojo contiene un error gramatical. Elige cómo corregirlo:</p>
+          <div class="error-segments">${segsHtml}</div>
+          <div class="option-list">${choicesHtml}</div>
+        `;
+      }
+
+      const feedbackHtml = ans ? `
+        <div class="feedback-box ${ans.ok ? 'is-ok' : 'is-err'}">
+          <strong>${ans.ok ? '¡Correcto! +15 XP' : 'Aún no coincide con la estructura correcta'}</strong>
+          ${item.type === 'order' ? `<p style="margin:0;"><strong>Oración modelo:</strong> <span lang="zh-Hans">${item.answer.join('')}</span></p>` : ``}
+          <p style="margin:0;">${item.explain}</p>
+        </div>
+      ` : '';
+
+      stage.innerHTML = `
+        <div class="step-strip">
+          <span class="item-index">${reviewMode.constructor ? '🔁 Repaso de Errores · ' : ''}${item.type === 'order' ? '🏗️ Ordenar bloques' : '🩺 Diagnóstico de error'} · ${curIdx + 1}/${pool.length}</span>
+          <div class="step-dots">${dotsHtml}</div>
+        </div>
+        <div class="prompt-box">
+          <p style="margin:0; font-weight:700; font-size:1.05rem;">${item.prompt}</p>
+        </div>
+        ${bodyHtml}
+        ${feedbackHtml}
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" onclick="nextConstructorExercise()">Siguiente ejercicio →</button>
+        </div>
+      `;
+    }
+
+    function toggleErrorReview(mod) {
+      reviewMode[mod] = !reviewMode[mod];
+      if (mod === 'roleplay') {
+        appState.ui.rpIndex[appState.level] = 0;
+        renderRoleplay();
+      } else {
+        appState.ui.conIndex[appState.level] = 0;
+        conBuilderTokens = [];
+        renderConstructor();
+      }
+      updateHeaderTelemetry();
+    }
+
+    // =========================================================================
+    // 9. SUBMODULE 4: PIZARRA DE ESCRITURA 米字格 (Dynamic SVG Animator + Quiz)
+    // =========================================================================
+    function getCurrentCharKey() {
+      const lvl = appState.level;
+      const bank = WRITING_BANKS[lvl];
+      let idx = appState.ui.wbIndex[lvl] || 0;
+      if (idx >= bank.length) idx = 0;
+      return bank[idx];
+    }
+
+    function selectWritingChar(idx) {
+      stopWritingAnimations();
+      wbQuizActive = false;
+      appState.ui.wbIndex[appState.level] = idx;
+      renderWritingBoard();
+      animateCurrentChar();
+    }
+
+    function stopWritingAnimations() {
+      if (wbAnimTimer) {
+        clearTimeout(wbAnimTimer);
+        wbAnimTimer = null;
+      }
+    }
+
+    function toggleCharGuide() {
+      wbShowGuide = !wbShowGuide;
+      const btn = document.getElementById('wb-guide-btn');
+      if (btn) btn.setAttribute('aria-pressed', wbShowGuide ? 'true' : 'false');
+      renderCanvasLayers();
+    }
+
+    function speakCurrentChar() {
+      speakZh(getCurrentCharKey(), appState.speechRate);
+    }
+
+    function renderWritingBoard() {
+      const lvl = appState.level;
+      const bank = WRITING_BANKS[lvl];
+      const curIdx = appState.ui.wbIndex[lvl] || 0;
+      const charKey = bank[curIdx];
+      const data = CHAR_STROKES[charKey];
+      const doneList = appState.completed[lvl].writing;
+
+      const picker = document.getElementById('char-picker');
+      if (picker) {
+        picker.innerHTML = bank.map((ch, i) => {
+          const info = CHAR_STROKES[ch];
+          const isDone = doneList.includes(ch);
+          return `
+            <button type="button" class="char-tile ${isDone ? 'is-practiced' : ''}" aria-pressed="${i === curIdx}" onclick="selectWritingChar(${i})">
+              <span class="char-tile-hanzi" lang="zh-Hans">${ch}</span>
+              <span class="char-tile-py">${info.py}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const pyEl = document.getElementById('wb-pinyin');
+      const meanEl = document.getElementById('wb-meaning');
+      const stEl = document.getElementById('wb-strokes');
+      const ghostEl = document.getElementById('wb-ghost-char');
+      if (pyEl) pyEl.textContent = data.py;
+      if (meanEl) meanEl.textContent = data.es;
+      if (stEl) stEl.textContent = `${data.paths.length} trazos`;
+      if (ghostEl) ghostEl.textContent = charKey;
+
+      renderCanvasLayers();
+    }
+
+    function renderCanvasLayers() {
+      const charKey = getCurrentCharKey();
+      const data = CHAR_STROKES[charKey];
+      const ghostEl = document.getElementById('wb-ghost-char');
+      const guideLayer = document.getElementById('wb-guide-layer');
+      const doneLayer = document.getElementById('wb-done-layer');
+      const animLayer = document.getElementById('wb-anim-layer');
+      const userLayer = document.getElementById('wb-user-layer');
+
+      if (!guideLayer || !doneLayer || !animLayer || !userLayer) return;
+      if (ghostEl) ghostEl.style.display = wbShowGuide ? 'block' : 'none';
+
+      guideLayer.innerHTML = wbShowGuide
+        ? data.paths.map(d => `<path d="${d}" class="stroke-guide-path"></path>`).join('')
+        : '';
+      doneLayer.innerHTML = '';
+      animLayer.innerHTML = '';
+      userLayer.innerHTML = '';
+
+      if (wbQuizActive) {
+        for (let i = 0; i < wbQuizStrokeIdx; i++) {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p.setAttribute('d', data.paths[i]);
+          p.setAttribute('class', 'stroke-done-path');
+          doneLayer.appendChild(p);
+        }
+        // Highlight starting point of current expected stroke
+        const nextD = data.paths[wbQuizStrokeIdx];
+        if (nextD) {
+          const startPt = parsePathStart(nextD);
+          if (startPt) {
+            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('cx', String(startPt.x));
+            dot.setAttribute('cy', String(startPt.y));
+            dot.setAttribute('r', '4');
+            dot.setAttribute('class', 'stroke-start-dot');
+            doneLayer.appendChild(dot);
+          }
+        }
+      }
+    }
+
+    function animateCurrentChar() {
+      stopWritingAnimations();
+      wbQuizActive = false;
+      const charKey = getCurrentCharKey();
+      const data = CHAR_STROKES[charKey];
+      const statusEl = document.getElementById('wb-status');
+      const animLayer = document.getElementById('wb-anim-layer');
+      const doneLayer = document.getElementById('wb-done-layer');
+      const userLayer = document.getElementById('wb-user-layer');
+      if (!animLayer || !doneLayer || !userLayer) return;
+
+      doneLayer.innerHTML = '';
+      animLayer.innerHTML = '';
+      userLayer.innerHTML = '';
+      if (statusEl) statusEl.textContent = `Animando "${charKey}" (${data.paths.length} trazos en orden oficial)…`;
+
+      let idx = 0;
+      function stepNextStroke() {
+        if (idx >= data.paths.length) {
+          if (statusEl) statusEl.textContent = `Animación completa: ${charKey} (${data.paths.length} trazos). Toca "✍️ Practicar" para trazarlo.`;
+          return;
+        }
+        const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathEl.setAttribute('d', data.paths[idx]);
+        pathEl.setAttribute('class', 'stroke-anim-path');
+        animLayer.appendChild(pathEl);
+
+        const len = pathEl.getTotalLength ? pathEl.getTotalLength() : 60;
+        pathEl.style.strokeDasharray = String(len);
+        pathEl.style.strokeDashoffset = String(len);
+        pathEl.getBoundingClientRect();
+        pathEl.style.transition = `stroke-dashoffset 480ms linear`;
+        pathEl.style.strokeDashoffset = `0`;
+
+        idx++;
+        wbAnimTimer = setTimeout(stepNextStroke, 560);
+      }
+      stepNextStroke();
+    }
+
+    function repeatCurrentChar() {
+      animateCurrentChar();
+    }
+
+    function startStrokeQuiz() {
+      stopWritingAnimations();
+      wbQuizActive = true;
+      wbQuizStrokeIdx = 0;
+      renderCanvasLayers();
+      const charKey = getCurrentCharKey();
+      const total = CHAR_STROKES[charKey].paths.length;
+      const statusEl = document.getElementById('wb-status');
+      if (statusEl) statusEl.textContent = `Modo Práctica: Dibuja el trazo 1 de ${total} siguiendo el punto ámbar.`;
+    }
+
+    function parsePathStart(d) {
+      const m = d.match(/M\s*([0-9.]+)\s+([0-9.]+)/i);
+      if (!m) return null;
+      return { x: parseFloat(m[1]), y: parseFloat(m[2]) };
+    }
+
+    function parsePathEnd(d) {
+      const nums = d.match(/-?[0-9]+(?:\.[0-9]+)?/g);
+      if (!nums || nums.length < 2) return null;
+      return { x: parseFloat(nums[nums.length - 2]), y: parseFloat(nums[nums.length - 1]) };
+    }
+
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function getSvgPoint(evt) {
+      const svg = document.getElementById('mizige-svg');
+      if (!svg) return { x: 0, y: 0 };
+      const rect = svg.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * 100,
+        y: ((clientY - rect.top) / rect.height) * 100
+      };
+    }
+
+    function initCanvasPointerEvents() {
+      const box = document.getElementById('mizige-box');
+      if (!box) return;
+
+      function onDown(e) {
+        if (!wbQuizActive) return;
+        e.preventDefault();
+        isDrawing = true;
+        activeStrokePoints = [getSvgPoint(e)];
+        drawLiveUserStroke();
+      }
+
+      function onMove(e) {
+        if (!isDrawing || !wbQuizActive) return;
+        e.preventDefault();
+        activeStrokePoints.push(getSvgPoint(e));
+        drawLiveUserStroke();
+      }
+
+      function onUp() {
+        if (!isDrawing || !wbQuizActive) return;
+        isDrawing = false;
+        evaluateUserStroke();
+      }
+
+      box.addEventListener('pointerdown', onDown);
+      box.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function drawLiveUserStroke() {
+      const userLayer = document.getElementById('wb-user-layer');
+      if (!userLayer || activeStrokePoints.length === 0) return;
+      const d = activeStrokePoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      userLayer.innerHTML = `<path d="${d}" class="stroke-user-trace"></path>`;
+    }
+
+    function evaluateUserStroke() {
+      const charKey = getCurrentCharKey();
+      const data = CHAR_STROKES[charKey];
+      const targetD = data.paths[wbQuizStrokeIdx];
+      const userLayer = document.getElementById('wb-user-layer');
+      const statusEl = document.getElementById('wb-status');
+      if (!targetD || activeStrokePoints.length < 2) {
+        if (userLayer) userLayer.innerHTML = '';
+        return;
+      }
+
+      const tStart = parsePathStart(targetD);
+      const tEnd = parsePathEnd(targetD);
+      const uStart = activeStrokePoints[0];
+      const uEnd = activeStrokePoints[activeStrokePoints.length - 1];
+
+      const startOk = tStart ? dist(uStart, tStart) <= 28 : true;
+      const endOk = tEnd ? dist(uEnd, tEnd) <= 32 : true;
+
+      if (startOk && endOk) {
+        wbQuizStrokeIdx++;
+        renderCanvasLayers();
+        if (wbQuizStrokeIdx >= data.paths.length) {
+          wbQuizActive = false;
+          markCompleted('writing', charKey, 15);
+          renderWritingBoard();
+          // Keep completed strokes visible
+          const doneLayer = document.getElementById('wb-done-layer');
+          if (doneLayer) {
+            doneLayer.innerHTML = data.paths.map(d => `<path d="${d}" class="stroke-done-path"></path>`).join('');
+          }
+          if (statusEl) statusEl.textContent = `¡Excelente! Completaste "${charKey}" (+15 XP).`;
+          speakCurrentChar();
+        } else {
+          if (statusEl) statusEl.textContent = `¡Bien! Ahora dibuja el trazo ${wbQuizStrokeIdx + 1} de ${data.paths.length}.`;
+        }
+      } else {
+        if (userLayer) userLayer.innerHTML = '';
+        if (statusEl) statusEl.textContent = `Intenta de nuevo: empieza en el punto ámbar y sigue la dirección del trazo ${wbQuizStrokeIdx + 1}.`;
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    function renderAllModules() {
+      renderShadowing();
+      renderRoleplay();
+      renderConstructor();
+      renderWritingBoard();
+    }
+
+    async function initApp() {
+      await loadState();
+      setSpeechSpeed(appState.speechRate || 0.8);
+      setGlobalLevel(appState.level || 'bajo');
+      switchTab(appState.activeTab || 'shadowing');
+      initCanvasPointerEvents();
+      animateCurrentChar();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
