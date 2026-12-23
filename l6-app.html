@@ -901,19 +901,21 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 <div class="app-shell">
   <div class="container">
     <section class="topbar" aria-label="Barra de nivel global y p...">
-      <a href="bloque-b.html" style="display:inline-block;margin-bottom:8px;background:#0f172a;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;">← Bloque B</a>
       <div class="brand-block">
         <div class="brand-kicker">Mandarín HSK 1–2 · 第六课 约时间</div>
         <h1>Haciendo Citas y Llamadas</h1>
         <p class="brand-sub">Diálogo 1 (Prof. Chang) y Diálogo 2 (Wang Peng) · Práctica interactiva</p>
       </div>
 
-      <div class="level-group">
-        <span class="group-label">Selector Global de Dificultad</span>
-        <div class="level-pills" role="group" aria-label="Nivel de dificultad">
-          <button type="button" id="lvl-bajo" class="level-btn is-active" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
-          <button type="button" id="lvl-medio" class="level-btn" onclick="setGlobalLevel('medio')">🌿 Medio</button>
-          <button type="button" id="lvl-alto" class="level-btn" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;">
+        <a href="bloque-b.html" style="background:#0f172a;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;">← Bloque B</a>
+        <div class="level-group" style="margin:0;">
+          <span class="group-label">Selector Global de Dificultad</span>
+          <div class="level-pills" role="group" aria-label="Nivel de dificultad">
+            <button type="button" id="lvl-bajo" class="level-btn is-active" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+            <button type="button" id="lvl-medio" class="level-btn" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+            <button type="button" id="lvl-alto" class="level-btn" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+          </div>
         </div>
       </div>
 
