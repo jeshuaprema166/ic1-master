@@ -391,9 +391,6 @@ input[type=range]{width:100%;accent-color:#3b82f6;margin-top:6px}
       <button class="hdr-btn" data-act="nav" data-screen="settings" title="Ajustes">⚙️</button>
     </div>
   </header>
-  <div style="text-align:center; padding:8px;">
-  <a href="bloque-b.html" style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none;">Ir a Bloque B (L5–L7) →</a>
-  </div>
   <main id="main"></main>
   <nav class="bottom-nav" id="bottomNav"></nav>
 </div>
@@ -1866,7 +1863,10 @@ function dashboardHTML(){
   const attempts=p.totalAttempts||0, correct=p.totalCorrect||0, acc=attempts?Math.round(correct/attempts*100):0;
   return `<section class="screen active">
     <div class="greeting"><h1>¡Hola, ${esc(p.name)}! 👋</h1><p>${p.email?esc(p.email)+' · ':''}Sigue avanzando en Integrated Chinese 1</p></div>
-    <button class="btn btn-primary btn-block mb-12" data-act="continue-lesson" style="padding:14px;font-size:1rem">▶️ Continuar · ${lastMod?(lastMod.num?'Lección '+lastMod.num+' ('+lastMod.title+')':'Basics'):'Lección 1'}</button>
+    <div style="display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="btn btn-primary" data-act="continue-lesson" style="flex:1;min-width:220px;padding:14px;font-size:1rem;">▶️ Continuar · ${lastMod?(lastMod.num?'Lección '+lastMod.num+' ('+lastMod.title+')':'Basics'):'Lección 1'}</button>
+      <a href="bloque-b.html" class="btn" style="background:#10b981;border-color:#10b981;color:#052e16;padding:14px 18px;font-size:.95rem;font-weight:800;text-decoration:none;white-space:nowrap;">Ir a Bloque B (L5–L7) →</a>
+    </div>
     <div class="level-card"><div class="level-info"><span>Nivel ${lvl.level}</span><span>${lvl.toNext} XP para Nv ${lvl.level+1}</span></div><div class="level-bar"><div class="level-bar-fill" style="width:${lvl.progress}%"></div></div><div class="muted" style="font-size:.78rem;margin-top:2px">${p.xp||0} XP totales</div></div>
     <div class="streak-banner">
       <div class="streak-item"><div class="num">${st.activeDays}</div><div class="lbl">Días activos</div></div>
