@@ -240,5 +240,18 @@ window.IC1_LESSONS.l8 = {
       title: 'Vida en los dormitorios universitarios (宿舍)',
       text: 'En las universidades chinas, la gran mayoría de los estudiantes vive dentro del campus en dormitorios compartidos (de 2, 4 o 6 compañeros), lo que hace que la vida académica y social esté muy integrada.'
     }
+  ],
+
+  resources: [
+    {
+      title: '🎮 Mini-App Lección 8 · 学校生活',
+      url: 'l8-app.html',
+      type: 'app'
+    },
+    {
+      title: '⚡ Mini-App Exclusiva · El Portal de 就 (jiù)',
+      url: 'jiu-app.html',
+      type: 'app'
+    }
   ]
 };
