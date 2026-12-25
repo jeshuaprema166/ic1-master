@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Lección 8 · 学校生活 · Mini-App Interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bloque C soft warm light + crisp white cards) */
+      --background: #f6f4ef;
+      --surface-container-low: #ffffff;
+      --surface-container: #ede9fe;
+      --surface-container-high: #e4ddf9;
+      --surface-muted: #f3f1ec;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #57534e;
+
+      /* Rules */
+      --outline: #d6d3d1;
+      --outline-variant: #e7e5e4;
+
+      /* Accents (Bloque C violet) */
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --on-primary: #ffffff;
+      --primary-container: #ede9fe;
+      --on-primary-container: #5b21b6;
+      --secondary: #4338ca;
+      --tertiary: #1d1d1f;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --on-error: #ffffff;
+      --focus: #7c3aed;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans SC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans SC', 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+
+      /* Motion & Elevation */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --tile-shadow: 0 2px 10px rgb(29 29 31 / 0.04);
+      --tile-shadow-hover: 0 8px 24px rgb(109 40 217 / 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .pill-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary);
+      color: var(--on-primary);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-back:hover { background: var(--primary-hover); }
+
+    .level-switcher {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 0.25rem;
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+    }
+    .level-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .level-btn:hover { color: var(--on-surface); }
+    .level-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      min-height: 40px;
+    }
+    .btn-reset-xp {
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      padding: 0.4rem 0.85rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-reset-xp:hover { background: var(--error-bg); color: var(--error); }
+    .btn-reset-xp.armed { background: var(--error); color: var(--on-error); border-color: var(--error); }
+
+    /* Main Layout */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Summary Banner */
+    .hero-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .hero-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+      font-size: 0.95rem;
+    }
+    .level-badge {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      max-width: 320px;
+    }
+
+    /* Navigation Tabs */
+    .module-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.25rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid transparent;
+      border-radius: var(--rounded-md);
+      padding: 0.75rem 0.5rem;
+      min-height: 60px;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--tile-shadow);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-1px);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-btn .tab-count {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    /* Content Panel */
+    .panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .panel-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: var(--rounded);
+      border: 0;
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-secondary.active-toggle {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+    }
+    .btn-warn.active-toggle {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+
+    /* Shadowing Cards */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speed-group {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 0.2rem;
+      border-radius: var(--rounded);
+      gap: 0.2rem;
+    }
+    .speed-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      min-height: 40px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .speed-btn.active { background: var(--primary); color: var(--on-primary); }
+
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shadow-card {
+      background: var(--surface-muted);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+    }
+    .shadow-card.done {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .shadow-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+    .hanzi-big {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0.2rem 0;
+    }
+    .pinyin-text {
+      color: var(--on-primary-container);
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .spanish-text {
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    .hidden-mask { display: none; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.84rem;
+    }
+
+    /* Roleplay & Constructor shared */
+    .exercise-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-muted);
+      color: var(--on-surface-variant);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .step-dot.current { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .step-dot.passed { background: var(--positive); color: var(--on-primary); border-color: var(--positive); }
+    .step-dot.failed { background: var(--error); color: var(--on-error); border-color: var(--error); }
+
+    .scenario-box {
+      background: var(--surface-muted);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+    .scenario-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: 0.2rem 0.7rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      min-height: 52px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-container); }
+    .option-btn.correct { border-color: var(--positive); background: var(--positive-bg); }
+    .option-btn.wrong { border-color: var(--error); background: var(--error-bg); }
+    .option-hanzi { font-size: 1.15rem; font-weight: 700; color: var(--on-surface); }
+    .option-pinyin { font-size: 0.88rem; color: var(--on-primary-container); }
+
+    .feedback-banner {
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: 0.94rem;
+    }
+    .feedback-banner.ok { background: var(--positive-bg); color: var(--positive); border: 1px solid var(--positive); }
+    .feedback-banner.err { background: var(--error-bg); color: var(--error); border: 1px solid var(--error); }
+
+    /* Grammar Lab Accordion */
+    .grammar-list { display: grid; gap: var(--space-md); }
+    .grammar-card {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .grammar-head {
+      width: 100%;
+      background: var(--surface-muted);
+      border: 0;
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 56px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .grammar-head:hover { background: var(--primary-container); }
+    .grammar-body {
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-md);
+    }
+    .grammar-card.open .grammar-body { display: grid; }
+    .formula-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded-md) var(--rounded-md) 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .example-row {
+      background: var(--surface-muted);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mini-check-box {
+      background: var(--surface-muted);
+      border: 1px dashed var(--primary);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .mini-check-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Sentence Builder (Tap-to-Order) */
+    .answer-tray {
+      min-height: 68px;
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .token-chip {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .token-chip:hover { background: var(--primary-container); }
+    .token-chip.used { opacity: 0.35; pointer-events: none; }
+    .token-chip .chip-py { font-size: 0.72rem; color: var(--on-primary-container); font-weight: 500; }
+
+    /* Writing Canvas (米字格) */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .char-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .char-tile {
+      aspect-ratio: 1;
+      min-height: 54px;
+      border-radius: var(--rounded-md);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-muted);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-tile.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .char-tile.practiced {
+      border-color: var(--positive);
+    }
+    .char-tile .tile-py { font-size: 0.68rem; font-family: var(--font-label); font-weight: 500; }
+
+    .mizige-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--surface-muted);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+    .mizige-box {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-md);
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .mizige-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .char-info-col {
+      flex: 1;
+      min-width: 220px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .char-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .char-badge {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .writing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    @media (max-width: 860px) {
+      .writing-layout { grid-template-columns: 1fr; }
+      .module-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); }
+      .module-tabs { grid-template-columns: 1fr; }
+      .mizige-box { width: 230px; height: 230px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="bloque-c.html" class="pill-back">← Bloque C</a>
+        <div class="level-switcher" role="group" aria-label="Selector Global de Dificultad">
+          <button type="button" class="level-btn active" id="lvl-bajo" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+          <button type="button" class="level-btn" id="lvl-medio" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+          <button type="button" class="level-btn" id="lvl-alto" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+        </div>
+      </div>
+      <div class="topbar-stats">
+        <span class="stat-chip" id="stat-xp">✨ 0 XP</span>
+        <span class="stat-chip" id="stat-streak">🔥 Racha: 0</span>
+        <span class="stat-chip" id="stat-progress">📊 Nivel: 0/55</span>
+        <button type="button" class="btn-reset-xp" id="btn-reset-xp" onclick="handleResetXp(this)">Reiniciar XP</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <section class="hero-card">
+      <div>
+        <h1 class="hero-title">第八课 学校生活 · La Vida Escolar</h1>
+        <p class="hero-sub">Práctica autodidacta de chino mandarín basada en el Diario de Li You (李友的日记) y La Carta (一封信) de Integrated Chinese Vol. 1.</p>
+      </div>
+      <div class="level-badge" id="level-description">
+        🌱 Nivel Bajo: Reconocimiento guiado con pinyin visible y pistas claras.
+      </div>
+    </section>
+
+    <nav class="module-tabs" aria-label="Submódulos didácticos">
+      <button type="button" class="tab-btn active" id="tab-shadowing" onclick="switchTab('shadowing')">
+        <span>🎧 Shadowing y Tonos</span>
+        <span class="tab-count" id="cnt-shadowing">12 frases</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-roleplay" onclick="switchTab('roleplay')">
+        <span>🎭 Roleplay por Tarea</span>
+        <span class="tab-count" id="cnt-roleplay">12 turnos</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-grammar" onclick="switchTab('grammar')">
+        <span>📐 Lab. de Gramática</span>
+        <span class="tab-count">7 reglas clave</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-builder" onclick="switchTab('builder')">
+        <span>🏗️ Constructor y Errores</span>
+        <span class="tab-count" id="cnt-builder">12 retos</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-writing" onclick="switchTab('writing')">
+        <span>✍️ Pizarra de Escritura</span>
+        <span class="tab-count" id="cnt-writing">12 caracteres</span>
+      </button>
+    </nav>
+
+    <section class="panel" id="main-panel">
+      <!-- Dynamic view rendered here -->
+    </section>
+
+    <section class="panel hidden-mask" id="writing-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">✍️ Pizarra de Escritura y Animación Dinámica (米字格)</h2>
+          <p class="panel-desc">Observa la animación trazo por trazo en orden oficial y practica dibujando directamente en la cuadrícula.</p>
+        </div>
+      </div>
+      <div class="writing-layout">
+        <div>
+          <p style="margin:0 0 var(--space-sm); font-weight:600; font-size:0.88rem; color:var(--on-surface-variant);">Caracteres del nivel (<span id="writing-count">12</span>):</p>
+          <div class="char-picker" id="writing-char-picker"></div>
+        </div>
+        <div class="mizige-stage">
+          <div class="mizige-box">
+            <svg id="mizige-svg" class="mizige-svg" viewBox="0 0 100 100"
+                 onpointerdown="onMizigePointerDown(event)"
+                 onpointermove="onMizigePointerMove(event)"
+                 onpointerup="onMizigePointerUp()"
+                 onpointerleave="onMizigePointerUp()">
+              <line x1="50" y1="0" x2="50" y2="100" stroke="var(--outline-variant)" stroke-width="0.8" stroke-dasharray="2 2" />
+              <line x1="0" y1="50" x2="100" y2="50" stroke="var(--outline-variant)" stroke-width="0.8" stroke-dasharray="2 2" />
+              <line x1="0" y1="0" x2="100" y2="100" stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="2 2" />
+              <line x1="100" y1="0" x2="0" y2="100" stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="2 2" />
+              <g id="mizige-paths"></g>
+              <path id="user-live-stroke" d="" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="char-info-col">
+            <div id="writing-char-title" style="font-family:var(--font-headline); font-size:2.4rem; font-weight:700; line-height:1;"></div>
+            <div class="char-stat-row">
+              <span class="char-badge">Pinyin: <strong id="writing-char-py"></strong></span>
+              <span class="char-badge">Trazos: <strong id="writing-char-strokes"></strong></span>
+            </div>
+            <div style="font-size:1rem; color:var(--on-surface-variant);">Significado: <strong id="writing-char-es" style="color:var(--on-surface);"></strong></div>
+            <div class="writing-controls">
+              <button type="button" class="btn btn-primary btn-sm" onclick="animateStrokes()">▶ Animar trazos</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="animateStrokes()">🔄 Repetir animación</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startWritingQuiz()">✍️ Practicar</button>
+              <button type="button" class="btn btn-secondary btn-sm active-toggle" id="btn-writing-guide" onclick="toggleWritingGuide()">🙈 Ocultar silueta guía</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="speakCurrentWritingChar()">🔊 Escuchar pronunciación</button>
+            </div>
+            <p id="writing-status" style="margin:var(--space-xs) 0 0; font-size:0.88rem; font-weight:600; color:var(--on-primary-container);">
+              Pulsa ▶ Animar trazos o ✍️ Practicar para comenzar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STATE_KEY = 'ic1_l8_miniapp_v1';
+
+    let appState = {
+      key: STATE_KEY,
+      level: 'bajo',
+      tab: 'shadowing',
+      xp: 0,
+      streak: 0,
+      speechRate: 0.8,
+      showPinyinShadow: true,
+      showSpanishShadow: true,
+      completedItems: {},
+      errorQueue: { roleplay: [], builder: [] },
+      roleplayIdx: 0,
+      builderIdx: 0,
+      writingIdx: 0,
+      grammarOpen: 0,
+      reviewErrorsMode: { roleplay: false, builder: false }
+    };
+
+    const LEVEL_INFO = {
+      bajo: `🌱 Nivel Bajo: Reconocimiento guiado — Pinyin visible por defecto, frases cortas de la rutina escolar y pistas en español.`,
+      medio: `🌿 Nivel Medio: Producción estructurada — Pinyin oculto al inicio (activable al toque) y oraciones completas del Diario y La Carta.`,
+      alto: `🔥 Nivel Alto: Inmersión y precisión — Solo caracteres al inicio, estructuras compuestas y detección de errores sutiles.`
+    };
+
+    /* ===================== 1. SHADOWING DATA (12 per level = 36) ===================== */
+    const SHADOWING_DATA = {
+      bajo: [
+        { id: `sh_b1`, src: `Diario`, hz: `今天我很忙，很累。`, py: `Jīntiān wǒ hěn máng, hěn lèi.`, es: `Hoy estuve muy ocupada y muy cansada.` },
+        { id: `sh_b2`, src: `Diario`, hz: `早上七点半起床。`, py: `Zǎoshang qī diǎn bàn qǐ chuáng.`, es: `Me levanté a las 7:30 de la mañana.` },
+        { id: `sh_b3`, src: `Diario`, hz: `洗了澡以后就吃早饭。`, py: `Xǐ le zǎo yǐhòu jiù chī zǎofàn.`, es: `Después de ducharme, enseguida desayuné.` },
+        { id: `sh_b4`, src: `Diario`, hz: `九点到教室去上课。`, py: `Jiǔ diǎn dào jiàoshì qù shàng kè.`, es: `A las 9:00 fui al salón de clases a tener clase.` },
+        { id: `sh_b5`, src: `Diario`, hz: `第一节课是中文。`, py: `Dì yī jié kè shì Zhōngwén.`, es: `La primera clase es de chino.` },
+        { id: `sh_b6`, src: `Diario`, hz: `这篇课文很有意思。`, py: `Zhè piān kèwén hěn yǒu yìsi.`, es: `Este texto es muy interesante.` },
+        { id: `sh_b7`, src: `Diario`, hz: `第二节是电脑课，很难。`, py: `Dì èr jié shì diànnǎo kè, hěn nán.`, es: `La segunda clase es computación; es muy difícil.` },
+        { id: `sh_b8`, src: `Diario`, hz: `下午我到图书馆去上网。`, py: `Xiàwǔ wǒ dào túshūguǎn qù shàng wǎng.`, es: `Por la tarde fui a la biblioteca a navegar en internet.` },
+        { id: `sh_b9`, src: `Diario`, hz: `五点三刻吃晚饭。`, py: `Wǔ diǎn sān kè chī wǎnfàn.`, es: `A las 5:45 cené.` },
+        { id: `sh_b10`, src: `Diario`, hz: `我八点半回家。`, py: `Wǒ bā diǎn bàn huí jiā.`, es: `Regresé a casa a las 8:30.` },
+        { id: `sh_b11`, src: `Carta`, hz: `好久不见，最近怎么样？`, py: `Hǎo jiǔ bú jiàn, zuìjìn zěnmeyàng?`, es: `Hace mucho que no nos vemos, ¿cómo has estado últimamente?` },
+        { id: `sh_b12`, src: `Carta`, hz: `下个星期六有一个音乐会。`, py: `Xià ge xīngqīliù yǒu yí ge yīnyuèhuì.`, es: `El próximo sábado hay un concierto.` }
+      ],
+      medio: [
+        { id: `sh_m1`, src: `Diario`, hz: `我一边吃饭，一边听录音。`, py: `Wǒ yìbiān chī fàn, yìbiān tīng lùyīn.`, es: `Mientras desayunaba, escuchaba la grabación.` },
+        { id: `sh_m2`, src: `Diario`, hz: `老师教我们发音、生词和语法。`, py: `Lǎoshī jiāo wǒmen fāyīn, shēngcí hé yǔfǎ.`, es: `El profesor nos enseñó pronunciación, vocabulario nuevo y gramática.` },
+        { id: `sh_m3`, src: `Diario`, hz: `老师还给了我们一篇新课文。`, py: `Lǎoshī hái gěi le wǒmen yì piān xīn kèwén.`, es: `El profesor también nos dio un texto nuevo.` },
+        { id: `sh_m4`, src: `Diario`, hz: `中午我和同学们一起到餐厅去吃午饭。`, py: `Zhōngwǔ wǒ hé tóngxué men yìqǐ dào cāntīng qù chī wǔfàn.`, es: `Al mediodía fui con mis compañeros a la cafetería a almorzar.` },
+        { id: `sh_m5`, src: `Diario`, hz: `我们一边吃，一边练习说中文。`, py: `Wǒmen yìbiān chī, yìbiān liànxí shuō Zhōngwén.`, es: `Mientras comíamos, practicábamos hablar en chino.` },
+        { id: `sh_m6`, src: `Diario`, hz: `四点王朋来找我打球。`, py: `Sì diǎn Wáng Péng lái zhǎo wǒ dǎ qiú.`, es: `A las 4:00 Wang Peng vino a buscarme para jugar al balón.` },
+        { id: `sh_m7`, src: `Diario`, hz: `七点半我去白英爱的宿舍跟她聊天儿。`, py: `Qī diǎn bàn wǒ qù Bái Yīng'ài de sùshè gēn tā liáo tiānr.`, es: `A las 7:30 fui al dormitorio de Bai Ying'ai a charlar con ella.` },
+        { id: `sh_m8`, src: `Diario`, hz: `到那儿的时候，她正在做功课。`, py: `Dào nàr de shíhou, tā zhèngzài zuò gōngkè.`, es: `Cuando llegué allí, ella estaba haciendo la tarea.` },
+        { id: `sh_m9`, src: `Carta`, hz: `这个学期我很忙，除了专业课以外，还得学中文。`, py: `Zhè ge xuéqī wǒ hěn máng, chúle zhuānyè kè yǐwài, hái děi xué Zhōngwén.`, es: `Este semestre estoy muy ocupada; además de mis materias de carrera, tengo que estudiar chino.` },
+        { id: `sh_m10`, src: `Carta`, hz: `我们的中文课很有意思。`, py: `Wǒmen de Zhōngwén kè hěn yǒu yìsi.`, es: `Nuestra clase de chino es muy interesante.` },
+        { id: `sh_m11`, src: `Carta`, hz: `希望你能来听音乐会。`, py: `Xīwàng nǐ néng lái tīng yīnyuèhuì.`, es: `Espero que puedas venir al concierto.` },
+        { id: `sh_m12`, src: `Carta`, hz: `祝好！你的朋友李友，十一月十八日。`, py: `Zhù hǎo! Nǐ de péngyou Lǐ Yǒu, shíyīyuè shíbā rì.`, es: `¡Te deseo lo mejor! Tu amiga Li You, 18 de noviembre.` }
+      ],
+      alto: [
+        { id: `sh_a1`, src: `Diario`, hz: `睡觉以前，高文中给我打了一个电话，告诉我明天要考试。`, py: `Shuì jiào yǐqián, Gāo Wénzhōng gěi wǒ dǎ le yí ge diànhuà, gàosu wǒ míngtiān yào kǎoshì.`, es: `Antes de dormir, Gao Wenzhong me llamó para avisarme que mañana hay examen.` },
+        { id: `sh_a2`, src: `Diario`, hz: `我说我已经知道了。`, py: `Wǒ shuō wǒ yǐjīng zhīdao le.`, es: `Le dije que yo ya lo sabía.` },
+        { id: `sh_a3`, src: `Carta`, hz: `因为我们的中文老师只会说中文，不会说英文，所以上课的时候我们只说中文。`, py: `Yīnwèi wǒmen de Zhōngwén lǎoshī zhǐ huì shuō Zhōngwén, bú huì shuō Yīngwén, suǒyǐ shàng kè de shíhou wǒmen zhǐ shuō Zhōngwén.`, es: `Como nuestro profesor de chino solo sabe hablar chino y no inglés, en clase solo hablamos chino.` },
+        { id: `sh_a4`, src: `Carta`, hz: `开始我觉得很难，后来王朋常常帮我练习中文，就觉得不难了。`, py: `Kāishǐ wǒ juéde hěn nán, hòulái Wáng Péng chángcháng bāng wǒ liànxí Zhōngwén, jiù juéde bù nán le.`, es: `Al principio me parecía difícil, pero luego Wang Peng me ayudó seguido a practicar y ya no me pareció difícil.` },
+        { id: `sh_a5`, src: `Carta`, hz: `我用中文写信写得很不好，请别笑我。`, py: `Wǒ yòng Zhōngwén xiě xìn xiě de hěn bù hǎo, qǐng bié xiào wǒ.`, es: `Escribo cartas en chino bastante mal, por favor no te rías de mí.` },
+        { id: `sh_a6`, src: `Diario`, hz: `早上我七点半起床，洗了澡以后就一边吃早饭一边听录音。`, py: `Zǎoshang wǒ qī diǎn bàn qǐ chuáng, xǐ le zǎo yǐhòu jiù yìbiān chī zǎofàn yìbiān tīng lùyīn.`, es: `Me levanté a las 7:30 y, tras ducharme, desayuné mientras escuchaba la grabación.` },
+        { id: `sh_a7`, src: `Gramática L8`, hz: `除了小王以外，小李也喜欢唱歌、跳舞。`, py: `Chúle Xiǎo Wáng yǐwài, Xiǎo Lǐ yě xǐhuan chàng gē, tiào wǔ.`, es: `Además de Xiao Wang, a Xiao Li también le gusta cantar y bailar.` },
+        { id: `sh_a8`, src: `Gramática L8`, hz: `他除了喜欢听音乐以外，还喜欢打球。`, py: `Tā chúle xǐhuan tīng yīnyuè yǐwài, hái xǐhuan dǎ qiú.`, es: `Además de gustarle escuchar música, también le gusta jugar al balón.` },
+        { id: `sh_a9`, src: `Gramática L8`, hz: `上个周末我们除了看电影以外，还听音乐了。`, py: `Shàng ge zhōumò wǒmen chúle kàn diànyǐng yǐwài, hái tīng yīnyuè le.`, es: `El fin de semana pasado, además de ver una película, escuchamos música.` },
+        { id: `sh_a10`, src: `Gramática L8`, hz: `昨天四点王朋到宿舍去找我打球。`, py: `Zuótiān sì diǎn Wáng Péng dào sùshè qù zhǎo wǒ dǎ qiú.`, es: `Ayer a las 4:00 Wang Peng fue al dormitorio a buscarme para jugar.` },
+        { id: `sh_a11`, src: `Gramática L8`, hz: `我每天九点才去上课，可是她八点就到了。`, py: `Wǒ měitiān jiǔ diǎn cái qù shàng kè, kěshì tā bā diǎn jiù dào le.`, es: `Yo todos los días voy a clase recién a las 9:00, pero ella ya llegó a las 8:00.` },
+        { id: `sh_a12`, src: `Carta`, hz: `今天下午我要开会，不能去听音乐会了。`, py: `Jīntiān xiàwǔ wǒ yào kāi huì, bù néng qù tīng yīnyuèhuì le.`, es: `Esta tarde tengo reunión y no podré ir al concierto.` }
+      ]
+    };
+
+    /* ===================== 2. ROLEPLAY DATA (12 per level = 36) ===================== */
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: `rp_b1`, tag: `Diario · Mañana`,
+          prompt: `Quieres anotar en tu diario: "Me levanté a las 7:30 de la mañana." ¿Cómo lo escribes?`,
+          options: [
+            { hz: `早上七点半起床。`, py: `Zǎoshang qī diǎn bàn qǐ chuáng.`, ok: true },
+            { hz: `起床早上七点半。`, py: `Qǐ chuáng zǎoshang qī diǎn bàn.`, ok: false },
+            { hz: `早上七点半睡觉。`, py: `Zǎoshang qī diǎn bàn shuì jiào.`, ok: false }
+          ],
+          why: `Correcto: el tiempo (早上七点半) siempre precede al verbo (起床). La segunda opción pone el tiempo al final (error en mandarín) y la tercera usa 睡觉 ("dormir").`
+        },
+        {
+          id: `rp_b2`, tag: `Diario · Rutina`,
+          prompt: `Inmediatamente después de ducharte, desayunas. ¿Qué conector marca esa secuencia rápida?`,
+          options: [
+            { hz: `洗了澡以后就吃早饭。`, py: `Xǐ le zǎo yǐhòu jiù chī zǎofàn.`, ok: true },
+            { hz: `洗了澡以前吃早饭。`, py: `Xǐ le zǎo yǐqián chī zǎofàn.`, ok: false },
+            { hz: `洗了澡正在吃早饭。`, py: `Xǐ le zǎo zhèngzài chī zǎofàn.`, ok: false }
+          ],
+          why: `Correcto: 以后就 indica "inmediatamente después de". 以前 significa "antes de" y 正在 indica acción en progreso.`
+        },
+        {
+          id: `rp_b3`, tag: `Diario · Simultaneidad`,
+          prompt: `Escuchas la grabación mientras desayunas. ¿Cómo expresas ambas acciones a la vez?`,
+          options: [
+            { hz: `我一边吃饭，一边听录音。`, py: `Wǒ yìbiān chī fàn, yìbiān tīng lùyīn.`, ok: true },
+            { hz: `我除了吃饭，还听录音。`, py: `Wǒ chúle chī fàn, hái tīng lùyīn.`, ok: false },
+            { hz: `我吃饭以前听录音。`, py: `Wǒ chī fàn yǐqián tīng lùyīn.`, ok: false }
+          ],
+          why: `Correcto: 一边…一边… conecta dos acciones simultáneas. 除了…还… significa "además de", y 以前 significa "antes".`
+        },
+        {
+          id: `rp_b4`, tag: `Diario · Desplazamiento`,
+          prompt: `A las 9:00 vas al salón de clases a tomar clase. Elige la serie verbal correcta:`,
+          options: [
+            { hz: `九点到教室去上课。`, py: `Jiǔ diǎn dào jiàoshì qù shàng kè.`, ok: true },
+            { hz: `九点上课去教室到。`, py: `Jiǔ diǎn shàng kè qù jiàoshì dào.`, ok: false },
+            { hz: `到教室九点去上课。`, py: `Dào jiàoshì jiǔ diǎn qù shàng kè.`, ok: false }
+          ],
+          why: `Correcto: la secuencia cronológica es Tiempo (九点) + 到 [Lugar] + 去 + [Acción]. Las demás rompen el orden temporal o espacial.`
+        },
+        {
+          id: `rp_b5`, tag: `Diario · Clase de chino`,
+          prompt: `Quieres describir el nuevo texto que te dio el profesor: "Este texto es muy interesante."`,
+          options: [
+            { hz: `这篇课文很有意思。`, py: `Zhè piān kèwén hěn yǒu yìsi.`, ok: true },
+            { hz: `这封课文很有意思。`, py: `Zhè fēng kèwén hěn yǒu yìsi.`, ok: false },
+            { hz: `这本课文很累。`, py: `Zhè běn kèwén hěn lèi.`, ok: false }
+          ],
+          why: `Correcto: 篇 (piān) es el clasificador para textos, ensayos o entradas de diario. 封 (fēng) es solo para cartas, y 累 significa "cansado".`
+        },
+        {
+          id: `rp_b6`, tag: `Diario · Mediodía`,
+          prompt: `Vas a la cafetería con tus compañeros a almorzar:`,
+          options: [
+            { hz: `中午我和同学们一起到餐厅去吃午饭。`, py: `Zhōngwǔ wǒ hé tóngxué men yìqǐ dào cāntīng qù chī wǔfàn.`, ok: true },
+            { hz: `中午我和同学们去吃早饭在宿舍。`, py: `Zhōngwǔ wǒ hé tóngxué men qù chī zǎofàn zài sùshè.`, ok: false },
+            { hz: `我和同学们到餐厅吃晚饭早上。`, py: `Wǒ hé tóngxué men dào cāntīng chī wǎnfàn zǎoshang.`, ok: false }
+          ],
+          why: `Correcto: 餐厅 es "cafetería", 午饭 es "almuerzo" y 中午 va antes de los verbos. Las otras mezclan 早饭/晚饭 y colocan mal el tiempo.`
+        },
+        {
+          id: `rp_b7`, tag: `Diario · Tarde`,
+          prompt: `Por la tarde vas a la biblioteca a conectarte a internet:`,
+          options: [
+            { hz: `下午我到图书馆去上网。`, py: `Xiàwǔ wǒ dào túshūguǎn qù shàng wǎng.`, ok: true },
+            { hz: `下午我到宿舍去上电脑。`, py: `Xiàwǔ wǒ dào sùshè qù shàng diànnǎo.`, ok: false },
+            { hz: `我到图书馆去上网下午。`, py: `Wǒ dào túshūguǎn qù shàng wǎng xiàwǔ.`, ok: false }
+          ],
+          why: `Correcto: 图书馆 es "biblioteca", 上网 es "navegar en internet" y 下午 va al inicio. 上电脑 no es correcto y poner 下午 al final es error.`
+        },
+        {
+          id: `rp_b8`, tag: `Diario · Noche`,
+          prompt: `Llegas al dormitorio de Bai Ying'ai y la encuentras haciendo la tarea en ese instante:`,
+          options: [
+            { hz: `她正在做功课。`, py: `Tā zhèngzài zuò gōngkè.`, ok: true },
+            { hz: `她已经做功课。`, py: `Tā yǐjīng zuò gōngkè.`, ok: false },
+            { hz: `她以后做功课。`, py: `Tā yǐhòu zuò gōngkè.`, ok: false }
+          ],
+          why: `Correcto: 正在 indica acción en curso ("estaba haciendo"). 已经 es "ya" (completado) e 以后 es "después".`
+        },
+        {
+          id: `rp_b9`, tag: `Carta · Saludo`,
+          prompt: `Empiezas una carta para tu amiga Xiaoyin. ¿Cómo saludas después de poner 小音：?`,
+          options: [
+            { hz: `你好！好久不见，最近怎么样？`, py: `Nǐ hǎo! Hǎo jiǔ bú jiàn, zuìjìn zěnmeyàng?`, ok: true },
+            { hz: `祝好！我是你的教室。`, py: `Zhù hǎo! Wǒ shì nǐ de jiàoshì.`, ok: false },
+            { hz: `明天要考试，我已经知道了。`, py: `Míngtiān yào kǎoshì, wǒ yǐjīng zhīdao le.`, ok: false }
+          ],
+          why: `Correcto: "好久不见，最近怎么样？" es el saludo natural en una carta informal. 祝好 es para el cierre de la carta.`
+        },
+        {
+          id: `rp_b10`, tag: `Carta · Materias`,
+          prompt: `Cuentas que además de tus materias de especialidad, tienes que estudiar chino:`,
+          options: [
+            { hz: `除了专业课以外，还得学中文。`, py: `Chúle zhuānyè kè yǐwài, hái děi xué Zhōngwén.`, ok: true },
+            { hz: `除了专业课以外，也得学中文。`, py: `Chúle zhuānyè kè yǐwài, yě děi xué Zhōngwén.`, ok: false },
+            { hz: `除了专业课以前，还得学中文。`, py: `Chúle zhuānyè kè yǐqián, hái děi xué Zhōngwén.`, ok: false }
+          ],
+          why: `Correcto: con el mismo sujeto (yo) se usa 还 (hái). 也 (yě) es para sujetos distintos y 以前 significa "antes".`
+        },
+        {
+          id: `rp_b11`, tag: `Carta · Invitación`,
+          prompt: `Invitas a tu amiga a un concierto en tu escuela y esperas que pueda ir:`,
+          options: [
+            { hz: `我们学校有一个音乐会，希望你能来。`, py: `Wǒmen xuéxiào yǒu yí ge yīnyuèhuì, xīwàng nǐ néng lái.`, ok: true },
+            { hz: `我们学校有一个音乐会，希望你会来。`, py: `Wǒmen xuéxiào yǒu yí ge yīnyuèhuì, xīwàng nǐ huì lái.`, ok: false },
+            { hz: `我们学校有一封音乐会，希望你笑我。`, py: `Wǒmen xuéxiào yǒu yì fēng yīnyuèhuì, xīwàng nǐ xiào wǒ.`, ok: false }
+          ],
+          why: `Correcto: 能 expresa posibilidad/disponibilidad ("que puedas venir"), mientras 会 expresa habilidad aprendida. 封 es solo para cartas.`
+        },
+        {
+          id: `rp_b12`, tag: `Carta · Despedida`,
+          prompt: `Cierras tu carta con buenos deseos y tu firma como amiga:`,
+          options: [
+            { hz: `祝好！你的朋友 李友`, py: `Zhù hǎo! Nǐ de péngyou Lǐ Yǒu`, ok: true },
+            { hz: `再见！你的日记 李友`, py: `Zàijiàn! Nǐ de rìjì Lǐ Yǒu`, ok: false },
+            { hz: `请别笑我！你的课文`, py: `Qǐng bié xiào wǒ! Nǐ de kèwén`, ok: false }
+          ],
+          why: `Correcto: las cartas en chino cierran formalmente con 祝好 ("te deseo lo mejor") seguido de 你的朋友 + firma y fecha.`
+        }
+      ],
+      medio: [
+        {
+          id: `rp_m1`, tag: `Diario · Clasificador`,
+          prompt: `En el título del diario dice "李友的一篇日记". ¿Por qué usa 篇 y no 封?`,
+          options: [
+            { hz: `因为日记和课文都用“篇”，信才用“封”。`, py: `Yīnwèi rìjì hé kèwén dōu yòng "piān", xìn cái yòng "fēng".`, ok: true },
+            { hz: `因为“篇”只能用在早饭和午饭。`, py: `Yīnwèi "piān" zhǐ néng yòng zài zǎofàn hé wǔfàn.`, ok: false },
+            { hz: `因为日记是电子电脑，没有字。`, py: `Yīnwèi rìjì shì diànnǎo, méiyǒu zì.`, ok: false }
+          ],
+          why: `Correcto: 篇 clasifica textos, artículos y entradas de diario; 封 clasifica cartas selladas (一封信).`
+        },
+        {
+          id: `rp_m2`, tag: `Diario · Clase de chino`,
+          prompt: `Completa lo que enseñó el profesor en clase: "老师教我们发音、生词和语法，______"`,
+          options: [
+            { hz: `也教我们写字，还给了我们一篇新课文。`, py: `yě jiāo wǒmen xiě zì, hái gěi le wǒmen yì piān xīn kèwén.`, ok: true },
+            { hz: `也教我们洗澡，还给了我们一封午饭。`, py: `yě jiāo wǒmen xǐ zǎo, hái gěi le wǒmen yì fēng wǔfàn.`, ok: false },
+            { hz: `正在教我们起床，以前给了我们图书馆。`, py: `zhèngzài jiāo wǒmen qǐ chuáng, yǐqián gěi le wǒmen túshūguǎn.`, ok: false }
+          ],
+          why: `Correcto: combina 也 ("también") y 还 ("además") con 写字 ("escribir caracteres") y 一篇新课文 ("un texto nuevo").`
+        },
+        {
+          id: `rp_m3`, tag: `Diario · Practicar al almorzar`,
+          prompt: `¿Cómo describes en el diario que practicaban chino mientras almorzaban?`,
+          options: [
+            { hz: `我们一边吃，一边练习说中文。`, py: `Wǒmen yìbiān chī, yìbiān liànxí shuō Zhōngwén.`, ok: true },
+            { hz: `我们一边吃，也练习说中文。`, py: `Wǒmen yìbiān chī, yě liànxí shuō Zhōngwén.`, ok: false },
+            { hz: `我们以后吃，才练习说中文。`, py: `Wǒmen yǐhòu chī, cái liànxí shuō Zhōngwén.`, ok: false }
+          ],
+          why: `Correcto: 一边…一边… requiere repetir 一边 en ambos verbos; usar 也 o 以后…才… cambia o rompe la simultaneidad.`
+        },
+        {
+          id: `rp_m4`, tag: `Diario · Visita de Wang Peng`,
+          prompt: `Wang Peng vino a las 4:00 a buscarte para jugar al balón. ¿Cuál orden es correcto?`,
+          options: [
+            { hz: `四点王朋来找我打球。`, py: `Sì diǎn Wáng Péng lái zhǎo wǒ dǎ qiú.`, ok: true },
+            { hz: `王朋来找我打球四点。`, py: `Wáng Péng lái zhǎo wǒ dǎ qiú sì diǎn.`, ok: false },
+            { hz: `王朋打球四点来找我。`, py: `Wáng Péng dǎ qiú sì diǎn lái zhǎo wǒ.`, ok: false }
+          ],
+          why: `Correcto: la hora (四点) va antes del sujeto o después del sujeto, nunca al final de la oración.`
+        },
+        {
+          id: `rp_m5`, tag: `Diario · Llamada nocturna`,
+          prompt: `Antes de dormir, Gao Wenzhong te llamó para avisar del examen de mañana:`,
+          options: [
+            { hz: `睡觉以前，高文中给我打了一个电话，告诉我明天要考试。`, py: `Shuì jiào yǐqián, Gāo Wénzhōng gěi wǒ dǎ le yí ge diànhuà, gàosu wǒ míngtiān yào kǎoshì.`, ok: true },
+            { hz: `睡觉以后，高文中告诉我昨天要考试。`, py: `Shuì jiào yǐhòu, Gāo Wénzhōng gàosu wǒ zuótiān yào kǎoshì.`, ok: false },
+            { hz: `高文中给我打了一个电话睡觉以前。`, py: `Gāo Wénzhōng gěi wǒ dǎ le yí ge diànhuà shuì jiào yǐqián.`, ok: false }
+          ],
+          why: `Correcto: 睡觉以前 ("antes de dormir") abre el marco temporal y 告诉 introduce el aviso del examen de mañana.`
+        },
+        {
+          id: `rp_m6`, tag: `Diario · Ya lo sabía`,
+          prompt: `Le respondes a Gao Wenzhong que ya sabías del examen:`,
+          options: [
+            { hz: `我说我已经知道了。`, py: `Wǒ shuō wǒ yǐjīng zhīdao le.`, ok: true },
+            { hz: `我说我正在知道了。`, py: `Wǒ shuō wǒ zhèngzài zhīdao le.`, ok: false },
+            { hz: `我说我除了知道以外。`, py: `Wǒ shuō wǒ chúle zhīdao yǐwài.`, ok: false }
+          ],
+          why: `Correcto: 已经 + Verbo + 了 expresa que algo ya ocurrió ("ya lo sabía"). 正在 no se usa con 知道.`
+        },
+        {
+          id: `rp_m7`, tag: `Carta · Habilidad vs Posibilidad`,
+          prompt: `Explicas en tu carta que el profesor de chino solo sabe hablar chino y no sabe hablar inglés:`,
+          options: [
+            { hz: `我们的中文老师只会说中文，不会说英文。`, py: `Wǒmen de Zhōngwén lǎoshī zhǐ huì shuō Zhōngwén, bú huì shuō Yīngwén.`, ok: true },
+            { hz: `我们的中文老师只用说中文，不用说英文。`, py: `Wǒmen de Zhōngwén lǎoshī zhǐ yòng shuō Zhōngwén, bú yòng shuō Yīngwén.`, ok: false },
+            { hz: `我们的中文老师只正在说中文，不会说英文。`, py: `Wǒmen de Zhōngwén lǎoshī zhǐ zhèngzài shuō Zhōngwén, bú huì shuō Yīngwén.`, ok: false }
+          ],
+          why: `Correcto: hablar un idioma es una habilidad adquirida, por eso se usa 会 / 不会. 用 significa "usar" y 正在 es acción en curso.`
+        },
+        {
+          id: `rp_m8`, tag: `Carta · Evolución en el pasado`,
+          prompt: `Al principio era difícil, pero más tarde Wang Peng te ayudó y ya no te pareció difícil:`,
+          options: [
+            { hz: `开始我觉得很难，后来王朋常常帮我练习，就觉得不难了。`, py: `Kāishǐ wǒ juéde hěn nán, hòulái Wáng Péng chángcháng bāng wǒ liànxí, jiù juéde bù nán le.`, ok: true },
+            { hz: `开始我觉得很难，以前王朋常常帮我练习，才觉得不难了。`, py: `Kāishǐ wǒ juéde hěn nán, yǐqián Wáng Péng chángcháng bāng wǒ liànxí, cái juéde bù nán le.`, ok: false },
+            { hz: `开始我觉得很难，以后王朋帮我练习明天。`, py: `Kāishǐ wǒ juéde hěn nán, yǐhòu Wáng Péng bāng wǒ liànxí míngtiān.`, ok: false }
+          ],
+          why: `Correcto: 后来 narra "más tarde" dentro de un relato pasado, y 就 expresa la consecuencia lógica ("entonces ya no me pareció difícil").`
+        },
+        {
+          id: `rp_m9`, tag: `Carta · Medio instrumental`,
+          prompt: `Quieres decir con humildad: "No escribo muy bien las cartas usando chino, por favor no te rías de mí."`,
+          options: [
+            { hz: `我用中文写信写得很不好，请别笑我。`, py: `Wǒ yòng Zhōngwén xiě xìn xiě de hěn bù hǎo, qǐng bié xiào wǒ.`, ok: true },
+            { hz: `我写信在中文写得很不好，请笑我。`, py: `Wǒ xiě xìn zài Zhōngwén xiě de hěn bù hǎo, qǐng xiào wǒ.`, ok: false },
+            { hz: `我用中文写信很累，已经笑我。`, py: `Wǒ yòng Zhōngwén xiě xìn hěn lèi, yǐjīng xiào wǒ.`, ok: false }
+          ],
+          why: `Correcto: 用 + [Medio/Idioma] + Verbo es la construcción instrumental, y 请别笑我 refleja la cortesía modesta (谦虚).`
+        },
+        {
+          id: `rp_m10`, tag: `Gramática · Sujetos distintos`,
+          prompt: `Además de Xiao Wang, a Xiao Li también le gusta escuchar música. ¿Qué adverbio debes usar?`,
+          options: [
+            { hz: `除了小王以外，小李也喜欢听音乐。`, py: `Chúle Xiǎo Wáng yǐwài, Xiǎo Lǐ yě xǐhuan tīng yīnyuè.`, ok: true },
+            { hz: `除了小王以外，小李还喜欢听音乐。`, py: `Chúle Xiǎo Wáng yǐwài, Xiǎo Lǐ hái xǐhuan tīng yīnyuè.`, ok: false },
+            { hz: `小王除了以外，小李边喜欢听音乐。`, py: `Xiǎo Wáng chúle yǐwài, Xiǎo Lǐ biān xǐhuan tīng yīnyuè.`, ok: false }
+          ],
+          why: `Correcto: cuando hay DOS sujetos distintos (小王 y 小李), la segunda cláusula usa 也 (yě). 还 se reserva para el mismo sujeto.`
+        },
+        {
+          id: `rp_m11`, tag: `Gramática · Temprano vs Tarde`,
+          prompt: `Normalmente cenamos a las 6:00, pero hoy cené a las 5:00 (más temprano de lo esperado). ¿Qué usas?`,
+          options: [
+            { hz: `今天我五点就吃晚饭了。`, py: `Jīntiān wǒ wǔ diǎn jiù chī wǎnfàn le.`, ok: true },
+            { hz: `今天我五点才吃晚饭。`, py: `Jīntiān wǒ wǔ diǎn cái chī wǎnfàn.`, ok: false },
+            { hz: `今天我吃晚饭就五点。`, py: `Jīntiān wǒ chī wǎnfàn jiù wǔ diǎn.`, ok: false }
+          ],
+          why: `Correcto: 就 indica que la acción ocurrió más temprano o rápido de lo esperado. 才 indicaría que ocurrió tarde.`
+        },
+        {
+          id: `rp_m12`, tag: `Carta · Formato chino`,
+          prompt: `En una carta tradicional china, ¿dónde se colocan la firma y la fecha?`,
+          options: [
+            { hz: `En el margen inferior derecho, después de 祝好.`, py: `Zài yòuxiàjiǎo.`, ok: true },
+            { hz: `Antes del saludo 小音： arriba a la izquierda.`, py: `Zài zuǒshàngjiǎo.`, ok: false },
+            { hz: `En medio del cuerpo junto a 除了…以外.`, py: `Zài zhōngjiān.`, ok: false }
+          ],
+          why: `Correcto: el saludo (小音：) va arriba a la izquierda; el cierre (祝好) sigue al cuerpo y la firma + fecha van abajo a la derecha.`
+        }
+      ],
+      alto: [
+        {
+          id: `rp_a1`, tag: `Diario · Precisión temporal`,
+          prompt: `Traduce sin errores de orden: "Ayer por la tarde a las cinco y media Gao Wenzhong fue a la biblioteca a navegar en internet."`,
+          options: [
+            { hz: `昨天下午五点半高文中到图书馆去上网了。`, py: ``, ok: true },
+            { hz: `五点半昨天下午高文中到图书馆去上网了。`, py: ``, ok: false },
+            { hz: `高文中到图书馆去上网昨天下午五点半了。`, py: ``, ok: false }
+          ],
+          why: `Correcto: en mandarín el tiempo va de mayor a menor (昨天 → 下午 → 五点半) y antecede al verbo. Las otras invierten el orden o lo ponen al final.`
+        },
+        {
+          id: `rp_a2`, tag: `Carta · Contraste 就 vs 才`,
+          prompt: `Elige la respuesta que expresa frustración porque la clase era a las 9:00 y Wang Peng llegó recién a las 9:45:`,
+          options: [
+            { hz: `九点上课，可是王朋九点三刻才到教室。`, py: ``, ok: true },
+            { hz: `九点上课，可是王朋九点三刻就到教室了。`, py: ``, ok: false },
+            { hz: `九点上课，可是王朋一边到教室，一边九点三刻。`, py: ``, ok: false }
+          ],
+          why: `Correcto: 才 (cái) marca que algo ocurrió más tarde de lo esperado (y no lleva 了 al final en este uso). 就 (jiù) implicaría que fue temprano.`
+        },
+        {
+          id: `rp_a3`, tag: `Carta · Causa-Efecto y Modales`,
+          prompt: `Tu amiga pregunta por qué en clase no hablas inglés. Elige la respuesta idiomática más fiel al texto:`,
+          options: [
+            { hz: `因为老师只会说中文，不会说英文，所以我们上课只说中文。`, py: ``, ok: true },
+            { hz: `因为老师只能说中文，不能说英文，所以我们上课才用中文。`, py: ``, ok: false },
+            { hz: `除了老师以外，我们也会说英文，所以不说中文。`, py: ``, ok: false }
+          ],
+          why: `Correcto: saber idiomas requiere 会 / 不会 (habilidad aprendida), no 能 / 不能 (posibilidad circunstancial).`
+        },
+        {
+          id: `rp_a4`, tag: `Diario · Simultaneidad válida`,
+          prompt: `¿Cuál de estas frases usa 一边…一边… de forma gramaticalmente natural?`,
+          options: [
+            { hz: `中午我一边吃午饭，一边跟同学们练习说中文。`, py: ``, ok: true },
+            { hz: `早上我一边起床，一边到教室去上课。`, py: ``, ok: false },
+            { hz: `昨天我一边知道考试，一边去睡觉。`, py: ``, ok: false }
+          ],
+          why: `Correcto: comer y practicar conversación pueden ocurrir simultáneamente. Levantarse e ir al aula son secuenciales (以后…就…), y 知道 no es una acción continua.`
+        },
+        {
+          id: `rp_a5`, tag: `Carta · 除了…以外 con mismo sujeto`,
+          prompt: `Quieres combinar tus aficiones de fin de semana con el mismo sujeto:`,
+          options: [
+            { hz: `上个周末我们除了看电影以外，还听音乐了。`, py: ``, ok: true },
+            { hz: `上个周末我们除了看电影以外，也听音乐了。`, py: ``, ok: false },
+            { hz: `上个周末除了我们看电影以外，还听音乐了。`, py: ``, ok: false }
+          ],
+          why: `Correcto: el sujeto 我们 va antes de 除了 cuando es el mismo sujeto para ambas acciones, y la segunda cláusula toma 还.`
+        },
+        {
+          id: `rp_a6`, tag: `Carta · 除了…以外 con distinto sujeto`,
+          prompt: `Ahora quieres decir que además de Li You, Gao Xiaoyin también quiere ir al concierto:`,
+          options: [
+            { hz: `除了李友以外，高小音也想去听音乐会。`, py: ``, ok: true },
+            { hz: `李友除了以外，高小音还想去听音乐会。`, py: ``, ok: false },
+            { hz: `除了李友以外，高小音还想去听音乐会。`, py: ``, ok: false }
+          ],
+          why: `Correcto: al comparar dos sujetos distintos (李友 y 高小音), el primer sujeto va dentro de 除了…以外 y el segundo lleva 也.`
+        },
+        {
+          id: `rp_a7`, tag: `Diario · 正在 vs 已经`,
+          prompt: `Llegas al dormitorio a las 7:30. ¿Cómo describes que tu amiga estaba haciendo tarea en ese momento?`,
+          options: [
+            { hz: `七点半我到她宿舍的时候，她正在做功课呢。`, py: ``, ok: true },
+            { hz: `七点半我到她宿舍的时候，她已经做功课。`, py: ``, ok: false },
+            { hz: `七点半我到她宿舍的时候，她后来做功课。`, py: ``, ok: false }
+          ],
+          why: `Correcto: 正在 (+ 呢) expresa acción en progreso en un punto de referencia temporal. 已经 indica que ya terminó y 后来 significa "más tarde".`
+        },
+        {
+          id: `rp_a8`, tag: `Carta · Complemento con 用`,
+          prompt: `Expresa que escribir una carta en chino te resulta muy difícil pero sigues practicando:`,
+          options: [
+            { hz: `我用中文写信写得很慢，可是每天都练习。`, py: ``, ok: true },
+            { hz: `我用中文写信得很慢，可是每天都练习。`, py: ``, ok: false },
+            { hz: `我写信写用中文很慢，可是每天都练习。`, py: ``, ok: false }
+          ],
+          why: `Correcto: con objeto (信) y complemento de grado (很慢), se repite el verbo tras el objeto: 用中文写信写得很慢.`
+        },
+        {
+          id: `rp_a9`, tag: `Diario · 后来 vs 以后`,
+          prompt: `Narrando algo que ocurrió el semestre pasado, ¿cuál oración es precisa?`,
+          options: [
+            { hz: `开始我觉得语法很难，后来常常练习，就觉得不难了。`, py: ``, ok: true },
+            { hz: `明天考试后来，我们到餐厅去吃午饭。`, py: ``, ok: false },
+            { hz: `吃早饭后来，我九点到教室去上课。`, py: ``, ok: false }
+          ],
+          why: `Correcto: 后来 es un adverbio temporal independiente que solo narra hechos pasados ("luego / más tarde") y no puede ir tras un evento futuro o verbo como 以后.`
+        },
+        {
+          id: `rp_a10`, tag: `Carta · Rechazar invitación con 能`,
+          prompt: `Tu amiga no puede ir al concierto porque tiene clase de computación por la tarde:`,
+          options: [
+            { hz: `星期六下午我有电脑课，不能去听音乐会了，真不好意思。`, py: ``, ok: true },
+            { hz: `星期六下午我有电脑课，不会去听音乐会了，真不好意思。`, py: ``, ok: false },
+            { hz: `星期六下午我有电脑课，不用去听音乐会，真不好意思。`, py: ``, ok: false }
+          ],
+          why: `Correcto: 不能 expresa imposibilidad por una circunstancia (tener clase); 不会 niega habilidad y 不用 significa "no hace falta".`
+        },
+        {
+          id: `rp_a11`, tag: `Diario · Verbos en serie complejos`,
+          prompt: `Completa: "Mañana por la tarde quiero ir al dormitorio de Bai Ying'ai a practicar chino con ella."`,
+          options: [
+            { hz: `明天下午我想去白英爱的宿舍跟她练习说中文。`, py: ``, ok: true },
+            { hz: `我想跟她练习说中文去白英爱的宿舍明天下午。`, py: ``, ok: false },
+            { hz: `明天下午我想跟她到白英爱的宿舍去。`, py: ``, ok: false }
+          ],
+          why: `Correcto: Tiempo (明天下午) + Sujeto + Modal (想) + Desplazamiento (去宿舍) + Propósito (跟她练习说中文).`
+        },
+        {
+          id: `rp_a12`, tag: `Carta · Etiqueta de modestia (谦虚)`,
+          prompt: `¿Qué respuesta refleja mejor la cortesía modesta tras un elogio sobre tu carta en chino?`,
+          options: [
+            { hz: `哪里哪里，我用中文写信写得很不好，请别笑我。`, py: ``, ok: true },
+            { hz: `谢谢，我的中文课真的太好了，我最会写信。`, py: ``, ok: false },
+            { hz: `不客气，因为我每天七点半就起床。`, py: ``, ok: false }
+          ],
+          why: `Correcto: en la cultura sinohablante se responde con modestia (谦虚), minimizando el propio dominio del idioma con 请别笑我.`
+        }
+      ]
+    };
+
+    /* ===================== 3. GRAMMAR LAB (7 POINTS) ===================== */
+    const GRAMMAR_POINTS = [
+      {
+        id: `gr1`,
+        title: `1. Posición de las expresiones de tiempo (时间词的位置)`,
+        formula: `Sujeto + [Tiempo: de lo general a lo específico] + Verbo + (Objeto)`,
+        desc: {
+          bajo: `En mandarín, la hora o el día SIEMPRE van antes del verbo (nunca al final de la frase como en español).`,
+          medio: `El tiempo puede ir después del sujeto o al principio de la oración para enfatizar el marco temporal. Varias unidades se ordenan de mayor a menor (Año → Mes → Día → Momento → Hora).`,
+          alto: `Error frecuente de hispanohablantes: colocar 明天 o 七点半 al final de la oración. Las preguntas con 几点 o 什么时候 ocupan exactamente el mismo lugar preverbal.`
+        },
+        examples: [
+          { hz: `早上七点半起床。`, py: `Zǎoshang qī diǎn bàn qǐ chuáng.`, es: `A las 7:30 de la mañana me levanté.` },
+          { hz: `明天上午我有两节课。`, py: `Míngtiān shàngwǔ wǒ yǒu liǎng jié kè.`, es: `Mañana por la mañana tengo dos clases.` }
+        ],
+        checkQ: `¿Cuál oración ubica correctamente el tiempo?`,
+        checkOpts: [
+          { text: `我们十点上课。`, ok: true },
+          { text: `我们上课十点。`, ok: false }
+        ],
+        checkWhy: `En mandarín la expresión de tiempo (十点) siempre precede al verbo (上课).`
+      },
+      {
+        id: `gr2`,
+        title: `2. Adverbio 就 (jiù) vs. 才 (cái)`,
+        formula: `[Tiempo] + 就 + Verbo (+ 了)  vs.  [Tiempo] + 才 + Verbo`,
+        desc: {
+          bajo: `就 (jiù) muestra que algo pasa temprano o enseguida; 才 (cái) muestra que pasa tarde o con retraso.`,
+          medio: `En el diario, 洗了澡以后就吃早饭 usa 就 para secuencia inmediata. En contraste, 才 indica que la acción tardó más de lo esperado (sin 了 al final).`,
+          alto: `就 también conecta causa y consecuencia en el pasado (王朋帮我练习，就觉得不难了), mientras 才 exige la ausencia de 了 aspectual final cuando marca retraso.`
+        },
+        examples: [
+          { hz: `洗了澡以后就吃早饭。`, py: `Xǐ le zǎo yǐhòu jiù chī zǎofàn.`, es: `Después de ducharme, enseguida desayuné.` },
+          { hz: `九点上课，他九点半才来。`, py: `Jiǔ diǎn shàng kè, tā jiǔ diǎn bàn cái lái.`, es: `La clase era a las 9:00, pero él llegó recién a las 9:30.` }
+        ],
+        checkQ: `La clase empieza a las 9:00 y llegaste a las 8:30 (temprano). ¿Qué adverbio usas?`,
+        checkOpts: [
+          { text: `就 (jiù)`, ok: true },
+          { text: `才 (cái)`, ok: false }
+        ],
+        checkWhy: `就 (jiù) expresa que ocurrió antes o más rápido de lo esperado.`
+      },
+      {
+        id: `gr3`,
+        title: `3. Acciones simultáneas con 一边……一边……`,
+        formula: `Sujeto + 一边 + [Acción A] + 一边 + [Acción B]`,
+        desc: {
+          bajo: `Significa "mientras hago A, hago B" al mismo tiempo.`,
+          medio: `Se coloca 一边 delante de cada una de las dos acciones activas que el mismo sujeto realiza simultáneamente.`,
+          alto: `Solo es válido con verbos de acción continua compatibles en el mismo instante (comer y escuchar), nunca con verbos puntuales o secuenciales (despertar e ir al aula).`
+        },
+        examples: [
+          { hz: `我一边吃饭，一边听录音。`, py: `Wǒ yìbiān chī fàn, yìbiān tīng lùyīn.`, es: `Mientras comía, escuchaba la grabación.` },
+          { hz: `我们一边吃，一边练习说中文。`, py: `Wǒmen yìbiān chī, yìbiān liànxí shuō Zhōngwén.`, es: `Mientras comíamos, practicábamos hablar chino.` }
+        ],
+        checkQ: `¿Cómo se traduce "Mientras estudio chino, escucho música"?`,
+        checkOpts: [
+          { text: `我一边学中文，一边听音乐。`, ok: true },
+          { text: `我学中文一边，听音乐也。`, ok: false }
+        ],
+        checkWhy: `一边 debe preceder a ambos verbos: 一边 + Verbo A，一边 + Verbo B.`
+      },
+      {
+        id: `gr4`,
+        title: `4. Verbos en serie (到 + [Lugar] + 去 + [Acción])`,
+        formula: `Sujeto + (Tiempo) + 到 + [Lugar] + 去 + [Acción / Propósito]`,
+        desc: {
+          bajo: `Indica ir a un lugar con el propósito de hacer algo: primero el desplazamiento (到…去) y luego la actividad.`,
+          medio: `El orden cronológico es estricto: primero llegas al lugar (到教室去) y después realizas la acción allí (上课).`,
+          alto: `Pueden combinarse verbos modales de intención (要 / 想) antes de 到, y el marcador de aspecto 了 al final cuando la acción ocurrió en el pasado.`
+        },
+        examples: [
+          { hz: `九点到教室去上课。`, py: `Jiǔ diǎn dào jiàoshì qù shàng kè.`, es: `A las 9:00 fui al salón de clases a tomar clase.` },
+          { hz: `下午我到图书馆去上网。`, py: `Xiàwǔ wǒ dào túshūguǎn qù shàng wǎng.`, es: `Por la tarde voy a la biblioteca a navegar en internet.` }
+        ],
+        checkQ: `Orden correcto para "Voy a la cafetería a almorzar":`,
+        checkOpts: [
+          { text: `我到餐厅去吃午饭。`, ok: true },
+          { text: `我去吃午饭到餐厅。`, ok: false }
+        ],
+        checkWhy: `Primero ocurre el desplazamiento (到餐厅去) y luego el propósito (吃午饭).`
+      },
+      {
+        id: `gr5`,
+        title: `5. Estructura inclusiva 除了……以外`,
+        formula: `Mismo sujeto: Sujeto + 除了 A 以外，还 + Verbo B  |  Distinto sujeto: 除了 A 以外，B 也 + Verbo`,
+        desc: {
+          bajo: `Equivale a "además de…". Observa si hay una sola persona (还) o dos personas distintas (也).`,
+          medio: `Con el mismo sujeto: 除了 [A] 以外，还 [B]. Con sujetos distintos: 除了 [Sujeto A] 以外，[Sujeto B] 也 [Verbo]. En el habla cotidiana puede omitirse 以外.`,
+          alto: `Error común: usar 也 cuando el sujeto es el mismo en ambas cláusulas, o colocar el sujeto común antes de 也 cuando se comparan dos personas.`
+        },
+        examples: [
+          { hz: `除了专业课以外，还得学中文。`, py: `Chúle zhuānyè kè yǐwài, hái děi xué Zhōngwén.`, es: `Además de las materias de carrera, también tengo que estudiar chino.` },
+          { hz: `除了小王以外，小李也喜欢唱歌。`, py: `Chúle Xiǎo Wáng yǐwài, Xiǎo Lǐ yě xǐhuan chàng gē.`, es: `Además de Xiao Wang, a Xiao Li también le gusta cantar.` }
+        ],
+        checkQ: `Si TÚ estudias español y además estudias chino (mismo sujeto), ¿qué usas?`,
+        checkOpts: [
+          { text: `还 (hái)`, ok: true },
+          { text: `也 (yě)`, ok: false }
+        ],
+        checkWhy: `El mismo sujeto acumulando acciones usa 还 (hái).`
+      },
+      {
+        id: `gr6`,
+        title: `6. Preposición/verbo 用 (yòng) y clasificador 一封信`,
+        formula: `Sujeto + 用 + [Medio / Idioma] + Verbo  |  一封信 (yì fēng xìn)`,
+        desc: {
+          bajo: `用 significa "usar / con" (ej. usar chino para escribir). 封 (fēng) es el clasificador específico para cartas (信).`,
+          medio: `En La Carta: 我用中文写信写得很不好. Y el formato epistolar chino usa saludo a la izquierda (小音：), cierre 祝好 y firma/fecha abajo a la derecha.`,
+          alto: `Cuando 用中文写信 lleva un complemento de grado (写得很不好), el verbo 写 debe repetirse después del objeto 信. Para diarios y textos se usa 篇, no 封.`
+        },
+        examples: [
+          { hz: `我用中文写信写得很不好。`, py: `Wǒ yòng Zhōngwén xiě xìn xiě de hěn bù hǎo.`, es: `Escribo cartas en chino no muy bien.` },
+          { hz: `李友给高小音写了一封信。`, py: `Lǐ Yǒu gěi Gāo Xiǎoyīn xiě le yì fēng xìn.`, es: `Li You le escribió una carta a Gao Xiaoyin.` }
+        ],
+        checkQ: `¿Cuál frase significa "Escribo en chino con computadora"?`,
+        checkOpts: [
+          { text: `我用电脑写中文。`, ok: true },
+          { text: `我封电脑写中文。`, ok: false }
+        ],
+        checkWhy: `用 (yòng) introduce la herramienta o medio ("usar / con").`
+      },
+      {
+        id: `gr7`,
+        title: `7. Énfasis y grado en el Diario y La Carta (太……了 / 真 / 很)`,
+        formula: `太 + [Adjetivo] + 了  |  真 + [Adjetivo]  |  很 + [Adjetivo] / 有意思`,
+        desc: {
+          bajo: `Se usan delante de adjetivos para dar énfasis: 很忙 ("muy ocupado"), 很难 ("muy difícil"), 太好了 ("¡qué bien!").`,
+          medio: `En chino los adjetivos predicativos necesitan un adverbio de grado como 很 (neutral), 真 ("realmente") o 太…了 ("demasiado / qué...") para sonar naturales.`,
+          alto: `Cuando un adjetivo bisílabo o modificado por 很 precede a un sustantivo, exige 的 (很大的教室), mientras los adjetivos simples monosilábicos suelen omitirlo (新课文).`
+        },
+        examples: [
+          { hz: `我们的中文课很有意思。`, py: `Wǒmen de Zhōngwén kè hěn yǒu yìsi.`, es: `Nuestra clase de chino es muy interesante.` },
+          { hz: `太好了！希望你能来。`, py: `Tài hǎo le! Xīwàng nǐ néng lái.`, es: `¡Genial! Espero que puedas venir.` }
+        ],
+        checkQ: `¿Por qué decimos "今天我很忙" y no solo "今天我忙"?`,
+        checkOpts: [
+          { text: `Porque 忙 necesita 很 como soporte predicativo natural.`, ok: true },
+          { text: `Porque 忙 es un clasificador de cartas.`, ok: false }
+        ],
+        checkWhy: `En mandarín, los adjetivos predicativos en afirmaciones llevan 很, 真 o 太…了 para evitar un tono contrastivo abrupto.`
+      }
+    ];
+
+    /* ===================== 4. BUILDER & ERROR DIAGNOSIS (12 per level = 36) ===================== */
+    const BUILDER_DATA = {
+      bajo: [
+        {
+          id: `bd_b1`, type: `order`, rule: `Tiempo antes del verbo`,
+          prompt: `Ordena: "Me levanté a las 7:30 de la mañana."`,
+          tokens: [
+            { hz: `早上`, py: `zǎoshang` }, { hz: `七点半`, py: `qī diǎn bàn` }, { hz: `起床`, py: `qǐ chuáng` }, { hz: `。`, py: `` }
+          ],
+          answer: `早上七点半起床。`,
+          why: `La expresión de tiempo (早上七点半) va de lo general a lo específico y precede al verbo 起床.`
+        },
+        {
+          id: `bd_b2`, type: `error`, rule: `Posición del tiempo`,
+          prompt: `Detecta y corrige el error en: "我到教室去上课九点。"`,
+          options: [
+            { hz: `我九点到教室去上课。`, py: `Wǒ jiǔ diǎn dào jiàoshì qù shàng kè.`, ok: true },
+            { hz: `我到教室九点去上课。`, py: `Wǒ dào jiàoshì jiǔ diǎn qù shàng kè.`, ok: false },
+            { hz: `我上课到教室去九点。`, py: `Wǒ shàng kè dào jiàoshì qù jiǔ diǎn.`, ok: false }
+          ],
+          why: `九点 es la hora y nunca puede ir al final ni entre 到 y 去; debe ir justo después del sujeto 我.`
+        },
+        {
+          id: `bd_b3`, type: `order`, rule: `Verbos en serie (到 + Lugar + 去 + Acción)`,
+          prompt: `Ordena: "Por la tarde voy a la biblioteca a navegar en internet."`,
+          tokens: [
+            { hz: `下午`, py: `xiàwǔ` }, { hz: `我`, py: `wǒ` }, { hz: `到图书馆`, py: `dào túshūguǎn` }, { hz: `去`, py: `qù` }, { hz: `上网`, py: `shàng wǎng` }, { hz: `。`, py: `` }
+          ],
+          answer: `下午我到图书馆去上网。`,
+          why: `Secuencia: Tiempo (下午) + Sujeto (我) + 到 [Lugar] + 去 + [Acción].`
+        },
+        {
+          id: `bd_b4`, type: `error`, rule: `一边……一边……`,
+          prompt: `Corrige el error: "我吃饭一边，听录音一边。"`,
+          options: [
+            { hz: `我一边吃饭，一边听录音。`, py: `Wǒ yìbiān chī fàn, yìbiān tīng lùyīn.`, ok: true },
+            { hz: `一边我吃饭，听录音一边。`, py: `Yìbiān wǒ chī fàn, tīng lùyīn yìbiān.`, ok: false },
+            { hz: `我吃饭，一边听录音。`, py: `Wǒ chī fàn, yìbiān tīng lùyīn.`, ok: false }
+          ],
+          why: `一边 debe ir DELANTE de cada verbo, nunca después.`
+        },
+        {
+          id: `bd_b5`, type: `order`, rule: `Secuencia inmediata con 以后就`,
+          prompt: `Ordena: "Después de ducharme, enseguida desayuné."`,
+          tokens: [
+            { hz: `洗了澡`, py: `xǐ le zǎo` }, { hz: `以后`, py: `yǐhòu` }, { hz: `就`, py: `jiù` }, { hz: `吃早饭`, py: `chī zǎofàn` }, { hz: `。`, py: `` }
+          ],
+          answer: `洗了澡以后就吃早饭。`,
+          why: `[Acción 1] + 以后 + 就 + [Acción 2] indica que la segunda ocurre inmediatamente después.`
+        },
+        {
+          id: `bd_b6`, type: `error`, rule: `Clasificador 封 vs 篇`,
+          prompt: `Corrige el error: "李友写了一篇信。"`,
+          options: [
+            { hz: `李友写了一封信。`, py: `Lǐ Yǒu xiě le yì fēng xìn.`, ok: true },
+            { hz: `李友写了一个信。`, py: `Lǐ Yǒu xiě le yí ge xìn.`, ok: false },
+            { hz: `李友写了一篇日记信。`, py: `Lǐ Yǒu xiě le yì piān rìjì xìn.`, ok: false }
+          ],
+          why: `El clasificador correcto para cartas (信) es 封 (fēng), no 篇 (piān).`
+        },
+        {
+          id: `bd_b7`, type: `order`, rule: `Preposición 用`,
+          prompt: `Ordena: "Escribo cartas usando chino."`,
+          tokens: [
+            { hz: `我`, py: `wǒ` }, { hz: `用`, py: `yòng` }, { hz: `中文`, py: `Zhōngwén` }, { hz: `写信`, py: `xiě xìn` }, { hz: `。`, py: `` }
+          ],
+          answer: `我用中文写信。`,
+          why: `La estructura instrumental es Sujeto + 用 + [Idioma/Medio] + Verbo.`
+        },
+        {
+          id: `bd_b8`, type: `error`, rule: `除了……以外 (mismo sujeto)`,
+          prompt: `Corrige el error: "我除了学中文以外，也学专业课。"`,
+          options: [
+            { hz: `我除了学中文以外，还学专业课。`, py: `Wǒ chúle xué Zhōngwén yǐwài, hái xué zhuānyè kè.`, ok: true },
+            { hz: `除了我学中文以外，也学专业课。`, py: `Chúle wǒ xué Zhōngwén yǐwài, yě xué zhuānyè kè.`, ok: false },
+            { hz: `我学中文以外，还学专业课。`, py: `Wǒ xué Zhōngwén yǐwài, hái xué zhuānyè kè.`, ok: false }
+          ],
+          why: `Cuando es el mismo sujeto (我), la segunda parte lleva 还 (hái), no 也.`
+        },
+        {
+          id: `bd_b9`, type: `order`, rule: `Acción en progreso 正在`,
+          prompt: `Ordena: "Ella está haciendo la tarea."`,
+          tokens: [
+            { hz: `她`, py: `tā` }, { hz: `正在`, py: `zhèngzài` }, { hz: `做`, py: `zuò` }, { hz: `功课`, py: `gōngkè` }, { hz: `。`, py: `` }
+          ],
+          answer: `她正在做功课。`,
+          why: `正在 precede al verbo principal 做 para expresar progreso.`
+        },
+        {
+          id: `bd_b10`, type: `error`, rule: `Orden temporal interno`,
+          prompt: `Corrige el error: "他八点明天上午来。"`,
+          options: [
+            { hz: `他明天上午八点来。`, py: `Tā míngtiān shàngwǔ bā diǎn lái.`, ok: true },
+            { hz: `他上午八点明天来。`, py: `Tā shàngwǔ bā diǎn míngtiān lái.`, ok: false },
+            { hz: `他来明天上午八点。`, py: `Tā lái míngtiān shàngwǔ bā diǎn.`, ok: false }
+          ],
+          why: `El tiempo se ordena de mayor a menor: 明天 (mañana) → 上午 (mañana del día) → 八点 (8:00).`
+        },
+        {
+          id: `bd_b11`, type: `order`, rule: `Verbos en serie`,
+          prompt: `Ordena: "A las 9:00 voy al aula a tomar clase."`,
+          tokens: [
+            { hz: `九点`, py: `jiǔ diǎn` }, { hz: `到教室`, py: `dào jiàoshì` }, { hz: `去`, py: `qù` }, { hz: `上课`, py: `shàng kè` }, { hz: `。`, py: `` }
+          ],
+          answer: `九点到教室去上课。`,
+          why: `Primero tiempo (九点), luego desplazamiento (到教室去) y al final propósito (上课).`
+        },
+        {
+          id: `bd_b12`, type: `error`, rule: `Adverbio 已经`,
+          prompt: `Corrige el error: "我已经知道明天考试了" vs "我明天已经知道了"。`,
+          options: [
+            { hz: `我已经知道了。`, py: `Wǒ yǐjīng zhīdao le.`, ok: true },
+            { hz: `我知道已经了。`, py: `Wǒ zhīdao yǐjīng le.`, ok: false },
+            { hz: `我已经了知道。`, py: `Wǒ yǐjīng le zhīdao.`, ok: false }
+          ],
+          why: `已经 es un adverbio y va siempre delante del verbo 知道.`
+        }
+      ],
+      medio: [
+        {
+          id: `bd_m1`, type: `order`, rule: `一边……一边……`,
+          prompt: `Ordena: "Mientras comíamos, practicábamos hablar chino."`,
+          tokens: [
+            { hz: `我们`, py: `wǒmen` }, { hz: `一边`, py: `yìbiān` }, { hz: `吃，`, py: `chī` }, { hz: `一边`, py: `yìbiān` }, { hz: `练习说中文`, py: `liànxí shuō Zhōngwén` }, { hz: `。`, py: `` }
+          ],
+          answer: `我们一边吃，一边练习说中文。`,
+          why: `El sujeto 我们 abre la frase seguido de ambos bloques 一边 + Verbo.`
+        },
+        {
+          id: `bd_m2`, type: `error`, rule: `除了……以外 (sujetos diferentes)`,
+          prompt: `Corrige el error: "除了小王以外，小李还喜欢唱歌。"`,
+          options: [
+            { hz: `除了小王以外，小李也喜欢唱歌。`, py: `Chúle Xiǎo Wáng yǐwài, Xiǎo Lǐ yě xǐhuan chàng gē.`, ok: true },
+            { hz: `小王除了以外，小李还喜欢唱歌。`, py: `Xiǎo Wáng chúle yǐwài, Xiǎo Lǐ hái xǐhuan chàng gē.`, ok: false },
+            { hz: `除了小王以外，小李一边喜欢唱歌。`, py: `Chúle Xiǎo Wáng yǐwài, Xiǎo Lǐ yìbiān xǐhuan chàng gē.`, ok: false }
+          ],
+          why: `Como 小王 y 小李 son sujetos diferentes, se usa 也 (yě) y no 还 (hái).`
+        },
+        {
+          id: `bd_m3`, type: `order`, rule: `除了……以外 (mismo sujeto)`,
+          prompt: `Ordena: "Además de materias de carrera, también tengo que estudiar chino."`,
+          tokens: [
+            { hz: `除了`, py: `chúle` }, { hz: `专业课`, py: `zhuānyè kè` }, { hz: `以外，`, py: `yǐwài` }, { hz: `还`, py: `hái` }, { hz: `得学中文`, py: `děi xué Zhōngwén` }, { hz: `。`, py: `` }
+          ],
+          answer: `除了专业课以外，还得学中文。`,
+          why: `Mismo sujeto (implícito "yo"): 除了 [A] 以外，还 + Verbo [B].`
+        },
+        {
+          id: `bd_m4`, type: `error`, rule: `就 vs 才`,
+          prompt: `Corrige la frase si quieres decir que llegó TARDE (a las 9:30 para una clase de 9:00): "他九点半就来了。"`,
+          options: [
+            { hz: `他九点半才来。`, py: `Tā jiǔ diǎn bàn cái lái.`, ok: true },
+            { hz: `他才九点半来了。`, py: `Tā cái jiǔ diǎn bàn lái le.`, ok: false },
+            { hz: `他九点半就来。`, py: `Tā jiǔ diǎn bàn jiù lái.`, ok: false }
+          ],
+          why: `才 (cái) indica retraso (después de la hora esperada), va justo antes del verbo 来 y no usa 了 final.`
+        },
+        {
+          id: `bd_m5`, type: `order`, rule: `Verbos en serie con tiempo`,
+          prompt: `Ordena: "Ayer a las 4:00 Wang Peng fue al dormitorio a buscarme para jugar."`,
+          tokens: [
+            { hz: `昨天四点`, py: `zuótiān sì diǎn` }, { hz: `王朋`, py: `Wáng Péng` }, { hz: `到宿舍`, py: `dào sùshè` }, { hz: `去`, py: `qù` }, { hz: `找我打球`, py: `zhǎo wǒ dǎ qiú` }, { hz: `。`, py: `` }
+          ],
+          answer: `昨天四点王朋到宿舍去找我打球。`,
+          why: `Tiempo (昨天四点) + Sujeto (王朋) + 到宿舍去 + Propósito (找我打球).`
+        },
+        {
+          id: `bd_m6`, type: `error`, rule: `会 vs 能`,
+          prompt: `Corrige el error: "我们的中文老师只用说中文，不用说英文。"`,
+          options: [
+            { hz: `我们的中文老师只会说中文，不会说英文。`, py: `Wǒmen de Zhōngwén lǎoshī zhǐ huì shuō Zhōngwén, bú huì shuō Yīngwén.`, ok: true },
+            { hz: `我们的中文老师只能说中文，不会说英文。`, py: `Wǒmen de Zhōngwén lǎoshī zhǐ néng shuō Zhōngwén, bú huì shuō Yīngwén.`, ok: false },
+            { hz: `我们的中文老师只除了说中文，不会说英文。`, py: `Wǒmen de Zhōngwén lǎoshī zhǐ chúle shuō Zhōngwén, bú huì shuō Yīngwén.`, ok: false }
+          ],
+          why: `Saber hablar un idioma es una habilidad adquirida: requiere 会 / 不会.`
+        },
+        {
+          id: `bd_m7`, type: `order`, rule: `Preposición 用 + complemento de grado`,
+          prompt: `Ordena: "Escribo cartas en chino muy mal."`,
+          tokens: [
+            { hz: `我`, py: `wǒ` }, { hz: `用中文`, py: `yòng Zhōngwén` }, { hz: `写信`, py: `xiě xìn` }, { hz: `写得`, py: `xiě de` }, { hz: `很不好`, py: `hěn bù hǎo` }, { hz: `。`, py: `` }
+          ],
+          answer: `我用中文写信写得很不好。`,
+          why: `Al llevar objeto (信) y complemento de grado (很不好), se repite 写 tras el objeto: 写信写得很不好.`
+        },
+        {
+          id: `bd_m8`, type: `error`, rule: `后来 vs 以后`,
+          prompt: `Corrige el error en relato pasado: "开始我觉得很难，以后王朋帮我练习，就觉得不难了。"`,
+          options: [
+            { hz: `开始我觉得很难，后来王朋帮我练习，就觉得不难了。`, py: `Kāishǐ wǒ juéde hěn nán, hòulái Wáng Péng bāng wǒ liànxí, jiù juéde bù nán le.`, ok: true },
+            { hz: `开始我觉得很难，以前王朋帮我练习，才觉得不难了。`, py: `Kāishǐ wǒ juéde hěn nán, yǐqián Wáng Péng bāng wǒ liànxí, cái juéde bù nán le.`, ok: false },
+            { hz: `开始我觉得很难，正在王朋帮我练习。`, py: `Kāishǐ wǒ juéde hěn nán, zhèngzài Wáng Péng bāng wǒ liànxí.`, ok: false }
+          ],
+          why: `En chino, 后来 se usa como enlace independiente ("más tarde") para narrar eventos en el pasado.`
+        },
+        {
+          id: `bd_m9`, type: `order`, rule: `Verbos en serie con modal 要`,
+          prompt: `Ordena: "Mañana por la tarde iré a la biblioteca a leer libros."`,
+          tokens: [
+            { hz: `明天下午`, py: `míngtiān xiàwǔ` }, { hz: `我要`, py: `wǒ yào` }, { hz: `到图书馆`, py: `dào túshūguǎn` }, { hz: `去`, py: `qù` }, { hz: `看书`, py: `kàn shū` }, { hz: `。`, py: `` }
+          ],
+          answer: `明天下午我要到图书馆去看书。`,
+          why: `El verbo modal de intención 要 se inserta justo antes de 到.`
+        },
+        {
+          id: `bd_m10`, type: `error`, rule: `Posición de pregunta temporal`,
+          prompt: `Corrige el error: "你睡觉什么时候？"`,
+          options: [
+            { hz: `你什么时候睡觉？`, py: `Nǐ shénme shíhou shuì jiào?`, ok: true },
+            { hz: `睡觉你什么时候？`, py: `Shuì jiào nǐ shénme shíhou?`, ok: false },
+            { hz: `你睡觉几点？`, py: `Nǐ shuì jiào jǐ diǎn?`, ok: false }
+          ],
+          why: `Las palabras interrogativas de tiempo (什么时候, 几点) van en el mismo sitio preverbal que la respuesta.`
+        },
+        {
+          id: `bd_m11`, type: `order`, rule: `Marco temporal 到那儿的时候`,
+          prompt: `Ordena: "Cuando llegué allí, ella estaba haciendo la tarea."`,
+          tokens: [
+            { hz: `到那儿的时候，`, py: `dào nàr de shíhou` }, { hz: `她`, py: `tā` }, { hz: `正在`, py: `zhèngzài` }, { hz: `做功课`, py: `zuò gōngkè` }, { hz: `。`, py: `` }
+          ],
+          answer: `到那儿的时候，她正在做功课。`,
+          why: `…的时候 establece el momento de referencia y 正在 marca la acción simultánea en curso.`
+        },
+        {
+          id: `bd_m12`, type: `error`, rule: `Clasificador y número`,
+          prompt: `Corrige el error: "老师给了我们一封新课文。"`,
+          options: [
+            { hz: `老师给了我们一篇新课文。`, py: `Lǎoshī gěi le wǒmen yì piān xīn kèwén.`, ok: true },
+            { hz: `老师给了我们一个新课文。`, py: `Lǎoshī gěi le wǒmen yí ge xīn kèwén.`, ok: false },
+            { hz: `老师给了我们新课文一篇。`, py: `Lǎoshī gěi le wǒmen xīn kèwén yì piān.`, ok: false }
+          ],
+          why: `篇 (piān) clasifica textos y artículos (课文), mientras 封 es solo para cartas (信).`
+        }
+      ],
+      alto: [
+        {
+          id: `bd_a1`, type: `order`, rule: `Combinación 以后 + 就 + 一边…一边…`,
+          prompt: `Ordena: "Después de ducharme, enseguida desayuné mientras escuchaba la grabación."`,
+          tokens: [
+            { hz: `洗了澡以后`, py: `` }, { hz: `就`, py: `` }, { hz: `一边`, py: `` }, { hz: `吃早饭`, py: `` }, { hz: `一边`, py: `` }, { hz: `听录音`, py: `` }, { hz: `。`, py: `` }
+          ],
+          answer: `洗了澡以后就一边吃早饭一边听录音。`,
+          why: `就 enlaza inmediatamente la acción previa (洗了澡以后) con el bloque simultáneo 一边吃早饭一边听录音.`
+        },
+        {
+          id: `bd_a2`, type: `error`, rule: `Error sutil en 除了…以外`,
+          prompt: `Detecta el error en: "除了我学专业课以外，还得学中文。"`,
+          options: [
+            { hz: `我除了学专业课以外，还得学中文。`, ok: true },
+            { hz: `除了我学专业课以外，也得学中文。`, ok: false },
+            { hz: `我除了专业课以外，还学得中文。`, ok: false }
+          ],
+          why: `Cuando hay un solo sujeto (我), este debe ir ANTES de 除了, porque de lo contrario parece que comparas dos sujetos distintos.`
+        },
+        {
+          id: `bd_a3`, type: `order`, rule: `Verbos en serie + pasado con 了`,
+          prompt: `Ordena: "Anoche a las 7:30 fui a casa de Bai Ying'ai a charlar con ella."`,
+          tokens: [
+            { hz: `昨天晚上七点半`, py: `` }, { hz: `我`, py: `` }, { hz: `到白英爱家`, py: `` }, { hz: `去`, py: `` }, { hz: `跟她聊天儿了`, py: `` }, { hz: `。`, py: `` }
+          ],
+          answer: `昨天晚上七点半我到白英爱家去跟她聊天儿了。`,
+          why: `Tiempo de mayor a menor (昨天晚上七点半) + Sujeto + 到[Lugar]去 + 跟[Persona] + Acción + 了.`
+        },
+        {
+          id: `bd_a4`, type: `error`, rule: `Error sutil de 才 con 了`,
+          prompt: `Detecta el error en: "我今天八点半才起床了。"`,
+          options: [
+            { hz: `我今天八点半才起床。`, ok: true },
+            { hz: `我今天八点半才就起床了。`, ok: false },
+            { hz: `我今天起床八点半才。`, ok: false }
+          ],
+          why: `La partícula aspectual 了 no se coloca al final cuando 才 indica una acción tardía respecto a lo esperado.`
+        },
+        {
+          id: `bd_a5`, type: `order`, rule: `用 + Objeto + Verbo repetido + 得`,
+          prompt: `Ordena: "Escribo cartas usando chino bastante mal, por favor no te rías de mí."`,
+          tokens: [
+            { hz: `我用中文`, py: `` }, { hz: `写信`, py: `` }, { hz: `写得`, py: `` }, { hz: `很不好，`, py: `` }, { hz: `请别笑我`, py: `` }, { hz: `。`, py: `` }
+          ],
+          answer: `我用中文写信写得很不好，请别笑我。`,
+          why: `Duplicación verbal obligatoria (写信写得…) tras la cláusula instrumental 用中文.`
+        },
+        {
+          id: `bd_a6`, type: `error`, rule: `Posición de 以前 vs 以后`,
+          prompt: `Detecta el error en: "以前睡觉，高文中给我打了一个电话。"`,
+          options: [
+            { hz: `睡觉以前，高文中给我打了一个电话。`, ok: true },
+            { hz: `睡觉以后，高文中给我打了一个电话，以前。`, ok: false },
+            { hz: `高文中给我打了一个电话睡觉以前。`, ok: false }
+          ],
+          why: `以前 ("antes de") y 以后 ("después de") se colocan DESPUÉS del evento de referencia (睡觉以前), no delante.`
+        },
+        {
+          id: `bd_a7`, type: `order`, rule: `除了…以外 con distintos sujetos`,
+          prompt: `Ordena: "Además de Little Wang, a Little Li también le gusta cantar y bailar."`,
+          tokens: [
+            { hz: `除了小王以外，`, py: `` }, { hz: `小李`, py: `` }, { hz: `也`, py: `` }, { hz: `喜欢`, py: `` }, { hz: `唱歌、跳舞`, py: `` }, { hz: `。`, py: `` }
+          ],
+          answer: `除了小王以外，小李也喜欢唱歌、跳舞。`,
+          why: `Sujeto A dentro de 除了…以外，Sujeto B + 也 + Verbo.`
+        },
+        {
+          id: `bd_a8`, type: `error`, rule: `Uso de 的 con adjetivos`,
+          prompt: `Detecta la opción natural según la regla de 的 con adjetivos:`,
+          options: [
+            { hz: `那是一个很大的教室，里面有一篇新课文。`, ok: true },
+            { hz: `那是一个很大教室，里面有一篇新的课文。`, ok: false },
+            { hz: `那是一个大很的教室，里面有新课文一篇。`, ok: false }
+          ],
+          why: `Adjetivos modificados por 很 exigen 的 (很大的教室), mientras que adjetivos monosilábicos simples como 新 suelen omitirlo (新课文).`
+        },
+        {
+          id: `bd_a9`, type: `order`, rule: `Oración compuesta 因为…所以…`,
+          prompt: `Ordena: "Como solo sabe hablar chino, en clase solo hablamos chino."`,
+          tokens: [
+            { hz: `因为老师`, py: `` }, { hz: `只会说中文，`, py: `` }, { hz: `所以`, py: `` }, { hz: `上课的时候`, py: `` }, { hz: `我们只说中文`, py: `` }, { hz: `。`, py: `` }
+          ],
+          answer: `因为老师只会说中文，所以上课的时候我们只说中文。`,
+          why: `因为 introduce la causa (con 会 para idioma) y 所以 + [Tiempo: 上课的时候] + Sujeto + Resultado.`
+        },
+        {
+          id: `bd_a10`, type: `error`, rule: `Verbo 告诉 vs 说`,
+          prompt: `Detecta el error en: "高文中说我明天要考试。"`,
+          options: [
+            { hz: `高文中告诉我明天要考试。`, ok: true },
+            { hz: `高文中告诉明天我要考试。`, ok: false },
+            { hz: `高文中对告诉我说明天要考试。`, ok: false }
+          ],
+          why: `说 no toma objeto indirecto directo (说我 es incorrecto); para "decirle a alguien" se usa 告诉 + [Persona] + [Mensaje].`
+        },
+        {
+          id: `bd_a11`, type: `order`, rule: `除了…以外 en pasado`,
+          prompt: `Ordena: "El fin de semana pasado, además de ver una película, también escuchamos música."`,
+          tokens: [
+            { hz: `上个周末`, py: `` }, { hz: `我们除了`, py: `` }, { hz: `看电影以外，`, py: `` }, { hz: `还`, py: `` }, { hz: `听音乐了`, py: `` }, { hz: `。`, py: `` }
+          ],
+          answer: `上个周末我们除了看电影以外，还听音乐了。`,
+          why: `Marco temporal + Sujeto + 除了 [A] 以外，还 + [B] + 了.`
+        },
+        {
+          id: `bd_a12`, type: `error`, rule: `能 vs 会 en invitación`,
+          prompt: `Detecta el error en: "下个星期六有一个音乐会，希望你会来。"`,
+          options: [
+            { hz: `下个星期六有一个音乐会，希望你能来。`, ok: true },
+            { hz: `下个星期六有一个音乐会，希望你用去。`, ok: false },
+            { hz: `下个星期六有一篇音乐会，希望你能来。`, ok: false }
+          ],
+          why: `Para expresar si alguien tiene disponibilidad o posibilidad de asistir se usa 能 ("poder venir"), no 会.`
+        }
+      ]
+    };
+
+    /* ===================== 5. WRITING CHARACTERS (12 per level = 36) ===================== */
+    const WRITING_DATA = {
+      bajo: [
+        { ch: `日`, py: `rì`, es: `día / sol`, strokes: [`M28,18 L28,84`, `M28,18 L72,18 L72,84`, `M28,50 L72,50`, `M28,82 L72,82`] },
+        { ch: `记`, py: `jì`, es: `anotar / diario`, strokes: [`M24,18 L32,26`, `M16,42 L34,42 L34,74 L44,64`, `M50,24 L82,24 L82,48 L50,48`, `M50,48 L50,76 Q50,82 62,82 L86,82 L86,70`] },
+        { ch: `篇`, py: `piān`, es: `clasificador (textos/diarios)`, strokes: [`M26,14 L18,32`, `M25,22 L44,22`, `M32,22 L36,30`, `M60,14 L52,32`, `M59,22 L82,22`, `M66,22 L70,30`, `M44,34 L54,40`, `M26,42 L76,42 L76,54 L26,54`, `M26,42 L20,84`, `M26,64 L80,64 L80,86 L72,78`, `M26,74 L78,74`, `M42,64 L42,84`, `M60,64 L60,84`] },
+        { ch: `封`, py: `fēng`, es: `clasificador (cartas) / sellar`, strokes: [`M18,28 L46,28`, `M32,14 L32,44`, `M14,44 L50,44`, `M18,60 L46,60`, `M32,48 L32,76`, `M14,80 L50,72`, `M54,36 L88,36`, `M74,14 L74,84 L64,76`, `M58,52 L66,62`] },
+        { ch: `信`, py: `xìn`, es: `carta / creer`, strokes: [`M30,16 L16,52`, `M25,38 L25,86`, `M58,14 L64,22`, `M42,28 L86,28`, `M48,42 L80,42`, `M48,54 L80,54`, `M48,66 L80,66 L80,84`, `M48,66 L48,86`, `M48,84 L80,84`] },
+        { ch: `边`, py: `biān`, es: `lado / borde`, strokes: [`M42,26 L78,26 Q78,68 70,74 L60,68`, `M58,16 Q54,54 38,72`, `M20,22 L28,30`, `M14,48 L26,48 L20,66 L28,74`, `M14,78 Q38,84 86,84`] },
+        { ch: `澡`, py: `zǎo`, es: `bañarse / ducharse`, strokes: [`M18,20 L26,28`, `M14,44 L24,52`, `M16,80 L26,62`, `M44,16 L74,16 L74,30 L44,30 L44,16`, `M36,38 L54,38 L54,50 L36,50 L36,38`, `M62,38 L82,38 L82,50 L62,50 L62,38`, `M32,62 L86,62`, `M59,52 L59,86`, `M59,62 L34,82`, `M59,62 L86,82`] },
+        { ch: `发`, py: `fā`, es: `emitir / enviar / pronunciación`, strokes: [`M32,20 L26,44 L76,44`, `M50,14 Q46,66 18,86`, `M34,54 L72,54 Q62,74 28,86`, `M36,58 Q56,74 84,86`, `M66,22 L76,30`] },
+        { ch: `笑`, py: `xiào`, es: `reír / sonreír`, strokes: [`M28,14 L18,32`, `M25,22 L46,22`, `M34,22 L38,32`, `M60,14 L52,32`, `M58,22 L82,22`, `M68,22 L72,32`, `M68,36 L28,44`, `M20,58 L80,58`, `M50,42 Q48,74 18,86`, `M50,58 Q64,74 84,86`] },
+        { ch: `祝`, py: `zhù`, es: `desear (buenos deseos)`, strokes: [`M24,18 L32,26`, `M14,40 L36,40 L14,66`, `M28,48 L28,86`, `M28,52 L38,60`, `M48,20 L78,20 L78,44 L48,44 L48,20`, `M56,44 Q52,72 34,86`, `M68,44 L68,78 Q68,84 78,84 L88,84 L88,72`] },
+        { ch: `刚`, py: `gāng`, es: `acabar de / recién`, strokes: [`M20,22 L20,84`, `M20,22 L56,22 L56,84 L48,76`, `M28,36 L48,66`, `M48,36 L28,66`, `M68,28 L68,64`, `M82,16 L82,86 L72,78`] },
+        { ch: `懂`, py: `dǒng`, es: `entender / comprender`, strokes: [`M16,38 L12,56`, `M28,34 L34,44`, `M22,16 L22,86`, `M38,24 L84,24`, `M50,14 L50,30`, `M70,14 L70,30`, `M60,30 L42,36`, `M36,44 L86,44`, `M42,50 L80,50 L80,68 L42,68 L42,50`, `M42,59 L80,59`, `M61,34 L61,82`, `M42,74 L80,74`, `M36,82 L86,82`] }
+      ],
+      medio: [
+        { ch: `宿`, py: `sù`, es: `dormitorio / alojarse`, strokes: [`M48,12 L54,20`, `M20,24 L20,38`, `M20,24 L82,24 L76,34`, `M36,36 L20,62`, `M30,48 L30,86`, `M42,40 L80,40`, `M60,40 L54,50`, `M44,50 L78,50 L78,84`, `M44,50 L44,86`, `M44,67 L78,67`, `M44,84 L78,84`] },
+        { ch: `舍`, py: `shè`, es: `residencia / casa`, strokes: [`M50,14 L16,46`, `M50,14 L84,46`, `M34,40 L66,40`, `M24,54 L76,54`, `M50,30 L50,62`, `M30,64 L70,64 L70,84`, `M30,64 L30,86`, `M30,84 L70,84`] },
+        { ch: `餐`, py: `cān`, es: `comida / restaurante`, strokes: [`M30,14 L30,34`, `M30,22 L44,22`, `M24,22 L16,38`, `M24,28 L42,28 L20,52`, `M26,34 L34,40`, `M54,18 L80,18 L56,42`, `M54,26 L78,44`, `M50,48 L18,70`, `M50,48 L84,70`, `M48,54 L54,60`, `M36,62 L66,62 L66,76 L36,76 L36,62`, `M36,69 L66,69`, `M36,62 L36,88 L52,80`, `M68,78 L54,84`, `M50,76 L80,88`] },
+        { ch: `厅`, py: `tīng`, es: `salón / comedor`, strokes: [`M22,20 L82,20`, `M22,20 Q22,62 14,84`, `M34,42 L80,42`, `M58,42 L58,84 L46,76`] },
+        { ch: `图`, py: `tú`, es: `mapa / imagen / biblioteca`, strokes: [`M20,16 L20,86`, `M20,16 L80,16 L80,86`, `M42,24 L32,42`, `M40,30 L64,30 L30,56`, `M36,36 L68,58`, `M46,60 L54,66`, `M42,70 L58,76`, `M20,84 L80,84`] },
+        { ch: `书`, py: `shū`, es: `libro`, strokes: [`M24,26 L68,26 L64,46`, `M16,46 L82,46 Q80,74 72,78 L62,70`, `M48,14 L48,88`, `M38,20 L46,28`] },
+        { ch: `馆`, py: `guǎn`, es: `edificio público / pabellón`, strokes: [`M24,16 L12,42`, `M22,26 L36,26`, `M26,38 L26,78 L38,66`, `M62,14 L68,22`, `M44,26 L44,40`, `M44,26 L86,26 L80,36`, `M50,40 L80,40 L80,54 L50,54 L50,40`, `M50,40 L50,86`, `M50,64 L82,64 L82,84`, `M50,84 L82,84`, `M68,26 L68,26`] },
+        { ch: `电`, py: `diàn`, es: `electricidad / computadora`, strokes: [`M24,26 L24,66`, `M24,26 L74,26 L74,66`, `M24,46 L74,46`, `M24,64 L74,64`, `M49,14 L49,78 Q49,86 64,86 L86,86 L86,74`] },
+        { ch: `脑`, py: `nǎo`, es: `cerebro / computadora`, strokes: [`M16,20 L16,84`, `M16,20 L34,20 L34,84 L26,76`, `M16,42 L34,42`, `M16,60 L34,60`, `M60,14 L66,22`, `M42,30 L86,30`, `M70,40 L50,68`, `M48,42 L74,68`, `M44,38 L44,80 L84,80`, `M84,38 L84,84`] },
+        { ch: `视`, py: `shì`, es: `mirar / televisión`, strokes: [`M24,18 L32,26`, `M14,38 L36,38 L14,66`, `M28,48 L28,86`, `M28,52 L38,60`, `M46,20 L46,64`, `M46,20 L80,20 L80,64`, `M62,32 Q60,72 34,86`, `M64,54 L64,78 Q64,84 74,84 L88,84 L88,72`] },
+        { ch: `音`, py: `yīn`, es: `sonido / música`, strokes: [`M48,12 L54,20`, `M24,24 L76,24`, `M34,28 L42,42`, `M66,28 L58,42`, `M16,46 L84,46`, `M30,56 L70,56 L70,84`, `M30,56 L30,86`, `M30,70 L70,70`, `M30,84 L70,84`] },
+        { ch: `乐`, py: `yuè / lè`, es: `música / alegre`, strokes: [`M68,16 L24,28`, `M24,28 L20,52 L82,52`, `M50,26 L50,86 L40,78`, `M34,62 L18,80`, `M66,62 L84,80`] }
+      ],
+      alto: [
+        { ch: `除`, py: `chú`, es: `además de / excepto`, strokes: [`M16,20 L34,20 L24,40 Q38,54 26,64 L18,58`, `M16,20 L16,86`, `M60,14 L36,44`, `M60,14 L88,44`, `M46,42 L74,42`, `M40,56 L82,56`, `M61,42 L61,84 L52,76`, `M46,66 L36,80`, `M74,66 L86,80`] },
+        { ch: `外`, py: `wài`, es: `afuera / además`, strokes: [`M32,18 L14,52`, `M28,32 L48,32 Q42,64 16,84`, `M24,46 L36,56`, `M62,14 L62,86`, `M62,46 L84,60`] },
+        { ch: `用`, py: `yòng`, es: `usar / mediante`, strokes: [`M24,18 Q24,64 16,84`, `M24,18 L78,18 L78,84 L68,76`, `M24,40 L78,40`, `M24,60 L78,60`, `M51,18 L51,82`] },
+        { ch: `习`, py: `xí`, es: `practicar / repasar`, strokes: [`M22,22 L78,22 L78,84 L66,76`, `M32,36 L44,44`, `M24,66 L56,50`] },
+        { ch: `练`, py: `liàn`, es: `practicar / ejercitar`, strokes: [`M24,18 L14,40 L30,40`, `M32,30 L16,56 L34,52`, `M14,74 L36,66`, `M42,26 L84,26`, `M62,14 L46,56 L82,56`, `M68,36 L68,84 L58,76`, `M52,66 L38,80`, `M76,66 L88,80`] },
+        { ch: `复`, py: `fù`, es: `repasar / repetir`, strokes: [`M34,14 L18,34`, `M30,22 L80,22`, `M30,32 L72,32 L72,54 L30,54 L30,32`, `M30,43 L72,43`, `M42,56 L22,74`, `M38,62 L70,62 L24,86`, `M34,68 L84,86`] },
+        { ch: `准`, py: `zhǔn`, es: `preparar / estándar`, strokes: [`M18,22 L28,32`, `M14,68 L30,48`, `M50,14 L34,46`, `M44,32 L44,86`, `M62,14 L68,24`, `M44,32 L82,32`, `M64,32 L64,82`, `M44,48 L80,48`, `M44,64 L80,64`, `M44,82 L84,82`] },
+        { ch: `备`, py: `bèi`, es: `preparar / equipar`, strokes: [`M42,14 L22,36`, `M36,20 L70,20 L20,52`, `M30,28 L86,52`, `M28,58 L74,58 L74,84`, `M28,58 L28,86`, `M51,58 L51,84`, `M28,71 L74,71`, `M28,84 L74,84`] },
+        { ch: `写`, py: `xiě`, es: `escribir`, strokes: [`M20,22 L16,38`, `M20,22 L82,22 L76,34`, `M28,42 L74,42`, `M34,42 L30,58 L78,58 Q74,82 66,86 L56,78`, `M16,70 L86,70`] },
+        { ch: `读`, py: `dú`, es: `leer en voz alta`, strokes: [`M22,16 L30,26`, `M14,40 L30,40 L30,72 L40,60`, `M42,26 L84,26`, `M62,14 L62,40`, `M42,40 L84,40 L76,50`, `M54,48 L62,54`, `M52,60 L60,66`, `M38,70 L86,70`, `M62,50 Q56,74 36,86`, `M64,74 L84,86`] },
+        { ch: `聊`, py: `liáo`, es: `charlar / conversar`, strokes: [`M12,24 L40,24`, `M18,24 L18,70`, `M32,24 L32,84`, `M18,42 L32,42`, `M18,56 L32,56`, `M12,74 L36,64`, `M56,18 L44,24 L44,72 L58,60`, `M56,38 L56,56`, `M64,24 L84,24 L76,46 Q88,60 76,70 L68,62`, `M64,24 L64,86`, `M56,24 L56,24`] },
+        { ch: `见`, py: `jiàn`, es: `ver / encontrarse`, strokes: [`M28,18 L28,60`, `M28,18 L72,18 L72,60`, `M48,32 Q46,72 18,86`, `M52,54 L52,78 Q52,84 64,84 L86,84 L86,72`] }
+      ]
+    };
+
+    /* ===================== PERSISTENCE (notebookAppApi) ===================== */
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.errorQueue) appState.errorQueue = { roleplay: [], builder: [] };
+            if (!appState.completedItems) appState.completedItems = {};
+            if (!appState.reviewErrorsMode) appState.reviewErrorsMode = { roleplay: false, builder: false };
+          }
+        }
+      } catch (e) {
+        // Fallback to in-memory defaults
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors
+      }
+    }
+
+    /* ===================== AUDIO (Web Speech API zh-CN + fallback chime) ===================== */
+    function playChime(freq) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq || 520;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    function speakChinese(text) {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'zh-CN';
+          u.rate = appState.speechRate || 0.8;
+          window.speechSynthesis.speak(u);
+          return;
+        } catch (e) {}
+      }
+      playChime(587);
+    }
+
+    /* ===================== GAMIFICATION & LEVEL SWITCHING ===================== */
+    function awardXP(itemId, points) {
+      if (!appState.completedItems[itemId]) {
+        appState.completedItems[itemId] = true;
+        appState.xp += points;
+        appState.streak += 1;
+      }
+      updateTopStats();
+      saveState();
+    }
+
+    function recordError(moduleKey, itemId) {
+      appState.streak = 0;
+      const q = appState.errorQueue[moduleKey];
+      if (q && !q.includes(itemId)) q.push(itemId);
+      updateTopStats();
+      saveState();
+    }
+
+    function clearErrorItem(moduleKey, itemId) {
+      const q = appState.errorQueue[moduleKey];
+      if (q) {
+        appState.errorQueue[moduleKey] = q.filter(function(id) { return id !== itemId; });
+        saveState();
+      }
+    }
+
+    function getLevelProgressCount() {
+      const lvl = appState.level;
+      let count = 0;
+      const sh = SHADOWING_DATA[lvl].filter(function(i) { return appState.completedItems[i.id]; }).length;
+      const rp = ROLEPLAY_DATA[lvl].filter(function(i) { return appState.completedItems[i.id]; }).length;
+      const gr = GRAMMAR_POINTS.filter(function(i) { return appState.completedItems[`${i.id}_${lvl}`]; }).length;
+      const bd = BUILDER_DATA[lvl].filter(function(i) { return appState.completedItems[i.id]; }).length;
+      const wr = WRITING_DATA[lvl].filter(function(i) { return appState.completedItems[`wr_${lvl}_${i.ch}`]; }).length;
+      count = sh + rp + gr + bd + wr;
+      return Math.min(55, count);
+    }
+
+    function updateTopStats() {
+      const xpEl = document.getElementById('stat-xp');
+      const stEl = document.getElementById('stat-streak');
+      const prEl = document.getElementById('stat-progress');
+      if (xpEl) xpEl.textContent = `✨ ${appState.xp} XP`;
+      if (stEl) stEl.textContent = `🔥 Racha: ${appState.streak}`;
+      if (prEl) prEl.textContent = `📊 Nivel: ${getLevelProgressCount()}/55`;
+
+      const desc = document.getElementById('level-description');
+      if (desc) desc.textContent = LEVEL_INFO[appState.level];
+
+      ['bajo', 'medio', 'alto'].forEach(function(lv) {
+        const btn = document.getElementById(`lvl-${lv}`);
+        if (btn) btn.classList.toggle('active', appState.level === lv);
+      });
+
+      const cs = document.getElementById('cnt-shadowing');
+      const cr = document.getElementById('cnt-roleplay');
+      const cb = document.getElementById('cnt-builder');
+      const cw = document.getElementById('cnt-writing');
+      if (cs) cs.textContent = `${SHADOWING_DATA[appState.level].length} frases`;
+      if (cr) cr.textContent = `${ROLEPLAY_DATA[appState.level].length} turnos`;
+      if (cb) cb.textContent = `${BUILDER_DATA[appState.level].length} retos`;
+      if (cw) cw.textContent = `${WRITING_DATA[appState.level].length} caracteres`;
+    }
+
+    function setGlobalLevel(level) {
+      appState.level = level;
+      appState.roleplayIdx = 0;
+      appState.builderIdx = 0;
+      appState.writingIdx = 0;
+      appState.reviewErrorsMode = { roleplay: false, builder: false };
+      if (level === 'bajo') {
+        appState.showPinyinShadow = true;
+        appState.showSpanishShadow = true;
+      } else if (level === 'medio') {
+        appState.showPinyinShadow = false;
+        appState.showSpanishShadow = true;
+      } else {
+        appState.showPinyinShadow = false;
+        appState.showSpanishShadow = false;
+      }
+      updateTopStats();
+      renderActiveTab();
+      saveState();
+    }
+
+    function handleResetXp(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('armed');
+        btn.textContent = `¿Confirmar reinicio?`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('armed');
+            btn.textContent = `Reiniciar XP`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('armed');
+      btn.textContent = `Reiniciar XP`;
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.completedItems = {};
+      appState.errorQueue = { roleplay: [], builder: [] };
+      updateTopStats();
+      renderActiveTab();
+      saveState();
+    }
+
+    function switchTab(tabName) {
+      appState.tab = tabName;
+      ['shadowing', 'roleplay', 'grammar', 'builder', 'writing'].forEach(function(t) {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle('active', t === tabName);
+      });
+      renderActiveTab();
+      saveState();
+    }
+
+    function renderActiveTab() {
+      const panel = document.getElementById('main-panel');
+      const wPanel = document.getElementById('writing-panel');
+      if (!panel || !wPanel) return;
+      if (appState.tab === 'writing') {
+        panel.classList.add('hidden-mask');
+        wPanel.classList.remove('hidden-mask');
+        renderWriting();
+        return;
+      }
+      wPanel.classList.add('hidden-mask');
+      panel.classList.remove('hidden-mask');
+      if (appState.tab === 'shadowing') renderShadowing(panel);
+      else if (appState.tab === 'roleplay') renderRoleplay(panel);
+      else if (appState.tab === 'grammar') renderGrammar(panel);
+      else if (appState.tab === 'builder') renderBuilder(panel);
+    }
+
+    /* ===================== MODULE 1: SHADOWING ===================== */
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      renderActiveTab();
+      saveState();
+    }
+    function toggleShadowPinyin() {
+      appState.showPinyinShadow = !appState.showPinyinShadow;
+      renderActiveTab();
+      saveState();
+    }
+    function toggleShadowSpanish() {
+      appState.showSpanishShadow = !appState.showSpanishShadow;
+      renderActiveTab();
+      saveState();
+    }
+    function markShadowPracticed(id, text) {
+      speakChinese(text);
+      awardXP(id, 5);
+      renderActiveTab();
+    }
+
+    function renderShadowing(panel) {
+      const items = SHADOWING_DATA[appState.level];
+      const pyActive = appState.showPinyinShadow;
+      const esActive = appState.showSpanishShadow;
+      let cardsHtml = items.map(function(item, idx) {
+        const done = !!appState.completedItems[item.id];
+        return `
+          <article class="shadow-card ${done ? 'done' : ''}">
+            <div>
+              <div class="shadow-meta">
+                <span>#${idx + 1} · ${item.src}</span>
+                <span>${done ? '✓ Practicado' : 'Pendiente'}</span>
+              </div>
+              <p class="hanzi-big">${item.hz}</p>
+              <p class="pinyin-text ${pyActive ? '' : 'hidden-mask'}">${item.py}</p>
+              <p class="spanish-text ${esActive ? '' : 'hidden-mask'}">${item.es}</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="speakChinese('${item.hz}')">🔊 Escuchar (${appState.speechRate}x)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="markShadowPracticed('${item.id}', '${item.hz}')">${done ? '✓ Repetido' : '✓ Repetí en voz alta (+5 XP)'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🎧 Shadowing y Tonos · Inmersión Auditiva</h2>
+            <p class="panel-desc">Escucha cada frase del Diario de Li You y La Carta en voz nativa (zh-CN) y repítela cuidando los 4 tonos.</p>
+          </div>
+          <div class="toolbar-row">
+            <div class="speed-group" role="group" aria-label="Velocidad de audio">
+              <button type="button" class="speed-btn ${appState.speechRate === 0.6 ? 'active' : ''}" onclick="setSpeechRate(0.6)">0.6x</button>
+              <button type="button" class="speed-btn ${appState.speechRate === 0.8 ? 'active' : ''}" onclick="setSpeechRate(0.8)">0.8x</button>
+              <button type="button" class="speed-btn ${appState.speechRate === 1.0 ? 'active' : ''}" onclick="setSpeechRate(1.0)">1.0x</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm ${pyActive ? 'active-toggle' : ''}" onclick="toggleShadowPinyin()">
+              ${pyActive ? '👁️ Ocultar Pinyin' : '👁️ Mostrar Pinyin'}
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm ${esActive ? 'active-toggle' : ''}" onclick="toggleShadowSpanish()">
+              ${esActive ? '🇪🇸 Ocultar Español' : '🇪🇸 Mostrar Español'}
+            </button>
+          </div>
+        </div>
+        <div class="shadow-grid">${cardsHtml}</div>
+      `;
+    }
+
+    /* ===================== MODULE 2: ROLEPLAY ===================== */
+    let roleplaySelection = null;
+
+    function getRoleplayList() {
+      const full = ROLEPLAY_DATA[appState.level];
+      if (appState.reviewErrorsMode.roleplay) {
+        const q = appState.errorQueue.roleplay || [];
+        const filtered = full.filter(function(item) { return q.includes(item.id); });
+        if (filtered.length > 0) return filtered;
+      }
+      return full;
+    }
+
+    function toggleRoleplayErrorReview() {
+      appState.reviewErrorsMode.roleplay = !appState.reviewErrorsMode.roleplay;
+      appState.roleplayIdx = 0;
+      roleplaySelection = null;
+      renderActiveTab();
+      saveState();
+    }
+
+    function jumpRoleplay(idx) {
+      appState.roleplayIdx = idx;
+      roleplaySelection = null;
+      renderActiveTab();
+    }
+
+    function selectRoleplayOption(optIdx) {
+      const list = getRoleplayList();
+      const item = list[appState.roleplayIdx];
+      if (!item) return;
+      const opt = item.options[optIdx];
+      roleplaySelection = { optIdx: optIdx, ok: opt.ok };
+      if (opt.ok) {
+        speakChinese(opt.hz);
+        awardXP(item.id, 10);
+        clearErrorItem('roleplay', item.id);
+        playChime(660);
+      } else {
+        recordError('roleplay', item.id);
+        playChime(240);
+      }
+      renderActiveTab();
+    }
+
+    function nextRoleplay() {
+      const list = getRoleplayList();
+      if (appState.roleplayIdx < list.length - 1) {
+        appState.roleplayIdx += 1;
+      } else {
+        appState.roleplayIdx = 0;
+      }
+      roleplaySelection = null;
+      renderActiveTab();
+    }
+
+    function renderRoleplay(panel) {
+      const full = ROLEPLAY_DATA[appState.level];
+      const errCount = full.filter(function(i) { return (appState.errorQueue.roleplay || []).includes(i.id); }).length;
+      const list = getRoleplayList();
+      if (appState.roleplayIdx >= list.length) appState.roleplayIdx = 0;
+      const item = list[appState.roleplayIdx];
+      const showPy = appState.level === 'bajo' || (appState.level === 'medio' && roleplaySelection !== null);
+
+      const dotsHtml = list.map(function(it, i) {
+        const isCur = i === appState.roleplayIdx;
+        const isOk = !!appState.completedItems[it.id];
+        const isErr = (appState.errorQueue.roleplay || []).includes(it.id);
+        const cls = isCur ? 'current' : (isOk ? 'passed' : (isErr ? 'failed' : ''));
+        return `<button type="button" class="step-dot ${cls}" onclick="jumpRoleplay(${i})">${i + 1}</button>`;
+      }).join('');
+
+      const optsHtml = item.options.map(function(opt, i) {
+        let cls = '';
+        if (roleplaySelection !== null) {
+          if (opt.ok) cls = 'correct';
+          else if (roleplaySelection.optIdx === i) cls = 'wrong';
+        }
+        return `
+          <button type="button" class="option-btn ${cls}" onclick="selectRoleplayOption(${i})">
+            <span class="option-hanzi">${opt.hz}</span>
+            ${(opt.py && showPy) ? `<span class="option-pinyin">${opt.py}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (roleplaySelection !== null) {
+        feedbackHtml = `
+          <div class="feedback-banner ${roleplaySelection.ok ? 'ok' : 'err'}">
+            <strong>${roleplaySelection.ok ? '¡Excelente (+10 XP)!' : 'Revisa este turno:'}</strong> ${item.why}
+            <div style="margin-top: var(--space-sm); display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextRoleplay()">Siguiente turno →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🎭 Roleplay por Tarea · Diario y Carta de Li You</h2>
+            <p class="panel-desc">Elige la respuesta natural según tu rutina universitaria o el formato de carta informal en mandarín.</p>
+          </div>
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-warn btn-sm ${appState.reviewErrorsMode.roleplay ? 'active-toggle' : ''}" onclick="toggleRoleplayErrorReview()">
+              🔁 Repasar mis errores (${errCount})
+            </button>
+          </div>
+        </div>
+        <div class="exercise-shell">
+          <div class="progress-strip">
+            <div class="step-dots">${dotsHtml}</div>
+            <span style="font-size:0.86rem; color:var(--on-surface-variant); font-weight:600;">Turno ${appState.roleplayIdx + 1} de ${list.length}</span>
+          </div>
+          <div class="scenario-box">
+            <span class="scenario-tag">${item.tag}</span>
+            <h3 style="margin:0; font-size:1.15rem;">${item.prompt}</h3>
+            <div class="options-grid">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===================== MODULE 3: GRAMMAR LAB ===================== */
+    let grammarMiniChecks = {};
+    let grammarRevealPinyin = false;
+
+    function toggleGrammarAccordion(idx) {
+      appState.grammarOpen = appState.grammarOpen === idx ? -1 : idx;
+      renderActiveTab();
+      saveState();
+    }
+
+    function toggleGrammarPinyin() {
+      grammarRevealPinyin = !grammarRevealPinyin;
+      renderActiveTab();
+    }
+
+    function checkGrammarMini(gIdx, optIdx) {
+      const gp = GRAMMAR_POINTS[gIdx];
+      const ok = gp.checkOpts[optIdx].ok;
+      grammarMiniChecks[gp.id] = { optIdx: optIdx, ok: ok };
+      if (ok) {
+        awardXP(`${gp.id}_${appState.level}`, 8);
+        playChime(660);
+      } else {
+        playChime(240);
+      }
+      renderActiveTab();
+    }
+
+    function renderGrammar(panel) {
+      const showPy = appState.level === 'bajo' || grammarRevealPinyin;
+      const showEs = appState.level !== 'alto' || grammarRevealPinyin;
+
+      const listHtml = GRAMMAR_POINTS.map(function(gp, idx) {
+        const isOpen = appState.grammarOpen === idx;
+        const done = !!appState.completedItems[`${gp.id}_${appState.level}`];
+        const chk = grammarMiniChecks[gp.id];
+
+        const exHtml = gp.examples.map(function(ex) {
+          return `
+            <div class="example-row">
+              <div>
+                <div style="font-size:1.12rem; font-weight:700;">${ex.hz}</div>
+                ${showPy ? `<div style="color:var(--on-primary-container); font-size:0.88rem;">${ex.py}</div>` : ''}
+                ${showEs ? `<div style="color:var(--on-surface-variant); font-size:0.88rem;">${ex.es}</div>` : ''}
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="speakChinese('${ex.hz}')">🔊 Audio</button>
+            </div>
+          `;
+        }).join('');
+
+        const optsHtml = gp.checkOpts.map(function(op, oi) {
+          let cls = 'btn-secondary';
+          if (chk && chk.optIdx === oi) cls = op.ok ? 'btn-primary' : 'btn-warn';
+          return `<button type="button" class="btn ${cls} btn-sm" onclick="checkGrammarMini(${idx}, ${oi})">${op.text}</button>`;
+        }).join('');
+
+        return `
+          <article class="grammar-card ${isOpen ? 'open' : ''}">
+            <button type="button" class="grammar-head" onclick="toggleGrammarAccordion(${idx})">
+              <span>${gp.title} ${done ? '✓' : ''}</span>
+              <span>${isOpen ? '▲' : '▼'}</span>
+            </button>
+            <div class="grammar-body">
+              <div class="formula-box">Fórmula: ${gp.formula}</div>
+              <p style="margin:0;">${gp.desc[appState.level]}</p>
+              <div style="display:grid; gap:var(--space-xs);">${exHtml}</div>
+              <div class="mini-check-box">
+                <strong>¡Comprueba si lo entendiste!</strong> ${gp.checkQ}
+                <div class="mini-check-opts">${optsHtml}</div>
+                ${chk ? `<p style="margin:var(--space-sm) 0 0; font-size:0.88rem; color:${chk.ok ? 'var(--positive)' : 'var(--error)'}; font-weight:600;">${chk.ok ? '✓ ¡Correcto (+8 XP)!' : '✗ Casi:'} ${gp.checkWhy}</p>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📐 Laboratorio de Gramática Estructurada (7 Puntos Clave)</h2>
+            <p class="panel-desc">Domina las estructuras esenciales de la Lección 8 antes de construir oraciones.</p>
+          </div>
+          ${appState.level !== 'bajo' ? `
+            <button type="button" class="btn btn-secondary btn-sm ${grammarRevealPinyin ? 'active-toggle' : ''}" onclick="toggleGrammarPinyin()">
+              ${grammarRevealPinyin ? '👁️ Ocultar ayudas' : '👁️ Revelar Pinyin / Español'}
+            </button>
+          ` : ''}
+        </div>
+        <div class="grammar-list">${listHtml}</div>
+      `;
+    }
+
+    /* ===================== MODULE 4: BUILDER & ERROR DIAGNOSIS ===================== */
+    let builderChosenTokens = [];
+    let builderFeedback = null;
+    let builderShuffledTokens = null;
+    let builderLastItemId = null;
+
+    function getBuilderList() {
+      const full = BUILDER_DATA[appState.level];
+      if (appState.reviewErrorsMode.builder) {
+        const q = appState.errorQueue.builder || [];
+        const filtered = full.filter(function(i) { return q.includes(i.id); });
+        if (filtered.length > 0) return filtered;
+      }
+      return full;
+    }
+
+    function toggleBuilderErrorReview() {
+      appState.reviewErrorsMode.builder = !appState.reviewErrorsMode.builder;
+      appState.builderIdx = 0;
+      builderChosenTokens = [];
+      builderFeedback = null;
+      builderShuffledTokens = null;
+      renderActiveTab();
+      saveState();
+    }
+
+    function jumpBuilder(idx) {
+      appState.builderIdx = idx;
+      builderChosenTokens = [];
+      builderFeedback = null;
+      builderShuffledTokens = null;
+      renderActiveTab();
+    }
+
+    function addBuilderToken(origIdx) {
+      if (builderFeedback && builderFeedback.ok) return;
+      if (!builderChosenTokens.includes(origIdx)) {
+        builderChosenTokens.push(origIdx);
+        builderFeedback = null;
+        renderActiveTab();
+      }
+    }
+
+    function removeBuilderToken(pos) {
+      if (builderFeedback && builderFeedback.ok) return;
+      builderChosenTokens.splice(pos, 1);
+      builderFeedback = null;
+      renderActiveTab();
+    }
+
+    function verifyBuilderOrder() {
+      const list = getBuilderList();
+      const item = list[appState.builderIdx];
+      if (!item || !builderShuffledTokens) return;
+      const built = builderChosenTokens.map(function(idx) { return builderShuffledTokens[idx].hz; }).join('');
+      const ok = built === item.answer;
+      builderFeedback = { ok: ok };
+      if (ok) {
+        speakChinese(item.answer);
+        awardXP(item.id, 12);
+        clearErrorItem('builder', item.id);
+        playChime(660);
+      } else {
+        recordError('builder', item.id);
+        playChime(240);
+      }
+      renderActiveTab();
+    }
+
+    function selectBuilderErrorOpt(optIdx) {
+      const list = getBuilderList();
+      const item = list[appState.builderIdx];
+      if (!item) return;
+      const opt = item.options[optIdx];
+      builderFeedback = { ok: opt.ok, optIdx: optIdx };
+      if (opt.ok) {
+        speakChinese(opt.hz);
+        awardXP(item.id, 12);
+        clearErrorItem('builder', item.id);
+        playChime(660);
+      } else {
+        recordError('builder', item.id);
+        playChime(240);
+      }
+      renderActiveTab();
+    }
+
+    function nextBuilder() {
+      const list = getBuilderList();
+      appState.builderIdx = appState.builderIdx < list.length - 1 ? appState.builderIdx + 1 : 0;
+      builderChosenTokens = [];
+      builderFeedback = null;
+      builderShuffledTokens = null;
+      renderActiveTab();
+    }
+
+    function renderBuilder(panel) {
+      const full = BUILDER_DATA[appState.level];
+      const errCount = full.filter(function(i) { return (appState.errorQueue.builder || []).includes(i.id); }).length;
+      const list = getBuilderList();
+      if (appState.builderIdx >= list.length) appState.builderIdx = 0;
+      const item = list[appState.builderIdx];
+
+      if (item.type === 'order' && builderLastItemId !== item.id) {
+        builderLastItemId = item.id;
+        builderShuffledTokens = item.tokens.slice().sort(function() { return Math.random() - 0.5; });
+        builderChosenTokens = [];
+      } else if (item.type !== 'order') {
+        builderLastItemId = item.id;
+      }
+
+      const dotsHtml = list.map(function(it, i) {
+        const isCur = i === appState.builderIdx;
+        const isOk = !!appState.completedItems[it.id];
+        const isErr = (appState.errorQueue.builder || []).includes(it.id);
+        const cls = isCur ? 'current' : (isOk ? 'passed' : (isErr ? 'failed' : ''));
+        return `<button type="button" class="step-dot ${cls}" onclick="jumpBuilder(${i})">${i + 1}</button>`;
+      }).join('');
+
+      let bodyHtml = '';
+      if (item.type === 'order') {
+        const trayHtml = builderChosenTokens.length === 0
+          ? `<span style="color:var(--on-surface-variant); font-size:0.9rem;">Toca los bloques en orden para formar la oración…</span>`
+          : builderChosenTokens.map(function(tIdx, pos) {
+              const tok = builderShuffledTokens[tIdx];
+              return `<button type="button" class="token-chip" onclick="removeBuilderToken(${pos})">${tok.hz}${(tok.py && appState.level === 'bajo') ? `<span class="chip-py">${tok.py}</span>` : ''}</button>`;
+            }).join('');
+
+        const bankHtml = builderShuffledTokens.map(function(tok, tIdx) {
+          const used = builderChosenTokens.includes(tIdx);
+          return `<button type="button" class="token-chip ${used ? 'used' : ''}" onclick="addBuilderToken(${tIdx})">${tok.hz}${(tok.py && appState.level === 'bajo') ? `<span class="chip-py">${tok.py}</span>` : ''}</button>`;
+        }).join('');
+
+        bodyHtml = `
+          <div class="answer-tray">${trayHtml}</div>
+          <div class="word-bank">${bankHtml}</div>
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-primary" onclick="verifyBuilderOrder()">Comprobar oración</button>
+            <button type="button" class="btn btn-secondary" onclick="jumpBuilder(${appState.builderIdx})">Limpiar</button>
+          </div>
+        `;
+      } else {
+        bodyHtml = `<div class="options-grid">${item.options.map(function(op, oi) {
+          let cls = '';
+          if (builderFeedback) {
+            if (op.ok) cls = 'correct';
+            else if (builderFeedback.optIdx === oi) cls = 'wrong';
+          }
+          return `
+            <button type="button" class="option-btn ${cls}" onclick="selectBuilderErrorOpt(${oi})">
+              <span class="option-hanzi">${op.hz}</span>
+              ${(op.py && appState.level === 'bajo') ? `<span class="option-pinyin">${op.py}</span>` : ''}
+            </button>
+          `;
+        }).join('')}</div>`;
+      }
+
+      let fbHtml = '';
+      if (builderFeedback) {
+        fbHtml = `
+          <div class="feedback-banner ${builderFeedback.ok ? 'ok' : 'err'}">
+            <strong>${builderFeedback.ok ? '✓ ¡Exacto (+12 XP)!' : '✗ Revisa la estructura:'}</strong> ${item.why}
+            ${(!builderFeedback.ok && item.answer) ? `<div style="margin-top:0.35rem;"><strong>Orden correcto:</strong> ${item.answer}</div>` : ''}
+            <div style="margin-top:var(--space-sm);"><button type="button" class="btn btn-primary btn-sm" onclick="nextBuilder()">Siguiente reto →</button></div>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🏗️ Constructor de Oraciones y Diagnóstico de Errores</h2>
+            <p class="panel-desc">Alterna entre ordenar bloques (Tap-to-Order) y detectar errores gramaticales de la Lección 8.</p>
+          </div>
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-warn btn-sm ${appState.reviewErrorsMode.builder ? 'active-toggle' : ''}" onclick="toggleBuilderErrorReview()">
+              🔁 Repasar mis errores (${errCount})
+            </button>
+          </div>
+        </div>
+        <div class="exercise-shell">
+          <div class="progress-strip">
+            <div class="step-dots">${dotsHtml}</div>
+            <span style="font-size:0.86rem; color:var(--on-surface-variant); font-weight:600;">Reto ${appState.builderIdx + 1} de ${list.length}</span>
+          </div>
+          <div class="scenario-box">
+            <span class="scenario-tag">${item.type === 'order' ? '🧩 Ordenar bloques' : '🔍 Corregir error'} · ${item.rule}</span>
+            <h3 style="margin:0; font-size:1.15rem;">${item.prompt}</h3>
+            ${bodyHtml}
+            ${fbHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===================== MODULE 5: WRITING BOARD (米字格 SVG STROKE ANIMATOR & QUIZ) ===================== */
+    let writingShowGuide = true;
+    let writingQuizMode = false;
+    let writingQuizStrokeIdx = 0;
+    let writingStatusMsg = '';
+    let animTimer = null;
+    let userDrawPoints = [];
+    let isDrawingStroke = false;
+
+    function selectWritingChar(idx) {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+      appState.writingIdx = idx;
+      writingQuizMode = false;
+      writingQuizStrokeIdx = 0;
+      writingStatusMsg = '';
+      renderActiveTab();
+      saveState();
+    }
+
+    function toggleWritingGuide() {
+      writingShowGuide = !writingShowGuide;
+      renderActiveTab();
+    }
+
+    function animateStrokes() {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+      writingQuizMode = false;
+      writingStatusMsg = 'Animando orden oficial de trazos…';
+      renderActiveTab();
+      const item = WRITING_DATA[appState.level][appState.writingIdx];
+      const strokes = item.strokes;
+      let step = 0;
+
+      function playNext() {
+        const pathEl = document.getElementById(`anim-stroke-${step}`);
+        if (!pathEl) return;
+        const len = pathEl.getTotalLength ? pathEl.getTotalLength() : 120;
+        pathEl.style.transition = 'none';
+        pathEl.style.strokeDasharray = `${len}`;
+        pathEl.style.strokeDashoffset = `${len}`;
+        pathEl.style.stroke = 'var(--primary)';
+        pathEl.style.opacity = '1';
+        pathEl.getBoundingClientRect();
+        pathEl.style.transition = 'stroke-dashoffset 450ms ease-out';
+        pathEl.style.strokeDashoffset = '0';
+
+        animTimer = setTimeout(function() {
+          pathEl.style.stroke = 'var(--on-surface)';
+          step += 1;
+          if (step < strokes.length) {
+            playNext();
+          } else {
+            const stMsg = document.getElementById('writing-status');
+            if (stMsg) stMsg.textContent = `✓ Animación completa (${strokes.length} trazos).`;
+          }
+        }, 520);
+      }
+
+      // Reset all strokes hidden first
+      strokes.forEach(function(_, i) {
+        const p = document.getElementById(`anim-stroke-${i}`);
+        if (p) { p.style.opacity = '0'; }
+      });
+      animTimer = setTimeout(playNext, 80);
+    }
+
+    function startWritingQuiz() {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+      writingQuizMode = true;
+      writingQuizStrokeIdx = 0;
+      const item = WRITING_DATA[appState.level][appState.writingIdx];
+      writingStatusMsg = `Modo práctica: traza el trazo 1 de ${item.strokes.length} dentro de la cuadrícula.`;
+      renderActiveTab();
+    }
+
+    function getSvgPoint(evt, svg) {
+      const rect = svg.getBoundingClientRect();
+      return {
+        x: ((evt.clientX - rect.left) / rect.width) * 100,
+        y: ((evt.clientY - rect.top) / rect.height) * 100
+      };
+    }
+
+    function onMizigePointerDown(evt) {
+      if (!writingQuizMode) return;
+      const svg = document.getElementById('mizige-svg');
+      if (!svg) return;
+      isDrawingStroke = true;
+      userDrawPoints = [getSvgPoint(evt, svg)];
+      const live = document.getElementById('user-live-stroke');
+      if (live) live.setAttribute('d', `M${userDrawPoints[0].x.toFixed(1)},${userDrawPoints[0].y.toFixed(1)}`);
+    }
+
+    function onMizigePointerMove(evt) {
+      if (!isDrawingStroke || !writingQuizMode) return;
+      const svg = document.getElementById('mizige-svg');
+      if (!svg) return;
+      const pt = getSvgPoint(evt, svg);
+      userDrawPoints.push(pt);
+      const live = document.getElementById('user-live-stroke');
+      if (live) {
+        const dStr = userDrawPoints.map(function(p, idx) { return `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(' ');
+        live.setAttribute('d', dStr);
+      }
+    }
+
+    function onMizigePointerUp() {
+      if (!isDrawingStroke || !writingQuizMode) return;
+      isDrawingStroke = false;
+      const live = document.getElementById('user-live-stroke');
+      if (live) live.setAttribute('d', '');
+
+      if (userDrawPoints.length < 2) return;
+      const item = WRITING_DATA[appState.level][appState.writingIdx];
+      const expectedEl = document.getElementById(`anim-stroke-${writingQuizStrokeIdx}`);
+      if (!expectedEl || !expectedEl.getPointAtLength) return;
+
+      const totalLen = expectedEl.getTotalLength();
+      const startPt = expectedEl.getPointAtLength(0);
+      const endPt = expectedEl.getPointAtLength(totalLen);
+      const uStart = userDrawPoints[0];
+      const uEnd = userDrawPoints[userDrawPoints.length - 1];
+
+      const distStart = Math.hypot(uStart.x - startPt.x, uStart.y - startPt.y);
+      const distEnd = Math.hypot(uEnd.x - endPt.x, uEnd.y - endPt.y);
+
+      if (distStart < 34 && distEnd < 38) {
+        expectedEl.style.opacity = '1';
+        expectedEl.style.stroke = 'var(--positive)';
+        playChime(620);
+        writingQuizStrokeIdx += 1;
+        if (writingQuizStrokeIdx >= item.strokes.length) {
+          writingStatusMsg = `🎉 ¡Excelente! Completaste "${item.ch}" (${item.strokes.length} trazos) (+10 XP).`;
+          awardXP(`wr_${appState.level}_${item.ch}`, 10);
+          speakChinese(item.ch);
+          writingQuizMode = false;
+        } else {
+          writingStatusMsg = `✓ Trazo correcto. Ahora dibuja el trazo ${writingQuizStrokeIdx + 1} de ${item.strokes.length}.`;
+        }
+      } else {
+        playChime(240);
+        writingStatusMsg = `Intenta de nuevo el trazo ${writingQuizStrokeIdx + 1} siguiendo la dirección de la guía.`;
+      }
+      const stMsg = document.getElementById('writing-status');
+      if (stMsg) stMsg.textContent = writingStatusMsg;
+    }
+
+    function speakCurrentWritingChar() {
+      const list = WRITING_DATA[appState.level];
+      const item = list[appState.writingIdx];
+      if (item) speakChinese(item.ch);
+    }
+
+    function renderWriting() {
+      const list = WRITING_DATA[appState.level];
+      if (appState.writingIdx >= list.length) appState.writingIdx = 0;
+      const item = list[appState.writingIdx];
+
+      const cntEl = document.getElementById('writing-count');
+      const pickerEl = document.getElementById('writing-char-picker');
+      const pathsEl = document.getElementById('mizige-paths');
+      const titleEl = document.getElementById('writing-char-title');
+      const pyEl = document.getElementById('writing-char-py');
+      const strokesEl = document.getElementById('writing-char-strokes');
+      const esEl = document.getElementById('writing-char-es');
+      const guideBtn = document.getElementById('btn-writing-guide');
+      const statusEl = document.getElementById('writing-status');
+
+      if (cntEl) cntEl.textContent = String(list.length);
+      if (titleEl) titleEl.textContent = item.ch;
+      if (pyEl) pyEl.textContent = item.py;
+      if (strokesEl) strokesEl.textContent = String(item.strokes.length);
+      if (esEl) esEl.textContent = item.es;
+
+      if (guideBtn) {
+        guideBtn.classList.toggle('active-toggle', writingShowGuide);
+        guideBtn.textContent = writingShowGuide ? '🙈 Ocultar silueta guía' : '👁️ Mostrar silueta guía';
+      }
+
+      if (pickerEl) {
+        pickerEl.innerHTML = list.map(function(c, i) {
+          const practiced = !!appState.completedItems[`wr_${appState.level}_${c.ch}`];
+          return `
+            <button type="button" class="char-tile ${i === appState.writingIdx ? 'active' : ''} ${practiced ? 'practiced' : ''}" onclick="selectWritingChar(${i})">
+              <span>${c.ch}</span>
+              <span class="tile-py">${c.py}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (pathsEl) {
+        const ghostPaths = item.strokes.map(function(d, idx) {
+          const isCurrentHint = writingQuizMode && idx === writingQuizStrokeIdx;
+          return `<path d="${d}" fill="none" stroke="${isCurrentHint ? 'var(--primary)' : 'var(--outline)'}" stroke-width="${isCurrentHint ? '5' : '4.5'}" stroke-linecap="round" stroke-linejoin="round" opacity="${writingShowGuide ? (isCurrentHint ? '0.45' : '0.28') : (isCurrentHint ? '0.25' : '0')}" />`;
+        }).join('');
+
+        const activePaths = item.strokes.map(function(d, idx) {
+          const vis = writingQuizMode ? (idx < writingQuizStrokeIdx ? '1' : '0') : '1';
+          return `<path id="anim-stroke-${idx}" d="${d}" fill="none" stroke="var(--on-surface)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:${vis};" />`;
+        }).join('');
+
+        pathsEl.innerHTML = ghostPaths + activePaths;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = writingStatusMsg || 'Pulsa ▶ Animar trazos o ✍️ Practicar para comenzar.';
+      }
+    }
+
+    /* ===================== BOOTSTRAP ===================== */
+    async function initApp() {
+      await loadState();
+      updateTopStats();
+      ['shadowing', 'roleplay', 'grammar', 'builder', 'writing'].forEach(function(t) {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle('active', t === appState.tab);
+      });
+      renderActiveTab();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
