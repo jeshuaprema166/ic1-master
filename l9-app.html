@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Lección 9 · De Compras (买东西) — App Interactiva HSK 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Base palette adapted from Haven + User L9 Bloque C tokens */
+      --background: #f6f4ef;
+      --surface-container-low: #ffffff;
+      --surface-container: #f3effd;
+      --surface-container-high: #ebe4fb;
+
+      --on-surface: #1e1b2e;
+      --on-surface-variant: #5b566e;
+
+      --outline: #cbc4de;
+      --outline-variant: #e5e0f0;
+
+      /* Bloque C Violet Accents */
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --on-primary: #ffffff;
+      --primary-container: #ede9fe;
+      --on-primary-container: #4c1d95;
+
+      --secondary: #6d28d9;
+      --tertiary: #8b5cf6;
+      --dark-pill: #1e1b2e;
+      --on-dark-pill: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --positive-border: #86efac;
+      --surface-practiced: #f9fefb;
+      --surface-minicheck: #faf8ff;
+      --grid-line: #d8d2e6;
+      --grid-diag: #e8e3f3;
+      --guide-stroke: #d4cee3;
+      --canvas-bg: #ffffff;
+      --result-row-bg: rgba(255, 255, 255, 0.78);
+      --topbar-bg: rgba(255, 255, 255, 0.95);
+      --shadow-color: rgba(30, 27, 46, 0.05);
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --focus: #7c3aed;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans SC', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans SC', 'JetBrains Mono', monospace;
+
+      /* Type Scale (Focused Tool) */
+      --display-size: clamp(1.55rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1.025rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Radii & Spacing */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.9rem;
+      --rounded-xl: 1.125rem;
+      --rounded-full: 9999px;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --shadow-soft: 0 2px 10px var(--shadow-color);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Control Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .top-bar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--dark-pill);
+      color: var(--on-dark-pill);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .back-pill:hover { background: var(--secondary); transform: translateY(-1px); }
+
+    .level-group {
+      display: inline-flex;
+      background: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded-full);
+      padding: 3px;
+      gap: 4px;
+    }
+    .level-btn {
+      min-height: 38px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .level-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .level-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .top-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: var(--hairline);
+    }
+    .mistake-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mistake-btn.has-errors {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+    .mistake-btn:hover { background: var(--surface-container-high); }
+
+    .reset-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .reset-btn:hover { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+    .reset-btn[data-armed="true"] { background: var(--error); color: var(--on-primary); border-color: var(--error); }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Hero Banner */
+    .hero-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .hero-sub {
+      margin: 6px 0 0;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+    .level-badge-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      min-width: 240px;
+    }
+    .level-badge-title { font-weight: 700; color: var(--on-primary-container); font-size: 0.9rem; }
+    .level-badge-desc { font-size: 0.82rem; color: var(--on-surface-variant); margin-top: 2px; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: 6px;
+      box-shadow: var(--shadow-soft);
+    }
+    .tab-btn {
+      flex: 1 1 170px;
+      min-height: 46px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: var(--rounded-lg);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .panel-desc {
+      margin: 4px 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Controls & Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-container); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-soft {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Hanzi Typography */
+    .hanzi-lg {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .hanzi-md {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .pinyin-txt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .es-txt {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .hidden-mask {
+      display: inline-block;
+      background: var(--surface-container);
+      color: transparent;
+      border-radius: 6px;
+      padding: 1px 10px;
+      user-select: none;
+      border: 1px dashed var(--outline);
+      cursor: pointer;
+    }
+    .hidden-mask::after {
+      content: 'Tocar para revelar';
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Shadowing Cards */
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shadow-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .shadow-card.practiced {
+      border-color: var(--positive-border);
+      background: var(--surface-practiced);
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+    }
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Roleplay & Quiz Interactive Area */
+    .mission-layout {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-dot {
+      min-width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .step-dot.current { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .step-dot.done { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+
+    .dialogue-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: 8px;
+    }
+    .speaker-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--on-surface);
+    }
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    /* Unified Correct Result Banner with Audio Replay */
+    .result-banner {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: 8px;
+    }
+    .result-banner.success {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+    .result-banner.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+    .result-sentence-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--result-row-bg);
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--positive-border);
+    }
+
+    /* Grammar Accordion */
+    .grammar-list { display: grid; gap: var(--space-sm); }
+    .grammar-card {
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .grammar-trigger {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md);
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .grammar-trigger:hover { background: var(--surface-container); }
+    .grammar-body {
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .grammar-body[hidden] { display: none; }
+    .formula-box {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      font-size: 1.02rem;
+    }
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .example-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .minicheck-box {
+      background: var(--surface-minicheck);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Sentence Builder */
+    .builder-zone {
+      min-height: 68px;
+      padding: 12px;
+      border-radius: var(--rounded-lg);
+      border: 2px dashed var(--outline);
+      background: var(--background);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .tile-chip {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tile-chip:hover:not(:disabled) { background: var(--surface-container); transform: translateY(-1px); }
+    .tile-chip.selected-tile { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); }
+    .tile-chip:disabled { opacity: 0.32; cursor: default; }
+    .tile-sub { font-size: 0.7rem; color: var(--secondary); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Writing Pad (Mizige + SVG Stroke Animator & Interactive Quiz) */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .char-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 8px;
+    }
+    .char-pick-btn {
+      min-height: 68px;
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .char-pick-btn:hover { background: var(--surface-container); }
+    .char-pick-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .char-pick-btn.mastered {
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+    .char-pick-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+    .char-pick-py { font-size: 0.72rem; opacity: 0.9; }
+
+    .mizige-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+    }
+    .mizige-box {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      background: var(--canvas-bg);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+    .mizige-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .mizige-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .char-info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+
+    /* Mistake Review Modal/Panel */
+    .mistake-drawer {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mistake-drawer[hidden] { display: none; }
+    .mistake-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: 10px 14px;
+      border: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .writing-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .top-bar-inner { justify-content: flex-start; }
+      .panel { padding: var(--space-md); }
+      .mizige-box { width: 230px; height: 230px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-bar" aria-label="Barra de control global">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="bloque-c.html" class="back-pill">← Bloque C</a>
+        <div class="level-group" role="group" aria-label="Selector global de dificultad">
+          <button type="button" class="level-btn active" id="lvl-bajo" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+          <button type="button" class="level-btn" id="lvl-medio" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+          <button type="button" class="level-btn" id="lvl-alto" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <span class="stat-chip" id="stat-xp">⚡ 0 XP</span>
+        <span class="stat-chip" id="stat-streak">🔥 Racha: 0</span>
+        <span class="stat-chip" id="stat-progress">📊 0/55</span>
+        <button type="button" class="mistake-btn" id="btn-mistakes" onclick="toggleMistakeDrawer()">✨ Sin errores pendientes (0)</button>
+        <button type="button" class="reset-btn" id="btn-reset-xp" onclick="handleResetXp(this)">Reiniciar XP</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <div class="hero-kicker">INTEGRATED CHINESE VOL. 1 · LECCIÓN 9 · 第九课 买东西</div>
+        <h1 class="hero-title">De Compras en Mandarín (买衣服 · 换鞋)</h1>
+        <p class="hero-sub">Práctica guiada de los Diálogos 1 y 2, el adverbio <strong>多</strong>, condicionales con <strong>如果…的话</strong>, contrastes <strong>虽然…可是/但是…</strong>, clasificadores y escritura interactiva.</p>
+      </div>
+      <div class="level-badge-box">
+        <div class="level-badge-title" id="level-mode-title">🌱 Nivel Bajo · Reconocimiento guiado</div>
+        <div class="level-badge-desc" id="level-mode-desc">Pinyin y español visibles por defecto. Frases cortas y pistas claras.</div>
+        <div class="progress-track" aria-label="Progreso del nivel actual">
+          <div class="progress-fill" id="level-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mistake-drawer" id="mistake-drawer" hidden aria-live="polite">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong>🔁 Cola de Errores (Repaso Inteligente)</strong>
+        <div class="toolbar">
+          <button type="button" class="btn" onclick="clearAllMistakes()">Limpiar cola</button>
+          <button type="button" class="btn" onclick="toggleMistakeDrawer()">Cerrar</button>
+        </div>
+      </div>
+      <div id="mistake-list"></div>
+    </section>
+
+    <nav class="tabs-nav" role="tablist" aria-label="Submódulos de aprendizaje">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tab-btn-shadowing" onclick="switchTab('shadowing')">🎧 Shadowing y Tonos</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-roleplay" onclick="switchTab('roleplay')">🎭 Roleplay por Tarea</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-grammar" onclick="switchTab('grammar')">📐 Laboratorio de Gramática</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-builder" onclick="switchTab('builder')">🏗️ Constructor y Errores</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-writing" onclick="switchTab('writing')">✍️ Pizarra de Escritura</button>
+    </nav>
+
+    <!-- TAB 1: SHADOWING -->
+    <section id="panel-shadowing" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎧 Shadowing y Tonos (Inmersión Auditiva)</h2>
+          <p class="panel-desc">Escucha cada frase del Diálogo 1 (买衣服) y Diálogo 2 (换鞋), repite en voz alta y controla velocidad y apoyos visuales.</p>
+        </div>
+        <div class="toolbar">
+          <div class="level-group" role="group" aria-label="Velocidad de audio">
+            <button type="button" class="level-btn" id="spd-06" onclick="setSpeechRate(0.6)">0.6x</button>
+            <button type="button" class="level-btn active" id="spd-08" onclick="setSpeechRate(0.8)">0.8x</button>
+            <button type="button" class="level-btn" id="spd-10" onclick="setSpeechRate(1.0)">1.0x</button>
+          </div>
+          <button type="button" class="btn btn-soft" id="toggle-py-btn" onclick="toggleShadowPinyin()">👁️ Pinyin: Visible</button>
+          <button type="button" class="btn btn-soft" id="toggle-es-btn" onclick="toggleShadowEs()">👁️ Español: Visible</button>
+        </div>
+      </div>
+      <div id="shadowing-list" class="shadow-grid"></div>
+    </section>
+
+    <!-- TAB 2: ROLEPLAY -->
+    <section id="panel-roleplay" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🎭 Roleplay: Comprar Ropa y Cambiar Zapatos</h2>
+          <p class="panel-desc">Turnos 1–6: compra una camisa y un pantalón (买衣服). Turnos 7–12: vuelve a cambiar un par de zapatos (换鞋).</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn" onclick="prevRoleplay()">← Anterior</button>
+          <span class="stat-chip" id="roleplay-counter">Turno 1 / 12</span>
+          <button type="button" class="btn btn-primary" onclick="nextRoleplay()">Siguiente →</button>
+        </div>
+      </div>
+      <div class="mission-layout">
+        <div class="step-strip" id="roleplay-dots"></div>
+        <div class="dialogue-box" id="roleplay-prompt-box"></div>
+        <div class="options-list" id="roleplay-options"></div>
+        <div id="roleplay-feedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR LAB -->
+    <section id="panel-grammar" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">📐 Laboratorio de Gramática Estructurada</h2>
+          <p class="panel-desc">7 puntos clave de la Lección 9 adaptados al nivel seleccionado, con fórmula visual, ejemplos con audio y mini-check inmediato.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn" onclick="expandAllGrammar(true)">Expandir todo</button>
+          <button type="button" class="btn" onclick="expandAllGrammar(false)">Contraer todo</button>
+        </div>
+      </div>
+      <div id="grammar-accordion" class="grammar-list"></div>
+    </section>
+
+    <!-- TAB 4: BUILDER & ERROR DIAGNOSTICS -->
+    <section id="panel-builder" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">🏗️ Constructor de Oraciones y Diagnóstico de Errores</h2>
+          <p class="panel-desc">Alterna entre armar oraciones bloque por bloque y detectar errores gramaticales de la Lección 9.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn" onclick="prevBuilder()">← Anterior</button>
+          <span class="stat-chip" id="builder-counter">Ejercicio 1 / 12</span>
+          <button type="button" class="btn btn-primary" onclick="nextBuilder()">Siguiente →</button>
+        </div>
+      </div>
+      <div class="mission-layout">
+        <div class="step-strip" id="builder-dots"></div>
+        <div id="builder-stage"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WRITING PAD -->
+    <section id="panel-writing" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">✍️ Pizarra de Escritura y Animación Dinámica (米字格)</h2>
+          <p class="panel-desc">12 caracteres esenciales por nivel. Observa el orden visual de los trazos y practica directamente sobre la cuadrícula 米字格.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-soft" onclick="speakCurrentChar()">🔊 Escuchar pronunciación</button>
+        </div>
+      </div>
+      <div class="writing-layout">
+        <div>
+          <div class="char-selector-grid" id="char-grid"></div>
+        </div>
+        <div class="mizige-stage">
+          <div class="char-info-bar" id="char-info-bar"></div>
+          <div class="mizige-box" id="mizige-box">
+            <svg class="mizige-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="0" y1="50" x2="100" y2="50" stroke="var(--grid-line)" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <line x1="50" y1="0" x2="50" y2="100" stroke="var(--grid-line)" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <line x1="0" y1="0" x2="100" y2="100" stroke="var(--grid-diag)" stroke-width="0.7" stroke-dasharray="2,2"/>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="var(--grid-diag)" stroke-width="0.7" stroke-dasharray="2,2"/>
+              <g id="mizige-silhouette"></g>
+              <g id="mizige-anim-strokes"></g>
+            </svg>
+            <canvas class="mizige-canvas" id="mizige-canvas" width="260" height="260"></canvas>
+          </div>
+          <div class="toolbar" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="animateStrokes()">▶ Animar trazos</button>
+            <button type="button" class="btn" onclick="repeatStrokeAnimation()">🔄 Repetir animación</button>
+            <button type="button" class="btn btn-soft" id="btn-practice-mode" onclick="togglePracticeMode()">✍️ Practicar</button>
+            <button type="button" class="btn" id="btn-guide-toggle" onclick="toggleGuideSilhouette()">👁️ Ocultar guía</button>
+            <button type="button" class="btn" onclick="clearPracticeCanvas()">🧹 Limpiar trazo</button>
+          </div>
+          <div id="writing-feedback" style="text-align:center;min-height:28px;font-weight:600;font-size:0.9rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: LECCIÓN 9 (买衣服 / 换鞋 / 多 / 如果…的话 / 虽然…可是 / ……的 / 跟…一样)
+    // =========================================================================
+    const LEVEL_META = {
+      bajo: {
+        title: `🌱 Nivel Bajo · Reconocimiento guiado`,
+        desc: `Pinyin y traducción visibles por defecto. Frases cortas de compra, tallas y colores.`
+      },
+      medio: {
+        title: `🌿 Nivel Medio · Producción estructurada`,
+        desc: `Pinyin oculto por defecto (toca para revelar). Oraciones completas de los Diálogos 1 y 2.`
+      },
+      alto: {
+        title: `🔥 Nivel Alto · Inmersión y precisión`,
+        desc: `Hanzi puro sin pinyin ni español inicial. Estructuras compuestas y detección fina de errores.`
+      }
+    };
+
+    const SHADOWING_DATA = {
+      bajo: [
+        { id: `s_b_1`, tag: `Diálogo 1`, zh: `你想买什么衣服？`, py: `Nǐ xiǎng mǎi shénme yīfu?`, es: `¿Qué ropa te gustaría comprar?` },
+        { id: `s_b_2`, tag: `Diálogo 1`, zh: `我想买一件衬衫。`, py: `Wǒ xiǎng mǎi yí jiàn chènshān.`, es: `Quisiera comprar una camisa.` },
+        { id: `s_b_3`, tag: `Diálogo 1`, zh: `你喜欢什么颜色的？`, py: `Nǐ xǐhuan shénme yánsè de?`, es: `¿De qué color te gusta?` },
+        { id: `s_b_4`, tag: `Diálogo 1`, zh: `我喜欢穿红的。`, py: `Wǒ xǐhuan chuān hóng de.`, es: `Me gusta usar la roja.` },
+        { id: `s_b_5`, tag: `Diálogo 1`, zh: `我还想买一条裤子。`, py: `Wǒ hái xiǎng mǎi yì tiáo kùzi.`, es: `También quisiera comprar un pantalón.` },
+        { id: `s_b_6`, tag: `Diálogo 1`, zh: `多大的？中号的。`, py: `Duō dà de? Zhōng hào de.`, es: `¿De qué talla? Mediana.` },
+        { id: `s_b_7`, tag: `Diálogo 1`, zh: `这条裤子挺好的。`, py: `Zhè tiáo kùzi tǐng hǎo de.`, es: `Este pantalón está bastante bien.` },
+        { id: `s_b_8`, tag: `Diálogo 1`, zh: `不用试，可以。`, py: `Búyòng shì, kěyǐ.`, es: `No hace falta probármelo, está bien.` },
+        { id: `s_b_9`, tag: `Diálogo 1`, zh: `一共多少钱？`, py: `Yígòng duōshao qián?`, es: `¿Cuánto es en total?` },
+        { id: `s_b_10`, tag: `Diálogo 1`, zh: `给你一百块。`, py: `Gěi nǐ yì bǎi kuài.`, es: `Aquí tienes cien yuanes.` },
+        { id: `s_b_11`, tag: `Diálogo 2`, zh: `这双鞋太小了。`, py: `Zhè shuāng xié tài xiǎo le.`, es: `Este par de zapatos es demasiado pequeño.` },
+        { id: `s_b_12`, tag: `Diálogo 2`, zh: `能不能换一双？`, py: `Néng bu néng huàn yì shuāng?`, es: `¿Puedo cambiarlo por otro par?` }
+      ],
+      medio: [
+        { id: `s_m_1`, tag: `Diálogo 1`, zh: `你喜欢什么颜色的？黄的还是红的？`, py: `Nǐ xǐhuan shénme yánsè de? Huáng de háishi hóng de?`, es: `¿De qué color te gusta? ¿Amarilla o roja?` },
+        { id: `s_m_2`, tag: `Diálogo 1`, zh: `大号的、中号的、还是小号的？`, py: `Dà hào de, zhōng hào de, háishi xiǎo hào de?`, es: `¿Grande, mediana o pequeña?` },
+        { id: `s_m_3`, tag: `Diálogo 1`, zh: `这条裤子怎么样？你试一下。`, py: `Zhè tiáo kùzi zěnmeyàng? Nǐ shì yíxià.`, es: `¿Qué tal este pantalón? Pruébatelo.` },
+        { id: `s_m_4`, tag: `Diálogo 1`, zh: `如果长短合适的话，我就买。`, py: `Rúguǒ chángduǎn héshì de huà, wǒ jiù mǎi.`, es: `Si el largo es adecuado, entonces lo compro.` },
+        { id: `s_m_5`, tag: `Diálogo 1`, zh: `衬衫二十二块五，裤子三十二块八。`, py: `Chènshān èrshí'èr kuài wǔ, kùzi sānshí'èr kuài bā.`, es: `La camisa cuesta 22.50 y el pantalón 32.80.` },
+        { id: `s_m_6`, tag: `Diálogo 1`, zh: `一共是五十五块三毛钱。`, py: `Yígòng shì wǔshíwǔ kuài sān máo qián.`, es: `En total son 55.30 yuanes.` },
+        { id: `s_m_7`, tag: `Diálogo 1`, zh: `找您四十四块七毛。谢谢。`, py: `Zhǎo nín sìshísì kuài qī máo. Xièxie.`, es: `Le devuelvo 44.70 yuanes de cambio. Gracias.` },
+        { id: `s_m_8`, tag: `Diálogo 2`, zh: `对不起，这双鞋太小了，能不能换一双？`, py: `Duìbuqǐ, zhè shuāng xié tài xiǎo le, néng bu néng huàn yì shuāng?`, es: `Disculpe, este par es demasiado pequeño, ¿puedo cambiarlo?` },
+        { id: `s_m_9`, tag: `Diálogo 2`, zh: `也不行，这双跟那双一样大。`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng yíyàng dà.`, es: `Tampoco sirve, este par es del mismo tamaño que aquel.` },
+        { id: `s_m_10`, tag: `Diálogo 2`, zh: `有没有咖啡色的？这种鞋只有黑的。`, py: `Yǒu méiyǒu kāfēisè de? Zhè zhǒng xié zhǐ yǒu hēi de.`, es: `¿Tiene de color café? De este tipo solo hay negros.` },
+        { id: `s_m_11`, tag: `Diálogo 2`, zh: `这双鞋样子挺好的，就是它吧。`, py: `Zhè shuāng xié yàngzi tǐng hǎo de, jiù shì tā ba.`, es: `El estilo de este par está bastante bien, me llevo este.` },
+        { id: `s_m_12`, tag: `Diálogo 2`, zh: `你们这儿可以刷卡吗？`, py: `Nǐmen zhèr kěyǐ shuā kǎ ma?`, es: `¿Se puede pagar con tarjeta aquí?` }
+      ],
+      alto: [
+        { id: `s_a_1`, tag: `Diálogo 2`, zh: `这双鞋虽然大小合适，可是颜色不好。`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, kěshì yánsè bù hǎo.`, es: `Aunque este par es de la talla adecuada, el color no es bueno.` },
+        { id: `s_a_2`, tag: `Diálogo 2`, zh: `对不起，我们不收信用卡。`, py: `Duìbuqǐ, wǒmen bù shōu xìnyòngkǎ.`, es: `Lo siento, no aceptamos tarjetas de crédito.` },
+        { id: `s_a_3`, tag: `Diálogo 2`, zh: `不过，这双的钱跟那双一样，您不用再付钱了。`, py: `Búguò, zhè shuāng de qián gēn nà shuāng yíyàng, nín búyòng zài fù qián le.`, es: `Sin embargo, el precio es igual al de aquel, ya no tiene que volver a pagar.` },
+        { id: `s_a_4`, tag: `Condicional`, zh: `如果这件衬衫很便宜的话，我就买两件。`, py: `Rúguǒ zhè jiàn chènshān hěn piányi de huà, wǒ jiù mǎi liǎng jiàn.`, es: `Si esta camisa es muy barata, entonces compro dos.` },
+        { id: `s_a_5`, tag: `Concesiva`, zh: `虽然这条裤子很便宜，可是长短不合适。`, py: `Suīrán zhè tiáo kùzi hěn piányi, kěshì chángduǎn bù héshì.`, es: `Aunque este pantalón es muy barato, el largo no queda bien.` },
+        { id: `s_a_6`, tag: `Grado 多`, zh: `我想知道那个商店离这儿有多远。`, py: `Wǒ xiǎng zhīdào nà ge shāngdiàn lí zhèr yǒu duō yuǎn.`, es: `Quiero saber qué tan lejos está aquella tienda de aquí.` },
+        { id: `s_a_7`, tag: `Comparación`, zh: `贵的衣服和便宜的衣服颜色不一样。`, py: `Guì de yīfu hé piányi de yīfu yánsè bù yíyàng.`, es: `La ropa cara y la barata tienen colores diferentes.` },
+        { id: `s_a_8`, tag: `Condicional`, zh: `如果不能刷卡的话，我就给你现金。`, py: `Rúguǒ bù néng shuā kǎ de huà, wǒ jiù gěi nǐ xiànjīn.`, es: `Si no se puede pagar con tarjeta, entonces te doy efectivo.` },
+        { id: `s_a_9`, tag: `Concesiva`, zh: `这个商店虽然不大，但是鞋的样子挺好的。`, py: `Zhè ge shāngdiàn suīrán bú dà, dànshì xié de yàngzi tǐng hǎo de.`, es: `Aunque esta tienda no es grande, el estilo de los zapatos está muy bien.` },
+        { id: `s_a_10`, tag: `Nominalización`, zh: `红的比黄的好看一点儿，可是太贵了。`, py: `Hóng de bǐ huáng de hǎokàn yìdiǎnr, kěshì tài guì le.`, es: `La roja es un poco más bonita que la amarilla, pero es demasiado cara.` },
+        { id: `s_a_11`, tag: `Grado 多`, zh: `你穿的衬衫是多大号的？中号的还是大号的？`, py: `Nǐ chuān de chènshān shì duō dà hào de? Zhōng hào de háishi dà hào de?`, es: `¿De qué talla es la camisa que usas? ¿Mediana o grande?` },
+        { id: `s_a_12`, tag: `Cambio`, zh: `如果颜色跟大小都合适的话，就是它吧！`, py: `Rúguǒ yánsè gēn dàxiǎo dōu héshì de huà, jiù shì tā ba!`, es: `Si tanto el color como la talla quedan bien, ¡me llevo este!` }
+      ]
+    };
+
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: `rp_b_1`,
+          scene: `Misión 1 · Tienda de ropa (买衣服)`,
+          speaker: `售货员 (Vendedora)`,
+          promptZh: `你想买什么衣服？`,
+          promptPy: `Nǐ xiǎng mǎi shénme yīfu?`,
+          promptEs: `¿Qué ropa te gustaría comprar?`,
+          hint: `Pide una camisa usando el clasificador 件 (jiàn).`,
+          options: [
+            { zh: `我想买一件衬衫。`, py: `Wǒ xiǎng mǎi yí jiàn chènshān.`, es: `Quisiera comprar una camisa.`, ok: true, why: `Correcto: 件 (jiàn) es el clasificador específico para camisas y ropa superior.` },
+            { zh: `我想买一条衬衫。`, py: `Wǒ xiǎng mǎi yì tiáo chènshān.`, es: `Quisiera comprar *un clasificador-largo camisa.`, ok: false, why: `条 (tiáo) se usa para pantalones o prendas largas, no para camisas.` },
+            { zh: `我想买一双衬衫。`, py: `Wǒ xiǎng mǎi yì shuāng chènshān.`, es: `Quisiera comprar *un par camisa.`, ok: false, why: `双 (shuāng) solo se usa para pares (zapatos, calcetines).` }
+          ]
+        },
+        {
+          id: `rp_b_2`,
+          scene: `Misión 1 · Tienda de ropa (买衣服)`,
+          speaker: `售货员 (Vendedora)`,
+          promptZh: `你喜欢什么颜色的？黄的还是红的？`,
+          promptPy: `Nǐ xǐhuan shénme yánsè de? Huáng de háishi hóng de?`,
+          promptEs: `¿De qué color te gusta? ¿Amarilla o roja?`,
+          hint: `Elige el color rojo con 的 (de) para omitir "camisa".`,
+          options: [
+            { zh: `我喜欢穿红的。`, py: `Wǒ xǐhuan chuān hóng de.`, es: `Me gusta usar la roja.`, ok: true, why: `Excelente: 红的 (hóng de) significa "la roja" usando 的 como nominalizador.` },
+            { zh: `我喜欢穿红。`, py: `Wǒ xǐhuan chuān hóng.`, es: `Me gusta usar *rojo.`, ok: false, why: `Falta la partícula 的 al final para referirse al objeto ("la roja").` },
+            { zh: `我喜欢穿咖啡。`, py: `Wǒ xǐhuan chuān kāfēi.`, es: `Me gusta usar *café (bebida).`, ok: false, why: `Para el color marrón se dice 咖啡色 (kāfēisè), y además la vendedora ofreció amarilla o roja.` }
+          ]
+        },
+        {
+          id: `rp_b_3`,
+          scene: `Misión 1 · Tienda de ropa (买衣服)`,
+          speaker: `李友 (Tú)`,
+          promptZh: `Ahora quieres agregar un pantalón a tu compra.`,
+          promptPy: ``,
+          promptEs: `¿Cómo pides "También quisiera comprar un pantalón"?`,
+          hint: `Usa 还 (también) y el clasificador 条 (tiáo) para 裤子.`,
+          options: [
+            { zh: `我还想买一条裤子。`, py: `Wǒ hái xiǎng mǎi yì tiáo kùzi.`, es: `También quisiera comprar un pantalón.`, ok: true, why: `Correcto: 裤子 (kùzi) lleva el clasificador 条 (tiáo) por ser alargado.` },
+            { zh: `我还想买一件裤子。`, py: `Wǒ hái xiǎng mǎi yí jiàn kùzi.`, es: `También quisiera comprar *una prenda-superior pantalón.`, ok: false, why: `件 es para prendas superiores; los pantalones usan 条.` },
+            { zh: `我还想买一双裤子。`, py: `Wǒ hái xiǎng mǎi yì shuāng kùzi.`, es: `También quisiera comprar *un par pantalón.`, ok: false, why: `Aunque en español digamos "un par de pantalones", en chino se usa 条, nunca 双.` }
+          ]
+        },
+        {
+          id: `rp_b_4`,
+          scene: `Misión 1 · Tienda de ropa (买衣服)`,
+          speaker: `售货员 (Vendedora)`,
+          promptZh: `多大的？大号的、中号的、还是小号的？`,
+          promptPy: `Duō dà de? Dà hào de, zhōng hào de, háishi xiǎo hào de?`,
+          promptEs: `¿De qué talla? ¿Grande, mediana o pequeña?`,
+          hint: `Responde que buscas talla mediana (中号).`,
+          options: [
+            { zh: `中号的。`, py: `Zhōng hào de.`, es: `Talla mediana.`, ok: true, why: `Perfecto: 中号 significa talla mediana y 的 omite el sustantivo 裤子.` },
+            { zh: `多大的。`, py: `Duō dà de.`, es: `*¿De qué talla?`, ok: false, why: `多大 es para preguntar la talla, no para responderla.` },
+            { zh: `一样的。`, py: `Yíyàng de.`, es: `*Igual.`, ok: false, why: `一样 significa "igual" y no indica una talla.` }
+          ]
+        },
+        {
+          id: `rp_b_5`,
+          scene: `Misión 1 · Tienda de ropa (买衣服)`,
+          speaker: `售货员 (Vendedora)`,
+          promptZh: `这条裤子挺好的。你试一下。`,
+          promptPy: `Zhè tiáo kùzi tǐng hǎo de. Nǐ shì yíxià.`,
+          promptEs: `Este pantalón está bastante bien. Pruébatelo.`,
+          hint: `Dile que no hace falta probártelo, que está bien.`,
+          options: [
+            { zh: `不用试，可以。`, py: `Búyòng shì, kěyǐ.`, es: `No hace falta probármelo, está bien.`, ok: true, why: `Correcto: 不用 (búyòng) significa "no es necesario / no hace falta".` },
+            { zh: `不行试，可以。`, py: `Bù xíng shì, kěyǐ.`, es: `*No sirve probar, está bien.`, ok: false, why: `Para "no hace falta" se usa 不用, no 不行.` },
+            { zh: `太小试，可以。`, py: `Tài xiǎo shì, kěyǐ.`, es: `*Demasiado pequeño probar.`, ok: false, why: `Estructura incorrecta; 不用 + verbo indica que no es necesario.` }
+          ]
+        },
+        {
+          id: `rp_b_6`,
+          scene: `Misión 1 · Caja (付钱)`,
+          speaker: `售货员 (Vendedora)`,
+          promptZh: `一共是五十五块三毛钱。`,
+          promptPy: `Yígòng shì wǔshíwǔ kuài sān máo qián.`,
+          promptEs: `En total son 55.30 yuanes.`,
+          hint: `Entrega un billete de 100 yuanes (一百块).`,
+          options: [
+            { zh: `给你一百块。`, py: `Gěi nǐ yì bǎi kuài.`, es: `Aquí tienes cien yuanes.`, ok: true, why: `Correcto: 块 (kuài) es la unidad básica del yuan al hablar.` },
+            { zh: `给你一百毛。`, py: `Gěi nǐ yì bǎi máo.`, es: `Aquí tienes cien *dimes (10 yuanes).`, ok: false, why: `一百毛 serían solo 10 yuanes, no alcanza para 55.30.` },
+            { zh: `找你一百块。`, py: `Zhǎo nǐ yì bǎi kuài.`, es: `*Te doy de cambio cien yuanes.`, ok: false, why: `找钱 significa devolver cambio (lo hace el vendedor), el cliente usa 给.` }
+          ]
+        },
+        {
+          id: `rp_b_7`,
+          scene: `Misión 2 · Zapatería (换鞋)`,
+          speaker: `王朋 (Tú)`,
+          promptZh: `Regresas a la zapatería porque tus zapatos te quedan pequeños.`,
+          promptPy: ``,
+          promptEs: `Pide disculpas, di que son demasiado pequeños y pregunta si puedes cambiarlos.`,
+          hint: `Usa 双 (shuāng) para zapatos y 换 (huàn) para cambiar.`,
+          options: [
+            { zh: `对不起，这双鞋太小了。能不能换一双？`, py: `Duìbuqǐ, zhè shuāng xié tài xiǎo le. Néng bu néng huàn yì shuāng?`, es: `Disculpe, este par es demasiado pequeño. ¿Puedo cambiarlo?`, ok: true, why: `Exacto: 太…了 expresa "demasiado" y 换一双 pide cambiarlo por otro par.` },
+            { zh: `对不起，这件鞋太小了。能不能买一双？`, py: `Duìbuqǐ, zhè jiàn xié tài xiǎo le. Néng bu néng mǎi yì shuāng?`, es: `*Esta prenda-superior zapato... ¿puedo comprar?`, ok: false, why: `Los zapatos llevan 双, no 件, y queremos cambiar (换), no comprar (买).` },
+            { zh: `对不起，这条鞋太小了。能不能试一双？`, py: `Duìbuqǐ, zhè tiáo xié tài xiǎo le. Néng bu néng shì yì shuāng?`, es: `*Este clasificador-largo zapato...`, ok: false, why: `El clasificador para un par de zapatos siempre es 双 (shuāng).` }
+          ]
+        },
+        {
+          id: `rp_b_8`,
+          scene: `Misión 2 · Zapatería (换鞋)`,
+          speaker: `售货员 (Vendedor)`,
+          promptZh: `没问题。您看，这双怎么样？`,
+          promptPy: `Méi wèntí. Nín kàn, zhè shuāng zěnmeyàng?`,
+          promptEs: `No hay problema. Mire, ¿qué tal este par?`,
+          hint: `Dile que tampoco sirve porque es igual de grande que aquel par.`,
+          options: [
+            { zh: `也不行，这双跟那双一样大。`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng yíyàng dà.`, es: `Tampoco sirve, este par es del mismo tamaño que aquel.`, ok: true, why: `Correcto: A 跟 B 一样大 compara igualdad de tamaño.` },
+            { zh: `也不行，这双跟那双多大。`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng duō dà.`, es: `*Este par y aquel ¿qué tamaño?`, ok: false, why: `一样大 expresa igualdad; 多大 es solo para preguntas.` },
+            { zh: `也不行，这双比那双一样。`, py: `Yě bù xíng, zhè shuāng bǐ nà shuāng yíyàng.`, es: `*Uso incorrecto de 比 con 一样.`, ok: false, why: `Igualdad usa 跟 o 和 antes de 一样, nunca 比.` }
+          ]
+        },
+        {
+          id: `rp_b_9`,
+          scene: `Misión 2 · Zapatería (换鞋)`,
+          speaker: `售货员 (Vendedor)`,
+          promptZh: `那这双黑的呢？`,
+          promptPy: `Nà zhè shuāng hēi de ne?`,
+          promptEs: `Entonces, ¿qué tal este par negro?`,
+          hint: `La talla está bien, pero pregunta si tiene de color café (咖啡色).`,
+          options: [
+            { zh: `大小合适，可是有没有咖啡色的？`, py: `Dàxiǎo héshì, kěshì yǒu méiyǒu kāfēisè de?`, es: `La talla queda bien, pero ¿tiene de color café?`, ok: true, why: `Bien: 大小合适 (talla adecuada) + 可是 (pero) + 有没有咖啡色的？` },
+            { zh: `长短合适，可是有没有黑的？`, py: `Chángduǎn héshì, kěshì yǒu méiyǒu hēi de?`, es: `*El largo queda bien... ¿tiene negros?`, ok: false, why: `El vendedor ya te está mostrando los negros (黑的), y zapatos usan 大小.` },
+            { zh: `大小贵，可是有没有咖啡的？`, py: `Dàxiǎo guì, kěshì yǒu méiyǒu kāfēi de?`, es: `*La talla cara... ¿tiene café de beber?`, ok: false, why: `合适 es "adecuada", y el color es 咖啡色 (kāfēisè).` }
+          ]
+        },
+        {
+          id: `rp_b_10`,
+          scene: `Misión 2 · Zapatería (换鞋)`,
+          speaker: `售货员 (Vendedor)`,
+          promptZh: `对不起，这种鞋只有黑的。`,
+          promptPy: `Duìbuqǐ, zhè zhǒng xié zhǐ yǒu hēi de.`,
+          promptEs: `Lo siento, de este tipo solo tenemos negros.`,
+          hint: `Decide llevarte el par negro porque su estilo (样子) es bastante bueno.`,
+          options: [
+            { zh: `这双鞋样子挺好的，就是它吧。`, py: `Zhè shuāng xié yàngzi tǐng hǎo de, jiù shì tā ba.`, es: `El estilo de este par es bastante bueno; me llevo este.`, ok: true, why: `Natural y exacto: 就是它吧 ("será este / me llevo este").` },
+            { zh: `这双鞋样子不好，就是它吧。`, py: `Zhè shuāng xié yàngzi bù hǎo, jiù shì tā ba.`, es: `*El estilo es malo, me llevo este.`, ok: false, why: `Contradictorio: no elegirías llevarlo diciendo que el estilo es malo.` },
+            { zh: `这双鞋颜色挺好的，就是你吧。`, py: `Zhè shuāng xié yánsè tǐng hǎo de, jiù shì nǐ ba.`, es: `*...me llevo a ti.`, ok: false, why: `Se usa 它 (tā, ello/eso) para objetos, nunca 你.` }
+          ]
+        },
+        {
+          id: `rp_b_11`,
+          scene: `Misión 2 · Zapatería (付钱)`,
+          speaker: `王朋 (Tú)`,
+          promptZh: `Quieres saber si aceptan tarjeta en la tienda.`,
+          promptPy: ``,
+          promptEs: `Pregunta: "¿Se puede pagar con tarjeta aquí?"`,
+          hint: `Usa 这儿 (aquí), 可以 (se puede) y 刷卡 (deslizar tarjeta).`,
+          options: [
+            { zh: `你们这儿可以刷卡吗？`, py: `Nǐmen zhèr kěyǐ shuā kǎ ma?`, es: `¿Se puede pagar con tarjeta aquí?`, ok: true, why: `Correcto: 刷卡 (shuā kǎ) literalmente es "deslizar la tarjeta".` },
+            { zh: `你们这儿可以找钱吗？`, py: `Nǐmen zhèr kěyǐ zhǎo qián ma?`, es: `¿Pueden dar cambio aquí?`, ok: false, why: `找钱 es dar cambio en efectivo, no pagar con tarjeta.` },
+            { zh: `你们这儿可以换卡吗？`, py: `Nǐmen zhèr kěyǐ huàn kǎ ma?`, es: `*¿Se puede cambiar tarjeta aquí?`, ok: false, why: `换卡 sería cambiar una tarjeta por otra, no pagar con ella.` }
+          ]
+        },
+        {
+          id: `rp_b_12`,
+          scene: `Misión 2 · Zapatería (付钱)`,
+          speaker: `售货员 (Vendedor)`,
+          promptZh: `对不起，我们不收信用卡。不过，这双的钱跟那双一样，您不用再付钱了。`,
+          promptPy: `Duìbuqǐ, wǒmen bù shōu xìnyòngkǎ. Búguò, zhè shuāng de qián gēn nà shuāng yíyàng, nín búyòng zài fù qián le.`,
+          promptEs: `No aceptamos tarjeta. Sin embargo, cuesta igual que el otro par, no tiene que pagar de nuevo.`,
+          hint: `Agradece amablemente antes de irte.`,
+          options: [
+            { zh: `太好了，谢谢您！`, py: `Tài hǎo le, xièxie nín!`, es: `¡Qué bien, muchas gracias!`, ok: true, why: `Perfecto cierre de cortesía usando 您 hacia el vendedor.` },
+            { zh: `给您一百块。`, py: `Gěi nín yì bǎi kuài.`, es: `Le doy cien yuanes.`, ok: false, why: `El vendedor acaba de decir 不用再付钱了 (no necesita pagar de nuevo).` },
+            { zh: `请再找我钱。`, py: `Qǐng zài zhǎo wǒ qián.`, es: `Por favor deme más cambio.`, ok: false, why: `No hubo pago adicional ni diferencia de precio.` }
+          ]
+        }
+      ]
+    };
+    // Build Medio & Alto roleplay sets from the same 12 scenarios with deeper linguistic precision
+    ROLEPLAY_DATA.medio = [
+      {
+        id: `rp_m_1`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `你想买什么衣服？`, promptPy: `Nǐ xiǎng mǎi shénme yīfu?`, promptEs: `¿Qué ropa desea comprar?`,
+        hint: `Pide una camisa y pregunta qué colores tienen.`,
+        options: [
+          { zh: `我想买一件衬衫。你们有什么颜色的？`, py: `Wǒ xiǎng mǎi yí jiàn chènshān. Nǐmen yǒu shénme yánsè de?`, es: `Quiero comprar una camisa. ¿Qué colores tienen?`, ok: true, why: `Usa 件 para 衬衫 y 什么颜色的 con 的 nominalizador.` },
+          { zh: `我想买一条衬衫。你们有什么大小？`, py: `Wǒ xiǎng mǎi yì tiáo chènshān. Nǐmen yǒu shénme dàxiǎo?`, es: `*Clasificador erróneo 条 para camisa.`, ok: false, why: `Las camisas usan 件 (jiàn), no 条.` },
+          { zh: `我买一个衬衫。你们穿什么颜色？`, py: `Wǒ mǎi yí ge chènshān. Nǐmen chuān shénme yánsè?`, es: `*¿Qué color usan ustedes?`, ok: false, why: `En L9 se exige el clasificador específico 件 y preguntar 有什么颜色的.` }
+        ]
+      },
+      {
+        id: `rp_m_2`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `黄的还是红的？你喜欢穿哪种颜色的？`, promptPy: `Huáng de háishi hóng de? Nǐ xǐhuan chuān nǎ zhǒng yánsè de?`, promptEs: `¿Amarilla o roja? ¿Cuál prefieres?`,
+        hint: `Elige la roja y añade que también quieres un pantalón.`,
+        options: [
+          { zh: `我喜欢穿红的。我还想买一条裤子。`, py: `Wǒ xǐhuan chuān hóng de. Wǒ hái xiǎng mǎi yì tiáo kùzi.`, es: `Me gusta usar la roja. También quiero comprar un pantalón.`, ok: true, why: `Combina 红的 + 还 (además) + 一条裤子.` },
+          { zh: `我喜欢穿红的。可是我还买一件裤子。`, py: `Wǒ xǐhuan chuān hóng de. Kěshì wǒ hái mǎi yí jiàn kùzi.`, es: `*Uso erróneo de 可是 y 件.`, ok: false, why: `No hay contraste para usar 可是, y 裤子 usa 条.` },
+          { zh: `我喜欢黄。我也买一双裤子。`, py: `Wǒ xǐhuan huáng. Wǒ yě mǎi yì shuāng kùzi.`, es: `*Falta 的 y clasificador erróneo.`, ok: false, why: `Falta 的 tras el color y 双 no aplica a pantalones.` }
+        ]
+      },
+      {
+        id: `rp_m_3`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `这条裤子多大的合适？大号的、中号的、还是小号的？`, promptPy: `Zhè tiáo kùzi duō dà de héshì?`, promptEs: `¿De qué talla te queda bien este pantalón?`,
+        hint: `Pide talla mediana y pregunta qué tal está este pantalón.`,
+        options: [
+          { zh: `中号的。这条裤子怎么样？`, py: `Zhōng hào de. Zhè tiáo kùzi zěnmeyàng?`, es: `Mediana. ¿Qué tal este pantalón?`, ok: true, why: `Estructura exacta del Diálogo 1: 中号的 + 怎么样.` },
+          { zh: `中号。这条裤子多少钱？`, py: `Zhōng hào. Zhè tiáo kùzi duōshao qián?`, es: `Mediano. ¿Cuánto cuesta?`, ok: false, why: `Falta 的 en 中号的 para referirse al pantalón mediano.` },
+          { zh: `多大号的。这条裤子挺好的。`, py: `Duō dà hào de. Zhè tiáo kùzi tǐng hǎo de.`, es: `*Responde con palabra interrogativa 多大.`, ok: false, why: `多大 es para preguntar, no para responder.` }
+        ]
+      },
+      {
+        id: `rp_m_4`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `这条裤子挺好的，长短也很合适。你试一下吧。`, promptPy: `Zhè tiáo kùzi tǐng hǎo de, chángduǎn yě hěn héshì. Nǐ shì yíxià ba.`, promptEs: `Está bastante bien y el largo es adecuado. Pruébatelo.`,
+        hint: `Usa la condicional 如果…的话 para decir que si el largo queda bien, lo compras.`,
+        options: [
+          { zh: `如果长短合适的话，我就买。`, py: `Rúguǒ chángduǎn héshì de huà, wǒ jiù mǎi.`, es: `Si el largo es adecuado, entonces lo compro.`, ok: true, why: `Patrón completo 如果 + condición + 的话，sujeto + 就 + resultado.` },
+          { zh: `如果长短合适，我买的话。`, py: `Rúguǒ chángduǎn héshì, wǒ mǎi de huà.`, es: `*的话 colocado en el resultado.`, ok: false, why: `的话 debe cerrar la cláusula de condición, nunca el resultado.` },
+          { zh: `虽然长短合适的话，我就买。`, py: `Suīrán chángduǎn héshì de huà, wǒ jiù mǎi.`, es: `*Mezcla 虽然 con 的话.`, ok: false, why: `虽然 es "aunque" (concesiva), no "si" (如果).` }
+        ]
+      },
+      {
+        id: `rp_m_5`, scene: `Misión 1 · Caja`, speaker: `李友`,
+        promptZh: `Ya decidiste llevar la camisa y el pantalón. Pregunta el total.`,
+        promptPy: ``, promptEs: `Pregunta cuánto es en total por ambas prendas.`,
+        hint: `Usa 一共 (en total) + 多少钱.`,
+        options: [
+          { zh: `请问，一共多少钱？`, py: `Qǐngwèn, yígòng duōshao qián?`, es: `Disculpe, ¿cuánto es en total?`, ok: true, why: `一共 (yígòng) siempre precede a 多少钱.` },
+          { zh: `请问，多钱一共？`, py: `Qǐngwèn, duō qián yígòng?`, es: `*Orden invertido y falta 少.`, ok: false, why: `Para precio se usa 多少钱 y 一共 va antes del verbo/pregunta.` },
+          { zh: `请问，多少块毛？`, py: `Qǐngwèn, duōshao kuài máo?`, es: `*No se mezclan clasificadores en la pregunta.`, ok: false, why: `La pregunta estándar es 多少钱.` }
+        ]
+      },
+      {
+        id: `rp_m_6`, scene: `Misión 1 · Caja`, speaker: `售货员`,
+        promptZh: `衬衫二十二块五，裤子三十二块八，一共五十五块三毛钱。`, promptPy: `Chènshān èrshí'èr kuài wǔ, kùzi sānshí'èr kuài bā, yígòng wǔshíwǔ kuài sān máo qián.`, promptEs: `Camisa 22.50, pantalón 32.80, total 55.30 yuanes.`,
+        hint: `Si pagas con 100 yuanes (一百块), ¿cuánto cambio te deben devolver?`,
+        options: [
+          { zh: `给你一百块。应该找我四十四块七毛。`, py: `Gěi nǐ yì bǎi kuài. Yīnggāi zhǎo wǒ sìshísì kuài qī máo.`, es: `Aquí tienes 100 yuanes. Me debes devolver 44.70.`, ok: true, why: `100.00 - 55.30 = 44.70 (四十四块七毛).` },
+          { zh: `给你一百块。应该找我四十五块七毛。`, py: `Gěi nǐ yì bǎi kuài. Yīnggāi zhǎo wǒ sìshíwǔ kuài qī máo.`, es: `*Cálculo incorrecto (45.70).`, ok: false, why: `55.30 + 45.70 sumaría 101 yuanes.` },
+          { zh: `给你一百块。应该付我四十四块三毛。`, py: `Gěi nǐ yì bǎi kuài. Yīnggāi fù wǒ sìshísì kuài sān máo.`, es: `*Cálculo y verbo erróneo (付 en vez de 找).`, ok: false, why: `El cambio se dice 找钱 y 100 - 55.30 = 44.70.` }
+        ]
+      },
+      {
+        id: `rp_m_7`, scene: `Misión 2 · Zapatería`, speaker: `王朋`,
+        promptZh: `Al día siguiente vuelves a la zapatería a cambiar tus zapatos pequeños.`,
+        promptPy: ``, promptEs: `Explica el problema y pregunta si puedes cambiarlos.`,
+        hint: `Incluye 太小了 y 能不能换一双.`,
+        options: [
+          { zh: `对不起，这双鞋太小了，能不能换一双？`, py: `Duìbuqǐ, zhè shuāng xié tài xiǎo le, néng bu néng huàn yì shuāng?`, es: `Disculpe, este par es demasiado pequeño, ¿puedo cambiarlo?`, ok: true, why: `Frase exacta del Diálogo 2 con 双 y 换.` },
+          { zh: `对不起，这双鞋挺好的，能不能换一双？`, py: `Duìbuqǐ, zhè shuāng xié tǐng hǎo de, néng bu néng huàn yì shuāng?`, es: `*Dice que está bastante bien pero quiere cambiarlo sin razón.`, ok: false, why: `Falta indicar el motivo (太小了).` },
+          { zh: `对不起，这双鞋太小了，能换不换？`, py: `Duìbuqǐ, zhè shuāng xié tài xiǎo le, néng huàn bú huàn?`, es: `*Pregunta A-no-A mal formada.`, ok: false, why: `El verbo modal va en 能不能 + verbo (换).` }
+        ]
+      },
+      {
+        id: `rp_m_8`, scene: `Misión 2 · Zapatería`, speaker: `售货员`,
+        promptZh: `您看，这双怎么样？比刚才那双大吗？`, promptPy: `Nín kàn, zhè shuāng zěnmeyàng?`, promptEs: `Mire, ¿qué tal este par?`,
+        hint: `Señala que tiene exactamente el mismo tamaño que aquel par.`,
+        options: [
+          { zh: `也不行，这双跟那双一样大。`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng yíyàng dà.`, es: `Tampoco sirve, este par es igual de grande que aquel.`, ok: true, why: `Usa 跟…一样大 para indicar igualdad de talla.` },
+          { zh: `也不行，这双跟那双不大一样。`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng bú dà yíyàng.`, es: `*Significa "no muy igual" (distinto).`, ok: false, why: `El diálogo expresa que son iguales (一样大), por eso tampoco sirve.` },
+          { zh: `也不行，这双跟那双多大？`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng duō dà?`, es: `*Usa 多大 en lugar de 一样大.`, ok: false, why: `跟…一样大 es la estructura correcta de comparación.` }
+        ]
+      },
+      {
+        id: `rp_m_9`, scene: `Misión 2 · Zapatería`, speaker: `售货员`,
+        promptZh: `那这双黑的呢？大小合适吗？`, promptPy: `Nà zhè shuāng hēi de ne? Dàxiǎo héshì ma?`, promptEs: `Entonces, ¿qué tal este par negro? ¿La talla está bien?`,
+        hint: `Usa 虽然…可是… para conceder que la talla está bien, pero el color no, y pregunta por color café.`,
+        options: [
+          { zh: `这双鞋虽然大小合适，可是颜色不好。有没有咖啡色的？`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, kěshì yánsè bù hǎo. Yǒu méiyǒu kāfēisè de?`, es: `Aunque la talla es adecuada, el color no es bueno. ¿Tiene color café?`, ok: true, why: `Usa 虽然…可是… correctamente con el sujeto antes o después de 虽然.` },
+          { zh: `这双鞋虽然大小合适，颜色不好。`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, yánsè bù hǎo.`, es: `*Omite 可是/但是.`, ok: false, why: `Regla crítica: 可是 o 但是 nunca pueden omitirse tras 虽然.` },
+          { zh: `这双鞋如果大小合适，可是颜色不好。`, py: `Zhè shuāng xié rúguǒ dàxiǎo héshì, kěshì yánsè bù hǎo.`, es: `*Mezcla 如果 con 可是.`, ok: false, why: `如果 va con 就, mientras que 虽然 va con 可是/但是.` }
+        ]
+      },
+      {
+        id: `rp_m_10`, scene: `Misión 2 · Zapatería`, speaker: `售货员`,
+        promptZh: `对不起，这种鞋只有黑的。`, promptPy: `Duìbuqǐ, zhè zhǒng xié zhǐ yǒu hēi de.`, promptEs: `Lo siento, de este tipo solo hay negros.`,
+        hint: `Acepta el diseño diciendo que el estilo está bastante bien y te lo llevas.`,
+        options: [
+          { zh: `这双鞋样子挺好的，就是它吧。`, py: `Zhè shuāng xié yàngzi tǐng hǎo de, jiù shì tā ba.`, es: `El estilo de este par es bastante bueno; me llevo este.`, ok: true, why: `挺 + adj + 的 + 就是它吧.` },
+          { zh: `这双鞋样子挺好，就是他吧。`, py: `Zhè shuāng xié yàngzi tǐng hǎo, jiù shì tā ba.`, es: `*Usa 他 (él, persona) en vez de 它 (ello).`, ok: false, why: `Para objetos se debe usar 它 (tā), no 他.` },
+          { zh: `这双鞋样子太好了，但是不要。`, py: `Zhè shuāng xié yàngzi tài hǎo le, dànshì bú yào.`, es: `*Dice que no lo quiere.`, ok: false, why: `La misión es cerrar el cambio llevándote el par negro.` }
+        ]
+      },
+      {
+        id: `rp_m_11`, scene: `Misión 2 · Caja`, speaker: `王朋`,
+        promptZh: `Preguntas si aceptan tarjeta de crédito aquí.`,
+        promptPy: ``, promptEs: `Pregunta si puedes pasar tarjeta aquí.`,
+        hint: `Usa 你们这儿 + 可以 + 刷卡 + 吗.`,
+        options: [
+          { zh: `你们这儿可以刷卡吗？`, py: `Nǐmen zhèr kěyǐ shuā kǎ ma?`, es: `¿Se puede pagar con tarjeta aquí?`, ok: true, why: `Forma natural y directa para preguntar si aceptan tarjeta.` },
+          { zh: `你们这儿收不收刷卡？`, py: `Nǐmen zhèr shōu bu shōu shuā kǎ?`, es: `*收 va con 信用卡, no con 刷卡.`, ok: false, why: `Se dice 收信用卡 (aceptar tarjeta) o 可以刷卡吗.` },
+          { zh: `你们这儿如果刷卡的话？`, py: `Nǐmen zhèr rúguǒ shuā kǎ de huà?`, es: `*Pregunta incompleta.`, ok: false, why: `Falta la consecuencia tras 的话.` }
+        ]
+      },
+      {
+        id: `rp_m_12`, scene: `Misión 2 · Caja`, speaker: `售货员`,
+        promptZh: `对不起，我们不收信用卡。不过，这双的钱跟那双一样，您不用再付钱了。`, promptPy: ``, promptEs: `No aceptamos tarjeta. Sin embargo, vale igual que aquel par, ya no necesita pagar.`,
+        hint: `¿Por qué dice 不用再付钱了 el vendedor?`,
+        options: [
+          { zh: `因为这双跟那双一样贵，所以我不用再付钱。`, py: `Yīnwèi zhè shuāng gēn nà shuāng yíyàng guì, suǒyǐ wǒ búyòng zài fù qián.`, es: `Porque este par cuesta igual que aquel, por eso no tengo que pagar de nuevo.`, ok: true, why: `Resume con precisión la regla de igualdad y 不用再付钱.` },
+          { zh: `因为这双比那双便宜，所以我不用再付钱。`, py: `Yīnwèi zhè shuāng bǐ nà shuāng piányi, suǒyǐ wǒ búyòng zài fù qián.`, es: `*Dice que es más barato.`, ok: false, why: `El vendedor dijo explícitamente que el precio es igual (一样).` },
+          { zh: `虽然这双跟那双一样，可是我再付钱。`, py: `Suīrán zhè shuāng gēn nà shuāng yíyàng, kěshì wǒ zài fù qián.`, es: `*Dice que pagará de nuevo.`, ok: false, why: `再 significa "otra vez", pero el vendedor dijo 不用再付钱了.` }
+        ]
+      }
+    ];
+    ROLEPLAY_DATA.alto = [
+      {
+        id: `rp_a_1`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `请问，您想买一件什么颜色、多大号的衬衫？`, promptPy: ``, promptEs: ``,
+        hint: `Responde con estructura completa: camisa roja mediana y, si es barata, compras dos.`,
+        options: [
+          { zh: `我想买一件红的、中号的衬衫。如果便宜的话，我就买两件。`, py: `Wǒ xiǎng mǎi yí jiàn hóng de, zhōng hào de chènshān. Rúguǒ piányi de huà, wǒ jiù mǎi liǎng jiàn.`, es: `Quiero comprar una camisa roja mediana. Si es barata, compro dos.`, ok: true, why: `Combina clasificadores 件/两件, modificadores con 的 y 如果…的话…就.` },
+          { zh: `我想买一件红的、中号的衬衫。如果便宜的话，我就买二件。`, py: `Wǒ xiǎng mǎi yí jiàn hóng de, zhōng hào de chènshān. Rúguǒ piányi de huà, wǒ jiù mǎi èr jiàn.`, es: `*Usa 二 en lugar de 两 antes de clasificador.`, ok: false, why: `Delante de un clasificador (件) siempre se usa 两 (liǎng), nunca 二.` },
+          { zh: `我想买一条红的、中号的衬衫。如果便宜的话，我就买两件。`, py: `Wǒ xiǎng mǎi yì tiáo hóng de, zhōng hào de chènshān...`, es: `*Usa 条 para camisa.`, ok: false, why: `衬衫 lleva el clasificador 件, no 条.` }
+        ]
+      },
+      {
+        id: `rp_a_2`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `这件红的虽然很好看，可是只有大号的了。黄的有中号的。`, promptPy: ``, promptEs: ``,
+        hint: `Acepta probarte la amarilla si el precio es igual que la roja.`,
+        options: [
+          { zh: `如果黄的跟红的一样便宜的话，我试一下。`, py: `Rúguǒ huáng de gēn hóng de yíyàng piányi de huà, wǒ shì yíxià.`, es: `Si la amarilla es igual de barata que la roja, me la pruebo.`, ok: true, why: `Integra nominalización (黄的/红的), 跟…一样 y 如果…的话.` },
+          { zh: `虽然黄的跟红的一样便宜的话，我试一下。`, py: `Suīrán huáng de gēn hóng de yíyàng piányi de huà, wǒ shì yíxià.`, es: `*Confunde 虽然 con 如果.`, ok: false, why: `Para condiciones hipotéticas se usa 如果, no 虽然.` },
+          { zh: `如果黄的比红的一样便宜，我试一下。`, py: `Rúguǒ huáng de bǐ hóng de yíyàng piányi, wǒ shì yíxià.`, es: `*Usa 比 con 一样.`, ok: false, why: `Igualdad se expresa con 跟/和…一样.` }
+        ]
+      },
+      {
+        id: `rp_a_3`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `您还想看看裤子吗？我们这儿的裤子长短都很合适。`, promptPy: ``, promptEs: ``,
+        hint: `Pregunta qué tal es cierto pantalón y aclara que si es muy caro no lo compras.`,
+        options: [
+          { zh: `那条裤子怎么样？如果太贵的话，我就不买了。`, py: `Nà tiáo kùzi zěnmeyàng? Rúguǒ tài guì de huà, wǒ jiù bù mǎi le.`, es: `¿Qué tal aquel pantalón? Si es demasiado caro, no lo compro.`, ok: true, why: `Uso preciso de 条, 怎么样 y 太…了 dentro de 如果…的话.` },
+          { zh: `那件裤子怎么样？虽然太贵，我就不买了。`, py: `Nà jiàn kùzi zěnmeyàng? Suīrán tài guì, wǒ jiù bù mǎi le.`, es: `*Clasificador erróneo 件 y confusión 虽然/就.`, ok: false, why: `裤子 usa 条 y la condición exige 如果…就.` },
+          { zh: `那条裤子多贵？如果太贵的话，我不用买。`, py: `Nà tiáo kùzi duō guì? Rúguǒ tài guì de huà, wǒ búyòng mǎi.`, es: `*不用买 no equivale a "no lo compro".`, ok: false, why: `Para decisión de compra se usa 就不买了.` }
+        ]
+      },
+      {
+        id: `rp_a_4`, scene: `Misión 1 · Tienda de ropa`, speaker: `售货员`,
+        promptZh: `这条裤子一点儿也不贵，只要三十二块八毛。您试一下吗？`, promptPy: ``, promptEs: ``,
+        hint: `Di que aunque está barato, no hace falta probártelo porque el largo se ve igual al tuyo.`,
+        options: [
+          { zh: `不用试。这条裤子的长短跟我的一样，可以。`, py: `Búyòng shì. Zhè tiáo kùzi de chángduǎn gēn wǒ de yíyàng, kěyǐ.`, es: `No hace falta probarlo. El largo de este pantalón es igual al mío, está bien.`, ok: true, why: `Combina 不用试, 长短, 跟…一样 y el posesivo 我的.` },
+          { zh: `不用试。这条裤子跟我的长短不一样，可以。`, py: `Búyòng shì. Zhè tiáo kùzi gēn wǒ de chángduǎn bù yíyàng, kěyǐ.`, es: `*Dice que el largo es diferente.`, ok: false, why: `Si fuera diferente, sí tendrías que probártelo.` },
+          { zh: `不试用了。这条裤子的长短比我一样，可以。`, py: `Bú shìyòng le. Zhè tiáo kùzi de chángduǎn bǐ wǒ yíyàng, kěyǐ.`, es: `*Orden erróneo de 不用试 y uso de 比.`, ok: false, why: `Se dice 不用试 y la comparación de igualdad usa 跟.` }
+        ]
+      },
+      {
+        id: `rp_a_5`, scene: `Misión 1 · Caja`, speaker: `售货员`,
+        promptZh: `衬衫二十二块五，裤子三十二块八。`, promptPy: ``, promptEs: ``,
+        hint: `Pregunta cuánto es en total y confirma si puedes pagar con tarjeta de crédito.`,
+        options: [
+          { zh: `一共多少钱？你们这儿可以刷信用卡吗？`, py: `Yígòng duōshao qián? Nǐmen zhèr kěyǐ shuā xìnyòngkǎ ma?`, es: `¿Cuánto es en total? ¿Se puede pagar con tarjeta de crédito aquí?`, ok: true, why: `Combina 一共多少钱 y 刷信用卡.` },
+          { zh: `一共多少块？你们这儿可以找信用卡吗？`, py: `Yígòng duōshao kuài? Nǐmen zhèr kěyǐ zhǎo xìnyòngkǎ ma?`, es: `*多少块 y 找信用卡 son incorrectos.`, ok: false, why: `Se pregunta 多少钱 y la tarjeta se desliza (刷).` },
+          { zh: `多少钱一共？你们这儿收信用卡不？`, py: `Duōshao qián yígòng? Nǐmen zhèr shōu xìnyòngkǎ bù?`, es: `*一共 al final y pregunta incompleta.`, ok: false, why: `一共 va antes del predicado y 收不收信用卡 lleva el verbo repetido.` }
+        ]
+      },
+      {
+        id: `rp_a_6`, scene: `Misión 1 · Caja`, speaker: `售货员`,
+        promptZh: `一共五十五块三毛。我们不收信用卡，请付现金。`, promptPy: ``, promptEs: ``,
+        hint: `Entrega 100 yuanes y confirma el cambio exacto (四十四块七毛).`,
+        options: [
+          { zh: `没问题，给你一百块，请找我四十四块七毛。`, py: `Méi wèntí, gěi nǐ yì bǎi kuài, qǐng zhǎo wǒ sìshísì kuài qī máo.`, es: `Sin problema, aquí tienes 100 yuanes, por favor devuélveme 44.70.`, ok: true, why: `Cálculo monetario exacto y uso correcto de 给 y 找.` },
+          { zh: `没问题，给你一百块，请找我四十四块七分。`, py: `Méi wèntí, gěi nǐ yì bǎi kuài, qǐng zhǎo wǒ sìshísì kuài qī fēn.`, es: `*Confunde 毛 (10 centavos) con 分 (1 centavo).`, ok: false, why: `44.70 son 七毛 (70 centavos), no 七分 (7 centavos).` },
+          { zh: `没问题，找你一百块，请给我四十四块七毛。`, py: `Méi wèntí, zhǎo nǐ yì bǎi kuài, qǐng gěi wǒ sìshísì kuài qī máo.`, es: `*Verbos 给 y 找 invertidos.`, ok: false, why: `El cliente da (给) el billete y el cajero devuelve (找) el cambio.` }
+        ]
+      },
+      {
+        id: `rp_a_7`, scene: `Misión 2 · Zapatería`, speaker: `王朋`,
+        promptZh: `Vuelves a la zapatería: explica que aunque el estilo es bonito, la talla es pequeña y quieres cambiarla.`,
+        promptPy: ``, promptEs: ``,
+        hint: `Usa 虽然…可是… + 太小了 + 能不能换一双.`,
+        options: [
+          { zh: `对不起，这双鞋虽然样子挺好的，可是太小了，能不能换一双？`, py: `Duìbuqǐ, zhè shuāng xié suīrán yàngzi tǐng hǎo de, kěshì tài xiǎo le, néng bu néng huàn yì shuāng?`, es: `Disculpe, aunque el estilo de este par es bastante bueno, es demasiado pequeño, ¿puedo cambiarlo?`, ok: true, why: `Oración compuesta impecable con 虽然…可是 y 换一双.` },
+          { zh: `对不起，这双鞋虽然样子挺好的，太小了，能不能换一双？`, py: `Duìbuqǐ, zhè shuāng xié suīrán yàngzi tǐng hǎo de, tài xiǎo le...`, es: `*Falta 可是/但是.`, ok: false, why: `Nunca omitas 可是 o 但是 en una oración concesiva con 虽然.` },
+          { zh: `对不起，这只鞋虽然样子挺好的，可是太小了，能不能换一只？`, py: `Duìbuqǐ, zhè zhī xié suīrán yàngzi tǐng hǎo de...`, es: `*Usa 只 (un solo zapato) en vez de 双 (el par).`, ok: false, why: `Se cambia el par completo: 一双鞋.` }
+        ]
+      },
+      {
+        id: `rp_a_8`, scene: `Misión 2 · Zapatería`, speaker: `售货员`,
+        promptZh: `您试试这双。这双是多大号的？`, promptPy: ``, promptEs: ``,
+        hint: `Di que este par es igual de pequeño que aquel y pregunta si hay uno más grande.`,
+        options: [
+          { zh: `也不行，这双跟那双一样小。有没有大一点儿的？`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng yíyàng xiǎo. Yǒu méiyǒu dà yìdiǎnr de?`, es: `Tampoco sirve, este par es igual de pequeño que aquel. ¿Tiene uno un poco más grande?`, ok: true, why: `Usa 跟…一样 y el nominalizador 大一点儿的.` },
+          { zh: `也不行，这双跟那双一样大小。有没有多大号的？`, py: `Yě bù xíng, zhè shuāng gēn nà shuāng yíyàng dàxiǎo. Yǒu méiyǒu duō dà hào de?`, es: `*Uso erróneo de 多大 en pregunta de existencia.`, ok: false, why: `多大 es interrogativo; para pedir una talla mayor se usa 大一点儿的.` },
+          { zh: `也不行，这双比那双一样小。有没有大号？`, py: `Yě bù xíng, zhè shuāng bǐ nà shuāng yíyàng xiǎo...`, es: `*Usa 比 con 一样.`, ok: false, why: `一样 nunca va con 比, siempre con 跟 o 和.` }
+        ]
+      },
+      {
+        id: `rp_a_9`, scene: `Misión 2 · Zapatería`, speaker: `售货员`,
+        promptZh: `大一号的只有黑的和咖啡色的，您看黑的怎么样？`, promptPy: ``, promptEs: ``,
+        hint: `Usa 虽然…但是… para decir que aunque la talla del negro queda bien, prefieres ver el café.`,
+        options: [
+          { zh: `黑的虽然大小合适，但是我更想看看咖啡色的。`, py: `Hēi de suīrán dàxiǎo héshì, dànshì wǒ gèng xiǎng kànkan kāfēisè de.`, es: `Aunque el negro es de talla adecuada, prefiero ver el de color café.`, ok: true, why: `Sujeto nominalizado (黑的) + 虽然…但是… + 咖啡色的.` },
+          { zh: `虽然黑的大小合适，我更想看看咖啡色的。`, py: `Suīrán hēi de dàxiǎo héshì, wǒ gèng xiǎng kànkan kāfēisè de.`, es: `*Falta 但是/可是.`, ok: false, why: `La segunda cláusula exige 但是 o 可是.` },
+          { zh: `黑的虽然长短合适，但是我更想看看咖啡。`, py: `Hēi de suīrán chángduǎn héshì, dànshì wǒ gèng xiǎng kànkan kāfēi.`, es: `*长短 es para pantalones/ropa; 咖啡 sin 色 es bebida.`, ok: false, why: `Para zapatos se usa 大小 y el color es 咖啡色.` }
+        ]
+      },
+      {
+        id: `rp_a_10`, scene: `Misión 2 · Zapatería`, speaker: `售货员`,
+        promptZh: `抱歉，咖啡色的刚才卖完了，这种鞋现在只有黑的。`, promptPy: ``, promptEs: ``,
+        hint: `Concede que solo hay negros, pero como el estilo es bueno y el precio igual, te los llevas.`,
+        options: [
+          { zh: `虽然只有黑的，但是样子挺好的，就是它吧！`, py: `Suīrán zhǐ yǒu hēi de, dànshì yàngzi tǐng hǎo de, jiù shì tā ba!`, es: `Aunque solo hay negros, el estilo es bastante bueno; ¡me llevo este!`, ok: true, why: `Excelente síntesis concesiva con cierre natural 就是它吧.` },
+          { zh: `如果只有黑的，但是样子挺好的，就是它吧！`, py: `Rúguǒ zhǐ yǒu hēi de, dànshì yàngzi tǐng hǎo de, jiù shì tā ba!`, es: `*Mezcla 如果 con 但是.`, ok: false, why: `如果 introduce condición (con 就), no concesión (虽然…但是).` },
+          { zh: `虽然只有黑的，可是样子挺好，就是它吗？`, py: `Suīrán zhǐ yǒu hēi de, kěshì yàngzi tǐng hǎo, jiù shì tā ma?`, es: `*Termina con 吗 (pregunta) en vez de 吧 (decisión).`, ok: false, why: `La expresión de decisión es 就是它吧.` }
+        ]
+      },
+      {
+        id: `rp_a_11`, scene: `Misión 2 · Caja`, speaker: `王朋`,
+        promptZh: `Quieres confirmar: "Si la nueva talla cuesta más cara, ¿se puede pagar la diferencia con tarjeta?"`,
+        promptPy: ``, promptEs: ``,
+        hint: `Usa 如果…的话 + 可以刷卡吗.`,
+        options: [
+          { zh: `如果这双更贵的话，可以刷信用卡吗？`, py: `Rúguǒ zhè shuāng gèng guì de huà, kěyǐ shuā xìnyòngkǎ ma?`, es: `Si este par es más caro, ¿se puede pagar con tarjeta de crédito?`, ok: true, why: `Estructura condicional perfecta aplicada al contexto de pago.` },
+          { zh: `如果这双贵的话，刷信用卡可以吗？`, py: `Rúguǒ zhè shuāng guì de huà, shuā xìnyòngkǎ kěyǐ ma?`, es: `Si este par es caro... (falta comparación).`, ok: false, why: `Para "más caro" falta 更 o 比那双贵.` },
+          { zh: `虽然这双更贵的话，可以刷信用卡吗？`, py: `Suīrán zhè shuāng gèng guì de huà, kěyǐ shuā xìnyòngkǎ ma?`, es: `*Mezcla 虽然 con 的话.`, ok: false, why: `虽然 nunca se combina con 的话.` }
+        ]
+      },
+      {
+        id: `rp_a_12`, scene: `Misión 2 · Caja`, speaker: `售货员`,
+        promptZh: `虽然我们不收信用卡，不过这双的钱跟那双一样，您不用再付钱了。`, promptPy: ``, promptEs: ``,
+        hint: `¿Qué indica el 了 al final de 您不用再付钱了？`,
+        options: [
+          { zh: `表示情况有变化：因为价钱一样，所以不用再付钱了。`, py: `Biǎoshì qíngkuàng yǒu biànhuà: yīnwèi jiàqian yíyàng, suǒyǐ búyòng zài fù qián le.`, es: `Indica cambio de situación: como el precio es igual, ya no tiene que volver a pagar.`, ok: true, why: `Exacto: 了 al final señala un cambio respecto a la expectativa de tener que pagar.` },
+          { zh: `表示动作已经做完了，所以今天还要再付一次钱。`, py: `Biǎoshì dòngzuò yǐjīng zuò wán le...`, es: `*Dice que hay que pagar otra vez.`, ok: false, why: `不用再付钱了 significa explícitamente que NO hace falta pagar de nuevo.` },
+          { zh: `表示这里可以刷信用卡，不用付现金。`, py: `Biǎoshì zhèlǐ kěyǐ shuā xìnyòngkǎ...`, es: `*Dice que aceptan tarjeta.`, ok: false, why: `El vendedor dijo 我们不收信用卡 (no aceptamos tarjeta).` }
+        ]
+      }
+    ];
+
+    // 7 Grammar Points adapting to Global Level
+    const GRAMMAR_POINTS = [
+      {
+        id: `g1`,
+        title: `1. El adverbio 多 (duō) para grado o magnitud`,
+        formula: `多 (duō) + Adjetivo (+ 的)?`,
+        desc: {
+          bajo: `Se coloca antes de un adjetivo para preguntar "¿qué tan...?" o "¿de qué talla?". Ej.: 多大？ (¿De qué talla?).`,
+          medio: `Indaga sobre una medida en escala (talla, altura, peso, distancia). Con 的 al final (多大的？) omite el sustantivo ya conocido.`,
+          alto: `En preguntas indirectas o con 有: 那个商店有多远？ Siempre usa el adjetivo positivo (多高, 多大, 多远), nunca el negativo (*多矮).`
+        },
+        examples: [
+          { zh: `你想买多大的衬衫？`, py: `Nǐ xiǎng mǎi duō dà de chènshān?`, es: `¿De qué talla de camisa quieres comprar?` },
+          { zh: `那个商店离这儿有多远？`, py: `Nà ge shāngdiàn lí zhèr yǒu duō yuǎn?`, es: `¿Qué tan lejos está aquella tienda de aquí?` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo preguntas "¿De qué talla?" al vendedor?`, opts: [
+            { zh: `多大的？`, py: `Duō dà de?`, es: `¿De qué talla?`, ok: true },
+            { zh: `多少的？`, py: `Duōshao de?`, es: `¿Cuántos?`, ok: false }
+          ]},
+          medio: { q: `Completa: "那个图书馆有___高？" (¿Qué tan alta es esa biblioteca?)`, opts: [
+            { zh: `这个图书馆有多高？`, py: `Zhè ge túshūguǎn yǒu duō gāo?`, es: `¿Qué tan alta es esta biblioteca?`, ok: true },
+            { zh: `这个图书馆有几高？`, py: `Zhè ge túshūguǎn yǒu jǐ gāo?`, es: `*Incorrecto usar 几 con adjetivo.`, ok: false }
+          ]},
+          alto: { q: `Elige la pregunta gramaticalmente natural para distancia:`, opts: [
+            { zh: `你的宿舍离商店有多远？`, py: `Nǐ de sùshè lí shāngdiàn yǒu duō yuǎn?`, es: `¿Qué tan lejos está tu dormitorio de la tienda?`, ok: true },
+            { zh: `你的宿舍离商店有多近？`, py: `Nǐ de sùshè lí shāngdiàn yǒu duō jìn?`, es: `*En preguntas neutras no se usa 近 con 多.`, ok: false }
+          ]}
+        }
+      },
+      {
+        id: `g2`,
+        title: `2. Estructura condicional 如果……的话 (rúguǒ... de huà)`,
+        formula: `(如果) + [Condición] + (的话)，+ [Sujeto] + 就 (jiù) + [Consecuencia]`,
+        desc: {
+          bajo: `Significa "Si [pasa X], entonces [hago Y]". 如果 va al inicio y 的话 cierra la condición.`,
+          medio: `El adverbio 就 (jiù) va obligatorio antes del verbo de consecuencia. Al hablar puedes omitir 如果 o 的话, pero nunca ambos si se pierde el sentido.`,
+          alto: `Solo se usa para condiciones hipotéticas, nunca para "whether or not" (¿si voy o no? = 去不去).`
+        },
+        examples: [
+          { zh: `如果长短合适的话，我就买。`, py: `Rúguǒ chángduǎn héshì de huà, wǒ jiù mǎi.`, es: `Si el largo es adecuado, entonces lo compro.` },
+          { zh: `如果明天不下雨的话，我就去商店。`, py: `Rúguǒ míngtiān bú xiàyǔ de huà, wǒ jiù qù shāngdiàn.`, es: `Si mañana no llueve, voy a la tienda.` }
+        ],
+        checks: {
+          bajo: { q: `¿Cuál oración dice "Si es barato, lo compro"?`, opts: [
+            { zh: `如果便宜的话，我就买。`, py: `Rúguǒ piányi de huà, wǒ jiù mǎi.`, es: `Si es barato, lo compro.`, ok: true },
+            { zh: `虽然便宜的话，我就买。`, py: `Suīrán piányi de huà, wǒ jiù mǎi.`, es: `*Mezcla 虽然 con 的话.`, ok: false }
+          ]},
+          medio: { q: `¿Dónde va 就 (jiù) en la oración condicional?`, opts: [
+            { zh: `如果大小合适的话，我就换这双。`, py: `Rúguǒ dàxiǎo héshì de huà, wǒ jiù huàn zhè shuāng.`, es: `Si la talla queda bien, cambio por este par.`, ok: true },
+            { zh: `如果大小合适的话，就我换这双。`, py: `Rúguǒ dàxiǎo héshì de huà, jiù wǒ huàn zhè shuāng.`, es: `*就 nunca va antes del sujeto.`, ok: false }
+          ]},
+          alto: { q: `¿Cómo dices "No sé si iré o no a la zapatería"? (NO hipotética)`, opts: [
+            { zh: `我还不知道我去不去鞋店。`, py: `Wǒ hái bù zhīdào wǒ qù bu qù xiédiàn.`, es: `Todavía no sé si voy o no a la zapatería.`, ok: true },
+            { zh: `我还不知道如果我去鞋店的话。`, py: `Wǒ hái bù zhīdào rúguǒ wǒ qù xiédiàn de huà.`, es: `*Error: 如果 no traduce "whether or not".`, ok: false }
+          ]}
+        }
+      },
+      {
+        id: `g3`,
+        title: `3. Contraste concesivo 虽然……可是/但是……`,
+        formula: `(虽然) + [Cláusula A]，+ 可是 / 但是 + [Cláusula B]`,
+        desc: {
+          bajo: `Significa "Aunque [A], pero [B]". En español no decimos "aunque... pero", pero en chino es obligatorio usar ambos.`,
+          medio: `虽然 puede ir antes o después del sujeto. Regla de oro: 可是 o 但是 NUNCA se pueden omitir en la segunda cláusula.`,
+          alto: `不过 (búguò) también introduce un contraste más suave ("sin embargo"), muy común en atención al cliente.`
+        },
+        examples: [
+          { zh: `这双鞋虽然大小合适，可是颜色不好。`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, kěshì yánsè bù hǎo.`, es: `Aunque este par es de la talla adecuada, el color no es bueno.` },
+          { zh: `虽然这双鞋很便宜，但是大小不合适。`, py: `Suīrán zhè shuāng xié hěn piányi, dànshì dàxiǎo bù héshì.`, es: `Aunque este par es barato, la talla no es adecuada.` }
+        ],
+        checks: {
+          bajo: { q: `Elige la frase correcta:`, opts: [
+            { zh: `虽然很贵，可是很好看。`, py: `Suīrán hěn guì, kěshì hěn hǎokàn.`, es: `Aunque es caro, es muy bonito.`, ok: true },
+            { zh: `虽然很贵，很好看。`, py: `Suīrán hěn guì, hěn hǎokàn.`, es: `*Falta 可是/但是.`, ok: false }
+          ]},
+          medio: { q: `Une: "El pantalón es barato" / "el largo no queda bien":`, opts: [
+            { zh: `这条裤子虽然便宜，可是长短不合适。`, py: `Zhè tiáo kùzi suīrán piányi, kěshì chángduǎn bù héshì.`, es: `Aunque este pantalón es barato, el largo no queda bien.`, ok: true },
+            { zh: `虽然这条裤子便宜，长短不合适。`, py: `Suīrán zhè tiáo kùzi piányi, chángduǎn bù héshì.`, es: `*Omite 可是/但是.`, ok: false }
+          ]},
+          alto: { q: `Identifica la oración con contraste suave correcto:`, opts: [
+            { zh: `我们不收信用卡，不过这双的钱跟那双一样。`, py: `Wǒmen bù shōu xìnyòngkǎ, búguò zhè shuāng de qián gēn nà shuāng yíyàng.`, es: `No aceptamos tarjeta; sin embargo, cuesta igual que aquel par.`, ok: true },
+            { zh: `虽然我们不收信用卡，所以这双的钱跟那双一样。`, py: `Suīrán wǒmen bù shōu xìnyòngkǎ, suǒyǐ...`, es: `*Mezcla 虽然 con 所以.`, ok: false }
+          ]}
+        }
+      },
+      {
+        id: `g4`,
+        title: `4. Atributo y nominalización con ……的 (de)`,
+        formula: `Adjetivo / Talla / Color + 的 (+ Sustantivo omitido)`,
+        desc: {
+          bajo: `Cuando el objeto ya está claro (camisa, zapato), se omite el sustantivo y queda Adjetivo + 的: 红的 ("la roja"), 中号的 ("la mediana").`,
+          medio: `Funciona con colores (咖啡色的), tallas (大号的), adjetivos (便宜的) y frases (便宜一点儿的).`,
+          alto: `Permite construir comparaciones compactas sin repetir el sustantivo: 贵的衣服和便宜的衣服不一样 / 你的衬衫跟我的一样.`
+        },
+        examples: [
+          { zh: `你喜欢什么颜色的？我喜欢穿红的。`, py: `Nǐ xǐhuan shénme yánsè de? Wǒ xǐhuan chuān hóng de.`, es: `¿De qué color te gusta? Me gusta usar la roja.` },
+          { zh: `这种鞋只有黑的，没有咖啡色的。`, py: `Zhè zhǒng xié zhǐ yǒu hēi de, méiyǒu kāfēisè de.`, es: `De este tipo solo hay negros, no hay color café.` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo dices "la talla grande" omitiendo la palabra "camisa"?`, opts: [
+            { zh: `大号的`, py: `Dà hào de`, es: `La de talla grande`, ok: true },
+            { zh: `大号`, py: `Dà hào`, es: `Talla grande (sin nominalizar)`, ok: false }
+          ]},
+          medio: { q: `¿Cómo preguntas "¿Tiene de color café?" hablando de zapatos?`, opts: [
+            { zh: `有没有咖啡色的？`, py: `Yǒu méiyǒu kāfēisè de?`, es: `¿Tiene de color café?`, ok: true },
+            { zh: `有没有咖啡？`, py: `Yǒu méiyǒu kāfēi?`, es: `¿Tiene café (bebida)?`, ok: false }
+          ]},
+          alto: { q: `Completa: "我的裤子跟___一样长。" (Mi pantalón es igual de largo que el tuyo)`, opts: [
+            { zh: `我的裤子跟你的一样长。`, py: `Wǒ de kùzi gēn nǐ de yíyàng cháng.`, es: `Mi pantalón es igual de largo que el tuyo.`, ok: true },
+            { zh: `我的裤子跟你一样长。`, py: `Wǒ de kùzi gēn nǐ yíyàng cháng.`, es: `*Compara un pantalón con una persona (你).`, ok: false }
+          ]}
+        }
+      },
+      {
+        id: `g5`,
+        title: `5. El verbo 换 (huàn) y frases para cambiar mercancía`,
+        formula: `能不能 + 换 + 一双/一件 + (Sustantivo)? · 大小合适`,
+        desc: {
+          bajo: `换 (huàn) significa "cambiar o intercambiar". Para zapatos se dice 换一双 ("cambiar por otro par").`,
+          medio: `Combina motivos de cambio: 太小了 (demasiado pequeño), 太大了 (demasiado grande), 大小合适 (talla adecuada), 长短合适 (largo adecuado).`,
+          alto: `Si el precio no cambia, se usa 不用再付钱了 (no necesita pagar de nuevo), donde 再 = otra vez en el futuro.`
+        },
+        examples: [
+          { zh: `这双鞋太小了，能不能换一双？`, py: `Zhè shuāng xié tài xiǎo le, néng bu néng huàn yì shuāng?`, es: `Este par de zapatos es muy pequeño, ¿puedo cambiarlo?` },
+          { zh: `这双的钱跟那双一样，您不用再付钱了。`, py: `Zhè shuāng de qián gēn nà shuāng yíyàng, nín búyòng zài fù qián le.`, es: `El precio de este par es igual a aquel, ya no necesita pagar de nuevo.` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo pides cambiar un par de zapatos?`, opts: [
+            { zh: `能不能换一双？`, py: `Néng bu néng huàn yì shuāng?`, es: `¿Puedo cambiarlo por otro par?`, ok: true },
+            { zh: `能不能换一只？`, py: `Néng bu néng huàn yì zhī?`, es: `*Cambiar un solo zapato.`, ok: false }
+          ]},
+          medio: { q: `¿Qué adjetivo usas para la talla de zapatos?`, opts: [
+            { zh: `这双鞋大小合适。`, py: `Zhè shuāng xié dàxiǎo héshì.`, es: `Este par de zapatos es de talla adecuada.`, ok: true },
+            { zh: `这双鞋长短合适。`, py: `Zhè shuāng xié chángduǎn héshì.`, es: `*长短 es para longitud de pantalones.`, ok: false }
+          ]},
+          alto: { q: `Elige la frase correcta para "ya no hace falta pagar de nuevo":`, opts: [
+            { zh: `您不用再付钱了。`, py: `Nín búyòng zài fù qián le.`, es: `Ya no necesita pagar de nuevo.`, ok: true },
+            { zh: `您不用又付钱了。`, py: `Nín búyòng yòu fù qián le.`, es: `*又 es para acciones ya ocurridas en el pasado.`, ok: false }
+          ]}
+        }
+      },
+      {
+        id: `g6`,
+        title: `6. Clasificadores 件 / 条 / 双 + 一共 y 找钱`,
+        formula: `一件衬衫 · 一条裤子 · 一双鞋 · 一共 X 块 Y 毛 · 找您 Z`,
+        desc: {
+          bajo: `件 (jiàn) para camisas/abrigos, 条 (tiáo) para pantalones, 双 (shuāng) para pares de zapatos. Dinero: 块 (yuan), 毛 (10 centavos), 分 (1 centavo).`,
+          medio: `En precios seguidos se puede omitir la última unidad: 二十二块五 (22.50 = 22 kuài 5 máo). 一共 (en total) + 找钱 (dar cambio).`,
+          alto: `Dos unidades siempre usan 两 delante de clasificadores: 两件衬衫, 两条裤子, 两双鞋 (nunca 二). Un solo zapato usa 只 (一只鞋).`
+        },
+        examples: [
+          { zh: `衬衫二十二块五，裤子三十二块八，一共五十五块三毛钱。`, py: `Chènshān èrshí'èr kuài wǔ, kùzi sānshí'èr kuài bā, yígòng wǔshíwǔ kuài sān máo qián.`, es: `Camisa 22.50, pantalón 32.80, total 55.30.` },
+          { zh: `给你一百块，找您四十四块七毛。`, py: `Gěi nǐ yì bǎi kuài, zhǎo nín sìshísì kuài qī máo.`, es: `Aquí tienes 100, le devuelvo 44.70 de cambio.` }
+        ],
+        checks: {
+          bajo: { q: `¿Qué clasificador lleva 裤子 (pantalón)?`, opts: [
+            { zh: `一条裤子`, py: `yì tiáo kùzi`, es: `Un pantalón`, ok: true },
+            { zh: `一双裤子`, py: `yì shuāng kùzi`, es: `*Incorrecto.`, ok: false }
+          ]},
+          medio: { q: `¿Cómo se dice 32.80 yuanes de forma natural?`, opts: [
+            { zh: `三十二块八`, py: `sānshí'èr kuài bā`, es: `32.80 yuanes`, ok: true },
+            { zh: `三十二块八分`, py: `sānshí'èr kuài bā fēn`, es: `*Esto sería 32.08 yuanes.`, ok: false }
+          ]},
+          alto: { q: `Elige la combinación correcta para "dos pares de zapatos":`, opts: [
+            { zh: `两双鞋`, py: `liǎng shuāng xié`, es: `Dos pares de zapatos`, ok: true },
+            { zh: `二双鞋`, py: `èr shuāng xié`, es: `*Nunca 二 antes de clasificador.`, ok: false }
+          ]}
+        }
+      },
+      {
+        id: `g7`,
+        title: `7. Igualdad 跟……一样 y preguntas 怎么样 / 多少钱`,
+        formula: `A + 跟 / 和 + B + (不)一样 (+ Adjetivo) · ……怎么样？ · 一共多少钱？`,
+        desc: {
+          bajo: `跟…一样 significa "igual que". 怎么样 pregunta "¿qué tal?" para pedir opinión sobre ropa o zapatos.`,
+          medio: `Si añades un adjetivo tras 一样 (一样大, 一样长, 一样贵), indicas igualdad en ese rasgo específico.`,
+          alto: `Ojo: 这双跟那双一样大 significa "son del mismo tamaño", NO que ambos sean grandes. Nunca uses 比 antes de 一样.`
+        },
+        examples: [
+          { zh: `这双跟那双一样大。`, py: `Zhè shuāng gēn nà shuāng yíyàng dà.`, es: `Este par es del mismo tamaño que aquel.` },
+          { zh: `这条裤子怎么样？一共多少钱？`, py: `Zhè tiáo kùzi zěnmeyàng? Yígòng duōshao qián?`, es: `¿Qué tal este pantalón? ¿Cuánto es en total?` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo dices "Tu camisa es igual a la mía"?`, opts: [
+            { zh: `你的衬衫跟我的一样。`, py: `Nǐ de chènshān gēn wǒ de yíyàng.`, es: `Tu camisa es igual a la mía.`, ok: true },
+            { zh: `你的衬衫比我的一样。`, py: `Nǐ de chènshān bǐ wǒ de yíyàng.`, es: `*比 no se usa con 一样.`, ok: false }
+          ]},
+          medio: { q: `¿Cómo dices "Este pantalón es tan caro como aquel"?`, opts: [
+            { zh: `这条裤子跟那条一样贵。`, py: `Zhè tiáo kùzi gēn nà tiáo yíyàng guì.`, es: `Este pantalón es tan caro como aquel.`, ok: true },
+            { zh: `这条裤子跟那条贵一样。`, py: `Zhè tiáo kùzi gēn nà tiáo guì yíyàng.`, es: `*El adjetivo va después de 一样.`, ok: false }
+          ]},
+          alto: { q: `¿Cuál oración compara dos prendas correctamente?`, opts: [
+            { zh: `贵的衣服和便宜的衣服不一样。`, py: `Guì de yīfu hé piányi de yīfu bù yíyàng.`, es: `La ropa cara y la barata no son iguales.`, ok: true },
+            { zh: `贵的衣服跟便宜的衣服一样不。`, py: `Guì de yīfu gēn piányi de yīfu yíyàng bù.`, es: `*La negación 不 va antes de 一样.`, ok: false }
+          ]}
+        }
+      }
+    ];
+
+    // Builder (type: 'order') & Error Diagnostics (type: 'fix') — 12 per level (36 total)
+    const BUILDER_DATA = {
+      bajo: [
+        { id: `b_b_1`, type: `order`, promptEs: `Ordena: "Quisiera comprar una camisa."`, tokens: [`我想买`, `一件`, `衬衫。`], answer: `我想买一件衬衫。`, exp: `Sujeto (我) + modal/verbo (想买) + numeral-clasificador (一件) + sustantivo (衬衫).` },
+        { id: `b_b_2`, type: `fix`, promptEs: `Detecta y corrige el clasificador incorrecto:`, brokenZh: `我想买一件裤子。`, options: [
+          { zh: `我想买一条裤子。`, py: `Wǒ xiǎng mǎi yì tiáo kùzi.`, ok: true },
+          { zh: `我想买一双裤子。`, py: `Wǒ xiǎng mǎi yì shuāng kùzi.`, ok: false }
+        ], exp: `裤子 (pantalón) usa el clasificador 条 (tiáo) por su forma alargada, no 件.` },
+        { id: `b_b_3`, type: `order`, promptEs: `Ordena: "Me gusta usar la roja."`, tokens: [`我`, `喜欢穿`, `红的。`], answer: `我喜欢穿红的。`, exp: `红的 nominaliza el adjetivo rojo ("la roja") omitiendo 衬衫.` },
+        { id: `b_b_4`, type: `fix`, promptEs: `Corrige el clasificador para zapatos:`, brokenZh: `这双鞋太小了，我想换一条。`, options: [
+          { zh: `这双鞋太小了，我想换一双。`, py: `Zhè shuāng xié tài xiǎo le, wǒ xiǎng huàn yì shuāng.`, ok: true },
+          { zh: `这双鞋太小了，我想换一件。`, py: `Zhè shuāng xié tài xiǎo le, wǒ xiǎng huàn yí jiàn.`, ok: false }
+        ], exp: `Un par de zapatos siempre usa 双 (shuāng).` },
+        { id: `b_b_5`, type: `order`, promptEs: `Ordena: "¿De qué talla?"`, tokens: [`这件`, `衬衫`, `多大的？`], answer: `这件衬衫多大的？`, exp: `多 + 大 + 的 pregunta la talla o el tamaño.` },
+        { id: `b_b_6`, type: `fix`, promptEs: `Corrige la palabra de "no hace falta":`, brokenZh: `不用了试，可以。`, options: [
+          { zh: `不用试，可以。`, py: `Búyòng shì, kěyǐ.`, ok: true },
+          { zh: `不试用了，可以。`, py: `Bú shìyòng le, kěyǐ.`, ok: false }
+        ], exp: `不用 va directamente antes del verbo 试 ("no hace falta probar").` },
+        { id: `b_b_7`, type: `order`, promptEs: `Ordena: "¿Cuánto es en total?"`, tokens: [`请问，`, `一共`, `多少钱？`], answer: `请问，一共多少钱？`, exp: `一共 siempre se coloca antes de 多少钱.` },
+        { id: `b_b_8`, type: `fix`, promptEs: `Corrige la unidad monetaria (100 yuanes):`, brokenZh: `给你一百毛。`, options: [
+          { zh: `给你一百块。`, py: `Gěi nǐ yì bǎi kuài.`, ok: true },
+          { zh: `给你一百钱。`, py: `Gěi nǐ yì bǎi qián.`, ok: false }
+        ], exp: `La unidad hablada del yuan es 块 (kuài); 毛 son decenas de centavos.` },
+        { id: `b_b_9`, type: `order`, promptEs: `Ordena: "Este par es igual de grande que aquel."`, tokens: [`这双`, `跟那双`, `一样大。`], answer: `这双跟那双一样大。`, exp: `Patrón de igualdad: A + 跟 + B + 一样 + Adjetivo.` },
+        { id: `b_b_10`, type: `fix`, promptEs: `Corrige el color "café / marrón":`, brokenZh: `有没有咖啡的？`, options: [
+          { zh: `有没有咖啡色的？`, py: `Yǒu méiyǒu kāfēisè de?`, ok: true },
+          { zh: `有没有咖啡件？`, py: `Yǒu méiyǒu kāfēi jiàn?`, ok: false }
+        ], exp: `Sin 色, 咖啡 es la bebida; el color es 咖啡色.` },
+        { id: `b_b_11`, type: `order`, promptEs: `Ordena: "¿Se puede pagar con tarjeta aquí?"`, tokens: [`你们这儿`, `可以`, `刷卡吗？`], answer: `你们这儿可以刷卡吗？`, exp: `Lugar (你们这儿) + modal (可以) + acción (刷卡) + 吗.` },
+        { id: `b_b_12`, type: `fix`, promptEs: `Corrige el pronombre para objetos ("me llevo este"):`, brokenZh: `这双鞋挺好的，就是他吧。`, options: [
+          { zh: `这双鞋挺好的，就是它吧。`, py: `Zhè shuāng xié tǐng hǎo de, jiù shì tā ba.`, ok: true },
+          { zh: `这双鞋挺好的，就是她吧。`, py: `Zhè shuāng xié tǐng hǎo de, jiù shì tā ba.`, ok: false }
+        ], exp: `Para cosas u objetos se escribe 它 (tā), no 他 ni 她.` }
+      ],
+      medio: [
+        { id: `b_m_1`, type: `order`, promptEs: `Ordena: "Si el largo es adecuado, entonces lo compro."`, tokens: [`如果`, `长短合适的`, `话，`, `我就买。`], answer: `如果长短合适的话，我就买。`, exp: `Condicional completo: 如果 + condición + 的话，+ sujeto + 就 + verbo.` },
+        { id: `b_m_2`, type: `fix`, promptEs: `Corrige el error en la oración concesiva:`, brokenZh: `这双鞋虽然大小合适，颜色不好。`, options: [
+          { zh: `这双鞋虽然大小合适，可是颜色不好。`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, kěshì yánsè bù hǎo.`, ok: true },
+          { zh: `这双鞋虽然大小合适，所以颜色不好。`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, suǒyǐ yánsè bù hǎo.`, ok: false }
+        ], exp: `虽然 exige obligatoriamente 可是 o 但是 en la segunda cláusula.` },
+        { id: `b_m_3`, type: `order`, promptEs: `Ordena: "¿De qué color te gusta? ¿Amarilla o roja?"`, tokens: [`你喜欢`, `什么颜色的？`, `黄的`, `还是红的？`], answer: `你喜欢什么颜色的？黄的还是红的？`, exp: `还是 conecta opciones en una pregunta disyuntiva.` },
+        { id: `b_m_4`, type: `fix`, promptEs: `Corrige el uso de 比 con 一样:`, brokenZh: `这双鞋比那双鞋一样大。`, options: [
+          { zh: `这双鞋跟那双鞋一样大。`, py: `Zhè shuāng xié gēn nà shuāng xié yíyàng dà.`, ok: true },
+          { zh: `这双鞋比那双鞋一样。`, py: `Zhè shuāng xié bǐ nà shuāng xié yíyàng.`, ok: false }
+        ], exp: `一样 se combina con 跟 o 和, nunca con 比.` },
+        { id: `b_m_5`, type: `order`, promptEs: `Ordena: "Aunque este pantalón es barato, no es de talla adecuada."`, tokens: [`虽然`, `这条裤子`, `很便宜，`, `可是`, `长短不合适。`], answer: `虽然这条裤子很便宜，可是长短不合适。`, exp: `Usa 虽然…可是 y 长短 (longitud) para pantalones.` },
+        { id: `b_m_6`, type: `fix`, promptEs: `Corrige la posición de 就:`, brokenZh: `如果这件衬衫很便宜的话，就我买。`, options: [
+          { zh: `如果这件衬衫很便宜的话，我就买。`, py: `Rúguǒ zhè jiàn chènshān hěn piányi de huà, wǒ jiù mǎi.`, ok: true },
+          { zh: `如果这件衬衫很便宜，话就我买。`, py: `Rúguǒ zhè jiàn chènshān hěn piányi, huà jiù wǒ mǎi.`, ok: false }
+        ], exp: `El adverbio 就 siempre va después del sujeto (我) y antes del verbo (买).` },
+        { id: `b_m_7`, type: `order`, promptEs: `Ordena: "Le devuelvo 44.70 yuanes de cambio."`, tokens: [`找您`, `四十四块`, `七毛。`], answer: `找您四十四块七毛。`, exp: `找 + persona + monto (块 + 毛).` },
+        { id: `b_m_8`, type: `fix`, promptEs: `Corrige el término para "talla" de zapatos:`, brokenZh: `这双鞋虽然长短合适，可是太贵了。`, options: [
+          { zh: `这双鞋虽然大小合适，可是太贵了。`, py: `Zhè shuāng xié suīrán dàxiǎo héshì, kěshì tài guì le.`, ok: true },
+          { zh: `这双鞋虽然多大合适，可是太贵了。`, py: `Zhè shuāng xié suīrán duō dà héshì, kěshì tài guì le.`, ok: false }
+        ], exp: `Para talla de zapatos o ropa general se usa 大小, mientras que 长短 es el largo.` },
+        { id: `b_m_9`, type: `order`, promptEs: `Ordena: "De este tipo de zapatos solo hay negros."`, tokens: [`这种鞋`, `只有`, `黑的。`], answer: `这种鞋只有黑的。`, exp: `种 (zhǒng) clasifica tipos/clases y 只 significa "solamente".` },
+        { id: `b_m_10`, type: `fix`, promptEs: `Corrige el adverbio de repetición futura:`, brokenZh: `这双的钱跟那双一样，您不用又付钱了。`, options: [
+          { zh: `这双的钱跟那双一样，您不用再付钱了。`, py: `Zhè shuāng de qián gēn nà shuāng yíyàng, nín búyòng zài fù qián le.`, ok: true },
+          { zh: `这双的钱跟那双一样，您不用多付钱了。`, py: `Zhè shuāng de qián gēn nà shuāng yíyàng, nín búyòng duō fù qián le.`, ok: false }
+        ], exp: `Para repeticiones futuras o hipotéticas (no tener que pagar de nuevo) se usa 再, no 又.` },
+        { id: `b_m_11`, type: `order`, promptEs: `Ordena: "¿Qué tan lejos está aquella tienda?"`, tokens: [`那个`, `商店`, `有多远？`], answer: `那个商店有多远？`, exp: `Sujeto + 有 + 多 + adjetivo (远).` },
+        { id: `b_m_12`, type: `fix`, promptEs: `Corrige la pregunta con 多 + adjetivo:`, brokenZh: `你今年多少大？`, options: [
+          { zh: `你今年多大？`, py: `Nǐ jīnnián duō dà?`, ok: true },
+          { zh: `你今年多岁？`, py: `Nǐ jīnnián duō suì?`, ok: false }
+        ], exp: `多 se coloca directo antes del adjetivo 大 (nunca 多少大).` }
+      ],
+      alto: [
+        { id: `b_a_1`, type: `order`, promptEs: `Ordena: "Si no se puede pagar con tarjeta, entonces doy efectivo."`, tokens: [`如果`, `不能刷卡`, `的话，`, `我就`, `付现金。`], answer: `如果不能刷卡的话，我就付现金。`, exp: `Combina 如果…的话, 不能刷卡 y 就 + 付现金.` },
+        { id: `b_a_2`, type: `fix`, promptEs: `Detecta el error sutil con 如果 (hypothetical vs whether):`, brokenZh: `我还不知道如果明天买裤子。`, options: [
+          { zh: `我还不知道明天买不买裤子。`, py: `Wǒ hái bù zhīdào míngtiān mǎi bu mǎi kùzi.`, ok: true },
+          { zh: `我还不知道如果明天买裤子的话。`, py: `Wǒ hái bù zhīdào rúguǒ míngtiān mǎi kùzi de huà.`, ok: false }
+        ], exp: `No se usa 如果 para "whether or not"; en chino se usa la forma A-no-A (买不买).` },
+        { id: `b_a_3`, type: `order`, promptEs: `Ordena: "Aunque esta tienda no es grande, el estilo de los zapatos está muy bien."`, tokens: [`这个商店`, `虽然不大，`, `但是`, `鞋的样子`, `挺好的。`], answer: `这个商店虽然不大，但是鞋的样子挺好的。`, exp: `虽然 tras el sujeto + 但是 + 挺…的.` },
+        { id: `b_a_4`, type: `fix`, promptEs: `Corrige el número antes de clasificador:`, brokenZh: `我想买二件中号的衬衫。`, options: [
+          { zh: `我想买两件中号的衬衫。`, py: `Wǒ xiǎng mǎi liǎng jiàn zhōng hào de chènshān.`, ok: true },
+          { zh: `我想买二条中号的衬衫。`, py: `Wǒ xiǎng mǎi èr tiáo zhōng hào de chènshān.`, ok: false }
+        ], exp: `Delante de cualquier clasificador (件, 条, 双) se usa 两 (liǎng), nunca 二.` },
+        { id: `b_a_5`, type: `order`, promptEs: `Ordena: "Mi camisa es igual de cara que la tuya."`, tokens: [`我的衬衫`, `跟你的`, `一样`, `贵。`], answer: `我的衬衫跟你的一样贵。`, exp: `你的 nominalizado evita repetir 衬衫; el adjetivo 贵 va después de 一样.` },
+        { id: `b_a_6`, type: `fix`, promptEs: `Corrige el orden del adjetivo en la comparación de igualdad:`, brokenZh: `这条裤子跟那条长一样。`, options: [
+          { zh: `这条裤子跟那条一样长。`, py: `Zhè tiáo kùzi gēn nà tiáo yíyàng cháng.`, ok: true },
+          { zh: `这条裤子比那条长一样。`, py: `Zhè tiáo kùzi bǐ nà tiáo cháng yíyàng.`, ok: false }
+        ], exp: `La estructura fija es 跟…一样 + Adjetivo (一样长).` },
+        { id: `b_a_7`, type: `order`, promptEs: `Ordena: "Aunque solo hay negros, me llevo este par."`, tokens: [`虽然`, `只有黑的，`, `可是`, `样子挺好的，`, `就是它吧。`], answer: `虽然只有黑的，可是样子挺好的，就是它吧。`, exp: `Concesión completa con cierre idiomático 就是它吧.` },
+        { id: `b_a_8`, type: `fix`, promptEs: `Corrige el error en la mezcla de estructuras:`, brokenZh: `虽然这双鞋贵的话，可是我很喜欢。`, options: [
+          { zh: `虽然这双鞋很贵，可是我很喜欢。`, py: `Suīrán zhè shuāng xié hěn guì, kěshì wǒ hěn xǐhuan.`, ok: true },
+          { zh: `如果这双鞋很贵的话，可是我很喜欢。`, py: `Rúguǒ zhè shuāng xié hěn guì de huà, kěshì wǒ hěn xǐhuan.`, ok: false }
+        ], exp: `虽然 no lleva 的话 al final de la cláusula.` },
+        { id: `b_a_9`, type: `order`, promptEs: `Ordena: "¿Qué tan lejos está tu dormitorio del salón de clases?"`, tokens: [`你的宿舍`, `离教室`, `有`, `多远？`], answer: `你的宿舍离教室有多远？`, exp: `A + 离 + B + 有 + 多远？ mide distancia entre dos puntos.` },
+        { id: `b_a_10`, type: `fix`, promptEs: `Corrige el precio hablado (55.30 yuanes):`, brokenZh: `一共五十五块三分钱。`, options: [
+          { zh: `一共五十五块三毛钱。`, py: `Yígòng wǔshíwǔ kuài sān máo qián.`, ok: true },
+          { zh: `一共五十五毛三块钱。`, py: `Yígòng wǔshíwǔ máo sān kuài qián.`, ok: false }
+        ], exp: `三毛 equivale a 0.30 yuanes; 三分 sería solo 0.03.` },
+        { id: `b_a_11`, type: `order`, promptEs: `Ordena: "La ropa cara y la barata tienen diferente estilo."`, tokens: [`贵的衣服`, `和便宜的衣服`, `样子`, `不一样。`], answer: `贵的衣服和便宜的衣服样子不一样。`, exp: `Nominalizadores/atributos con 的 + 和 + 不一样.` },
+        { id: `b_a_12`, type: `fix`, promptEs: `Corrige el clasificador cuando hablas de UN solo zapato:`, brokenZh: `我只找到一双鞋，另一只不见了。`, options: [
+          { zh: `我只找到一只鞋，另一只不见了。`, py: `Wǒ zhǐ zhǎodào yì zhī xié, lìng yì zhī bú jiàn le.`, ok: true },
+          { zh: `我只找到一条鞋，另一条不见了。`, py: `Wǒ zhǐ zhǎodào yì tiáo xié, lìng yì tiáo bú jiàn le.`, ok: false }
+        ], exp: `Un par es 一双鞋, pero un solo zapato suelto se cuenta con 只 (一只鞋).` }
+      ]
+    };
+
+    // 36 Key Characters (12 Bajo, 12 Medio, 12 Alto) with authentic SVG stroke-order paths in 0..100 box
+    const CHAR_DATA = {
+      bajo: [
+        { ch: `买`, py: `mǎi`, es: `comprar`, strokes: [`M22,18 H78 L66,34`, `M46,38 L54,48`, `M42,50 L50,60`, `M16,66 H84`, `M50,32 C50,68 38,84 16,92`, `M56,74 C70,80 80,86 86,92`] },
+        { ch: `卖`, py: `mài`, es: `vender`, strokes: [`M24,20 H76`, `M50,10 V32`, `M20,34 H80 L70,46`, `M46,44 L54,52`, `M42,54 L50,62`, `M16,68 H84`, `M50,40 C50,70 38,84 16,92`, `M56,74 C70,80 80,86 86,92`] },
+        { ch: `衣`, py: `yī`, es: `ropa`, strokes: [`M48,12 L54,22`, `M18,28 H82`, `M50,28 C38,48 24,62 12,70`, `M38,52 V88 L56,78`, `M78,42 L58,58`, `M44,48 C58,64 74,78 88,88`] },
+        { ch: `服`, py: `fú`, es: `vestimenta`, strokes: [`M18,20 V86`, `M18,20 H38 V84 L32,76`, `M18,42 H38`, `M18,60 H38`, `M52,20 H82 C80,38 76,46 68,46`, `M52,20 V88`, `M54,52 H82 C76,68 64,80 48,88`, `M56,56 C66,70 76,80 88,88`] },
+        { ch: `件`, py: `jiàn`, es: `clasif. ropa sup.`, strokes: [`M34,14 C28,30 20,44 12,54`, `M26,38 V90`, `M52,20 C48,34 44,44 38,52`, `M48,38 H84`, `M42,60 H88`, `M66,12 V90`] },
+        { ch: `条`, py: `tiáo`, es: `clasif. pantalón`, strokes: [`M42,12 C36,24 28,34 18,42`, `M38,22 H68 C56,42 36,56 14,62`, `M34,28 C48,44 68,54 88,58`, `M18,68 H82`, `M50,52 V90 L42,82`, `M36,74 C28,82 20,86 14,90`, `M62,74 C72,80 80,86 86,90`] },
+        { ch: `鞋`, py: `xié`, es: `zapatos`, strokes: [`M14,24 H44`, `M22,12 V38`, `M36,12 V38`, `M22,38 H36`, `M16,48 V64`, `M16,48 H42 V64 H16`, `M12,72 H46`, `M29,40 V90`, `M54,28 H84`, `M69,14 V44`, `M50,44 H88`, `M54,66 H84`, `M69,50 V84`, `M48,84 H90`, `M69,44 V50`] },
+        { ch: `双`, py: `shuāng`, es: `par (clasif.)`, strokes: [`M18,24 H46 C40,48 28,68 14,82`, `M20,38 C28,54 38,68 48,80`, `M54,22 H84 C78,48 64,68 48,84`, `M56,38 C64,56 76,72 88,84`] },
+        { ch: `红`, py: `hóng`, es: `rojo`, strokes: [`M32,16 L18,42 H38`, `M38,30 L18,60 H40`, `M16,78 L42,68`, `M48,30 H84`, `M66,30 V78`, `M44,78 H88`] },
+        { ch: `黄`, py: `huáng`, es: `amarillo`, strokes: [`M16,24 H84`, `M36,12 V36`, `M64,12 V36`, `M12,38 H88`, `M24,48 V74`, `M24,48 H76 V74 H24`, `M50,38 V74`, `M24,60 H76`, `M38,80 C30,86 22,90 14,94`, `M62,80 C72,86 80,90 86,94`, `M24,74 H76`] },
+        { ch: `黑`, py: `hēi`, es: `negro`, strokes: [`M24,18 V44`, `M24,18 H76 V44 H24`, `M34,26 L40,36`, `M66,26 L60,36`, `M24,44 H76`, `M50,18 V70`, `M22,58 H78`, `M16,70 H84`, `M22,78 L16,90`, `M40,78 L42,90`, `M58,78 L60,90`, `M76,78 L84,90`] },
+        { ch: `白`, py: `bái`, es: `blanco`, strokes: [`M52,12 L42,26`, `M24,28 V86`, `M24,28 H76 V86`, `M24,56 H76`, `M24,84 H76`] }
+      ],
+      medio: [
+        { ch: `试`, py: `shì`, es: `probar(se)`, strokes: [`M24,16 L30,28`, `M12,38 H34 V78 L44,68`, `M40,34 H86`, `M42,52 H62`, `M52,52 V76`, `M38,80 L64,72`, `M62,14 C64,54 74,78 88,88`, `M76,18 L84,26`] },
+        { ch: `穿`, py: `chuān`, es: `vestir / ponerse`, strokes: [`M48,10 L52,18`, `M20,22 V34`, `M20,22 H80 V34`, `M40,26 C32,36 24,42 16,46`, `M58,26 C66,34 74,40 84,44`, `M22,52 H76`, `M34,52 L28,70 H72`, `M62,52 V88 L52,80`, `M44,54 C36,72 24,84 12,90`] },
+        { ch: `长`, py: `cháng`, es: `largo`, strokes: [`M66,14 C52,26 36,36 20,44`, `M12,50 H88`, `M36,36 V88 L58,76`, `M46,52 C58,68 72,80 88,88`] },
+        { ch: `短`, py: `duǎn`, es: `corto`, strokes: [`M26,14 C22,26 18,34 12,42`, `M20,30 H44`, `M12,52 H46`, `M30,30 C30,60 22,78 12,88`, `M30,60 L44,74`, `M50,22 H86`, `M54,36 V56`, `M54,36 H82 V56 H54`, `M56,64 L62,78`, `M78,62 L70,80`, `M46,84 H90`, `M54,56 H82`] },
+        { ch: `大`, py: `dà`, es: `grande`, strokes: [`M14,42 H86`, `M50,14 C50,52 38,76 14,90`, `M50,44 C62,66 74,80 88,90`] },
+        { ch: `小`, py: `xiǎo`, es: `pequeño`, strokes: [`M50,16 V88 L40,78`, `M30,42 C24,56 18,66 12,74`, `M70,42 C78,54 84,64 88,74`] },
+        { ch: `肥`, py: `féi`, es: `ancho / holgado`, strokes: [`M20,18 V86`, `M20,18 H38 V84 L32,76`, `M20,42 H38`, `M20,60 H38`, `M50,22 H82 V48 H50`, `M66,22 V48`, `M50,22 V78 C50,86 58,86 86,84`, `M50,48 H82`] },
+        { ch: `瘦`, py: `shòu`, es: `estrecho / delgado`, strokes: [`M50,10 L54,18`, `M22,22 H84`, `M22,22 C22,58 18,76 12,88`, `M10,36 L20,44`, `M10,60 L22,52`, `M64,26 L38,34`, `M36,38 V58`, `M36,38 H80 V58`, `M36,48 H80`, `M36,58 H80`, `M58,28 V64`, `M38,66 H76 C66,78 48,86 30,90`, `M42,68 C54,78 70,86 88,90`] },
+        { ch: `钱`, py: `qián`, es: `dinero`, strokes: [`M26,14 C22,28 16,38 10,46`, `M20,30 H40`, `M16,46 H38`, `M14,60 H40`, `M28,30 V82 L42,72`, `M46,34 H80`, `M48,50 H82`, `M60,12 C62,56 72,78 88,88`, `M82,56 C72,70 58,82 44,88`, `M74,16 L82,24`] },
+        { ch: `块`, py: `kuài`, es: `yuan (hablado)`, strokes: [`M12,38 H38`, `M25,16 V74`, `M12,80 L40,68`, `M46,36 H82 V58`, `M42,58 H88`, `M64,14 C64,54 52,78 36,90`, `M64,58 C72,74 80,82 88,90`] },
+        { ch: `毛`, py: `máo`, es: `10 centavos`, strokes: [`M70,16 C52,24 34,28 18,30`, `M18,46 H78`, `M12,64 H86`, `M48,26 V78 C48,86 58,86 86,84`] },
+        { ch: `分`, py: `fēn`, es: `centavo`, strokes: [`M38,16 C30,32 22,42 12,50`, `M58,14 C68,30 78,42 88,50`, `M26,48 H76 C74,74 68,86 58,86 L50,78`, `M48,48 C44,68 34,80 18,88`] }
+      ],
+      alto: [
+        { ch: `换`, py: `huàn`, es: `cambiar`, strokes: [`M12,34 H36`, `M25,14 V86 L16,78`, `M10,58 L36,46`, `M56,12 C50,24 44,32 38,38`, `M50,22 H74 L64,36`, `M44,38 V62`, `M44,38 H78 V62`, `M60,38 C60,72 48,84 34,90`, `M38,62 H86`, `M62,62 C72,76 80,84 88,88`] },
+        { ch: `虽`, py: `suī`, es: `aunque (1/2)`, strokes: [`M28,16 V38`, `M28,16 H72 V38 H28`, `M28,38 H72`, `M22,48 V70`, `M22,48 H78 V70 H22`, `M22,70 H78`, `M50,38 V84`, `M18,86 L78,78`, `M72,72 L84,88`] },
+        { ch: `然`, py: `rán`, es: `aunque (2/2)`, strokes: [`M30,14 C24,26 18,34 12,42`, `M24,22 H46 C40,44 28,58 14,66`, `M24,32 L34,40`, `M18,44 L28,52`, `M50,32 H84`, `M66,14 C64,44 56,58 44,66`, `M66,34 C72,48 80,58 88,64`, `M76,16 L84,24`, `M20,76 L14,90`, `M40,76 L42,90`, `M60,76 L62,90`, `M78,76 L86,90`] },
+        { ch: `可`, py: `kě`, es: `pero (1/2)`, strokes: [`M12,24 H88`, `M28,44 V68`, `M28,44 H54 V68 H28`, `M28,68 H54`, `M72,24 V86 L60,76`] },
+        { ch: `是`, py: `shì`, es: `ser / pero (2/2)`, strokes: [`M28,14 V40`, `M28,14 H72 V40 H28`, `M28,27 H72`, `M28,40 H72`, `M14,50 H86`, `M50,50 V82`, `M50,66 H78`, `M32,58 C26,72 20,82 12,88`, `M26,72 C44,82 64,86 88,88`] },
+        { ch: `如`, py: `rú`, es: `si (1/2)`, strokes: [`M32,16 C28,42 22,58 16,66 L44,80`, `M42,32 C38,58 28,76 14,88`, `M12,42 H48`, `M54,32 V76`, `M54,32 H84 V76 H54`, `M54,76 H84`] },
+        { ch: `果`, py: `guǒ`, es: `si (2/2)`, strokes: [`M24,14 V48`, `M24,14 H76 V48 H24`, `M24,31 H76`, `M24,48 H76`, `M12,60 H88`, `M50,14 V90`, `M48,60 C36,74 24,84 12,90`, `M52,60 C64,74 76,84 88,90`] },
+        { ch: `话`, py: `huà`, es: `palabras (的话)`, strokes: [`M22,16 L28,28`, `M10,40 H32 V78 L42,68`, `M80,16 C64,24 50,28 38,30`, `M36,48 H88`, `M62,28 V62`, `M44,62 V86`, `M44,62 H80 V86 H44`, `M44,86 H80`] },
+        { ch: `贵`, py: `guì`, es: `caro`, strokes: [`M24,16 V36`, `M24,16 H76 V36 H24`, `M24,36 H76`, `M50,10 V46`, `M12,46 H88`, `M26,54 V80`, `M26,54 H74 V80`, `M48,58 C48,74 36,84 18,92`, `M56,82 C70,86 80,90 86,94`] },
+        { ch: `便`, py: `pián`, es: `barato (1/2)`, strokes: [`M32,14 C26,30 18,44 10,54`, `M24,38 V90`, `M38,20 H84`, `M42,34 V58`, `M42,34 H80 V58 H42`, `M42,46 H80`, `M42,58 H80`, `M62,20 C62,62 50,78 34,90`, `M44,66 C56,76 70,84 88,90`] },
+        { ch: `宜`, py: `yi`, es: `barato (2/2)`, strokes: [`M48,10 L54,20`, `M18,24 V38`, `M18,24 H82 V38`, `M30,40 V84`, `M30,40 H70 V84`, `M30,54 H70`, `M30,68 H70`, `M14,84 H86`] },
+        { ch: `付`, py: `fù`, es: `pagar`, strokes: [`M34,14 C28,30 20,44 12,54`, `M26,38 V90`, `M40,38 H88`, `M70,14 V88 L58,78`, `M48,50 L58,64`] }
+      ]
+    };
+
+    // =========================================================================
+    // STATE & PERSISTENCE (via window.notebookAppApi with in-memory fallback)
+    // =========================================================================
+    const STORAGE_SCHEMA = `ic1_l9_miniapp_v1`;
+    let appState = {
+      schema: STORAGE_SCHEMA,
+      level: `bajo`,
+      tab: `shadowing`,
+      xp: 0,
+      streak: 0,
+      speechRate: 0.8,
+      shadowShowPy: true,
+      shadowShowEs: true,
+      completedByLevel: { bajo: [], medio: [], alto: [] },
+      mistakes: [] // { id, level, source, prompt, correctZh, py, es }
+    };
+
+    let currentRoleplayIdx = 0;
+    let currentBuilderIdx = 0;
+    let builderSelected = [];
+    let currentCharIdx = 0;
+    let showGuide = true;
+    let practiceMode = false;
+    let animTimers = [];
+    let isDrawing = false;
+    let hasDrawnStroke = false;
+    let practiceStrokeCount = 0;
+
+    async function loadState() {
+      try {
+        const api = window.notebookAppApi;
+        if (!api) return;
+        const saved = await api.getAppState();
+        if (saved && typeof saved === 'object' && saved.schema === STORAGE_SCHEMA) {
+          appState = Object.assign({}, appState, saved);
+          if (!appState.completedByLevel) appState.completedByLevel = { bajo: [], medio: [], alto: [] };
+          if (!Array.isArray(appState.mistakes)) appState.mistakes = [];
+        }
+      } catch (err) {
+        // Fallback silently to initial state
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (zh-CN) & AUDIO RESULT HELPER
+    // =========================================================================
+    function speakZh(text, customRate) {
+      if (!(`speechSynthesis` in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `zh-CN`;
+        utter.rate = typeof customRate === `number` ? customRate : appState.speechRate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`zh-cn`))
+          || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`zh`));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function renderSuccessBannerHtml(zh, py, es, detailText) {
+      const safeZh = escapeAttr(zh);
+      return `
+        <div class="result-banner success">
+          <div style="font-weight:700;color:var(--positive);">✅ ¡Correcto! +15 XP</div>
+          <div class="result-sentence-row">
+            <div>
+              <div class="hanzi-md">${escapeHtml(zh)}</div>
+              ${py ? `<div class="pinyin-txt">${escapeHtml(py)}</div>` : ``}
+              ${es ? `<div class="es-txt">${escapeHtml(es)}</div>` : ``}
+            </div>
+            <button type="button" class="btn btn-soft" onclick="speakZh('${safeZh}')">🔊 Escuchar de nuevo</button>
+          </div>
+          ${detailText ? `<div style="font-size:0.88rem;color:var(--on-surface);">${escapeHtml(detailText)}</div>` : ``}
+        </div>
+      `;
+    }
+
+    function renderErrorBannerHtml(detailText) {
+      return `
+        <div class="result-banner error">
+          <div style="font-weight:700;color:var(--error);">❌ Revisa esta estructura (agregado a tu cola de errores)</div>
+          <div style="font-size:0.9rem;color:var(--on-surface);">${escapeHtml(detailText)}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PROGRESS, XP, STREAK & MISTAKE QUEUE
+    // =========================================================================
+    function recordSuccess(itemId, xpGain) {
+      const lvlList = appState.completedByLevel[appState.level] || [];
+      if (!lvlList.includes(itemId)) {
+        lvlList.push(itemId);
+        appState.completedByLevel[appState.level] = lvlList;
+        appState.xp += (xpGain || 15);
+      } else {
+        appState.xp += 5;
+      }
+      appState.streak += 1;
+      appState.mistakes = appState.mistakes.filter(m => m.id !== itemId);
+      updateHeaderStats();
+      saveState();
+    }
+
+    function recordMistake(itemObj) {
+      appState.streak = 0;
+      const exists = appState.mistakes.some(m => m.id === itemObj.id && m.level === appState.level);
+      if (!exists) {
+        appState.mistakes.unshift({
+          id: itemObj.id,
+          level: appState.level,
+          source: itemObj.source,
+          prompt: itemObj.prompt,
+          correctZh: itemObj.correctZh,
+          py: itemObj.py || ``,
+          es: itemObj.es || ``
+        });
+      }
+      updateHeaderStats();
+      renderMistakeDrawer();
+      saveState();
+    }
+
+    function updateHeaderStats() {
+      const xpEl = document.getElementById(`stat-xp`);
+      const stEl = document.getElementById(`stat-streak`);
+      const prEl = document.getElementById(`stat-progress`);
+      const barEl = document.getElementById(`level-progress-bar`);
+      const misBtn = document.getElementById(`btn-mistakes`);
+
+      const doneCount = (appState.completedByLevel[appState.level] || []).length;
+      const capped = Math.min(doneCount, 55);
+      if (xpEl) xpEl.textContent = `⚡ ${appState.xp} XP`;
+      if (stEl) stEl.textContent = `🔥 Racha: ${appState.streak}`;
+      if (prEl) prEl.textContent = `📊 ${capped}/55`;
+      if (barEl) barEl.style.width = `${Math.round((capped / 55) * 100)}%`;
+
+      const errCount = appState.mistakes.length;
+      if (misBtn) {
+        if (errCount === 0) {
+          misBtn.textContent = `✨ Sin errores pendientes (0)`;
+          misBtn.classList.remove(`has-errors`);
+        } else {
+          misBtn.textContent = `🔁 Repasar mis errores (${errCount})`;
+          misBtn.classList.add(`has-errors`);
+        }
+      }
+    }
+
+    function toggleMistakeDrawer() {
+      const drawer = document.getElementById(`mistake-drawer`);
+      if (!drawer) return;
+      drawer.hidden = !drawer.hidden;
+      if (!drawer.hidden) renderMistakeDrawer();
+    }
+
+    function renderMistakeDrawer() {
+      const list = document.getElementById(`mistake-list`);
+      if (!list) return;
+      if (appState.mistakes.length === 0) {
+        list.innerHTML = `<div class="es-txt">✨ No tienes errores pendientes. ¡Sigue así!</div>`;
+        return;
+      }
+      list.innerHTML = appState.mistakes.map((m, idx) => `
+        <div class="mistake-item">
+          <div>
+            <div class="tag-pill">${escapeHtml(m.source)} · ${escapeHtml(m.level.toUpperCase())}</div>
+            <div class="es-txt" style="margin-top:4px;">${escapeHtml(m.prompt)}</div>
+            <div class="hanzi-md" style="margin-top:2px;">${escapeHtml(m.correctZh)}</div>
+            ${m.py ? `<div class="pinyin-txt">${escapeHtml(m.py)}</div>` : ``}
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-soft" onclick="speakZh('${escapeAttr(m.correctZh)}')">🔊 Escuchar</button>
+            <button type="button" class="btn" onclick="resolveMistake(${idx})">✓ Dominado</button>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function resolveMistake(idx) {
+      appState.mistakes.splice(idx, 1);
+      updateHeaderStats();
+      renderMistakeDrawer();
+      saveState();
+    }
+
+    function clearAllMistakes() {
+      appState.mistakes = [];
+      updateHeaderStats();
+      renderMistakeDrawer();
+      saveState();
+    }
+
+    function handleResetXp(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `¿Confirmar reinicio?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar XP`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar XP`;
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.completedByLevel = { bajo: [], medio: [], alto: [] };
+      appState.mistakes = [];
+      updateHeaderStats();
+      renderMistakeDrawer();
+      renderAllTabs();
+      saveState();
+    }
+
+    // =========================================================================
+    // GLOBAL LEVEL & TAB NAVIGATION
+    // =========================================================================
+    function setGlobalLevel(lvl) {
+      appState.level = lvl;
+      if (lvl === `bajo`) {
+        appState.shadowShowPy = true;
+        appState.shadowShowEs = true;
+      } else if (lvl === `medio`) {
+        appState.shadowShowPy = false;
+        appState.shadowShowEs = true;
+      } else {
+        appState.shadowShowPy = false;
+        appState.shadowShowEs = false;
+      }
+      currentRoleplayIdx = 0;
+      currentBuilderIdx = 0;
+      currentCharIdx = 0;
+      builderSelected = [];
+
+      [`bajo`, `medio`, `alto`].forEach(k => {
+        const b = document.getElementById(`lvl-${k}`);
+        if (b) b.classList.toggle(`active`, k === lvl);
+      });
+      const meta = LEVEL_META[lvl];
+      const titleEl = document.getElementById(`level-mode-title`);
+      const descEl = document.getElementById(`level-mode-desc`);
+      if (titleEl) titleEl.textContent = meta.title;
+      if (descEl) descEl.textContent = meta.desc;
+
+      updateHeaderStats();
+      renderAllTabs();
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      appState.tab = tabId;
+      const tabs = [`shadowing`, `roleplay`, `grammar`, `builder`, `writing`];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const pan = document.getElementById(`panel-${t}`);
+        const isActive = t === tabId;
+        if (btn) {
+          btn.classList.toggle(`active`, isActive);
+          btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        }
+        if (pan) pan.hidden = !isActive;
+      });
+      if (tabId === `writing`) drawCurrentCharStatic();
+      saveState();
+    }
+
+    function renderAllTabs() {
+      renderShadowing();
+      renderRoleplay();
+      renderGrammar();
+      renderBuilder();
+      renderWritingGrid();
+      selectChar(currentCharIdx);
+    }
+
+    // =========================================================================
+    // TAB 1: SHADOWING Y TONOS
+    // =========================================================================
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      const map = { 0.6: `spd-06`, 0.8: `spd-08`, 1.0: `spd-10` };
+      Object.entries(map).forEach(([r, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle(`active`, Number(r) === rate);
+      });
+      saveState();
+    }
+
+    function toggleShadowPinyin() {
+      appState.shadowShowPy = !appState.shadowShowPy;
+      renderShadowing();
+      saveState();
+    }
+
+    function toggleShadowEs() {
+      appState.shadowShowEs = !appState.shadowShowEs;
+      renderShadowing();
+      saveState();
+    }
+
+    function renderShadowing() {
+      const pyBtn = document.getElementById(`toggle-py-btn`);
+      const esBtn = document.getElementById(`toggle-es-btn`);
+      if (pyBtn) pyBtn.textContent = appState.shadowShowPy ? `👁️ Pinyin: Visible` : `🙈 Pinyin: Oculto`;
+      if (esBtn) esBtn.textContent = appState.shadowShowEs ? `👁️ Español: Visible` : `🙈 Español: Oculto`;
+
+      const items = SHADOWING_DATA[appState.level] || [];
+      const doneList = appState.completedByLevel[appState.level] || [];
+      const container = document.getElementById(`shadowing-list`);
+      if (!container) return;
+
+      container.innerHTML = items.map((item, idx) => {
+        const isDone = doneList.includes(item.id);
+        return `
+          <article class="shadow-card ${isDone ? `practiced` : ``}">
+            <div class="card-meta-row">
+              <span class="tag-pill">${escapeHtml(item.tag)} · #${idx + 1}</span>
+              <span>${isDone ? `✅ Practicada` : `Pendiente`}</span>
+            </div>
+            <div class="hanzi-lg">${escapeHtml(item.zh)}</div>
+            <div class="pinyin-txt ${appState.shadowShowPy ? `` : `hidden-mask`}" onclick="revealSingle(this)">${escapeHtml(item.py)}</div>
+            <div class="es-txt ${appState.shadowShowEs ? `` : `hidden-mask`}" onclick="revealSingle(this)">${escapeHtml(item.es)}</div>
+            <div class="toolbar" style="margin-top:4px;">
+              <button type="button" class="btn btn-primary" onclick="playShadowItem('${item.id}', '${escapeAttr(item.zh)}')">🔊 Escuchar (${appState.speechRate}x)</button>
+              <button type="button" class="btn" onclick="markShadowDone('${item.id}')">${isDone ? `✓ Repetida` : `✓ Marcar practicada`}</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function revealSingle(el) {
+      if (el && el.classList.contains(`hidden-mask`)) el.classList.remove(`hidden-mask`);
+    }
+
+    function playShadowItem(id, zh) {
+      speakZh(zh);
+      recordSuccess(id, 10);
+      renderShadowing();
+    }
+
+    function markShadowDone(id) {
+      recordSuccess(id, 10);
+      renderShadowing();
+    }
+
+    // =========================================================================
+    // TAB 2: ROLEPLAY POR TAREA
+    // =========================================================================
+    function renderRoleplay() {
+      const list = ROLEPLAY_DATA[appState.level] || [];
+      if (currentRoleplayIdx >= list.length) currentRoleplayIdx = 0;
+      const item = list[currentRoleplayIdx];
+      const doneList = appState.completedByLevel[appState.level] || [];
+
+      const cnt = document.getElementById(`roleplay-counter`);
+      if (cnt) cnt.textContent = `Turno ${currentRoleplayIdx + 1} / ${list.length}`;
+
+      const dots = document.getElementById(`roleplay-dots`);
+      if (dots) {
+        dots.innerHTML = list.map((it, i) => `
+          <button type="button" class="step-dot ${i === currentRoleplayIdx ? `current` : ``} ${doneList.includes(it.id) ? `done` : ``}" onclick="goRoleplay(${i})">${i + 1}</button>
+        `).join(``);
+      }
+
+      const box = document.getElementById(`roleplay-prompt-box`);
+      if (box && item) {
+        const showPy = appState.level === `bajo`;
+        const showEs = appState.level !== `alto`;
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tag-pill">${escapeHtml(item.scene)}</span>
+            ${item.promptPy || item.promptZh.match(/[\u4e00-\u9fff]/) ? `<button type="button" class="btn btn-soft" onclick="speakZh('${escapeAttr(item.promptZh)}')">🔊 Oír al interlocutor</button>` : ``}
+          </div>
+          <div class="speaker-label">${escapeHtml(item.speaker)}</div>
+          <div class="hanzi-lg">${escapeHtml(item.promptZh)}</div>
+          ${item.promptPy ? `<div class="pinyin-txt ${showPy ? `` : `hidden-mask`}" onclick="revealSingle(this)">${escapeHtml(item.promptPy)}</div>` : ``}
+          ${item.promptEs ? `<div class="es-txt ${showEs ? `` : `hidden-mask`}" onclick="revealSingle(this)">${escapeHtml(item.promptEs)}</div>` : ``}
+          <div style="font-size:0.86rem;color:var(--secondary);font-weight:600;">💡 Pista: ${escapeHtml(item.hint)}</div>
+        `;
+      }
+
+      const optsEl = document.getElementById(`roleplay-options`);
+      const fbEl = document.getElementById(`roleplay-feedback`);
+      if (fbEl) fbEl.innerHTML = ``;
+      if (optsEl && item) {
+        const showOptPy = appState.level === `bajo`;
+        optsEl.innerHTML = item.options.map((op, i) => `
+          <button type="button" class="option-btn" id="rp-opt-${i}" onclick="chooseRoleplayOption(${i})">
+            <span class="hanzi-md">${escapeHtml(op.zh)}</span>
+            ${showOptPy ? `<span class="pinyin-txt">${escapeHtml(op.py)}</span><span class="es-txt">${escapeHtml(op.es)}</span>` : ``}
+          </button>
+        `).join(``);
+      }
+    }
+
+    function chooseRoleplayOption(optIdx) {
+      const list = ROLEPLAY_DATA[appState.level] || [];
+      const item = list[currentRoleplayIdx];
+      if (!item) return;
+      const chosen = item.options[optIdx];
+      const fbEl = document.getElementById(`roleplay-feedback`);
+
+      item.options.forEach((op, i) => {
+        const btn = document.getElementById(`rp-opt-${i}`);
+        if (!btn) return;
+        btn.classList.remove(`correct`, `wrong`);
+        if (i === optIdx) btn.classList.add(op.ok ? `correct` : `wrong`);
+      });
+
+      if (chosen.ok) {
+        speakZh(chosen.zh);
+        recordSuccess(item.id, 15);
+        if (fbEl) fbEl.innerHTML = renderSuccessBannerHtml(chosen.zh, chosen.py, chosen.es, chosen.why);
+      } else {
+        const rightOp = item.options.find(o => o.ok);
+        recordMistake({
+          id: item.id,
+          source: `Roleplay #${currentRoleplayIdx + 1}`,
+          prompt: item.hint,
+          correctZh: rightOp ? rightOp.zh : ``,
+          py: rightOp ? rightOp.py : ``,
+          es: rightOp ? rightOp.es : ``
+        });
+        if (fbEl) fbEl.innerHTML = renderErrorBannerHtml(chosen.why);
+      }
+    }
+
+    function goRoleplay(i) { currentRoleplayIdx = i; renderRoleplay(); }
+    function nextRoleplay() {
+      const len = (ROLEPLAY_DATA[appState.level] || []).length;
+      currentRoleplayIdx = (currentRoleplayIdx + 1) % len;
+      renderRoleplay();
+    }
+    function prevRoleplay() {
+      const len = (ROLEPLAY_DATA[appState.level] || []).length;
+      currentRoleplayIdx = (currentRoleplayIdx - 1 + len) % len;
+      renderRoleplay();
+    }
+
+    // =========================================================================
+    // TAB 3: LABORATORIO DE GRAMÁTICA ESTRUCTURADA
+    // =========================================================================
+    function renderGrammar() {
+      const container = document.getElementById(`grammar-accordion`);
+      if (!container) return;
+      const lvl = appState.level;
+      const doneList = appState.completedByLevel[lvl] || [];
+
+      container.innerHTML = GRAMMAR_POINTS.map((gp, idx) => {
+        const chk = gp.checks[lvl];
+        const checkId = `${gp.id}_${lvl}`;
+        const isDone = doneList.includes(checkId);
+        return `
+          <article class="grammar-card">
+            <button type="button" class="grammar-trigger" aria-expanded="${idx === 0 ? `true` : `false`}" onclick="toggleGrammarCard('${gp.id}', this)">
+              <span>${escapeHtml(gp.title)} ${isDone ? `✅` : ``}</span>
+              <span style="font-size:0.85rem;color:var(--secondary);">${idx === 0 ? `▲ Ocultar` : `▼ Explorar`}</span>
+            </button>
+            <div class="grammar-body" id="gbody-${gp.id}" ${idx === 0 ? `` : `hidden`}>
+              <div class="formula-box">📐 Fórmula: ${escapeHtml(gp.formula)}</div>
+              <p style="margin:0;color:var(--on-surface);">${escapeHtml(gp.desc[lvl])}</p>
+              <div class="example-grid">
+                ${gp.examples.map(ex => `
+                  <div class="example-item">
+                    <div>
+                      <div class="hanzi-md">${escapeHtml(ex.zh)}</div>
+                      ${lvl !== `alto` ? `<div class="pinyin-txt">${escapeHtml(ex.py)}</div>` : ``}
+                      <div class="es-txt">${escapeHtml(ex.es)}</div>
+                    </div>
+                    <button type="button" class="btn btn-soft" onclick="speakZh('${escapeAttr(ex.zh)}')">🔊</button>
+                  </div>
+                `).join(``)}
+              </div>
+              <div class="minicheck-box">
+                <div style="font-weight:700;color:var(--on-primary-container);">⚡ Mini-check (${lvl.toUpperCase()}): ${escapeHtml(chk.q)}</div>
+                <div class="toolbar">
+                  ${chk.opts.map((op, oi) => `
+                    <button type="button" class="btn" id="gchk-${gp.id}-${oi}" onclick="answerGrammarCheck('${gp.id}', ${oi})">${escapeHtml(op.zh)}</button>
+                  `).join(``)}
+                </div>
+                <div id="gfb-${gp.id}"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleGrammarCard(gid, btn) {
+      const body = document.getElementById(`gbody-${gid}`);
+      if (!body) return;
+      const willOpen = body.hidden;
+      body.hidden = !willOpen;
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+        const span = btn.lastElementChild;
+        if (span) span.textContent = willOpen ? `▲ Ocultar` : `▼ Explorar`;
+      }
+    }
+
+    function expandAllGrammar(open) {
+      GRAMMAR_POINTS.forEach(gp => {
+        const body = document.getElementById(`gbody-${gp.id}`);
+        if (body) body.hidden = !open;
+      });
+    }
+
+    function answerGrammarCheck(gid, oi) {
+      const gp = GRAMMAR_POINTS.find(g => g.id === gid);
+      if (!gp) return;
+      const lvl = appState.level;
+      const chk = gp.checks[lvl];
+      const chosen = chk.opts[oi];
+      const fb = document.getElementById(`gfb-${gid}`);
+
+      chk.opts.forEach((op, idx) => {
+        const b = document.getElementById(`gchk-${gid}-${idx}`);
+        if (!b) return;
+        b.style.background = ``;
+        b.style.borderColor = ``;
+        if (idx === oi) {
+          b.style.background = op.ok ? `var(--positive-bg)` : `var(--error-bg)`;
+          b.style.borderColor = op.ok ? `var(--positive-border)` : `var(--error-border)`;
+        }
+      });
+
+      if (chosen.ok) {
+        speakZh(chosen.zh);
+        recordSuccess(`${gid}_${lvl}`, 15);
+        if (fb) fb.innerHTML = renderSuccessBannerHtml(chosen.zh, chosen.py, chosen.es, `Estructura aplicada correctamente.`);
+      } else {
+        const rightOp = chk.opts.find(o => o.ok);
+        recordMistake({
+          id: `${gid}_${lvl}`,
+          source: gp.title,
+          prompt: chk.q,
+          correctZh: rightOp ? rightOp.zh : ``,
+          py: rightOp ? rightOp.py : ``,
+          es: rightOp ? rightOp.es : ``
+        });
+        if (fb) fb.innerHTML = renderErrorBannerHtml(`${chosen.es || `Revisa la fórmula de este punto gramatical.`}`);
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: CONSTRUCTOR DE ORACIONES & DIAGNÓSTICO DE ERRORES
+    // =========================================================================
+    function renderBuilder() {
+      const list = BUILDER_DATA[appState.level] || [];
+      if (currentBuilderIdx >= list.length) currentBuilderIdx = 0;
+      const item = list[currentBuilderIdx];
+      const doneList = appState.completedByLevel[appState.level] || [];
+
+      const cnt = document.getElementById(`builder-counter`);
+      if (cnt) cnt.textContent = `Ejercicio ${currentBuilderIdx + 1} / ${list.length}`;
+
+      const dots = document.getElementById(`builder-dots`);
+      if (dots) {
+        dots.innerHTML = list.map((it, i) => `
+          <button type="button" class="step-dot ${i === currentBuilderIdx ? `current` : ``} ${doneList.includes(it.id) ? `done` : ``}" onclick="goBuilder(${i})">${i + 1}</button>
+        `).join(``);
+      }
+
+      const stage = document.getElementById(`builder-stage`);
+      if (!stage || !item) return;
+
+      if (item.type === `order`) {
+        // Deterministically shuffle tokens on index render if builderSelected empty
+        if (!item._shuffled) {
+          item._shuffled = [...item.tokens].map((t, i) => ({ t, origIdx: i })).sort((a, b) => ((a.t.length * 7 + a.origIdx) % 5) - ((b.t.length * 3 + b.origIdx) % 5));
+          if (item._shuffled.map(x => x.t).join(``) === item.answer) {
+            item._shuffled.reverse();
+          }
+        }
+        stage.innerHTML = `
+          <div class="dialogue-box">
+            <span class="tag-pill">🧩 Ordenar bloques (Tap-to-Order)</span>
+            <div style="font-weight:700;font-size:1.02rem;">${escapeHtml(item.promptEs)}</div>
+            <div class="builder-zone" id="builder-dropzone">
+              ${builderSelected.length === 0 ? `<span class="es-txt">Toca los bloques en orden para construir la oración…</span>` : builderSelected.map((sel, sIdx) => `
+                <button type="button" class="tile-chip selected-tile" onclick="removeBuilderToken(${sIdx})">${escapeHtml(sel.t)}</button>
+              `).join(``)}
+            </div>
+            <div class="word-bank">
+              ${item._shuffled.map((tok, tIdx) => {
+                const used = builderSelected.some(s => s.idx === tIdx);
+                return `<button type="button" class="tile-chip" ${used ? `disabled` : ``} onclick="addBuilderToken(${tIdx})">${escapeHtml(tok.t)}</button>`;
+              }).join(``)}
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-primary" onclick="checkBuilderOrder()">✓ Comprobar oración</button>
+              <button type="button" class="btn" onclick="resetBuilderTokens()">↺ Reiniciar bloques</button>
+            </div>
+            <div id="builder-feedback"></div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="dialogue-box">
+            <span class="tag-pill">🩺 Diagnóstico y corrección de error</span>
+            <div style="font-weight:700;font-size:1.02rem;">${escapeHtml(item.promptEs)}</div>
+            <div style="padding:10px 14px;background:var(--error-bg);border:1px solid var(--error-border);border-radius:var(--rounded);color:var(--error);font-weight:600;">
+              ❌ Frase con error: <span class="hanzi-md" style="color:var(--error);">${escapeHtml(item.brokenZh)}</span>
+            </div>
+            <div class="options-list">
+              ${item.options.map((op, oi) => `
+                <button type="button" class="option-btn" id="bfix-${oi}" onclick="chooseBuilderFix(${oi})">
+                  <span class="hanzi-md">${escapeHtml(op.zh)}</span>
+                  ${appState.level === `bajo` ? `<span class="pinyin-txt">${escapeHtml(op.py)}</span>` : ``}
+                </button>
+              `).join(``)}
+            </div>
+            <div id="builder-feedback"></div>
+          </div>
+        `;
+      }
+    }
+
+    function addBuilderToken(tIdx) {
+      const list = BUILDER_DATA[appState.level] || [];
+      const item = list[currentBuilderIdx];
+      if (!item || !item._shuffled) return;
+      if (builderSelected.some(s => s.idx === tIdx)) return;
+      builderSelected.push({ idx: tIdx, t: item._shuffled[tIdx].t });
+      renderBuilder();
+    }
+
+    function removeBuilderToken(sIdx) {
+      builderSelected.splice(sIdx, 1);
+      renderBuilder();
+    }
+
+    function resetBuilderTokens() {
+      builderSelected = [];
+      renderBuilder();
+    }
+
+    function checkBuilderOrder() {
+      const list = BUILDER_DATA[appState.level] || [];
+      const item = list[currentBuilderIdx];
+      if (!item) return;
+      const built = builderSelected.map(s => s.t).join(``);
+      const fb = document.getElementById(`builder-feedback`);
+      if (!built) {
+        if (fb) fb.innerHTML = renderErrorBannerHtml(`Selecciona los bloques de palabras antes de comprobar.`);
+        return;
+      }
+      if (built === item.answer) {
+        speakZh(item.answer);
+        recordSuccess(item.id, 15);
+        if (fb) fb.innerHTML = renderSuccessBannerHtml(item.answer, ``, item.promptEs, item.exp);
+      } else {
+        recordMistake({
+          id: item.id,
+          source: `Constructor #${currentBuilderIdx + 1}`,
+          prompt: item.promptEs,
+          correctZh: item.answer,
+          py: ``,
+          es: item.exp
+        });
+        if (fb) fb.innerHTML = renderErrorBannerHtml(`Tu orden fue "${built}". Revisa: ${item.exp}`);
+      }
+    }
+
+    function chooseBuilderFix(oi) {
+      const list = BUILDER_DATA[appState.level] || [];
+      const item = list[currentBuilderIdx];
+      if (!item) return;
+      const chosen = item.options[oi];
+      const fb = document.getElementById(`builder-feedback`);
+
+      item.options.forEach((op, i) => {
+        const b = document.getElementById(`bfix-${i}`);
+        if (!b) return;
+        b.classList.remove(`correct`, `wrong`);
+        if (i === oi) b.classList.add(op.ok ? `correct` : `wrong`);
+      });
+
+      if (chosen.ok) {
+        speakZh(chosen.zh);
+        recordSuccess(item.id, 15);
+        if (fb) fb.innerHTML = renderSuccessBannerHtml(chosen.zh, chosen.py, ``, item.exp);
+      } else {
+        const rightOp = item.options.find(o => o.ok);
+        recordMistake({
+          id: item.id,
+          source: `Diagnóstico #${currentBuilderIdx + 1}`,
+          prompt: item.brokenZh,
+          correctZh: rightOp ? rightOp.zh : ``,
+          py: rightOp ? rightOp.py : ``,
+          es: item.exp
+        });
+        if (fb) fb.innerHTML = renderErrorBannerHtml(item.exp);
+      }
+    }
+
+    function goBuilder(i) { currentBuilderIdx = i; builderSelected = []; renderBuilder(); }
+    function nextBuilder() {
+      const len = (BUILDER_DATA[appState.level] || []).length;
+      currentBuilderIdx = (currentBuilderIdx + 1) % len;
+      builderSelected = [];
+      renderBuilder();
+    }
+    function prevBuilder() {
+      const len = (BUILDER_DATA[appState.level] || []).length;
+      currentBuilderIdx = (currentBuilderIdx - 1 + len) % len;
+      builderSelected = [];
+      renderBuilder();
+    }
+
+    // =========================================================================
+    // TAB 5: PIZARRA DE ESCRITURA 米字格 (ANIMACIÓN DINÁMICA + MODO PRACTICAR)
+    // =========================================================================
+    function renderWritingGrid() {
+      const chars = CHAR_DATA[appState.level] || [];
+      const doneList = appState.completedByLevel[appState.level] || [];
+      const grid = document.getElementById(`char-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = chars.map((c, i) => {
+        const done = doneList.includes(`w_${appState.level}_${c.ch}`);
+        return `
+          <button type="button" class="char-pick-btn ${i === currentCharIdx ? `active` : ``} ${done ? `mastered` : ``}" onclick="selectChar(${i})">
+            <span class="char-pick-hanzi">${escapeHtml(c.ch)}</span>
+            <span class="char-pick-py">${escapeHtml(c.py)}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectChar(idx) {
+      const chars = CHAR_DATA[appState.level] || [];
+      if (idx >= chars.length) idx = 0;
+      currentCharIdx = idx;
+      practiceStrokeCount = 0;
+      clearStrokeTimers();
+      clearPracticeCanvas();
+      renderWritingGrid();
+      drawCurrentCharStatic();
+
+      const c = chars[currentCharIdx];
+      const bar = document.getElementById(`char-info-bar`);
+      if (bar && c) {
+        bar.innerHTML = `
+          <span class="tag-pill">Pinyin: <strong>${escapeHtml(c.py)}</strong></span>
+          <span class="tag-pill">Significado: <strong>${escapeHtml(c.es)}</strong></span>
+          <span class="tag-pill">Trazos totales: <strong>${c.strokes.length}</strong></span>
+        `;
+      }
+      const fb = document.getElementById(`writing-feedback`);
+      if (fb) fb.textContent = practiceMode ? `✍️ Traza el carácter paso a paso sobre la cuadrícula (0/${c.strokes.length}).` : ``;
+    }
+
+    function speakCurrentChar() {
+      const chars = CHAR_DATA[appState.level] || [];
+      const c = chars[currentCharIdx];
+      if (c) speakZh(c.ch, 0.75);
+    }
+
+    function clearStrokeTimers() {
+      animTimers.forEach(t => clearTimeout(t));
+      animTimers = [];
+    }
+
+    function drawCurrentCharStatic() {
+      const chars = CHAR_DATA[appState.level] || [];
+      const c = chars[currentCharIdx];
+      const silEl = document.getElementById(`mizige-silhouette`);
+      const animEl = document.getElementById(`mizige-anim-strokes`);
+      if (!c || !silEl || !animEl) return;
+
+      silEl.innerHTML = showGuide ? c.strokes.map(d => `
+        <path d="${d}" fill="none" stroke="var(--guide-stroke)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+      `).join(``) : ``;
+      animEl.innerHTML = ``;
+    }
+
+    function animateStrokes() {
+      const chars = CHAR_DATA[appState.level] || [];
+      const c = chars[currentCharIdx];
+      const animEl = document.getElementById(`mizige-anim-strokes`);
+      if (!c || !animEl) return;
+
+      clearStrokeTimers();
+      animEl.innerHTML = ``;
+
+      c.strokes.forEach((d, idx) => {
+        const timer = setTimeout(() => {
+          const p = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+          p.setAttribute(`d`, d);
+          p.setAttribute(`fill`, `none`);
+          p.setAttribute(`stroke`, idx % 2 === 0 ? `var(--primary)` : `var(--on-surface)`);
+          p.setAttribute(`stroke-width`, `6.5`);
+          p.setAttribute(`stroke-linecap`, `round`);
+          p.setAttribute(`stroke-linejoin`, `round`);
+          animEl.appendChild(p);
+          const len = typeof p.getTotalLength === `function` ? p.getTotalLength() : 120;
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+          p.style.transition = `stroke-dashoffset 480ms cubic-bezier(0.16, 1, 0.3, 1)`;
+          requestAnimationFrame(() => {
+            p.style.strokeDashoffset = `0`;
+          });
+        }, idx * 540);
+        animTimers.push(timer);
+      });
+    }
+
+    function repeatStrokeAnimation() {
+      animateStrokes();
+    }
+
+    function toggleGuideSilhouette() {
+      showGuide = !showGuide;
+      const btn = document.getElementById(`btn-guide-toggle`);
+      if (btn) btn.textContent = showGuide ? `👁️ Ocultar guía` : `👁️ Mostrar guía`;
+      drawCurrentCharStatic();
+    }
+
+    function togglePracticeMode() {
+      practiceMode = !practiceMode;
+      practiceStrokeCount = 0;
+      const btn = document.getElementById(`btn-practice-mode`);
+      if (btn) btn.classList.toggle(`btn-active`, practiceMode);
+      const chars = CHAR_DATA[appState.level] || [];
+      const c = chars[currentCharIdx];
+      const fb = document.getElementById(`writing-feedback`);
+      if (fb && c) {
+        fb.textContent = practiceMode
+          ? `✍️ Modo práctica activo: dibuja cada trazo (${practiceStrokeCount}/${c.strokes.length}).`
+          : `Modo libre: dibuja libremente o anima los trazos.`;
+      }
+      clearPracticeCanvas();
+    }
+
+    function clearPracticeCanvas() {
+      const canvas = document.getElementById(`mizige-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      practiceStrokeCount = 0;
+    }
+
+    function setupCanvasDrawing() {
+      const canvas = document.getElementById(`mizige-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        isDrawing = true;
+        hasDrawnStroke = false;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineWidth = 10;
+        ctx.lineCap = `round`;
+        ctx.lineJoin = `round`;
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue(`--on-surface`).trim();
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        hasDrawnStroke = true;
+      }
+
+      function endDraw() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        if (!hasDrawnStroke) return;
+        const chars = CHAR_DATA[appState.level] || [];
+        const c = chars[currentCharIdx];
+        if (!c) return;
+        if (practiceMode) {
+          practiceStrokeCount += 1;
+          const fb = document.getElementById(`writing-feedback`);
+          if (practiceStrokeCount >= c.strokes.length) {
+            speakZh(c.ch, 0.75);
+            recordSuccess(`w_${appState.level}_${c.ch}`, 15);
+            renderWritingGrid();
+            if (fb) fb.innerHTML = `<span style="color:var(--positive);">✅ ¡Carácter "${escapeHtml(c.ch)}" completado (${c.strokes.length}/${c.strokes.length} trazos)! +15 XP</span>`;
+          } else if (fb) {
+            fb.textContent = `✍️ Trazo ${practiceStrokeCount} de ${c.strokes.length} registrado…`;
+          }
+        }
+      }
+
+      canvas.addEventListener(`mousedown`, startDraw);
+      canvas.addEventListener(`mousemove`, moveDraw);
+      window.addEventListener(`mouseup`, endDraw);
+      canvas.addEventListener(`touchstart`, startDraw, { passive: false });
+      canvas.addEventListener(`touchmove`, moveDraw, { passive: false });
+      window.addEventListener(`touchend`, endDraw);
+    }
+
+    // =========================================================================
+    // HELPERS & BOOTSTRAP
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+    function escapeAttr(str) {
+      return String(str || ``).replace(/\\/g, `\\\\`).replace(/'/g, `\\'`);
+    }
+
+    async function initApp() {
+      await loadState();
+      setupCanvasDrawing();
+      setSpeechRate(appState.speechRate || 0.8);
+      setGlobalLevel(appState.level || `bajo`);
+      switchTab(appState.tab || `shadowing`);
+      updateHeaderStats();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
