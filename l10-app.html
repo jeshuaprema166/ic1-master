@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Lección 10 · 交通 Transporte — Entrenador Interactivo (IC Vol. 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & surfaces (Haven adapted to user request #f6f4ef + Bloque C violet) */
+      --background: #f6f4ef;
+      --surface-container-low: #ffffff;
+      --surface-container: #f3efff;
+      --surface-container-high: #ebe4ff;
+      --surface-muted: #f0ede6;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #585f65;
+
+      /* Rules */
+      --outline: #c8c3d8;
+      --outline-variant: #e5e0d8;
+
+      /* Accents: Bloque C soft violet/lila */
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --on-primary: #ffffff;
+      --primary-container: #ede9fe;
+      --on-primary-container: #4c1d95;
+      --secondary: #5b21b6;
+      --tertiary: #8b5cf6;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --positive-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --on-error: #ffffff;
+
+      /* Pill dark back link */
+      --pill-dark: #1f2428;
+      --pill-dark-hover: #32383e;
+      --on-pill-dark: #f8fafc;
+
+      /* Focus */
+      --focus: #7c3aed;
+
+      /* Typography */
+      --font-headline: 'Noto Sans SC', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans SC', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+      --headline-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-xl: 1.125rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation-sm: 0 2px 8px rgba(35, 39, 42, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Fixed/Sticky Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--elevation-sm);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--pill-dark);
+      color: var(--on-pill-dark);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.95rem;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .back-pill:hover { background: var(--pill-dark-hover); }
+    .back-pill:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    /* Level Selector */
+    .level-group {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 3px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      gap: 2px;
+    }
+    .level-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.85rem;
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .level-btn:hover { color: var(--on-surface); background: var(--surface-container); }
+    .level-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .level-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    /* Gamification Strip */
+    .stats-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      font-variant-numeric: tabular-nums;
+    }
+    .error-queue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .error-queue-btn.has-errors {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .error-queue-btn.clean {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+    .reset-btn {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline-control);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+    .reset-btn.armed { background: var(--error); color: var(--on-error); border-color: var(--error); }
+
+    /* Main Container */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero-title strong { font-weight: 700; color: var(--primary-hover); }
+    .hero-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      max-width: 65ch;
+    }
+    .level-banner-tag {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded-lg);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--outline);
+    }
+
+    /* Tab Navigation */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-xl);
+      border: var(--hairline);
+    }
+    .tab-btn {
+      flex: 1 1 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 46px;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--rounded-lg);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-sm { min-height: 38px; padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+    .btn.active-toggle {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Chinese Typography */
+    .hanzi-lg {
+      font-family: var(--font-body);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--on-surface);
+      letter-spacing: 0.02em;
+    }
+    .hanzi-md {
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .pinyin-text {
+      font-family: var(--font-label);
+      font-size: 0.94rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .es-text {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .hidden-mask { display: none; }
+
+    /* Submodule 1: Shadowing Grid */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shadow-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: space-between;
+    }
+    .shadow-card.practiced {
+      border-color: var(--positive-border);
+      background: var(--surface-container-low);
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Submodule 2: Roleplay */
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: var(--space-md);
+    }
+    .step-dot {
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .step-dot.current { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .step-dot.done { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+    .step-dot.wrong { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+
+    .dialogue-prompt-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 52px;
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) { background: var(--surface-container); border-color: var(--primary); }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Correct Answer Banner with Replay Audio (Transversal Requirement) */
+    .correct-result-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .feedback-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      font-size: 0.92rem;
+    }
+    .feedback-box.ok { background: var(--positive-bg); border: 1px solid var(--positive-border); }
+    .feedback-box.err { background: var(--error-bg); border: 1px solid var(--error-border); }
+
+    /* Submodule 3: Grammar Lab */
+    .grammar-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .grammar-card {
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .grammar-trigger {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 56px;
+    }
+    .grammar-trigger:hover { background: var(--surface-container); }
+    .grammar-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--hairline);
+      display: none;
+    }
+    .grammar-card.open .grammar-body { display: block; }
+    .formula-box {
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .example-item {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .minicheck-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-muted);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+    }
+
+    /* Submodule 4: Constructor & Error Diagnostics */
+    .builder-zone {
+      min-height: 68px;
+      padding: var(--space-md);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-md) 0;
+    }
+    .word-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .token-chip {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .token-chip:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-container); }
+    .token-chip.selected-token { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); }
+    .token-chip-sub { font-size: 0.72rem; color: var(--secondary); font-family: var(--font-label); }
+
+    /* Submodule 5: Writing Pad (Mǐzìgé SVG) */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .char-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .char-pick-btn {
+      min-height: 58px;
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem;
+    }
+    .char-pick-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .char-pick-btn.mastered:not(.active) {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+    .char-pick-hanzi { font-size: 1.45rem; font-weight: 600; line-height: 1.1; }
+    .char-pick-py { font-size: 0.72rem; font-family: var(--font-label); opacity: 0.85; }
+
+    .mizige-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mizige-box {
+      position: relative;
+      width: min(300px, 100%);
+      aspect-ratio: 1 / 1;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+    .mizige-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .char-info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+      width: 100%;
+    }
+    .char-info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .char-info-label {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .char-info-val {
+      font-weight: 700;
+      color: var(--on-primary-container);
+      font-size: 1rem;
+    }
+
+    /* Error Queue Drawer */
+    .error-drawer {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: none;
+    }
+    .error-drawer.open { display: block; }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 820px) {
+      .writing-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .topbar { padding: var(--space-sm); }
+      .panel, .hero-card { padding: var(--space-md); }
+      .char-selector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Fixed Navigation & Global Controls -->
+  <nav class="topbar" aria-label="Barra de navegación y dificultad">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="bloque-c.html" class="back-pill">← Bloque C</a>
+        <div class="level-group" role="group" aria-label="Selector global de dificultad">
+          <button type="button" class="level-btn active" id="lvl-bajo" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+          <button type="button" class="level-btn" id="lvl-medio" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+          <button type="button" class="level-btn" id="lvl-alto" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <span class="stat-pill" id="stat-xp" title="Puntos de experiencia">⭐ 0 XP</span>
+        <span class="stat-pill" id="stat-streak" title="Racha actual">🔥 Racha: 0</span>
+        <span class="stat-pill" id="stat-progress" title="Progreso en el nivel actual">📊 0/55</span>
+        <button type="button" class="error-queue-btn clean" id="btn-error-queue" onclick="toggleErrorDrawer()">✨ Sin errores pendientes (0)</button>
+        <button type="button" class="reset-btn" id="btn-reset-xp" onclick="handleResetXp(this)">Reiniciar XP</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app-shell">
+    <!-- Hero Context -->
+    <section class="hero-card">
+      <div>
+        <h1 class="hero-title">第十课 交通 · <strong>Lección 10: Transporte</strong></h1>
+        <p class="hero-subtitle">Entrenador interactivo de mandarín (HSK 2) basado exclusivamente en el Diálogo 1 (<em>Yendo a casa para las vacaciones de invierno</em>) y la Parte 2 (<em>Email: Gracias por el viaje</em>) de <em>Integrated Chinese Vol. 1</em>.</p>
+      </div>
+      <div class="level-banner-tag" id="level-mode-desc">🌱 Nivel Bajo · Reconocimiento guiado</div>
+    </section>
+
+    <!-- Error Review Drawer (Cola de Errores) -->
+    <section class="error-drawer" id="error-drawer" aria-live="polite">
+      <div class="section-head" style="border-bottom-color: var(--warning); margin-bottom: var(--space-md);">
+        <div>
+          <h2 class="section-title" style="color: var(--warning);">🔁 Repaso Inteligente — Cola de Errores</h2>
+          <p class="section-desc" style="color: var(--on-surface);">Practica los ítems donde tuviste errores. Al responder bien, salen automáticamente de la cola.</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleErrorDrawer()">Cerrar</button>
+      </div>
+      <div id="error-drawer-body"></div>
+      <div id="err-drawer-feedback"></div>
+    </section>
+
+    <!-- 5 Tabs -->
+    <div class="tabs-bar" role="tablist" aria-label="Submódulos de aprendizaje">
+      <button type="button" role="tab" class="tab-btn active" id="tab-shadowing" onclick="switchTab('shadowing')">🎧 Shadowing y Tonos</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-roleplay" onclick="switchTab('roleplay')">🎭 Roleplay por Tarea</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-grammar" onclick="switchTab('grammar')">📐 Laboratorio de Gramática</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-builder" onclick="switchTab('builder')">🏗️ Constructor y Errores</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-writing" onclick="switchTab('writing')">✍️ Pizarra de Escritura</button>
+    </div>
+
+    <!-- Active Submodule Content -->
+    <section class="panel" id="submodule-container" aria-live="polite">
+      <div id="panel-shadowing"></div>
+
+      <div id="panel-roleplay" class="hidden-mask">
+        <div id="rp-dynamic"></div>
+        <div id="rp-feedback"></div>
+      </div>
+
+      <div id="panel-grammar" class="hidden-mask"></div>
+
+      <div id="panel-builder" class="hidden-mask">
+        <div id="bd-dynamic"></div>
+        <div id="bd-feedback"></div>
+      </div>
+
+      <div id="panel-writing" class="hidden-mask">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="writing-title">✍️ Pizarra de Escritura y Animación Dinámica</h2>
+            <p class="section-desc">Observa la animación trazo por trazo en la cuadrícula 米字格 y practica dibujando en orden.</p>
+          </div>
+        </div>
+        <div class="writing-layout">
+          <div>
+            <p style="margin:0 0 var(--space-sm); font-weight:600;" id="writing-level-label">Caracteres del nivel:</p>
+            <div class="char-selector-grid" id="writing-chars-panel"></div>
+          </div>
+          <div class="mizige-stage">
+            <div class="char-info-strip" id="writing-info-strip"></div>
+            <div class="mizige-box" id="mizige-box">
+              <svg class="mizige-svg" id="mizige-svg" viewBox="0 0 100 100" aria-label="Cuadrícula de escritura 米字格">
+                <line x1="50" y1="0" x2="50" y2="100" stroke="var(--outline)" stroke-width="0.8" stroke-dasharray="2,2" aria-hidden="true" />
+                <line x1="0" y1="50" x2="100" y2="50" stroke="var(--outline)" stroke-width="0.8" stroke-dasharray="2,2" aria-hidden="true" />
+                <line x1="0" y1="0" x2="100" y2="100" stroke="var(--outline-variant)" stroke-width="0.7" stroke-dasharray="2,2" aria-hidden="true" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="var(--outline-variant)" stroke-width="0.7" stroke-dasharray="2,2" aria-hidden="true" />
+                <g id="writer-silhouette"></g>
+                <g id="writer-strokes"></g>
+                <g id="writer-quiz-hint"></g>
+                <path id="writer-user-ink" d="" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="controls-row" id="writer-controls" style="justify-content:center;"></div>
+            <div id="writer-status" class="es-text" style="text-align:center; min-height:24px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi + ic1_l10_miniapp_v1 schema tag)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      storageKey: 'ic1_l10_miniapp_v1',
+      level: 'bajo',
+      tab: 'shadowing',
+      xp: 0,
+      streak: 0,
+      speechRate: 0.8,
+      completed: { bajo: [], medio: [], alto: [] },
+      errorQueue: [],
+      roleplayIdx: { bajo: 0, medio: 0, alto: 0 },
+      builderIdx: { bajo: 0, medio: 0, alto: 0 },
+      writingIdx: { bajo: 0, medio: 0, alto: 0 }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let showPinyinGlobal = true;
+    let showEsGlobal = true;
+    let openGrammarId = 1;
+    let builderSelectedTokens = [];
+    let currentCorrectFeedback = null;
+    let errorDrawerOpen = false;
+    let activeErrorIndex = 0;
+
+    // Writing Pad state
+    let writerGuidelineVisible = true;
+    let writerQuizMode = false;
+    let writerCompletedStrokes = 0;
+    let writerAnimTimer = null;
+    let isDrawingStroke = false;
+    let currentUserPoints = [];
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!appState.completed) appState.completed = { bajo: [], medio: [], alto: [] };
+            if (!appState.roleplayIdx) appState.roleplayIdx = { bajo: 0, medio: 0, alto: 0 };
+            if (!appState.builderIdx) appState.builderIdx = { bajo: 0, medio: 0, alto: 0 };
+            if (!appState.writingIdx) appState.writingIdx = { bajo: 0, medio: 0, alto: 0 };
+            if (!Array.isArray(appState.errorQueue)) appState.errorQueue = [];
+          }
+        }
+      } catch (e) {
+        // Fallback safely to default state
+      }
+      applyLevelVisibilityDefaults();
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    function applyLevelVisibilityDefaults() {
+      if (appState.level === 'bajo') {
+        showPinyinGlobal = true;
+        showEsGlobal = true;
+      } else if (appState.level === 'medio') {
+        showPinyinGlobal = false;
+        showEsGlobal = true;
+      } else {
+        showPinyinGlobal = false;
+        showEsGlobal = false;
+      }
+    }
+
+    // =========================================================================
+    // WEB SPEECH API (zh-CN)
+    // =========================================================================
+    function speakMandarin(text, rateOverride) {
+      if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = rateOverride || appState.speechRate || 0.8;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh-cn'))
+          || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Gracefully ignore if browser speech blocked
+      }
+    }
+
+    // =========================================================================
+    // DATA BANK 1: SHADOWING Y TONOS (12 x 3 = 36 frases)
+    // =========================================================================
+    const SHADOWING_DATA = {
+      bajo: [
+        { id: `sh_b1`, tag: `Diálogo 1`, zh: `寒假你回家吗？`, py: `Hánjià nǐ huí jiā ma?`, es: `¿Vas a casa en las vacaciones de invierno?` },
+        { id: `sh_b2`, tag: `Diálogo 1`, zh: `对，我要回家。`, py: `Duì, wǒ yào huí jiā.`, es: `Sí, voy a volver a casa.` },
+        { id: `sh_b3`, tag: `Diálogo 1`, zh: `飞机票你买了吗？`, py: `Fēijī piào nǐ mǎi le ma?`, es: `¿Compraste el boleto de avión?` },
+        { id: `sh_b4`, tag: `Diálogo 1`, zh: `已经买了。`, py: `Yǐjīng mǎi le.`, es: `Ya lo compré.` },
+        { id: `sh_b5`, tag: `Diálogo 1`, zh: `你怎么去机场？`, py: `Nǐ zěnme qù jīchǎng?`, es: `¿Cómo vas a ir al aeropuerto?` },
+        { id: `sh_b6`, tag: `Diálogo 1`, zh: `我想坐地铁。`, py: `Wǒ xiǎng zuò dìtiě.`, es: `Pienso tomar el metro.` },
+        { id: `sh_b7`, tag: `Diálogo 1`, zh: `先坐一路汽车。`, py: `Xiān zuò yī lù qìchē.`, es: `Primero tomas el autobús ruta 1.` },
+        { id: `sh_b8`, tag: `Diálogo 1`, zh: `坐三站下车。`, py: `Zuò sān zhàn xià chē.`, es: `Te bajas después de tres paradas.` },
+        { id: `sh_b9`, tag: `Diálogo 1`, zh: `我还是打车吧。`, py: `Wǒ háishi dǎ chē ba.`, es: `Mejor tomo un taxi.` },
+        { id: `sh_b10`, tag: `Diálogo 1`, zh: `出租汽车太贵。`, py: `Chūzū qìchē tài guì.`, es: `El taxi es demasiado caro.` },
+        { id: `sh_b11`, tag: `Email`, zh: `谢谢你开车送我。`, py: `Xièxie nǐ kāi chē sòng wǒ.`, es: `Gracias por llevarme en coche.` },
+        { id: `sh_b12`, tag: `Email`, zh: `祝你新年快乐！`, py: `Zhù nǐ xīnnián kuàilè!`, es: `¡Te deseo un feliz Año Nuevo!` }
+      ],
+      medio: [
+        { id: `sh_m1`, tag: `Diálogo 1`, zh: `李友，寒假你回家吗？`, py: `Lǐ Yǒu, hánjià nǐ huí jiā ma?`, es: `Li You, ¿vas a casa durante las vacaciones de invierno?` },
+        { id: `sh_m2`, tag: `Diálogo 1`, zh: `已经买了。是二十一号的。`, py: `Yǐjīng mǎi le. Shì èrshíyī hào de.`, es: `Ya lo compré. Es para el veintiuno.` },
+        { id: `sh_m3`, tag: `Diálogo 1`, zh: `飞机是几点的？晚上八点的。`, py: `Fēijī shì jǐ diǎn de? Wǎnshang bā diǎn de.`, es: `¿A qué hora sale el avión? A las ocho de la noche.` },
+        { id: `sh_m4`, tag: `Diálogo 1`, zh: `我想坐公共汽车或者坐地铁。`, py: `Wǒ xiǎng zuò gōnggòng qìchē huòzhě zuò dìtiě.`, es: `Estoy pensando en tomar el autobús o el metro.` },
+        { id: `sh_m5`, tag: `Diálogo 1`, zh: `你知道怎么走吗？`, py: `Nǐ zhīdao zěnme zǒu ma?`, es: `¿Sabes cómo llegar (la ruta)?` },
+        { id: `sh_m6`, tag: `Diálogo 1`, zh: `先坐红线，再换绿线，最后换蓝线。`, py: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`, es: `Primero tomas la línea roja, luego cambias a la verde y al final a la azul.` },
+        { id: `sh_m7`, tag: `Diálogo 1`, zh: `不行，不行，太麻烦了。`, py: `Bù xíng, bù xíng, tài máfan le.`, es: `No, no, es demasiado complicado.` },
+        { id: `sh_m8`, tag: `Diálogo 1`, zh: `我开车送你去吧。不用客气。`, py: `Wǒ kāi chē sòng nǐ qù ba. Búyòng kèqi.`, es: `Mejor te llevo en coche. De nada.` },
+        { id: `sh_m9`, tag: `Email`, zh: `谢谢你那天开车送我到机场。`, py: `Xièxie nǐ nà tiān kāi chē sòng wǒ dào jīchǎng.`, es: `Gracias por llevarme en coche al aeropuerto aquel día.` },
+        { id: `sh_m10`, tag: `Email`, zh: `我这几天每天都开车出去看老朋友。`, py: `Wǒ zhè jǐ tiān měi tiān dōu kāi chē chūqu kàn lǎo péngyou.`, es: `Estos días he salido en coche todos los días a ver a viejos amigos.` },
+        { id: `sh_m11`, tag: `Email`, zh: `这儿没有公共汽车，也没有地铁。`, py: `Zhèr méiyǒu gōnggòng qìchē, yě méiyǒu dìtiě.`, es: `Aquí no hay autobuses públicos ni tampoco metro.` },
+        { id: `sh_m12`, tag: `Email`, zh: `新年快要到了，祝你新年快乐！`, py: `Xīnnián kuài yào dào le, zhù nǐ xīnnián kuàilè!`, es: `Ya casi llega el Año Nuevo, ¡te deseo un feliz Año Nuevo!` }
+      ],
+      alto: [
+        { id: `sh_a1`, tag: `Diálogo 1`, zh: `你先坐一路汽车，坐三站下车，然后换地铁。`, py: `Nǐ xiān zuò yī lù qìchē, zuò sān zhàn xià chē, ránhòu huàn dìtiě.`, es: `Primero toma el autobús 1, bájate tras tres paradas y luego cambia al metro.` },
+        { id: `sh_a2`, tag: `Diálogo 1`, zh: `先坐红线，再换绿线，最后换蓝线。`, py: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`, es: `Primero la línea roja, luego cambia a la verde y finalmente cambia a la azul.` },
+        { id: `sh_a3`, tag: `Diálogo 1`, zh: `出租汽车太贵，我开车送你去吧。`, py: `Chūzū qìchē tài guì, wǒ kāi chē sòng nǐ qù ba.`, es: `El taxi es demasiado caro, mejor te llevo en coche.` },
+        { id: `sh_a4`, tag: `Diálogo 1`, zh: `飞机票是二十一号晚上八点的。`, py: `Fēijī piào shì èrshíyī hào wǎnshang bā diǎn de.`, es: `El boleto de avión es del veintiuno a las ocho de la noche.` },
+        { id: `sh_a5`, tag: `Email`, zh: `不过，让你花那么多时间，真不好意思。`, py: `Búguò, ràng nǐ huā nàme duō shíjiān, zhēn bù hǎoyìsi.`, es: `Sin embargo, me da mucha pena haberte hecho gastar tanto tiempo.` },
+        { id: `sh_a6`, tag: `Email`, zh: `这个城市的人开车开得特别快。`, py: `Zhè ge chéngshì de rén kāi chē kāi de tèbié kuài.`, es: `La gente de esta ciudad conduce especialmente rápido.` },
+        { id: `sh_a7`, tag: `Email`, zh: `我在高速公路上开车，真有点儿紧张。`, py: `Wǒ zài gāosù gōnglù shang kāi chē, zhēn yǒudiǎn(r) jǐnzhāng.`, es: `Al manejar en la autopista, de verdad me pongo un poco nerviosa.` },
+        { id: `sh_a8`, tag: `Email`, zh: `只能自己开车，很不方便。`, py: `Zhǐ néng zìjǐ kāi chē, hěn bù fāngbiàn.`, es: `Solo puedo manejar yo misma, es muy incómodo.` },
+        { id: `sh_a9`, tag: `Email`, zh: `有空儿的话打我的手机或者给我发短信，我想跟你聊天儿。`, py: `Yǒu kòngr de huà dǎ wǒ de shǒujī huòzhě gěi wǒ fā duǎnxìn, wǒ xiǎng gēn nǐ liáo tiānr.`, es: `Si tienes tiempo libre, llámame al celular o envíame un mensaje; quiero charlar contigo.` },
+        { id: `sh_a10`, tag: `Práctica L10`, zh: `我们今天晚上看电影还是跳舞？看电影或者跳舞都行。`, py: `Wǒmen jīntiān wǎnshang kàn diànyǐng háishi tiào wǔ? Kàn diànyǐng huòzhě tiào wǔ dōu xíng.`, es: `¿Vemos película o bailamos esta noche? Ver película o bailar, cualquiera está bien.` },
+        { id: `sh_a11`, tag: `Práctica L10`, zh: `小王先买东西再吃晚饭。`, py: `Xiǎo Wáng xiān mǎi dōngxi zài chī wǎnfàn.`, es: `Pequeño Wang primero compra cosas y luego cena.` },
+        { id: `sh_a12`, tag: `Práctica L10`, zh: `寒假快要到了，小白每天都准备坐飞机回家。`, py: `Hánjià kuài yào dào le, Xiǎo Bái měi tiān dōu zhǔnbèi zuò fēijī huí jiā.`, es: `Ya casi llegan las vacaciones de invierno; Xiao Bai se prepara todos los días para volver en avión.` }
+      ]
+    };
+
+    // =========================================================================
+    // DATA BANK 2: ROLEPLAY POR TAREA (12 x 3 = 36 escenarios)
+    // =========================================================================
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: `rp_b1`,
+          scene: `Misión 1 · Planificando el viaje (Diálogo 1)`,
+          speaker: `王朋 (Wáng Péng)`,
+          promptZh: `李友，寒假你回家吗？`,
+          promptPy: `Lǐ Yǒu, hánjià nǐ huí jiā ma?`,
+          promptEs: `Li You, ¿vas a casa en las vacaciones de invierno?`,
+          task: `Responde que sí vas a volver a casa.`,
+          options: [
+            { zh: `对，我要回家。`, py: `Duì, wǒ yào huí jiā.`, es: `Sí, voy a volver a casa.`, ok: true, why: `Correcto: 要 (yào) indica intención futura inmediata ("voy a volver a casa").` },
+            { zh: `对，我要去机场。`, py: `Duì, wǒ yào qù jīchǎng.`, es: `Sí, voy al aeropuerto.`, ok: false, why: `No responde directamente a la pregunta sobre volver a casa (回家).` },
+            { zh: `不对，寒假太贵了。`, py: `Bú duì, hánjià tài guì le.`, es: `Incorrecto, las vacaciones son caras.`, ok: false, why: `贵 (caro) describe precios, no unas vacaciones en este contexto.` }
+          ]
+        },
+        {
+          id: `rp_b2`,
+          scene: `Misión 1 · Boleto de avión`,
+          speaker: `王朋`,
+          promptZh: `飞机票你买了吗？`,
+          promptPy: `Fēijī piào nǐ mǎi le ma?`,
+          promptEs: `El boleto de avión, ¿ya lo compraste?`,
+          task: `Di que ya lo compraste.`,
+          options: [
+            { zh: `已经买了。`, py: `Yǐjīng mǎi le.`, es: `Ya lo compré.`, ok: true, why: `Correcto: 已经…了 (yǐjīng…le) expresa una acción ya completada.` },
+            { zh: `还没有去机场。`, py: `Hái méiyǒu qù jīchǎng.`, es: `Todavía no he ido al aeropuerto.`, ok: false, why: `Pregunta si compraste el boleto (买), no si fuiste al aeropuerto.` },
+            { zh: `我不坐火车。`, py: `Wǒ bú zuò huǒchē.`, es: `No tomo tren.`, ok: false, why: `El diálogo trata de boleto de avión (飞机票), no de tren.` }
+          ]
+        },
+        {
+          id: `rp_b3`,
+          scene: `Misión 1 · Fecha del vuelo`,
+          speaker: `王朋`,
+          promptZh: `你的飞机票是哪天的？`,
+          promptPy: `Nǐ de fēijī piào shì nǎ tiān de?`,
+          promptEs: `¿Para qué día es tu boleto de avión?`,
+          task: `Indica que es para el día 21.`,
+          options: [
+            { zh: `是二十一号的。`, py: `Shì èrshíyī hào de.`, es: `Es del veintiuno.`, ok: true, why: `Correcto: 是…的 (shì…de) resalta la fecha exacta del boleto.` },
+            { zh: `坐三站下车。`, py: `Zuò sān zhàn xià chē.`, es: `Bájate tras tres paradas.`, ok: false, why: `Eso indica paradas de autobús, no la fecha del vuelo.` },
+            { zh: `是红线的。`, py: `Shì hóng xiàn de.`, es: `Es de la línea roja.`, ok: false, why: `红线 es una línea de metro, no una fecha.` }
+          ]
+        },
+        {
+          id: `rp_b4`,
+          scene: `Misión 1 · Hora del vuelo`,
+          speaker: `王朋`,
+          promptZh: `飞机是几点的？`,
+          promptPy: `Fēijī shì jǐ diǎn de?`,
+          promptEs: `¿A qué hora sale el avión?`,
+          task: `Responde que es a las 8 de la noche.`,
+          options: [
+            { zh: `晚上八点的。`, py: `Wǎnshang bā diǎn de.`, es: `A las ocho de la noche.`, ok: true, why: `Correcto: en chino va primero el periodo del día (晚上) y luego la hora (八点).` },
+            { zh: `八点晚上的。`, py: `Bā diǎn wǎnshang de.`, es: `Orden incorrecto.`, ok: false, why: `El orden temporal siempre va de lo general a lo específico: 晚上 primero, 八点 después.` },
+            { zh: `坐公共汽车的。`, py: `Zuò gōnggòng qìchē de.`, es: `En autobús.`, ok: false, why: `Responde por el medio de transporte, no por la hora (几点).` }
+          ]
+        },
+        {
+          id: `rp_b5`,
+          scene: `Misión 1 · Medio de transporte`,
+          speaker: `王朋`,
+          promptZh: `你怎么去机场？`,
+          promptPy: `Nǐ zěnme qù jīchǎng?`,
+          promptEs: `¿Cómo vas a ir al aeropuerto?`,
+          task: `Di que piensas tomar el metro.`,
+          options: [
+            { zh: `我想坐地铁。`, py: `Wǒ xiǎng zuò dìtiě.`, es: `Pienso tomar el metro.`, ok: true, why: `Correcto: para tomar transporte público como metro o autobús se usa el verbo 坐 (zuò).` },
+            { zh: `我想走地铁。`, py: `Wǒ xiǎng zǒu dìtiě.`, es: `Caminar metro (incorrecto).`, ok: false, why: `走 significa caminar o ir por una ruta, no tomar un vehículo.` },
+            { zh: `我想开飞机。`, py: `Wǒ xiǎng kāi fēijī.`, es: `Quiero pilotar un avión.`, ok: false, why: `开 es conducir/operar el vehículo tú mismo; los pasajeros usan 坐.` }
+          ]
+        },
+        {
+          id: `rp_b6`,
+          scene: `Misión 1 · Pedir la ruta`,
+          speaker: `王朋`,
+          promptZh: `坐公共汽车或者坐地铁都可以。`,
+          promptPy: `Zuò gōnggòng qìchē huòzhě zuò dìtiě dōu kěyǐ.`,
+          promptEs: `Tomar autobús o metro, cualquiera está bien.`,
+          task: `Pregúntale si sabe cómo llegar (la ruta).`,
+          options: [
+            { zh: `你知道怎么走吗？`, py: `Nǐ zhīdao zěnme zǒu ma?`, es: `¿Sabes cómo llegar?`, ok: true, why: `Correcto: 怎么走 pregunta por la ruta exacta o indicaciones paso a paso.` },
+            { zh: `你知道多少钱吗？`, py: `Nǐ zhīdao duōshao qián ma?`, es: `¿Sabes cuánto cuesta?`, ok: false, why: `Pregunta por el precio, no por las indicaciones de ruta.` },
+            { zh: `你坐几路汽车？`, py: `Nǐ zuò jǐ lù qìchē?`, es: `¿Qué ruta de autobús tomas?`, ok: false, why: `No pregunta a Wang Peng si conoce el camino al aeropuerto.` }
+          ]
+        },
+        {
+          id: `rp_b7`,
+          scene: `Misión 1 · Primer tramo`,
+          speaker: `李友`,
+          promptZh: `一路汽车坐几站下车？`,
+          promptPy: `Yī lù qìchē zuò jǐ zhàn xià chē?`,
+          promptEs: `En el autobús 1, ¿después de cuántas paradas me bajo?`,
+          task: `Indica bajar tras tres paradas y cambiar al metro.`,
+          options: [
+            { zh: `坐三站下车，然后换地铁。`, py: `Zuò sān zhàn xià chē, ránhòu huàn dìtiě.`, es: `Baja tras tres paradas y luego cambia al metro.`, ok: true, why: `Correcto: 坐三站下车 (viajar 3 paradas y bajar) + 然后换地铁 (luego cambiar al metro).` },
+            { zh: `坐三站上车，然后打车。`, py: `Zuò sān zhàn shàng chē, ránhòu dǎ chē.`, es: `Subir tras 3 paradas...`, ok: false, why: `上车 es subir al vehículo; para bajar se dice 下车.` },
+            { zh: `换三站飞机。`, py: `Huàn sān zhàn fēijī.`, es: `Cambiar 3 paradas de avión.`, ok: false, why: `No tiene sentido combinar 站 con 飞机 aquí.` }
+          ]
+        },
+        {
+          id: `rp_b8`,
+          scene: `Misión 1 · Demasiado complicado`,
+          speaker: `王朋`,
+          promptZh: `先坐红线，再换绿线，最后换蓝线。`,
+          promptPy: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`,
+          promptEs: `Primero línea roja, luego verde y al final azul.`,
+          task: `Di que es demasiado complicado y mejor tomas un taxi.`,
+          options: [
+            { zh: `太麻烦了，我还是打车吧。`, py: `Tài máfan le, wǒ háishi dǎ chē ba.`, es: `Es muy complicado, mejor tomo un taxi.`, ok: true, why: `Correcto: 麻烦 (complicado/molesto) + 还是…吧 (mejor elijo otra opción).` },
+            { zh: `太快乐了，我坐蓝线吧。`, py: `Tài kuàilè le, wǒ zuò lán xiàn ba.`, es: `Muy feliz, tomo la azul.`, ok: false, why: `快乐 significa feliz, no expresa complicación.` },
+            { zh: `太便宜了，我或者打车。`, py: `Tài piányi le, wǒ huòzhě dǎ chē.`, es: `Muy barato, o taxi.`, ok: false, why: `或者 no funciona como "mejor..." tras sopesar opciones; para eso se usa 还是…吧.` }
+          ]
+        },
+        {
+          id: `rp_b9`,
+          scene: `Misión 1 · Aceptar ayuda`,
+          speaker: `王朋`,
+          promptZh: `出租汽车太贵，我开车送你去吧。`,
+          promptPy: `Chūzū qìchē tài guì, wǒ kāi chē sòng nǐ qù ba.`,
+          promptEs: `El taxi es muy caro, mejor te llevo en coche.`,
+          task: `Agradece su amabilidad.`,
+          options: [
+            { zh: `谢谢你！`, py: `Xièxie nǐ!`, es: `¡Muchas gracias!`, ok: true, why: `Correcto: respuesta natural y directa de agradecimiento en el diálogo.` },
+            { zh: `不用客气！`, py: `Búyòng kèqi!`, es: `¡De nada!`, ok: false, why: `不用客气 lo dice quien recibe las gracias (Wang Peng), no quien agradece.` },
+            { zh: `发短信吧！`, py: `Fā duǎnxìn ba!`, es: `¡Envía un mensaje!`, ok: false, why: `No corresponde al agradecimiento inmediato.` }
+          ]
+        },
+        {
+          id: `rp_b10`,
+          scene: `Misión 2 · Redactar Email de agradecimiento`,
+          speaker: `Correo a 王朋`,
+          promptZh: `Subject: 谢谢！`,
+          promptPy: `Diànzǐ yóujiàn`,
+          promptEs: `Estás escribiendo el correo tras llegar a casa.`,
+          task: `Agradece a Wang Peng por llevarte al aeropuerto aquel día.`,
+          options: [
+            { zh: `谢谢你那天开车送我到机场。`, py: `Xièxie nǐ nà tiān kāi chē sòng wǒ dào jīchǎng.`, es: `Gracias por llevarme en coche al aeropuerto aquel día.`, ok: true, why: `Correcto: 开车送我到机场 expresa exactamente "llevarme en coche hasta el aeropuerto".` },
+            { zh: `谢谢你那天坐飞机回家。`, py: `Xièxie nǐ nà tiān zuò fēijī huí jiā.`, es: `Gracias por volar a casa.`, ok: false, why: `Quien voló a casa fue Li You, no Wang Peng.` },
+            { zh: `谢谢你那天打车去学校。`, py: `Xièxie nǐ nà tiān dǎ chē qù xuéxiào.`, es: `Gracias por tomar taxi a la escuela.`, ok: false, why: `El destino fue el aeropuerto (机场) en el coche de Wang Peng.` }
+          ]
+        },
+        {
+          id: `rp_b11`,
+          scene: `Misión 2 · Sin transporte público`,
+          speaker: `Correo a 王朋`,
+          promptZh: `这儿的交通怎么样？`,
+          promptPy: `Zhèr de jiāotōng zěnmeyàng?`,
+          promptEs: `¿Cómo es el transporte allá?`,
+          task: `Explica que no hay autobús ni metro.`,
+          options: [
+            { zh: `这儿没有公共汽车，也没有地铁。`, py: `Zhèr méiyǒu gōnggòng qìchē, yě méiyǒu dìtiě.`, es: `Aquí no hay autobús público ni metro.`, ok: true, why: `Correcto: 没有…，也没有… enlaza dos carencias ("no hay X ni Y").` },
+            { zh: `这儿只有红线和绿线。`, py: `Zhèr zhǐyǒu hóng xiàn hé lǜ xiàn.`, es: `Aquí solo hay línea roja y verde.`, ok: false, why: `En el email Li You dice que no hay metro en su ciudad.` },
+            { zh: `这儿每天都打车。`, py: `Zhèr měi tiān dōu dǎ chē.`, es: `Aquí todos los días toman taxi.`, ok: false, why: `En su ciudad Li You tiene que conducir ella misma (自己开车).` }
+          ]
+        },
+        {
+          id: `rp_b12`,
+          scene: `Misión 2 · Despedida de Año Nuevo`,
+          speaker: `Correo a 王朋`,
+          promptZh: `新年快要到了…`,
+          promptPy: `Xīnnián kuài yào dào le…`,
+          promptEs: `Cierra tu correo con buenos deseos para Año Nuevo.`,
+          task: `Deséale un feliz Año Nuevo.`,
+          options: [
+            { zh: `祝你新年快乐！`, py: `Zhù nǐ xīnnián kuàilè!`, es: `¡Te deseo feliz Año Nuevo!`, ok: true, why: `Correcto: 祝 (zhù) introduce buenos deseos como 新年快乐.` },
+            { zh: `祝你太麻烦了！`, py: `Zhù nǐ tài máfan le!`, es: `Te deseo mucha complicación.`, ok: false, why: `麻烦 es negativo/molesto, nunca se usa con 祝.` },
+            { zh: `祝你不好意思！`, py: `Zhù nǐ bù hǎoyìsi!`, es: `Te deseo vergüenza.`, ok: false, why: `不好意思 significa sentir pena/disculparse, no es un buen deseo.` }
+          ]
+        }
+      ],
+      medio: [
+        {
+          id: `rp_m1`,
+          scene: `Misión 1 · Confirmar vuelo`,
+          speaker: `王朋`,
+          promptZh: `李友，寒假你回家吗？飞机票你买了吗？`,
+          promptPy: `Lǐ Yǒu, hánjià nǐ huí jiā ma? Fēijī piào nǐ mǎi le ma?`,
+          promptEs: `Li You, ¿vas a casa en vacaciones? ¿Compraste el boleto?`,
+          task: `Confirma que ya lo compraste para el 21 a las 8 p.m.`,
+          options: [
+            { zh: `已经买了，是二十一号晚上八点的。`, py: `Yǐjīng mǎi le, shì èrshíyī hào wǎnshang bā diǎn de.`, es: `Ya lo compré, es del 21 a las 8 de la noche.`, ok: true, why: `Correcto: usa 已经…了 y 是…的 con orden temporal correcto (día -> noche -> hora).` },
+            { zh: `已经买，是八点晚上二十一号。`, py: `Yǐjīng mǎi, shì bā diǎn wǎnshang èrshíyī hào.`, es: `Orden invertido y falta 了.`, ok: false, why: `En chino el tiempo va de mayor a menor (21 -> noche -> 8 pm) y falta 了 para acción completada.` },
+            { zh: `快要买了，是二十一号的。`, py: `Kuài yào mǎi le, shì èrshíyī hào de.`, es: `Ya casi lo compro...`, ok: false, why: `快要…了 indica que aún no ocurre; Li You ya lo compró.` }
+          ]
+        },
+        {
+          id: `rp_m2`,
+          scene: `Misión 1 · Opciones hacia el aeropuerto`,
+          speaker: `王朋`,
+          promptZh: `你怎么去机场？`,
+          promptPy: `Nǐ zěnme qù jīchǎng?`,
+          promptEs: `¿Cómo vas al aeropuerto?`,
+          task: `Di que piensas tomar autobús o metro y pregunta si sabe la ruta.`,
+          options: [
+            { zh: `我想坐公共汽车或者坐地铁，你知道怎么走吗？`, py: `Wǒ xiǎng zuò gōnggòng qìchē huòzhě zuò dìtiě, nǐ zhīdao zěnme zǒu ma?`, es: `Pienso tomar autobús o metro, ¿sabes cómo llegar?`, ok: true, why: `Correcto: usa 或者 en enunciado afirmativo y 怎么走 para pedir ruta.` },
+            { zh: `我想坐公共汽车还是坐地铁，你知道怎么去吗？`, py: `Wǒ xiǎng zuò gōnggòng qìchē háishi zuò dìtiě, nǐ zhīdao zěnme qù ma?`, es: `Usa 还是 en afirmación.`, ok: false, why: `En oraciones enunciativas ("pienso tomar A o B") se usa 或者, no 还是.` },
+            { zh: `我想开公共汽车或者走地铁。`, py: `Wǒ xiǎng kāi gōnggòng qìchē huòzhě zǒu dìtiě.`, es: `Verbos incorrectos.`, ok: false, why: `El pasajero usa 坐, no 开 ni 走.` }
+          ]
+        },
+        {
+          id: `rp_m3`,
+          scene: `Misión 1 · Ruta completa de autobús a metro`,
+          speaker: `李友`,
+          promptZh: `你知道怎么走吗？`,
+          promptPy: `Nǐ zhīdao zěnme zǒu ma?`,
+          promptEs: `¿Sabes cómo llegar?`,
+          task: `Explica: primero autobús 1, 3 paradas y bajar, luego cambiar al metro.`,
+          options: [
+            { zh: `你先坐一路汽车，坐三站下车，然后换地铁。`, py: `Nǐ xiān zuò yī lù qìchē, zuò sān zhàn xià chē, ránhòu huàn dìtiě.`, es: `Primero toma el autobús 1, baja en 3 paradas y luego cambia al metro.`, ok: true, why: `Correcto: respeta la secuencia 先…然后… y los verbos 坐 / 下车 / 换.` },
+            { zh: `先你坐一路汽车，三站下车坐，最后换地铁。`, py: `Xiān nǐ zuò yī lù qìchē...`, es: `Posición incorrecta de 先.`, ok: false, why: `先 es adverbio y debe ir después del sujeto (你先坐), nunca antes del sujeto.` },
+            { zh: `你先打一路汽车，坐三站上车，然后送地铁。`, py: `Verbos erróneos.`, es: `Verbos incorrectos.`, ok: false, why: `打 es para taxi (打车), 上车 es subir y 送 es llevar/despedir.` }
+          ]
+        },
+        {
+          id: `rp_m4`,
+          scene: `Misión 1 · Tres líneas de metro`,
+          speaker: `李友`,
+          promptZh: `换地铁以后呢？`,
+          promptPy: `Huàn dìtiě yǐhòu ne?`,
+          promptEs: `¿Y después de cambiar al metro?`,
+          task: `Indica: primero línea roja, luego verde, al final azul.`,
+          options: [
+            { zh: `先坐红线，再换绿线，最后换蓝线。`, py: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`, es: `Primero línea roja, luego cambia a la verde y finalmente a la azul.`, ok: true, why: `Correcto: secuencia natural 先…再…最后… con las tres líneas del diálogo.` },
+            { zh: `再坐红线，先换绿线，然后换蓝线。`, py: `Orden lógico invertido.`, es: `Orden invertido.`, ok: false, why: `先 ("primero") siempre inicia la secuencia antes de 再 ("luego").` },
+            { zh: `先开红线，或者换绿线，还是换蓝线。`, py: `Conectores erróneos.`, es: `Conectores incorrectos.`, ok: false, why: `或者 y 还是 significan "o", no secuencia de pasos.` }
+          ]
+        },
+        {
+          id: `rp_m5`,
+          scene: `Misión 1 · Rechazar transbordos`,
+          speaker: `王朋`,
+          promptZh: `先坐红线，再换绿线，最后换蓝线。`,
+          promptPy: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`,
+          promptEs: `Primero roja, luego verde, al final azul.`,
+          task: `Rechaza la ruta por complicada y elige tomar taxi.`,
+          options: [
+            { zh: `不行，不行，太麻烦了。我还是打车吧。`, py: `Bù xíng, bù xíng, tài máfan le. Wǒ háishi dǎ chē ba.`, es: `No, no, es demasiado complicado. Mejor tomo un taxi.`, ok: true, why: `Correcto: réplica exacta de Li You usando 太麻烦了 y 还是…吧.` },
+            { zh: `太方便了，我或者坐出租汽车吧。`, py: `Tài fāngbiàn le...`, es: `Contradictorio y usa 或者.`, ok: false, why: `方便 es conveniente (opuesto a 麻烦) y la decisión se expresa con 还是…吧.` },
+            { zh: `没关系，我先自己开车吧。`, py: `Méi guānxi...`, es: `No importa, manejo yo.`, ok: false, why: `Li You no tiene coche propio en la universidad.` }
+          ]
+        },
+        {
+          id: `rp_m6`,
+          scene: `Misión 1 · Ofrecer aventón`,
+          speaker: `李友`,
+          promptZh: `我还是打车吧。`,
+          promptPy: `Wǒ háishi dǎ chē ba.`,
+          promptEs: `Mejor tomo un taxi.`,
+          task: `Como Wang Peng, di que el taxi es muy caro y ofrécete a llevarla.`,
+          options: [
+            { zh: `出租汽车太贵，我开车送你去吧。`, py: `Chūzū qìchē tài guì, wǒ kāi chē sòng nǐ qù ba.`, es: `El taxi es muy caro, mejor te llevo en coche.`, ok: true, why: `Correcto: 送 significa llevar a alguien a un destino; 开车送你去 = llevarte en coche.` },
+            { zh: `出租汽车太快，我坐车送你去吧。`, py: `Verbo incorrecto.`, es: `Muy rápido, tomo coche...`, ok: false, why: `Para conducir tu propio auto debes usar 开车, no 坐车.` },
+            { zh: `公共汽车太贵，我打车送你去吧。`, py: `Precio y verbo ilógicos.`, es: `Autobús caro...`, ok: false, why: `El taxi (出租汽车) es el caro, no el autobús.` }
+          ]
+        },
+        {
+          id: `rp_m7`,
+          scene: `Misión 2 · Disculpa cortés en el email`,
+          speaker: `Email a 王朋`,
+          promptZh: `谢谢你那天开车送我到机场。`,
+          promptPy: `Xièxie nǐ nà tiān kāi chē sòng wǒ dào jīchǎng.`,
+          promptEs: `Gracias por llevarme al aeropuerto aquel día.`,
+          task: `Añade que te da mucha pena haberle hecho gastar tanto tiempo.`,
+          options: [
+            { zh: `不过，让你花那么多时间，真不好意思。`, py: `Búguò, ràng nǐ huā nàme duō shíjiān, zhēn bù hǎoyìsi.`, es: `Sin embargo, me da mucha pena haberte hecho gastar tanto tiempo.`, ok: true, why: `Correcto: 让 (hacer que), 花时间 (gastar tiempo) y 真不好意思 (qué pena).` },
+            { zh: `因为，让你买那么多时间，真没意思。`, py: `Porque te hice comprar tiempo, qué aburrido.`, ok: false, why: `Se usa 花 (gastar) con tiempo, no 买; además 没意思 es aburrido, no 不好意思.` },
+            { zh: `可是，我花你那么多时间，太麻烦了。`, py: `Estructura errónea.`, es: `Estructura incorrecta.`, ok: false, why: `Para decir "hacer que tú gastes tiempo" se necesita la estructura causativa 让你花.` }
+          ]
+        },
+        {
+          id: `rp_m8`,
+          scene: `Misión 2 · Rutina en vacaciones`,
+          speaker: `Email a 王朋`,
+          promptZh: `这几天你在家做什么？`,
+          promptPy: `Zhè jǐ tiān nǐ zài jiā zuò shénme?`,
+          promptEs: `¿Qué has hecho estos días en casa?`,
+          task: `Di que todos los días sales en coche a ver a viejos amigos.`,
+          options: [
+            { zh: `我这几天每天都开车出去看老朋友。`, py: `Wǒ zhè jǐ tiān měi tiān dōu kāi chē chūqu kàn lǎo péngyou.`, es: `Estos días salgo en coche todos los días a ver a viejos amigos.`, ok: true, why: `Correcto: 每 (cada día) requiere 都 (todos) justo antes del verbo 开车.` },
+            { zh: `我这几天每天开车出去看老朋友。`, py: `Falta 都.`, es: `Falta 都.`, ok: false, why: `Con 每天 siempre debes acompañar el verbo con 都 (每天都…).` },
+            { zh: `我都每天开车出去看老朋友。`, py: `Posición errónea de 都.`, es: `都 antes de 每天.`, ok: false, why: `都 nunca va antes de 每; siempre va después de la frase con 每 y antes del verbo.` }
+          ]
+        },
+        {
+          id: `rp_m9`,
+          scene: `Misión 2 · Velocidad y nervios`,
+          speaker: `Email a 王朋`,
+          promptZh: `这儿的人开车怎么样？`,
+          promptPy: `Zhèr de rén kāi chē zěnmeyàng?`,
+          promptEs: `¿Cómo maneja la gente allá?`,
+          task: `Comenta que manejan especialmente rápido y te pones algo nerviosa en la autopista.`,
+          options: [
+            { zh: `这个城市的人开车开得特别快，我在高速公路上开车真有点儿紧张。`, py: `Zhè ge chéngshì de rén kāi chē kāi de tèbié kuài, wǒ zài gāosù gōnglù shang kāi chē zhēn yǒudiǎnr jǐnzhāng.`, es: `Manejan especialmente rápido; en la autopista me pongo algo nerviosa.`, ok: true, why: `Correcto: usa 开车开得特别快 (complemento de grado) y 在高速公路上 (ubicación antes del verbo).` },
+            { zh: `这个城市的人特别快开车，我开车在高速公路上有点儿紧张。`, py: `Orden erróneo de grado y lugar.`, es: `Orden de palabras erróneo.`, ok: false, why: `En chino el lugar (在高速公路上) va antes de la acción (开车) y el grado usa V+O+V+得.` },
+            { zh: `这个城市的人开车特别慢，我在高速公路上很高兴。`, py: `Significado opuesto.`, es: `Manejan lento y estoy feliz.`, ok: false, why: `En el email la gente maneja rápido (快) y ella está nerviosa (紧张).` }
+          ]
+        },
+        {
+          id: `rp_m10`,
+          scene: `Misión 2 · Falta de transporte`,
+          speaker: `Email a 王朋`,
+          promptZh: `为什么必须自己开车？`,
+          promptPy: `Wèishénme bìxū zìjǐ kāi chē?`,
+          promptEs: `¿Por qué tienes que manejar tú misma?`,
+          task: `Explica que no hay autobús ni metro, así que solo puedes manejar tú y es muy incómodo.`,
+          options: [
+            { zh: `可是这儿没有公共汽车，也没有地铁，只能自己开车，很不方便。`, py: `Kěshì zhèr méiyǒu gōnggòng qìchē, yě méiyǒu dìtiě, zhǐ néng zìjǐ kāi chē, hěn bù fāngbiàn.`, es: `Pero aquí no hay autobús ni metro, solo puedo manejar yo misma, es muy incómodo.`, ok: true, why: `Correcto: usa 自己开车 (manejar uno mismo) y 很不方便 (muy incómodo).` },
+            { zh: `可是这儿不有公共汽车，也不有地铁，只能自己坐车。`, py: `不有 es incorrecto.`, es: `Negación errónea con 有.`, ok: false, why: `El verbo 有 siempre se niega con 没 (没有), nunca con 不 (不有).` },
+            { zh: `可是这儿没有出租汽车，所以我天天坐地铁。`, py: `Contradictorio.`, es: `Contradictorio.`, ok: false, why: `Si no hay metro en la ciudad no puede tomarlo a diario.` }
+          ]
+        },
+        {
+          id: `rp_m11`,
+          scene: `Misión 2 · Mantener contacto`,
+          speaker: `Email a 王朋`,
+          promptZh: `你想怎么跟王朋联系？`,
+          promptPy: `Nǐ xiǎng zěnmeyàng gēn Wáng Péng liánxì?`,
+          promptEs: `¿Cómo quieres comunicarte con Wang Peng?`,
+          task: `Dile que si tiene tiempo libre te llame al celular o te envíe un mensaje para charlar.`,
+          options: [
+            { zh: `有空儿的话打我的手机或者给我发短信，我想跟你聊天儿。`, py: `Yǒu kòngr de huà dǎ wǒ de shǒujī huòzhě gěi wǒ fā duǎnxìn, wǒ xiǎng gēn nǐ liáo tiānr.`, es: `Si tienes tiempo libre llámame o envíame un mensaje; quiero charlar contigo.`, ok: true, why: `Correcto: (如果)…的话 + 或者 (alternativa afirmativa) + 给我发短信.` },
+            { zh: `有空儿的话打我的手机还是发给我短信，我想聊天儿你。`, py: `还是 y orden de 聊天儿 erróneos.`, es: `Errores gramaticales.`, ok: false, why: `Se usa 或者 en enunciados y 跟+persona antes de 聊天儿 (跟你聊天儿).` },
+            { zh: `有空儿的话写电子邮件还是给我打电话。`, py: `Uso de 还是 incorrecto.`, es: `Usa 还是 en afirmación.`, ok: false, why: `En oraciones declarativas de opción se emplea 或者.` }
+          ]
+        },
+        {
+          id: `rp_m12`,
+          scene: `Misión 2 · Cierre inminente`,
+          speaker: `Email a 王朋`,
+          promptZh: `现在是十二月二十日。`,
+          promptPy: `Xiànzài shì shí’èr yuè èrshí rì.`,
+          promptEs: `Es 20 de diciembre.`,
+          task: `Di que ya casi llega el Año Nuevo y deséale feliz Año Nuevo.`,
+          options: [
+            { zh: `新年快要到了，祝你新年快乐！`, py: `Xīnnián kuài yào dào le, zhù nǐ xīnnián kuàilè!`, es: `Ya casi llega el Año Nuevo, ¡feliz Año Nuevo!`, ok: true, why: `Correcto: 快要…了 indica inminencia cercana y 祝 expresa buenos deseos.` },
+            { zh: `新年已经到了，祝你寒假快乐！`, py: `已经到了 indica que ya llegó.`, es: `Ya llegó el Año Nuevo.`, ok: false, why: `El 20 de diciembre aún no llega Año Nuevo; debe usarse 快要…了.` },
+            { zh: `新年要到了吗，祝你新年好！`, py: `Es pregunta sin sentido.`, es: `Pregunta fuera de lugar.`, ok: false, why: `No debe formularse como pregunta cerrada con 吗.` }
+          ]
+        }
+      ],
+      alto: [
+        {
+          id: `rp_a1`,
+          scene: `Inmersión · Tópico-Comentario y Tiempo`,
+          speaker: `王朋`,
+          promptZh: `飞机票你买了吗？是几点的？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Responde poniendo el tópico delante o usando 是…的 con fecha 21 y hora 8 p.m.`,
+          options: [
+            { zh: `飞机票我已经买了，是二十一号晚上八点的。`, py: `Fēijī piào wǒ yǐjīng mǎi le, shì èrshíyī hào wǎnshang bā diǎn de.`, es: `El boleto de avión ya lo compré; es del 21 a las 8 de la noche.`, ok: true, why: `Correcto: combina tópico-comentario (飞机票我…) con 已经…了 y 是…的.` },
+            { zh: `我已经买了飞机票，是晚上八点二十一号的。`, py: `Orden temporal invertido.`, es: `Orden temporal invertido.`, ok: false, why: `En chino la fecha (二十一号) siempre precede al momento del día (晚上八点).` },
+            { zh: `飞机票我快要买了，是二十一号的。`, py: `快要买 significa "casi compro".`, es: `Aún no comprado.`, ok: false, why: `Si ya tiene fecha y hora confirmada, debe usarse 已经买了.` }
+          ]
+        },
+        {
+          id: `rp_a2`,
+          scene: `Inmersión · Ruta compleja de Mary (Práctica E)`,
+          speaker: `同学`,
+          promptZh: `去玛丽家怎么走？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Indica: autobús #5, bajar tras 4 paradas, cambiar a metro Línea Verde, luego Línea Roja y bajar tras 6 paradas.`,
+          options: [
+            { zh: `先坐五路汽车，坐四站下车，换绿线地铁，再换红线，坐六站下车。`, py: `Xiān zuò wǔ lù qìchē, zuò sì zhàn xià chē, huàn lǜ xiàn dìtiě, zài huàn hóng xiàn, zuò liù zhàn xià chē.`, es: `Primero autobús 5, baja tras 4 paradas, cambia a línea verde, luego roja y baja tras 6 paradas.`, ok: true, why: `Correcto: respeta cada paso de la Práctica E con 先…再… y el orden exacto de líneas.` },
+            { zh: `先坐五路汽车，下车四站，换红线再换绿线，坐六站。`, py: `Orden de verbo/paradas y líneas invertido.`, es: `Orden invertido.`, ok: false, why: `Primero se viaja (坐四站) y luego se baja (下车); además la verde va antes que la roja.` },
+            { zh: `先开五路汽车，坐四站上车，然后绿线或者红线坐六站。`, py: `Verbos y conectores erróneos.`, es: `Verbos y conectores erróneos.`, ok: false, why: `No se usa 开 para autobús ni 或者 para pasos obligatorios.` }
+          ]
+        },
+        {
+          id: `rp_a3`,
+          scene: `Inmersión · Ruta de Mark (Práctica E)`,
+          speaker: `同学`,
+          promptZh: `请问，去马克的学校怎么走？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Autobús #29, 6 paradas y bajar; metro Línea Roja, luego Línea Azul, bajar tras 3 paradas.`,
+          options: [
+            { zh: `你先坐二十九路汽车，坐六站下车，然后换地铁，先坐红线，再换蓝线，坐三站下车。`, py: `Nǐ xiān zuò èrshíjiǔ lù qìchē, zuò liù zhàn xià chē, ránhòu huàn dìtiě, xiān zuò hóng xiàn, zài huàn lán xiàn, zuò sān zhàn xià chē.`, es: `Primero autobús 29, 6 paradas y baja; luego metro: línea roja, luego azul y baja tras 3 paradas.`, ok: true, why: `Correcto: secuencia impecable del trayecto de la Práctica E.` },
+            { zh: `先你坐二十九路汽车，六站下车坐，换地铁红线或者蓝线。`, py: `先 antes del sujeto y 或者 erróneo.`, es: `Errores de posición.`, ok: false, why: `先 no va antes de 你, y se requiere 再 para el transbordo secuencial.` },
+            { zh: `坐二十九路汽车六站，最后换红线，再换蓝线。`, py: `最后 antes de 再 es ilógico.`, es: `Secuencia rota.`, ok: false, why: `最后 ("finalmente") nunca precede a 再 ("luego").` }
+          ]
+        },
+        {
+          id: `rp_a4`,
+          scene: `Inmersión · Persuasión (Práctica D)`,
+          speaker: `朋友`,
+          promptZh: `我们坐地铁去机场，好吗？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Declina el metro por complicado y persuade para ir en coche con 还是…吧.`,
+          options: [
+            { zh: `坐地铁太麻烦了，我们还是开车去吧。`, py: `Zuò dìtiě tài máfan le, wǒmen háishi kāi chē qù ba.`, es: `Ir en metro es demasiado complicado, mejor vayamos en coche.`, ok: true, why: `Correcto: aplica el modelo exacto de la Práctica D con 太麻烦了 + 还是…吧.` },
+            { zh: `坐地铁太麻烦了，我们或者开车去吧。`, py: `或者 no funciona con 吧 de sugerencia.`, es: `Uso erróneo de 或者.`, ok: false, why: `Para persuadir eligiendo una alternativa preferida se usa 还是…吧.` },
+            { zh: `坐地铁不麻烦，我们还是不去吧。`, py: `Contradicción lógica.`, es: `Contradicción lógica.`, ok: false, why: `Si no fuera complicado no propondrías descartarlo.` }
+          ]
+        },
+        {
+          id: `rp_a5`,
+          scene: `Inmersión · Pregunta diplomática (Práctica B)`,
+          speaker: `朋友`,
+          promptZh: `这个周末怎么去机场？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Pregunta si prefieren metro o taxi (还是), y responde diplomáticamente que ambos están bien (或者…都行).`,
+          options: [
+            { zh: `坐地铁还是打车？坐地铁或者打车都行。`, py: `Zuò dìtiě háishi dǎ chē? Zuò dìtiě huòzhě dǎ chē dōu xíng.`, es: `¿Tomamos metro o taxi? Tomar metro o taxi, cualquiera está bien.`, ok: true, why: `Correcto: contraste exacto entre 还是 (pregunta) y 或者…都行 (respuesta abierta).` },
+            { zh: `坐地铁或者打车？坐地铁还是打车都行。`, py: `Roles invertidos de 还是 y 或者.`, es: `Roles invertidos.`, ok: false, why: `还是 va en la pregunta y 或者 en la oración afirmativa con 都行.` },
+            { zh: `坐地铁还是打车？坐地铁或者打车不行。`, py: `Significado opuesto.`, es: `Significado opuesto.`, ok: false, why: `La respuesta diplomática positiva usa 都行 ("cualquiera sirve").` }
+          ]
+        },
+        {
+          id: `rp_a6`,
+          scene: `Inmersión · Uso de 刷卡 vs 信用卡 (Práctica D)`,
+          speaker: `朋友`,
+          promptZh: `我们今天刷卡买东西，好吗？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Sugiere mejor no usar la tarjeta de crédito (还是别用信用卡吧).`,
+          options: [
+            { zh: `我们还是别用信用卡吧。`, py: `Wǒmen háishi bié yòng xìnyòngkǎ ba.`, es: `Mejor no usemos la tarjeta de crédito.`, ok: true, why: `Correcto: combina 还是…吧 con la negación imperativa suave 别 (no hagas).` },
+            { zh: `我们或者不用信用卡吧。`, py: `或者 y 不 no sustituyen a 还是别.`, es: `Uso erróneo.`, ok: false, why: `Para persuadir de no hacer algo se usa 还是别…吧.` },
+            { zh: `我们还是没有用信用卡。`, py: `没有 es pasado, no sugerencia.`, es: `Tiempo verbal incorrecto.`, ok: false, why: `没有用 indica que no se usó en el pasado, no una propuesta.` }
+          ]
+        },
+        {
+          id: `rp_a7`,
+          scene: `Inmersión · Agradecimiento formal en email`,
+          speaker: `王朋`,
+          promptZh: `收到你的电子邮件了，不用客气！`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Responde que haberle hecho gastar tanto tiempo de verdad te dio pena (让你花那么多时间，真不好意思).`,
+          options: [
+            { zh: `不过，那天让你花那么多时间送我去机场，真不好意思。`, py: `Búguò, nà tiān ràng nǐ huā nàme duō shíjiān sòng wǒ qù jīchǎng, zhēn bù hǎoyìsi.`, es: `Sin embargo, aquel día hacerte gastar tanto tiempo llevándome al aeropuerto me dio mucha pena.`, ok: true, why: `Correcto: integra 不过, causativo 让, 花时间, 送 y 真不好意思.` },
+            { zh: `不过，那天我让你花很多钱，真没关系。`, py: `Dinero en vez de tiempo y 没关系 incorrecto.`, es: `Vocabulario y cortesía inadecuados.`, ok: false, why: `El hablante expresa apuro por el tiempo (不好意思), no dice "no importa" (没关系).` },
+            { zh: `可是，那天你让我开车送你，很麻烦。`, py: `Invierte quién llevó a quién.`, es: `Roles invertidos.`, ok: false, why: `Fue Wang Peng quien llevó a Li You, no al revés.` }
+          ]
+        },
+        {
+          id: `rp_a8`,
+          scene: `Inmersión · Hábitos con 每…都… (Práctica F)`,
+          speaker: `朋友`,
+          promptZh: `小白每天晚上做什么？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Describe que Xiao Bai todas las noches repasa vocabulario y gramática (复习生词语法).`,
+          options: [
+            { zh: `小白每天晚上都复习生词语法。`, py: `Xiǎo Bái měi tiān wǎnshang dōu fùxí shēngcí yǔfǎ.`, es: `Xiao Bai todas las noches repasa el vocabulario y la gramática.`, ok: true, why: `Correcto: modelo exacto de la Práctica F con 每天晚上 + 都 + verbo.` },
+            { zh: `小白每天晚上复习生词语法都。`, py: `都 al final de la oración.`, es: `Posición errónea de 都.`, ok: false, why: `都 es adverbio y siempre precede al verbo (都复习), nunca va al final.` },
+            { zh: `每天小白都晚上复习生词语法。`, py: `Orden erróneo de 晚上.`, es: `Orden erróneo.`, ok: false, why: `每天晚上 forma una unidad temporal indivisible antes de 都.` }
+          ]
+        },
+        {
+          id: `rp_a9`,
+          scene: `Inmersión · Conducir en la autopista`,
+          speaker: `王朋`,
+          promptZh: `你自己在高速公路上开车怎么样？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Di que manejan especialmente rápido y te pones un poco nerviosa.`,
+          options: [
+            { zh: `这儿的人开车开得特别快，我在高速公路上开车真有点儿紧张。`, py: `Zhèr de rén kāi chē kāi de tèbié kuài, wǒ zài gāosù gōnglù shang kāi chē zhēn yǒudiǎnr jǐnzhāng.`, es: `Aquí manejan especialmente rápido; en la autopista de verdad me pongo algo nerviosa.`, ok: true, why: `Correcto: usa 开车开得特别快 + 在高速公路上 + 有点儿紧张.` },
+            { zh: `这儿的人开得车特别快，我有点儿紧张在高速公路上开车。`, py: `Orden incorrecto de 得 y lugar.`, es: `Sintaxis incorrecta.`, ok: false, why: `En V+O+V+得 el objeto va antes de repetir el verbo (开车开得), y 在…上 va antes del verbo.` },
+            { zh: `这儿的人开车很特别，所以高速公路上我很方便。`, py: `Significado alterado.`, es: `Significado alterado.`, ok: false, why: `特别快 significa "especialmente rápido", no "muy especial".` }
+          ]
+        },
+        {
+          id: `rp_a10`,
+          scene: `Inmersión · Inminencia con 要…了`,
+          speaker: `老师`,
+          promptZh: `快要考试了，你们准备好了吗？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Di que el examen ya casi es y todos tenemos que prepararnos un poco.`,
+          options: [
+            { zh: `快要考试了，我们大家得准备一下。`, py: `Kuài yào kǎo shì le, wǒmen dàjiā děi zhǔnbèi yí xià.`, es: `El examen ya casi es; todos tenemos que prepararnos un poco.`, ok: true, why: `Correcto: oración auténtica de la sección gramatical 要…了 (得 = tener que).` },
+            { zh: `要考试了，我们已经准备一下了。`, py: `Mezcla inminencia con 已经.`, es: `Tiempos mezclados.`, ok: false, why: `准备一下 expresa acción por hacer, no completada con 已经.` },
+            { zh: `快要考试，我们每天都准备吗？`, py: `Falta 了 en 快要…了.`, es: `Falta 了.`, ok: false, why: `La estructura 快要…了 requiere obligatoriamente 了 al final.` }
+          ]
+        },
+        {
+          id: `rp_a11`,
+          scene: `Inmersión · Práctica F (寒假 ◆ 坐飞机回家)`,
+          speaker: `朋友`,
+          promptZh: `小白每个寒假怎么回家？`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Di que Xiao Bai cada vacaciones de invierno vuelve a casa en avión.`,
+          options: [
+            { zh: `小白每个寒假都坐飞机回家。`, py: `Xiǎo Bái měi ge hánjià dōu zuò fēijī huí jiā.`, es: `Xiao Bai todas las vacaciones de invierno vuelve a casa en avión.`, ok: true, why: `Correcto: usa 每个寒假 + 都 + 坐飞机回家 (medio antes del destino).` },
+            { zh: `小白每个寒假都回家坐飞机。`, py: `Orden erróneo de medio y acción.`, es: `Orden erróneo.`, ok: false, why: `El medio de transporte (坐飞机) va antes de la acción/destino principal (回家).` },
+            { zh: `小白寒假每都坐飞机回家。`, py: `每 sin sustantivo detrás.`, es: `Orden erróneo de 每.`, ok: false, why: `每 debe ir inmediatamente antes del clasificador/sustantivo (每个寒假).` }
+          ]
+        },
+        {
+          id: `rp_a12`,
+          scene: `Inmersión · Deseo contextual de viaje`,
+          speaker: `王朋`,
+          promptZh: `我的飞机晚上八点起飞，明天回家！`,
+          promptPy: ``,
+          promptEs: ``,
+          task: `Deséale un buen viaje o feliz Año Nuevo usando 祝.`,
+          options: [
+            { zh: `祝你一路平安，新年快乐！`, py: `Zhù nǐ yílù píng’ān, xīnnián kuàilè!`, es: `¡Te deseo buen viaje y feliz Año Nuevo!`, ok: true, why: `Correcto: 祝你一路平安 es la expresión de buen viaje incluida en las notas del texto.` },
+            { zh: `祝你坐飞机不好意思！`, py: `Uso inapropiado de 不好意思.`, es: `Inapropiado.`, ok: false, why: `不好意思 no es un deseo de viaje.` },
+            { zh: `祝你快要到家了！`, py: `祝 no se combina con 快要…了.`, es: `Gramaticalmente extraño.`, ok: false, why: `祝 introduce sustantivos o frases de deseo (一路平安 / 旅途愉快 / 新年快乐).` }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // DATA BANK 3: LABORATORIO DE GRAMÁTICA (7 puntos clave L10)
+    // =========================================================================
+    const GRAMMAR_POINTS = [
+      {
+        id: 1,
+        title: `1. Contraste 还是 (háishi) vs. 或者 (huòzhě)`,
+        formula: `Pregunta: [Opción A] + 还是 + [Opción B]？  |  Afirmación: [Opción A] + 或者 + [Opción B] (+ 都行)`,
+        desc: {
+          bajo: `Ambas palabras significan "o", pero 还是 se usa solo para hacer preguntas de elección, mientras que 或者 se usa en oraciones afirmativas.`,
+          medio: `Usa 还是 cuando el oyente debe elegir en una pregunta. Usa 或者 en enunciados declarativos o respuestas abiertas donde ambas opciones son válidas (a menudo con 都行).`,
+          alto: `Distinción estricta de modalidad: 还是 marca preguntas disyuntivas (incluso preguntas indirectas como 不知道…还是…); 或者 conecta alternativas en cláusulas declarativas sin fuerza interrogativa.`
+        },
+        examples: [
+          { zh: `你周末想看电影还是跳舞？`, py: `Nǐ zhōumò xiǎng kàn diànyǐng háishi tiào wǔ?`, es: `¿Quieres ver una película o bailar este fin de semana?` },
+          { zh: `我想坐公共汽车或者坐地铁。`, py: `Wǒ xiǎng zuò gōnggòng qìchē huòzhě zuò dìtiě.`, es: `Pienso tomar el autobús o el metro.` },
+          { zh: `看电影或者跳舞都行。`, py: `Kàn diànyǐng huòzhě tiào wǔ dōu xíng.`, es: `Ver una película o bailar, cualquiera está bien.` }
+        ],
+        check: {
+          bajo: {
+            q: `Completa la pregunta: 你想坐地铁 ___ 打车？`,
+            opts: [
+              { text: `还是 (háishi)`, ok: true, full: `你想坐地铁还是打车？`, why: `Es una pregunta de elección, por eso se usa 还是.` },
+              { text: `或者 (huòzhě)`, ok: false, full: ``, why: `或者 solo se usa en oraciones afirmativas, no en preguntas directas.` }
+            ]
+          },
+          medio: {
+            q: `Elige la respuesta correcta: "Tomar autobús o metro está bien."`,
+            opts: [
+              { text: `坐公共汽车或者坐地铁都行。`, ok: true, full: `坐公共汽车或者坐地铁都行。`, why: `En oraciones declarativas con 都行 ("cualquiera está bien") se usa 或者.` },
+              { text: `坐公共汽车还是坐地铁都行。`, ok: false, full: ``, why: `No es una pregunta; 还是 aquí es incorrecto.` }
+            ]
+          },
+          alto: {
+            q: `¿Cuál oración combina correctamente pregunta y respuesta abierta?`,
+            opts: [
+              { text: `喝中国茶还是英国茶？中国茶或者英国茶都行。`, ok: true, full: `喝中国茶还是英国茶？中国茶或者英国茶都行。`, why: `还是 pregunta entre té chino o inglés; 或者…都行 responde diplomáticamente.` },
+              { text: `喝中国茶或者英国茶？中国茶还是英国茶都行。`, ok: false, full: ``, why: `Los conectores están invertidos respecto a la modalidad interrogativa/declarativa.` }
+            ]
+          }
+        }
+      },
+      {
+        id: 2,
+        title: `2. Secuencia de acciones 先……，再…… (xiān..., zài...)`,
+        formula: `Sujeto + 先 + [Acción 1] + (然后) + 再 + [Acción 2] + (最后 + [Acción 3])`,
+        desc: {
+          bajo: `Sirve para indicar orden de pasos: "primero haces X, luego haces Y". ¡Ojo! Tanto 先 como 再 van después del sujeto (nunca antes).`,
+          medio: `En rutas de transporte, 先 y 再 se amplían con 然后 y 最后 para encadenar transbordos: 先坐红线，再换绿线，最后换蓝线. Aquí 再 significa "luego", no "otra vez".`,
+          alto: `Adverbios secuenciales estrictamente preverbales: 先 siempre sigue al sujeto (小王先买东西再吃晚饭, nunca *先小王…). En instrucciones de ruta se articula como 先…然后…再…最后….`
+        },
+        examples: [
+          { zh: `小王先买东西再吃晚饭。`, py: `Xiǎo Wáng xiān mǎi dōngxi zài chī wǎnfàn.`, es: `Pequeño Wang primero compra cosas y luego cena.` },
+          { zh: `先坐红线，再换绿线，最后换蓝线。`, py: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`, es: `Primero toma la línea roja, luego cambia a la verde y finalmente a la azul.` }
+        ],
+        check: {
+          bajo: {
+            q: `¿Cuál está bien ordenada? "Primero tomo el autobús, luego cambio al metro."`,
+            opts: [
+              { text: `我先坐汽车，再换地铁。`, ok: true, full: `我先坐汽车，再换地铁。`, why: `先 va justo después del sujeto 我 y antes del verbo 坐.` },
+              { text: `先我坐汽车，再换地铁。`, ok: false, full: ``, why: `先 es adverbio y nunca puede colocarse antes del sujeto.` }
+            ]
+          },
+          medio: {
+            q: `Completa el paso final de la ruta del diálogo: 先坐红线，再换绿线，___换蓝线。`,
+            opts: [
+              { text: `最后 (zuìhòu)`, ok: true, full: `先坐红线，再换绿线，最后换蓝线。`, why: `最后 ("finalmente") cierra la cadena de transbordos.` },
+              { text: `先 (xiān)`, ok: false, full: ``, why: `先 marca el primer paso, no el último.` }
+            ]
+          },
+          alto: {
+            q: `Selecciona la secuencia correcta para ir a la escuela de Mark:`,
+            opts: [
+              { text: `先坐二十九路汽车，坐六站下车，然后换地铁。`, ok: true, full: `先坐二十九路汽车，坐六站下车，然后换地铁。`, why: `Respeta 先 + verbo, cantidad de paradas antes de 下车 y 然后 para el transbordo.` },
+              { text: `先二十九路汽车坐，下车六站，再上地铁。`, ok: false, full: ``, why: `Orden verbo-objeto invertido y mal uso de 下车.` }
+            ]
+          }
+        }
+      },
+      {
+        id: 3,
+        title: `3. Estructura 每……都…… (měi... dōu...)`,
+        formula: `[Sujeto / Tiempo con 每] + … + 都 + [Verbo / Adjetivo]`,
+        desc: {
+          bajo: `Cuando usas 每 ("cada / todos"), casi siempre debes poner 都 ("todos") justo antes del verbo principal.`,
+          medio: `Recuerda la posición fija: 每 va delante del sustantivo o expresión de tiempo (每天, 每节课, 每个人) y 都 va inmediatamente delante del verbo (都来, 都开车, 都认识).`,
+          alto: `Cuantificación universal obligatoria: si el elemento con 每 funciona como tópico o sujeto (这儿每个人我都认识), 都 sigue al sujeto y precede al verbo principal (no puede ir al final de la frase).`
+        },
+        examples: [
+          { zh: `他每天晚上都预习课文。`, py: `Tā měi tiān wǎnshang dōu yùxí kèwén.`, es: `Él prepara la lección todas las noches.` },
+          { zh: `我这几天每天都开车出去看老朋友。`, py: `Wǒ zhè jǐ tiān měi tiān dōu kāi chē chūqu kàn lǎo péngyou.`, es: `Estos días salgo en coche todos los días a ver a viejos amigos.` }
+        ],
+        check: {
+          bajo: {
+            q: `Completa: 我每天 ___ 开车。 ("Manejo todos los días.")`,
+            opts: [
+              { text: `都 (dōu)`, ok: true, full: `我每天都开车。`, why: `Con 每天 es obligatorio usar 都 delante del verbo.` },
+              { text: `或者 (huòzhě)`, ok: false, full: ``, why: `或者 significa "o", no acompaña a 每.` }
+            ]
+          },
+          medio: {
+            q: `Elige la oración correcta (Práctica F): "Xiao Bai se ducha todas las mañanas."`,
+            opts: [
+              { text: `小白每天早上都洗澡。`, ok: true, full: `小白每天早上都洗澡。`, why: `每天早上 es el bloque temporal y 都 precede directamente al verbo 洗澡.` },
+              { text: `小白都每天早上洗澡。`, ok: false, full: ``, why: `都 debe ir después de 每天早上, justo antes del verbo.` }
+            ]
+          },
+          alto: {
+            q: `¿Cuál oración con tópico con 每 es gramaticalmente correcta?`,
+            opts: [
+              { text: `这儿每个人我都认识。`, ok: true, full: `这儿每个人我都认识。`, why: `El tópico 每个人 va delante, el sujeto 我 sigue y 都 precede al verbo 认识.` },
+              { text: `这儿每个人认识我都。`, ok: false, full: ``, why: `都 jamás se coloca después del verbo ni al final.` }
+            ]
+          }
+        }
+      },
+      {
+        id: 4,
+        title: `4. Acción inminente 要……了 / 快要……了`,
+        formula: `[Sujeto / Evento] + (快)要 + [Verbo / Frase] + 了`,
+        desc: {
+          bajo: `Indica que algo va a pasar muy pronto: "ya casi…" o "está a punto de…". No olvides poner 了 al final.`,
+          medio: `Se usa con fechas, festividades, exámenes o eventos próximos (新年快要到了, 快要考试了). 快要 suena ligeramente más inmediato que solo 要.`,
+          alto: `Aspecto inminente: la partícula 了 final es indispensable. Si hay una expresión de tiempo explícita (como "el próximo mes"), se prefiere 要…了 sobre 快要…了.`
+        },
+        examples: [
+          { zh: `新年快要到了，祝你新年快乐！`, py: `Xīnnián kuài yào dào le, zhù nǐ xīnnián kuàilè!`, es: `Ya casi llega el Año Nuevo, ¡te deseo feliz Año Nuevo!` },
+          { zh: `电影快要开始了，你买票了吗？`, py: `Diànyǐng kuài yào kāishǐ le, nǐ mǎi piào le ma?`, es: `La película va a empezar pronto, ¿compraste los boletos?` }
+        ],
+        check: {
+          bajo: {
+            q: `¿Cómo se dice "Ya casi llegan las vacaciones de invierno"?`,
+            opts: [
+              { text: `寒假快要到了。`, ok: true, full: `寒假快要到了。`, why: `快要 + 到 + 了 expresa que las vacaciones están por llegar.` },
+              { text: `寒假已经到了。`, ok: false, full: ``, why: `已经…了 indica que ya llegaron, no que faltan pocos días.` }
+            ]
+          },
+          medio: {
+            q: `Completa: 快要考试___，我们大家得准备一下。`,
+            opts: [
+              { text: `了 (le)`, ok: true, full: `快要考试了，我们大家得准备一下。`, why: `La construcción de inminencia requiere 了 al final de la cláusula.` },
+              { text: `吗 (ma)`, ok: false, full: ``, why: `No es una pregunta; sin 了 la estructura queda incompleta.` }
+            ]
+          },
+          alto: {
+            q: `¿Cuál expresa correctamente inminencia de una película a punto de iniciar?`,
+            opts: [
+              { text: `电影快要开始了，我们快走吧。`, ok: true, full: `电影快要开始了，我们快走吧。`, why: `Combina 快要开始 + 了 con sugerencia inmediata.` },
+              { text: `电影开始快要了，我们走。`, ok: false, full: ``, why: `快要 siempre precede al verbo (开始), nunca va después.` }
+            ]
+          }
+        }
+      },
+      {
+        id: 5,
+        title: `5. Tópico-Comentario y énfasis 是……的 (shì... de)`,
+        formula: `Tópico conocido: [Objeto] + [Sujeto] + [Verbo]  |  Énfasis: [Sujeto] + 是 + [Cuándo/Cómo] + [Verbo] + 的`,
+        desc: {
+          bajo: `En el diálogo vemos 飞机票你买了吗？ (el boleto va primero como tema) y 是二十一号的 / 晚上八点的 para resaltar la fecha y hora exacta.`,
+          medio: `Cuando un objeto ya es tema de conversación se adelanta como tópico: 飞机票你买了吗？ Y con 是…的 destacas el detalle específico (cuándo, cómo) de un boleto o evento ya definido.`,
+          alto: `Dos recursos pragmáticos clave del Diálogo 1: tematización del objeto conocido (那枝笔你用了吗？ / 你的衬衫我给你妈妈了) y foco informacional con 是…的 (是二十一号晚上八点的).`
+        },
+        examples: [
+          { zh: `飞机票你买了吗？`, py: `Fēijī piào nǐ mǎi le ma?`, es: `El boleto de avión, ¿lo compraste?` },
+          { zh: `是二十一号的。晚上八点的。`, py: `Shì èrshíyī hào de. Wǎnshang bā diǎn de.`, es: `Es del veintiuno. A las ocho de la noche.` }
+        ],
+        check: {
+          bajo: {
+            q: `Responde poniendo el tópico al principio (Práctica A): 你喜欢我的这件衣服吗？`,
+            opts: [
+              { text: `这件衣服我不喜欢。`, ok: true, full: `这件衣服我不喜欢。`, why: `El objeto 这件衣服 pasa al inicio como tópico y 我不喜欢 es el comentario.` },
+              { text: `我不喜欢这件衣服的。`, ok: false, full: ``, why: `No aplica la estructura Tópico-Comentario pedida.` }
+            ]
+          },
+          medio: {
+            q: `Transforma en Tópico-Comentario: 你复习课文了吗？`,
+            opts: [
+              { text: `课文我已经复习了。`, ok: true, full: `课文我已经复习了。`, why: `课文 (la lección) abre la oración como tópico conocido.` },
+              { text: `我已经了复习课文。`, ok: false, full: ``, why: `了 va después del verbo (复习了), nunca antes.` }
+            ]
+          },
+          alto: {
+            q: `Elige la oración que enfatiza correctamente fecha y hora del boleto:`,
+            opts: [
+              { text: `我的飞机票是二十一号晚上八点的。`, ok: true, full: `我的飞机票是二十一号晚上八点的。`, why: `Usa 是…的 rodeando el dato temporal exacto en orden descendente.` },
+              { text: `我的飞机票在二十一号晚上八点买。`, ok: false, full: ``, why: `Cambia el significado a cuándo se compró en lugar de para cuándo es el vuelo.` }
+            ]
+          }
+        }
+      },
+      {
+        id: 6,
+        title: `6. Verbos de transporte (坐, 开, 骑, 打车, 换车) y 开车送`,
+        formula: `坐 [bus/metro/avión] · 开 [coche] · 骑 [bici] · 打车 [taxi] · 换 [transbordo] · 开车送 [llevar en coche]`,
+        desc: {
+          bajo: `Cada transporte tiene su verbo en mandarín: 坐 para ir de pasajero (metro, autobús, avión), 开 para manejar coche, 打车 para tomar taxi y 换 para hacer transbordo.`,
+          medio: `No confundas 坐车 (ir en coche/bus como pasajero) con 开车 (conducir). Para "llevar a alguien en coche" se combinan dos verbos en serie: 我开车送你去吧.`,
+          alto: `Construcción serial y precisión léxica: 骑 se reserva para vehículos a horcajadas (bici/moto), 坐 para cabinas públicas/avión, 打车 equivale a 坐出租汽车, y 开车送 + Persona + 到 + Lugar describe traslado privado.`
+        },
+        examples: [
+          { zh: `出租汽车太贵，我开车送你去吧。`, py: `Chūzū qìchē tài guì, wǒ kāi chē sòng nǐ qù ba.`, es: `El taxi es muy caro, mejor te llevo en coche.` },
+          { zh: `坐三站下车，然后换地铁。`, py: `Zuò sān zhàn xià chē, ránhòu huàn dìtiě.`, es: `Baja tras tres paradas y luego cambia al metro.` }
+        ],
+        check: {
+          bajo: {
+            q: `¿Qué verbo usas para "tomar el autobús público"?`,
+            opts: [
+              { text: `坐公共汽车`, ok: true, full: `我想坐公共汽车。`, why: `Como pasajero en autobús, metro o avión siempre se usa 坐.` },
+              { text: `开公共汽车`, ok: false, full: ``, why: `开 significa que tú eres el chofer conduciendo el autobús.` }
+            ]
+          },
+          medio: {
+            q: `¿Cómo dices "Te llevo en coche al aeropuerto"?`,
+            opts: [
+              { text: `我开车送你去机场。`, ok: true, full: `我开车送你去机场。`, why: `开车 (manejar) + 送你去机场 (llevarte al aeropuerto).` },
+              { text: `我坐车送你去机场。`, ok: false, full: ``, why: `Si tú llevas a alguien manejando, debes usar 开车, no 坐车.` }
+            ]
+          },
+          alto: {
+            q: `Identifica el uso correcto de 换车 y 下车:`,
+            opts: [
+              { text: `坐一路汽车，坐三站下车，然后换地铁。`, ok: true, full: `坐一路汽车，坐三站下车，然后换地铁。`, why: `Bajas del autobús (下车) y luego transbordas al metro (换地铁).` },
+              { text: `坐一路汽车，坐三站换车，然后下地铁。`, ok: false, full: ``, why: `Primero debes bajarte (下车) antes de hacer el transbordo.` }
+            ]
+          }
+        }
+      },
+      {
+        id: 7,
+        title: `7. Rutas (从 A 到 B / 怎么走) y cortesía con 麻烦 / 不好意思`,
+        formula: `怎么去 (¿en qué medio?) vs. 怎么走 (¿qué ruta?)  |  让你花那么多时间，真不好意思`,
+        desc: {
+          bajo: `怎么去 pregunta en qué transporte vas; 怎么走 pregunta por las calles o paradas exactas. En el email, 不好意思 y 麻烦 sirven para ser cortés.`,
+          medio: `Usa 到 [lugar] para indicar destino (开车送我到机场). 麻烦 significa "complicado" (太麻烦了) o "molestar" al pedir ayuda; 不好意思 expresa pena agradecida por el tiempo de un amigo.`,
+          alto: `Matiz pragmático de las fuentes: 怎么去 indaga el modo de desplazamiento; 怎么走 solicita el itinerario paso a paso. En cortesía epistolar, 不过，让你花那么多时间，真不好意思 suaviza el favor recibido.`
+        },
+        examples: [
+          { zh: `你怎么去机场？你知道怎么走吗？`, py: `Nǐ zěnme qù jīchǎng? Nǐ zhīdao zěnme zǒu ma?`, es: `¿Cómo vas al aeropuerto? ¿Sabes qué ruta seguir?` },
+          { zh: `不过，让你花那么多时间，真不好意思。`, py: `Búguò, ràng nǐ huā nàme duō shíjiān, zhēn bù hǎoyìsi.`, es: `Sin embargo, me da mucha pena haberte hecho gastar tanto tiempo.` }
+        ],
+        check: {
+          bajo: {
+            q: `¿Cuál pregunta pide las indicaciones paso a paso de la ruta?`,
+            opts: [
+              { text: `你知道怎么走吗？`, ok: true, full: `你知道怎么走吗？`, why: `怎么走 pregunta exactamente por el camino o las paradas a seguir.` },
+              { text: `你怎么去机场？`, ok: false, full: ``, why: `怎么去 pregunta por el medio de transporte (metro, taxi, etc.).` }
+            ]
+          },
+          medio: {
+            q: `Completa la disculpa cortés del email: 让你花那么多时间，真___。`,
+            opts: [
+              { text: `不好意思 (bù hǎoyìsi)`, ok: true, full: `让你花那么多时间，真不好意思。`, why: `不好意思 expresa pena y gratitud por haber tomado el tiempo del otro.` },
+              { text: `没意思 (méi yìsi)`, ok: false, full: ``, why: `没意思 significa "aburrido" o "sin interés", sería descortés.` }
+            ]
+          },
+          alto: {
+            q: `Elige la oración correcta con 送…到 y cortesía:`,
+            opts: [
+              { text: `谢谢你开车送我到机场，真不好意思让你花那么多时间。`, ok: true, full: `谢谢你开车送我到机场，真不好意思让你花那么多时间。`, why: `Usa 到机场 como destino y 不好意思 + causativo 让.` },
+              { text: `谢谢你开车送我去到机场，真麻烦你没时间。`, ok: false, full: ``, why: `去到 es redundante aquí y 麻烦你没时间 distorsiona el sentido.` }
+            ]
+          }
+        }
+      }
+    ];
+
+    // =========================================================================
+    // DATA BANK 4: CONSTRUCTOR Y DIAGNÓSTICO DE ERRORES (18 x 3 = 54 ejercicios)
+    // =========================================================================
+    const BUILDER_DATA = {
+      bajo: [
+        { id: `bd_b1`, type: `order`, es: `¿Vas a casa en las vacaciones de invierno?`, tokens: [`寒假`, `你`, `回家`, `吗？`], answer: `寒假你回家吗？`, py: `Hánjià nǐ huí jiā ma?`, exp: `El tiempo (寒假) puede ir al inicio, seguido del sujeto (你), verbo (回家) y partícula 吗.` },
+        { id: `bd_b2`, type: `error`, wrong: `我坐车回家还是打车都行。`, es: `"Volver en autobús o en taxi está bien."`, opts: [
+          { text: `我坐车回家或者打车都行。`, ok: true, why: `En oraciones afirmativas con 都行 se usa 或者, no 还是.` },
+          { text: `我还是坐车回家或者打车？`, ok: false, why: `Mezcla interrogación y conectores.` }
+        ], py: `Wǒ zuò chē huí jiā huòzhě dǎ chē dōu xíng.`, exp: `或者 conecta alternativas en enunciados afirmativos.` },
+        { id: `bd_b3`, type: `order`, es: `Ya compré el boleto de avión.`, tokens: [`飞机票`, `我`, `已经`, `买了。`], answer: `飞机票我已经买了。`, py: `Fēijī piào wǒ yǐjīng mǎi le.`, exp: `Oración tópico-comentario: 飞机票 va primero como tema, luego 我已经买了.` },
+        { id: `bd_b4`, type: `error`, wrong: `先你坐红线，再换绿线。`, es: `"Primero toma la línea roja, luego cambia a la verde."`, opts: [
+          { text: `你先坐红线，再换绿线。`, ok: true, why: `先 es adverbio y siempre va después del sujeto 你.` },
+          { text: `你坐先红线，再换绿线。`, ok: false, why: `Los adverbios van antes del verbo 坐, no después.` }
+        ], py: `Nǐ xiān zuò hóng xiàn, zài huàn lǜ xiàn.`, exp: `Regla de posición: Sujeto + 先 + Verbo.` },
+        { id: `bd_b5`, type: `order`, es: `Manejo todos los días.`, tokens: [`我`, `每天`, `都`, `开车。`], answer: `我每天都开车。`, py: `Wǒ měi tiān dōu kāi chē.`, exp: `每…都… requiere que 都 vaya justo delante del verbo 开车.` },
+        { id: `bd_b6`, type: `error`, wrong: `新年快要到。`, es: `"Ya casi llega el Año Nuevo."`, opts: [
+          { text: `新年快要到了。`, ok: true, why: `La estructura de inminencia es 快要…了 y necesita 了 al final.` },
+          { text: `新年了快要到。`, ok: false, why: `了 va al final de la oración o tras el verbo, nunca antes de 快要.` }
+        ], py: `Xīnnián kuài yào dào le.`, exp: `快要…了 siempre cierra con 了.` },
+        { id: `bd_b7`, type: `order`, es: `¿Cómo vas a ir al aeropuerto?`, tokens: [`你`, `怎么`, `去`, `机场？`], answer: `你怎么去机场？`, py: `Nǐ zěnme qù jīchǎng?`, exp: `怎么 va inmediatamente antes del verbo 去 para preguntar el medio de transporte.` },
+        { id: `bd_b8`, type: `error`, wrong: `我想走地铁去机场。`, es: `"Quiero tomar el metro para ir al aeropuerto."`, opts: [
+          { text: `我想坐地铁去机场。`, ok: true, why: `Para viajar en metro, autobús o avión se usa 坐, no 走.` },
+          { text: `我想开地铁去机场。`, ok: false, why: `开 es conducir el vehículo tú mismo.` }
+        ], py: `Wǒ xiǎng zuò dìtiě qù jīchǎng.`, exp: `El verbo correcto para pasajeros de transporte público es 坐.` },
+        { id: `bd_b9`, type: `order`, es: `Te bajas después de tres paradas.`, tokens: [`坐`, `三站`, `下车。`], answer: `坐三站下车。`, py: `Zuò sān zhàn xià chē.`, exp: `Primero indicas cuántas paradas viajas (坐三站) y luego la acción 下车.` },
+        { id: `bd_b10`, type: `error`, wrong: `我或者打车吧。`, es: `"Mejor tomo un taxi."`, opts: [
+          { text: `我还是打车吧。`, ok: true, why: `Para decidir una alternativa ("mejor…") se usa 还是…吧.` },
+          { text: `我打车还是吧。`, ok: false, why: `还是 debe ir antes del verbo 打车.` }
+        ], py: `Wǒ háishi dǎ chē ba.`, exp: `还是…吧 expresa una preferencia tras evaluar opciones.` },
+        { id: `bd_b11`, type: `order`, es: `El taxi es demasiado caro.`, tokens: [`出租汽车`, `太`, `贵了。`], answer: `出租汽车太贵了。`, py: `Chūzū qìchē tài guì le.`, exp: `太 + adjetivo + 了 indica exceso ("demasiado caro").` },
+        { id: `bd_b12`, type: `error`, wrong: `我坐车送你去机场。`, es: `"Te llevo en coche al aeropuerto."`, opts: [
+          { text: `我开车送你去机场。`, ok: true, why: `Quien conduce para llevar a otra persona usa 开车送.` },
+          { text: `我打车送你去机场。`, ok: false, why: `El ofrecimiento de Wang Peng es manejar su propio coche (开车).` }
+        ], py: `Wǒ kāi chē sòng nǐ qù jīchǎng.`, exp: `开车 = conducir; 送 = llevar a alguien.` },
+        { id: `bd_b13`, type: `order`, es: `¿Prefieres autobús o metro?`, tokens: [`你坐`, `公共汽车`, `还是`, `坐地铁？`], answer: `你坐公共汽车还是坐地铁？`, py: `Nǐ zuò gōnggòng qìchē háishi zuò dìtiě?`, exp: `还是 conecta dos opciones en una pregunta directa.` },
+        { id: `bd_b14`, type: `error`, wrong: `这儿不有地铁。`, es: `"Aquí no hay metro."`, opts: [
+          { text: `这儿没有地铁。`, ok: true, why: `El verbo 有 siempre se niega con 没 (没有), nunca con 不.` },
+          { text: `这儿不是有地铁。`, ok: false, why: `La negación estándar de existencia es 没有.` }
+        ], py: `Zhèr méiyǒu dìtiě.`, exp: `Regla de oro: 有 se niega con 没.` },
+        { id: `bd_b15`, type: `order`, es: `Primero toma el autobús 1.`, tokens: [`你`, `先坐`, `一路`, `汽车。`], answer: `你先坐一路汽车。`, py: `Nǐ xiān zuò yī lù qìchē.`, exp: `El número de ruta va delante de 路 (一路汽车) y 先 antes del verbo 坐.` },
+        { id: `bd_b16`, type: `error`, wrong: `我每天都去机场快要了。`, es: `"Las vacaciones ya casi llegan."`, opts: [
+          { text: `寒假快要到了。`, ok: true, why: `快要…了 rodea al verbo 到 ("llegar"), nunca va al final suelto.` },
+          { text: `快要寒假到了。`, ok: false, why: `快要 va después del sujeto 寒假.` }
+        ], py: `Hánjià kuài yào dào le.`, exp: `Sujeto + 快要 + Verbo + 了.` },
+        { id: `bd_b17`, type: `order`, es: `¡Te deseo feliz Año Nuevo!`, tokens: [`祝你`, `新年`, `快乐！`], answer: `祝你新年快乐！`, py: `Zhù nǐ xīnnián kuàilè!`, exp: `祝 + persona + deseo (新年快乐).` },
+        { id: `bd_b18`, type: `error`, wrong: `谢谢你那天下车送我。`, es: `"Gracias por llevarme aquel día."`, opts: [
+          { text: `谢谢你那天开车送我。`, ok: true, why: `Llevar en coche se dice 开车送, no 下车送.` },
+          { text: `谢谢你那天上车送我。`, ok: false, why: `上车 es subir, no conducir para llevar a alguien.` }
+        ], py: `Xièxie nǐ nà tiān kāi chē sòng wǒ.`, exp: `开车送 es la colocación correcta.` }
+      ],
+      medio: [
+        { id: `bd_m1`, type: `order`, es: `Pienso tomar el autobús público o el metro.`, tokens: [`我想`, `坐公共汽车`, `或者`, `坐地铁。`], answer: `我想坐公共汽车或者坐地铁。`, py: `Wǒ xiǎng zuò gōnggòng qìchē huòzhě zuò dìtiě.`, exp: `或者 enlaza dos opciones en una oración afirmativa.` },
+        { id: `bd_m2`, type: `error`, wrong: `小王先吃晚饭，先买东西。`, es: `"Pequeño Wang primero compra cosas y luego cena."`, opts: [
+          { text: `小王先买东西再吃晚饭。`, ok: true, why: `La secuencia "primero…, luego…" usa 先…再…, no dos 先.` },
+          { text: `先小王买东西再吃晚饭。`, ok: false, why: `先 no puede ir antes del sujeto 小王.` }
+        ], py: `Xiǎo Wáng xiān mǎi dōngxi zài chī wǎnfàn.`, exp: `先 marca la primera acción y 再 la siguiente.` },
+        { id: `bd_m3`, type: `order`, es: `Primero línea roja, luego verde y al final azul.`, tokens: [`先坐`, `红线，`, `再换`, `绿线，`, `最后`, `换蓝线。`], answer: `先坐红线，再换绿线，最后换蓝线。`, py: `Xiān zuò hóng xiàn, zài huàn lǜ xiàn, zuìhòu huàn lán xiàn.`, exp: `Cadena secuencial completa del Diálogo 1.` },
+        { id: `bd_m4`, type: `error`, wrong: `他每天晚上预习课文都。`, es: `"Él prepara la lección todas las noches."`, opts: [
+          { text: `他每天晚上都预习课文。`, ok: true, why: `都 debe colocarse inmediatamente antes del verbo 预习.` },
+          { text: `他都每天晚上预习课文。`, ok: false, why: `都 no va antes de 每天晚上.` }
+        ], py: `Tā měi tiān wǎnshang dōu yùxí kèwén.`, exp: `每 + tiempo + 都 + verbo.` },
+        { id: `bd_m5`, type: `order`, es: `El boleto es del 21 a las 8 de la noche.`, tokens: [`飞机票`, `是`, `二十一号`, `晚上`, `八点的。`], answer: `飞机票是二十一号晚上八点的。`, py: `Fēijī piào shì èrshíyī hào wǎnshang bā diǎn de.`, exp: `是…的 con orden temporal de mayor a menor.` },
+        { id: `bd_m6`, type: `error`, wrong: `我们周末去机场坐地铁还是打车都行。`, es: `"Ir al aeropuerto en metro o en taxi está bien."`, opts: [
+          { text: `我们周末去机场坐地铁或者打车都行。`, ok: true, why: `Con 都行 (enunciado positivo) corresponde 或者.` },
+          { text: `我们周末去机场还是坐地铁或者打车都行。`, ok: false, why: `Sobra 还是.` }
+        ], py: `Wǒmen zhōumò qù jīchǎng zuò dìtiě huòzhě dǎ chē dōu xíng.`, exp: `或者…都行 = cualquiera de las opciones funciona.` },
+        { id: `bd_m7`, type: `order`, es: `El examen ya casi es, todos debemos prepararnos.`, tokens: [`快要`, `考试了，`, `我们大家`, `得`, `准备一下。`], answer: `快要考试了，我们大家得准备一下。`, py: `Kuài yào kǎo shì le, wǒmen dàjiā děi zhǔnbèi yí xià.`, exp: `快要…了 marca la proximidad del examen.` },
+        { id: `bd_m8`, type: `error`, wrong: `那别去听音乐会了，我们或者在家看电视吧。`, es: `"No vayamos al concierto, mejor veamos TV en casa."`, opts: [
+          { text: `那别去听音乐会了，我们还是在家看电视吧。`, ok: true, why: `Tras descartar una opción, la decisión preferida usa 还是…吧.` },
+          { text: `那别去听音乐会了，我们还是看电视在家吧。`, ok: false, why: `La ubicación (在家) va antes del verbo 看电视.` }
+        ], py: `Nà bié qù tīng yīnyuèhuì le, wǒmen háishi zài jiā kàn diànshì ba.`, exp: `还是 + lugar + verbo + 吧.` },
+        { id: `bd_m9`, type: `order`, es: `Estos días salgo en coche todos los días a ver amigos.`, tokens: [`我这几天`, `每天都`, `开车出去`, `看老朋友。`], answer: `我这几天每天都开车出去看老朋友。`, py: `Wǒ zhè jǐ tiān měi tiān dōu kāi chē chūqu kàn lǎo péngyou.`, exp: `每天都 precede a la serie verbal 开车出去看.` },
+        { id: `bd_m10`, type: `error`, wrong: `我在开车高速公路上，有点儿紧张。`, es: `"Manejando en la autopista me pongo algo nerviosa."`, opts: [
+          { text: `我在高速公路上开车，有点儿紧张。`, ok: true, why: `La ubicación (在高速公路上) debe ir antes de la acción 开车.` },
+          { text: `我开车在高速公路上，有点儿紧张。`, ok: false, why: `En chino estándar la frase locativa precede al verbo principal.` }
+        ], py: `Wǒ zài gāosù gōnglù shang kāi chē, yǒudiǎnr jǐnzhāng.`, exp: `Sujeto + 在 + lugar + Verbo.` },
+        { id: `bd_m11`, type: `order`, es: `Aquí no hay autobuses ni metro.`, tokens: [`这儿`, `没有`, `公共汽车，`, `也没有`, `地铁。`], answer: `这儿没有公共汽车，也没有地铁。`, py: `Zhèr méiyǒu gōnggòng qìchē, yě méiyǒu dìtiě.`, exp: `没有…，也没有… enumera dos ausencias.` },
+        { id: `bd_m12`, type: `error`, wrong: `小白每天早上都洗澡在家里。`, es: `"Xiao Bai se ducha cada mañana en casa."`, opts: [
+          { text: `小白每天早上都在家里洗澡。`, ok: true, why: `El lugar (在家里) siempre va antes del verbo (洗澡), después de 都.` },
+          { text: `小白都每天早上洗澡。`, ok: false, why: `都 debe ir después de 每天早上.` }
+        ], py: `Xiǎo Bái měi tiān zǎoshang dōu zài jiālǐ xǐ zǎo.`, exp: `Tiempo + 都 + Lugar + Verbo.` },
+        { id: `bd_m13`, type: `order`, es: `Si tienes tiempo libre llámame al celular.`, tokens: [`有空儿的话`, `打我的`, `手机`, `或者`, `给我发短信。`], answer: `有空儿的话打我的手机或者给我发短信。`, py: `Yǒu kòngr de huà dǎ wǒ de shǒujī huòzhě gěi wǒ fā duǎnxìn.`, exp: `Condicional …的话 + alternativa afirmativa con 或者.` },
+        { id: `bd_m14`, type: `error`, wrong: `你买什么颜色的车？买蓝的还是黑的都行。`, es: `"¿De qué color compras el coche? Azul o negro da igual."`, opts: [
+          { text: `买蓝的或者黑的都行。`, ok: true, why: `En respuestas con 都行 ("cualquiera sirve") se usa 或者.` },
+          { text: `买蓝的还是黑的都不行。`, ok: false, why: `Cambia el sentido y mantiene mal 还是.` }
+        ], py: `Mǎi lán de huòzhě hēi de dōu xíng.`, exp: `还是 en la pregunta, 或者 en la respuesta.` },
+        { id: `bd_m15`, type: `order`, es: `La película está por empezar, ¿compraste boletos?`, tokens: [`电影`, `快要`, `开始了，`, `你买票`, `了吗？`], answer: `电影快要开始了，你买票了吗？`, py: `Diànyǐng kuài yào kāishǐ le, nǐ mǎi piào le ma?`, exp: `Combina 快要…了 con la pregunta de acción pasada.` },
+        { id: `bd_m16`, type: `error`, wrong: `这个城市的人开车特别快得。`, es: `"La gente de esta ciudad maneja especialmente rápido."`, opts: [
+          { text: `这个城市的人开车开得特别快。`, ok: true, why: `El complemento de grado con verbo-objeto repite el verbo: 开车开得特别快.` },
+          { text: `这个城市的人得开车特别快。`, ok: false, why: `得 del complemento va después del verbo repetido, nunca antes.` }
+        ], py: `Zhè ge chéngshì de rén kāi chē kāi de tèbié kuài.`, exp: `V + O + V + 得 + Adverbio + Adjetivo.` },
+        { id: `bd_m17`, type: `order`, es: `Gracias por llevarme en coche al aeropuerto.`, tokens: [`谢谢你`, `那天`, `开车`, `送我`, `到机场。`], answer: `谢谢你那天开车送我到机场。`, py: `Xièxie nǐ nà tiān kāi chē sòng wǒ dào jīchǎng.`, exp: `Tiempo (那天) + modo (开车) + 送我 + destino (到机场).` },
+        { id: `bd_m18`, type: `error`, wrong: `我想聊天儿跟你。`, es: `"Quiero charlar contigo."`, opts: [
+          { text: `我想跟你聊天儿。`, ok: true, why: `La preposición 跟 + persona siempre precede al verbo 聊天儿.` },
+          { text: `我跟你聊天儿想。`, ok: false, why: `想 es verbo modal y va antes de 跟你聊天儿.` }
+        ], py: `Wǒ xiǎng gēn nǐ liáo tiānr.`, exp: `Sujeto + 想 + 跟 + Persona + Verbo.` }
+      ],
+      alto: [
+        { id: `bd_a1`, type: `order`, es: `Primero toma el bus 5, 4 paradas y baja, luego metro verde y rojo.`, tokens: [`先坐五路汽车，`, `坐四站下车，`, `换绿线，`, `再换红线，`, `坐六站下车。`], answer: `先坐五路汽车，坐四站下车，换绿线，再换红线，坐六站下车。`, py: `Xiān zuò wǔ lù qìchē, zuò sì zhàn xià chē, huàn lǜ xiàn, zài huàn hóng xiàn, zuò liù zhàn xià chē.`, exp: `Ruta completa de la casa de Mary (Práctica E).` },
+        { id: `bd_a2`, type: `error`, wrong: `因为这儿没有地铁，所以我或者自己开车吧。`, es: `"Como aquí no hay metro, mejor manejo yo misma."`, opts: [
+          { text: `因为这儿没有地铁，所以我还是自己开车吧。`, ok: true, why: `Para tomar una decisión práctica tras evaluar la situación se usa 还是…吧, no 或者.` },
+          { text: `因为这儿没有地铁，所以我自己或者开车吧。`, ok: false, why: `Sigue usando 或者 erróneamente.` }
+        ], py: `Yīnwèi zhèr méiyǒu dìtiě, suǒyǐ wǒ háishi zìjǐ kāi chē ba.`, exp: `还是…吧 expresa resolución tras sopesar circunstancias.` },
+        { id: `bd_a3`, type: `order`, es: `Tu camisa se la di a tu mamá (Tópico-Comentario).`, tokens: [`你的`, `衬衫`, `我给`, `你妈妈`, `了。`], answer: `你的衬衫我给你妈妈了。`, py: `Nǐ de chènshān wǒ gěi nǐ māma le.`, exp: `Ejemplo gramatical de tópico adelantado al inicio.` },
+        { id: `bd_a4`, type: `error`, wrong: `常老师的字都每个好看。`, es: `"Cada carácter del profesor Chang se ve bonito."`, opts: [
+          { text: `常老师的字每个都好看。`, ok: true, why: `都 debe colocarse después de 每个 y justo antes del predicado 好看.` },
+          { text: `每个常老师的字都好看。`, ok: false, why: `每个 debe seguir a 常老师的字 para cuantificarlos.` }
+        ], py: `Cháng lǎoshī de zì měi ge dōu hǎokàn.`, exp: `Tópico + 每个 + 都 + Adjetivo.` },
+        { id: `bd_a5`, type: `order`, es: `El Año Nuevo ya casi llega, escribámosles una carta a papá y mamá.`, tokens: [`新年快要到了，`, `我们给`, `爸爸妈妈`, `写一封信`, `吧。`], answer: `新年快要到了，我们给爸爸妈妈写一封信吧。`, py: `Xīnnián kuài yào dào le, wǒmen gěi bàba māma xiě yì fēng xìn ba.`, exp: `Oración completa del módulo gramatical 要…了.` },
+        { id: `bd_a6`, type: `error`, wrong: `先小王坐一路汽车，再三站下车，最后换地铁。`, es: `"Primero Pequeño Wang toma el bus 1, baja en 3 paradas y cambia al metro."`, opts: [
+          { text: `小王先坐一路汽车，坐三站下车，最后换地铁。`, ok: true, why: `先 sigue al sujeto 小王, y 三站 requiere el verbo 坐 antes de 下车.` },
+          { text: `小王坐一路汽车先，坐三站下车，最后换地铁。`, ok: false, why: `先 nunca va después del objeto.` }
+        ], py: `Xiǎo Wáng xiān zuò yī lù qìchē, zuò sān zhàn xià chē, zuìhòu huàn dìtiě.`, exp: `Doble corrección: posición de 先 y verbo 坐 delante de 三站.` },
+        { id: `bd_a7`, type: `order`, es: `Conozco a todas las personas de aquí.`, tokens: [`这儿`, `每个人`, `我`, `都`, `认识。`], answer: `这儿每个人我都认识。`, py: `Zhèr měi ge rén wǒ dōu rènshi.`, exp: `Objeto con 每 tematizado al frente; 都 precede al verbo 认识.` },
+        { id: `bd_a8`, type: `error`, wrong: `虽然这里没有公共汽车，所以只能自己开车。`, es: `"Aunque aquí no hay autobús, solo puedo manejar yo misma."`, opts: [
+          { text: `虽然这里没有公共汽车，但是只能自己开车。`, ok: true, why: `虽然 ("aunque") siempre hace pareja con 但是/可是 ("pero"), nunca con 所以.` },
+          { text: `因为这里没有公共汽车，但是只能自己开车。`, ok: false, why: `因为 ("porque") hace pareja con 所以, no con 但是.` }
+        ], py: `Suīrán zhèlǐ méiyǒu gōnggòng qìchē, dànshì zhǐ néng zìjǐ kāi chē.`, exp: `Coherencia de conectores: 虽然…但是…` },
+        { id: `bd_a9`, type: `order`, es: `Sin embargo, hacerte gastar tanto tiempo me da mucha pena.`, tokens: [`不过，`, `让你花`, `那么多`, `时间，`, `真不好意思。`], answer: `不过，让你花那么多时间，真不好意思。`, py: `Búguò, ràng nǐ huā nàme duō shíjiān, zhēn bù hǎoyìsi.`, exp: `Construcción causativa 让 + persona + 花时间.` },
+        { id: `bd_a10`, type: `error`, wrong: `明天有寒假要到了，你要做什么？`, es: `"Pronto serán las vacaciones de invierno, ¿qué quieres hacer?"`, opts: [
+          { text: `寒假快要到了，你要做什么？`, ok: true, why: `No se mezcla 明天有 con 要到了; basta Sujeto + (快)要到了.` },
+          { text: `寒假快要到，你要做什么？`, ok: false, why: `Falta 了 al final de 快要…了.` }
+        ], py: `Hánjià kuài yào dào le, nǐ yào zuò shénme?`, exp: `Ejemplo de la gramática 要…了.` },
+        { id: `bd_a11`, type: `order`, es: `¿Usaste ese bolígrafo? (Tópico-Comentario)`, tokens: [`那枝笔`, `你`, `用了`, `吗？`], answer: `那枝笔你用了吗？`, py: `Nà zhī bǐ nǐ yòng le ma?`, exp: `Tópico 那枝笔 al inicio + pregunta con 了吗.` },
+        { id: `bd_a12`, type: `error`, wrong: `我们坐公共汽车去买东西还是去？打车吧。`, es: `"Vamos de compras en bus o mejor en taxi."`, opts: [
+          { text: `我们还是打车去买东西吧。`, ok: true, why: `Para persuadir con la alternativa preferida (Práctica D) se usa 还是…吧.` },
+          { text: `我们或者打车去买东西吧。`, ok: false, why: `或者 no funciona con 吧 de persuasión.` }
+        ], py: `Wǒmen háishi dǎ chē qù mǎi dōngxi ba.`, exp: `还是 + acción + 吧.` },
+        { id: `bd_a13`, type: `order`, es: `Xiao Bai todas las vacaciones de invierno vuelve en avión.`, tokens: [`小白`, `每个寒假`, `都坐飞机`, `回家。`], answer: `小白每个寒假都坐飞机回家。`, py: `Xiǎo Bái měi ge hánjià dōu zuò fēijī huí jiā.`, exp: `Práctica F: 寒假 ◆ 坐飞机回家 con 每…都….` },
+        { id: `bd_a14`, type: `error`, wrong: `我想喝中国茶或者英国茶吗？`, es: `"¿Quieres beber té chino o té inglés?"`, opts: [
+          { text: `你想喝中国茶还是英国茶？`, ok: true, why: `Las preguntas de opción usan 还是 y nunca llevan 吗 al final.` },
+          { text: `你想喝中国茶还是英国茶吗？`, ok: false, why: `Sobra 吗 porque 还是 ya convierte la frase en pregunta.` }
+        ], py: `Nǐ xiǎng hē Zhōngguó chá háishi Yīngguó chá?`, exp: `Las preguntas con 还是 jamás llevan 吗.` },
+        { id: `bd_a15`, type: `order`, es: `Oficina del Sr. Wang: metro Línea Roja, bajar tras 5 paradas.`, tokens: [`去王先生的`, `办公室，`, `坐红线`, `地铁，`, `坐五站下车。`], answer: `去王先生的办公室，坐红线地铁，坐五站下车。`, py: `Qù Wáng xiānsheng de bàngōngshì, zuò hóng xiàn dìtiě, zuò wǔ zhàn xià chē.`, exp: `Ruta 1 de la Práctica E.` },
+        { id: `bd_a16`, type: `error`, wrong: `我每节课来都。`, es: `"Vengo a cada clase."`, opts: [
+          { text: `我每节课都来。`, ok: true, why: `都 siempre precede inmediatamente al verbo 来.` },
+          { text: `每节课都我来。`, ok: false, why: `都 debe ir después del sujeto 我 y antes del verbo 来.` }
+        ], py: `Wǒ měi jié kè dōu lái.`, exp: `Ejemplo de 每…都… del libro.` },
+        { id: `bd_a17`, type: `order`, es: `Xiao Bai cada fin de semana va a la tienda a comprar cosas.`, tokens: [`小白`, `每个周末`, `都去商店`, `买东西。`], answer: `小白每个周末都去商店买东西。`, py: `Xiǎo Bái měi ge zhōumò dōu qù shāngdiàn mǎi dōngxi.`, exp: `Práctica F: 周末 ◆ 去商店买东西.` },
+        { id: `bd_a18`, type: `error`, wrong: `我不知道他坐公共汽车或者坐地铁去机场。`, es: `"No sé si va al aeropuerto en autobús o en metro."`, opts: [
+          { text: `我不知道他坐公共汽车还是坐地铁去机场。`, ok: true, why: `En preguntas indirectas ("no sé si A o B") también se usa 还是, no 或者.` },
+          { text: `我不知道他坐公共汽车还是坐地铁吗。`, ok: false, why: `No se añade 吗 a una cláusula subordinada con 还是.` }
+        ], py: `Wǒ bù zhīdao tā zuò gōnggòng qìchē háishi zuò dìtiě qù jīchǎng.`, exp: `不知道 + A + 还是 + B.` }
+      ]
+    };
+
+    // =========================================================================
+    // DATA BANK 5: PIZARRA DE ESCRITURA (12 x 3 = 36 caracteres con trazos SVG)
+    // =========================================================================
+    // Cada trazo es un path en coordenadas 0..100 siguiendo orden auténtico de trazos
+    const WRITING_DATA = {
+      bajo: [
+        { ch: `坐`, py: `zuò`, es: `tomar (transporte) / sentarse`, strokes: [`M30,24 L18,45`, `M26,35 L38,44`, `M70,24 L58,45`, `M66,35 L78,44`, `M50,15 L50,82`, `M24,62 L76,62`, `M15,84 L85,84`] },
+        { ch: `车`, py: `chē`, es: `vehículo / coche`, strokes: [`M22,26 L78,26`, `M38,16 L24,54 L76,54`, `M18,70 L82,70`, `M50,14 L50,88`] },
+        { ch: `站`, py: `zhàn`, es: `parada / estación`, strokes: [`M26,18 L32,26`, `M15,34 L42,34`, `M21,40 L25,68`, `M37,38 L32,68`, `M14,76 L44,68`, `M64,16 L64,54`, `M66,34 L86,34`, `M52,54 L52,85`, `M54,55 L82,55 L80,82`, `M54,82 L82,82`] },
+        { ch: `票`, py: `piào`, es: `boleto / billete`, strokes: [`M22,18 L78,18`, `M20,30 L80,30 L76,46 L24,46 Z`, `M38,20 L38,44`, `M62,20 L62,44`, `M26,56 L74,56`, `M18,68 L82,68`, `M50,68 L50,86 L43,81`, `M30,74 L18,84`, `M70,74 L82,84`, `M34,60 L66,60`, `M42,50 L58,50`] },
+        { ch: `飞`, py: `fēi`, es: `volar`, strokes: [`M26,24 L74,20 C56,50 62,78 82,86`, `M48,42 L48,82`, `M68,38 L52,52`] },
+        { ch: `机`, py: `jī`, es: `máquina / avión`, strokes: [`M15,36 L44,36`, `M31,16 L31,86`, `M30,38 L16,66`, `M33,44 L44,58`, `M54,24 L52,64 C52,76 46,84 40,88`, `M54,24 L74,24 L74,78 C74,85 84,85 86,74`] },
+        { ch: `场`, py: `chǎng`, es: `campo / aeropuerto`, strokes: [`M14,38 L38,38`, `M27,18 L27,72`, `M14,76 L39,66`, `M48,22 L78,22 L60,42 L84,42 C82,72 78,84 70,84 L62,80`, `M60,44 L44,66`, `M71,44 L54,78`] },
+        { ch: `先`, py: `xiān`, es: `primero`, strokes: [`M33,20 L22,42`, `M28,32 L76,32`, `M50,14 L50,52`, `M16,53 L84,53`, `M40,54 C38,74 28,84 18,88`, `M58,54 L58,80 C58,85 80,85 84,74`] },
+        { ch: `再`, py: `zài`, es: `luego / otra vez`, strokes: [`M20,20 L80,20`, `M26,34 L26,86`, `M28,34 L74,34 L74,86 L66,80`, `M50,21 L50,62`, `M28,48 L72,48`, `M14,64 L86,64`] },
+        { ch: `每`, py: `měi`, es: `cada / todos`, strokes: [`M36,14 L20,38`, `M30,26 L78,26`, `M30,38 L22,74 L78,74`, `M32,38 L72,38 L66,86 L56,80`, `M50,40 L46,72`, `M14,56 L86,56`, `M48,50 L54,54`] },
+        { ch: `都`, py: `dōu`, es: `todos / ambos`, strokes: [`M18,28 L46,28`, `M33,15 L33,44`, `M12,44 L52,44`, `M48,20 L14,64`, `M24,54 L24,84`, `M26,54 L45,54 L45,84`, `M26,68 L44,68`, `M26,82 L44,82`, `M58,20 L80,20 L68,46 C82,56 80,74 68,72 L62,68`, `M58,20 L58,88`] },
+        { ch: `慢`, py: `màn`, es: `lento`, strokes: [`M16,38 L14,52`, `M26,36 L32,46`, `M21,16 L21,88`, `M42,18 L76,18 L74,38 L44,38 Z`, `M44,28 L74,28`, `M38,46 L82,46 L80,60 L40,60 Z`, `M52,47 L52,59`, `M66,47 L66,59`, `M42,67 L78,67 L42,86`, `M46,69 L82,86`] }
+      ],
+      medio: [
+        { ch: `路`, py: `lù`, es: `ruta / camino / calle`, strokes: [`M16,22 L38,22 L38,40 L16,40 Z`, `M27,41 L27,76`, `M28,54 L40,54`, `M17,52 L17,80`, `M13,82 L41,72`, `M56,16 L44,40`, `M54,24 L76,24 L44,56`, `M50,30 L84,56`, `M48,62 L78,62 L76,84 L48,84 Z`, `M48,62 L48,86`, `M50,84 L76,84`, `M60,46 L68,52`, `M55,73 L70,73`] },
+        { ch: `线`, py: `xiàn`, es: `línea (metro / ruta)`, strokes: [`M30,18 L18,42 L34,42`, `M38,30 L18,58 L38,54`, `M16,76 L40,68`, `M46,36 L82,30`, `M44,52 L84,46`, `M60,15 C64,52 72,76 85,84 L86,72`, `M80,52 L50,82`, `M70,18 L78,26`] },
+        { ch: `汽`, py: `qì`, es: `vapor / automóvil (汽车)`, strokes: [`M18,22 L27,30`, `M14,44 L24,52`, `M16,82 L28,60`, `M48,16 L34,42`, `M44,28 L80,28`, `M40,42 L76,42`, `M36,56 L78,56 C76,74 80,84 86,82`] },
+        { ch: `铁`, py: `tiě`, es: `hierro / metro (地铁)`, strokes: [`M28,16 L14,44`, `M24,30 L40,30`, `M18,46 L39,46`, `M16,60 L39,60`, `M28,46 L28,80`, `M16,82 L40,72`, `M52,24 L42,48`, `M48,36 L80,36`, `M42,56 L84,56`, `M62,16 C62,54 54,74 38,86`, `M63,56 L86,86`] },
+        { ch: `租`, py: `zū`, es: `alquilar (出租汽车)`, strokes: [`M38,18 L16,26`, `M14,44 L42,44`, `M28,23 L28,86`, `M27,46 L14,70`, `M30,52 L40,64`, `M48,22 L76,22 L76,80`, `M48,22 L48,80`, `M50,42 L74,42`, `M50,61 L74,61`, `M40,81 L86,81`] },
+        { ch: `开`, py: `kāi`, es: `conducir / operar`, strokes: [`M22,26 L78,26`, `M14,52 L86,52`, `M36,27 L36,64 C36,74 28,82 20,86`, `M64,27 L64,86`] },
+        { ch: `送`, py: `sòng`, es: `llevar / despedir`, strokes: [`M48,18 L56,28`, `M74,18 L66,28`, `M42,34 L80,34`, `M38,52 L84,52`, `M61,35 C60,56 50,70 38,76`, `M62,54 L82,74`, `M18,22 L28,32`, `M14,48 L26,48 L22,68`, `M14,76 C32,74 44,82 86,82`] },
+        { ch: `谢`, py: `xiè`, es: `gracias (谢谢)`, strokes: [`M18,20 L25,28`, `M12,38 L30,38`, `M16,52 L28,52`, `M16,66 L28,66`, `M16,74 L28,74 L28,84 L16,84 Z`, `M44,15 L36,26`, `M36,26 L54,26 L54,82`, `M36,26 L36,80`, `M38,42 L52,42`, `M38,58 L52,58`, `M32,74 L58,54`, `M62,38 L86,38`, `M76,16 L76,84 L68,78`, `M64,50 L70,60`] },
+        { ch: `假`, py: `jiǎ`, es: `vacaciones (寒假)`, strokes: [`M26,18 L12,50`, `M20,38 L20,86`, `M30,22 L48,22 L48,38 L30,38 Z`, `M30,22 L30,84`, `M32,52 L44,52`, `M32,68 L44,68`, `M54,20 L78,20 L78,36 L54,36`, `M54,48 L80,48 L52,82`, `M56,52 L84,82`, `M56,36 L76,36`, `M52,62 L76,62`] },
+        { ch: `期`, py: `qī`, es: `período / fecha`, strokes: [`M14,28 L52,28`, `M24,16 L24,64`, `M42,16 L42,64`, `M25,40 L41,40`, `M25,52 L41,52`, `M12,64 L54,64`, `M24,70 L14,84`, `M38,70 L48,80`, `M62,20 L82,20 L82,84 L74,78`, `M62,20 C62,56 58,72 52,84`, `M64,42 L80,42`, `M64,60 L80,60`] },
+        { ch: `邮`, py: `yóu`, es: `correo (电子邮件)`, strokes: [`M16,32 L16,74`, `M18,32 L52,32 L52,74`, `M34,16 L34,72`, `M18,52 L50,52`, `M18,72 L50,72`, `M64,20 L84,20 L72,46 C86,58 84,74 72,72 L66,68`, `M64,20 L64,88`] },
+        { ch: `件`, py: `jiàn`, es: `asunto / pieza (电子邮件)`, strokes: [`M30,18 L14,50`, `M23,38 L23,86`, `M48,20 L38,44`, `M44,36 L80,36`, `M34,58 L86,58`, `M61,15 L61,86`] }
+      ],
+      alto: [
+        { ch: `麻`, py: `má`, es: `molesto / complicado (麻烦)`, strokes: [`M50,14 L54,22`, `M22,24 L82,24`, `M22,24 C22,56 18,74 12,84`, `M28,42 L50,42`, `M39,30 L39,84`, `M38,46 L26,72`, `M41,50 L50,62`, `M56,42 L82,42`, `M68,30 L68,84`, `M67,46 L54,74`, `M70,48 L86,74`] },
+        { ch: `烦`, py: `fán`, es: `preocupado / molesto (麻烦)`, strokes: [`M16,36 L22,48`, `M42,32 L34,44`, `M29,18 C29,56 24,74 14,84`, `M30,58 L42,74`, `M46,22 L84,22`, `M65,24 L58,36`, `M50,36 L80,36 L80,68`, `M50,36 L50,68`, `M65,44 C64,66 56,78 44,86`, `M68,68 L84,84`] },
+        { ch: `或`, py: `huò`, es: `o (或者)`, strokes: [`M18,28 L82,28`, `M22,42 L44,42 L44,58 L22,58 Z`, `M16,74 L48,66`, `M54,14 C58,52 68,76 84,86 L86,72`, `M78,44 L48,84`, `M68,16 L76,24`] },
+        { ch: `者`, py: `zhě`, es: `quien / o (或者)`, strokes: [`M26,26 L68,26`, `M46,14 L46,42`, `M14,43 L86,43`, `M76,18 L16,68`, `M34,56 L34,86`, `M36,56 L72,56 L72,86`, `M36,70 L70,70`, `M36,84 L70,84`] },
+        { ch: `还`, py: `hái`, es: `mejor / todavía (还是)`, strokes: [`M38,24 L82,24`, `M62,26 L36,58`, `M62,38 L62,74`, `M66,46 L82,62`, `M18,22 L28,32`, `M14,48 L26,48 L22,68`, `M14,76 C32,74 44,82 86,82`] },
+        { ch: `绿`, py: `lǜ`, es: `verde (绿线)`, strokes: [`M28,18 L16,42 L32,42`, `M36,30 L16,58 L36,54`, `M16,76 L38,68`, `M46,20 L76,20 L74,42`, `M46,31 L74,31`, `M40,44 L84,44`, `M62,46 L62,84 L54,78`, `M44,54 L52,62`, `M42,76 L56,66`, `M78,52 L68,62`, `M66,64 L84,78`] },
+        { ch: `红`, py: `hóng`, es: `rojo (红线)`, strokes: [`M30,18 L16,44 L34,44`, `M38,32 L18,60 L38,56`, `M16,78 L42,68`, `M46,32 L82,32`, `M64,34 L64,78`, `M42,80 L86,80`] },
+        { ch: `灯`, py: `dēng`, es: `lámpara / semáforo`, strokes: [`M16,38 L22,50`, `M44,32 L34,46`, `M30,18 C30,56 24,74 14,84`, `M31,60 L44,74`, `M48,28 L86,28`, `M70,30 L70,84 L58,76`] },
+        { ch: `蓝`, py: `lán`, es: `azul (蓝线)`, strokes: [`M16,24 L84,24`, `M34,15 L34,32`, `M66,15 L66,32`, `M22,36 L22,58`, `M36,36 L36,56`, `M54,34 L44,48`, `M50,42 L78,42`, `M52,52 L74,52`, `M24,64 L76,64 L74,82 L24,82 Z`, `M41,65 L41,81`, `M57,65 L57,81`, `M44,56 L50,60`, `M14,83 L86,83`] },
+        { ch: `色`, py: `sè`, es: `color`, strokes: [`M42,14 L24,36`, `M38,22 L68,22 L54,36`, `M26,38 L74,38 L74,58 L26,58`, `M50,40 L50,56`, `M26,58 L74,58`, `M26,38 L26,76 C26,84 82,84 84,72`] },
+        { ch: `出`, py: `chū`, es: `salir (出租汽车)`, strokes: [`M50,14 L50,80`, `M24,26 L24,48 L76,48`, `M76,24 L76,50`, `M20,60 L20,82 L80,82`, `M80,58 L80,84`] },
+        { ch: `换`, py: `huàn`, es: `cambiar / hacer transbordo`, strokes: [`M14,34 L38,34`, `M26,16 L26,84 L18,78`, `M14,62 L38,48`, `M54,16 L40,38`, `M50,24 L74,24 L60,38`, `M44,38 L78,38 L78,60 L44,60 Z`, `M38,62 L84,62`, `M61,40 C60,64 50,76 34,84`, `M62,62 L84,84`] }
+      ]
+    };
+
+    // =========================================================================
+    // XP, PROGRESS & ERROR QUEUE HELPERS
+    // =========================================================================
+    function awardItem(itemId, isCorrect, errorPayload) {
+      const lvl = appState.level;
+      if (!appState.completed[lvl]) appState.completed[lvl] = [];
+
+      if (isCorrect) {
+        appState.streak += 1;
+        if (!appState.completed[lvl].includes(itemId)) {
+          appState.completed[lvl].push(itemId);
+          appState.xp += 10;
+        } else {
+          appState.xp += 2;
+        }
+        // Remove from error queue if present
+        appState.errorQueue = appState.errorQueue.filter(e => e.id !== itemId);
+      } else {
+        appState.streak = 0;
+        if (errorPayload && !appState.errorQueue.some(e => e.id === itemId)) {
+          appState.errorQueue.push(Object.assign({ id: itemId, level: lvl }, errorPayload));
+        }
+      }
+      saveAppState();
+      updateTopBarStats();
+    }
+
+    function updateTopBarStats() {
+      const xpEl = document.getElementById('stat-xp');
+      const streakEl = document.getElementById('stat-streak');
+      const progEl = document.getElementById('stat-progress');
+      const errBtn = document.getElementById('btn-error-queue');
+      const doneCount = Math.min(55, (appState.completed[appState.level] || []).length);
+
+      if (xpEl) xpEl.textContent = `⭐ ${appState.xp} XP`;
+      if (streakEl) streakEl.textContent = `🔥 Racha: ${appState.streak}`;
+      if (progEl) progEl.textContent = `📊 ${doneCount}/55`;
+
+      if (errBtn) {
+        const errLen = appState.errorQueue.length;
+        if (errLen === 0) {
+          errBtn.className = 'error-queue-btn clean';
+          errBtn.textContent = '✨ Sin errores pendientes (0)';
+        } else {
+          errBtn.className = 'error-queue-btn has-errors';
+          errBtn.textContent = `🔁 Repasar mis errores (${errLen})`;
+        }
+      }
+
+      // Sync level buttons & banner
+      ['bajo', 'medio', 'alto'].forEach(l => {
+        const btn = document.getElementById(`lvl-${l}`);
+        if (btn) btn.classList.toggle('active', appState.level === l);
+      });
+      const descEl = document.getElementById('level-mode-desc');
+      if (descEl) {
+        if (appState.level === 'bajo') descEl.textContent = `🌱 Nivel Bajo · Reconocimiento guiado (Pinyin y español visibles)`;
+        else if (appState.level === 'medio') descEl.textContent = `🌿 Nivel Medio · Producción estructurada (Pinyin oculto al toque)`;
+        else descEl.textContent = `🔥 Nivel Alto · Inmersión y precisión (Solo caracteres iniciales)`;
+      }
+
+      // Sync tabs
+      ['shadowing', 'roleplay', 'grammar', 'builder', 'writing'].forEach(t => {
+        const tbtn = document.getElementById(`tab-${t}`);
+        if (tbtn) tbtn.classList.toggle('active', appState.tab === t);
+      });
+    }
+
+    // =========================================================================
+    // GLOBAL NAVIGATION & CONTROLS
+    // =========================================================================
+    function setGlobalLevel(lvl) {
+      appState.level = lvl;
+      applyLevelVisibilityDefaults();
+      currentCorrectFeedback = null;
+      builderSelectedTokens = [];
+      writerQuizMode = false;
+      writerCompletedStrokes = 0;
+      saveAppState();
+      updateTopBarStats();
+      renderCurrentTab();
+    }
+
+    function switchTab(tab) {
+      appState.tab = tab;
+      currentCorrectFeedback = null;
+      builderSelectedTokens = [];
+      writerQuizMode = false;
+      writerCompletedStrokes = 0;
+      saveAppState();
+      updateTopBarStats();
+      renderCurrentTab();
+    }
+
+    function handleResetXp(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('armed');
+        btn.textContent = '¿Confirmar reinicio?';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('armed');
+            btn.textContent = 'Reiniciar XP';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('armed');
+      btn.textContent = 'Reiniciar XP';
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.completed = { bajo: [], medio: [], alto: [] };
+      appState.errorQueue = [];
+      errorDrawerOpen = false;
+      const drawer = document.getElementById('error-drawer');
+      if (drawer) drawer.classList.remove('open');
+      saveAppState();
+      updateTopBarStats();
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // ERROR QUEUE DRAWER (Repaso Inteligente)
+    // =========================================================================
+    function toggleErrorDrawer() {
+      errorDrawerOpen = !errorDrawerOpen;
+      const drawer = document.getElementById('error-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('open', errorDrawerOpen);
+      if (errorDrawerOpen) renderErrorDrawer();
+    }
+
+    function renderErrorDrawer() {
+      const body = document.getElementById('error-drawer-body');
+      const fb = document.getElementById('err-drawer-feedback');
+      if (!body) return;
+      if (fb) fb.innerHTML = '';
+      if (appState.errorQueue.length === 0) {
+        body.innerHTML = `<p style="margin:0; font-weight:600; color:var(--positive);">✨ ¡Excelente! No tienes errores pendientes por repasar.</p>`;
+        return;
+      }
+      if (activeErrorIndex >= appState.errorQueue.length) activeErrorIndex = 0;
+      const errItem = appState.errorQueue[activeErrorIndex];
+      body.innerHTML = `
+        <div style="background:var(--surface-container-low); padding:var(--space-md); border-radius:var(--rounded-lg); border:var(--hairline);">
+          <div class="card-meta-row" style="margin-bottom:var(--space-sm);">
+            <span class="badge-tag">Pendiente ${activeErrorIndex + 1} de ${appState.errorQueue.length} · ${errItem.source}</span>
+            <button type="button" class="btn btn-sm" onclick="speakMandarin(\`${escapeBacktick(errItem.correctZh)}\`)">🔊 Escuchar referencia</button>
+          </div>
+          <p style="margin:0 0 var(--space-sm); font-weight:600;">${escapeHtml(errItem.prompt)}</p>
+          <div class="options-list">
+            ${errItem.options.map((op, i) => `
+              <button type="button" class="option-btn" onclick="answerErrorQueueItem(${i})">
+                <span class="hanzi-md">${escapeHtml(op.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerErrorQueueItem(optIdx) {
+      const errItem = appState.errorQueue[activeErrorIndex];
+      if (!errItem) return;
+      const chosen = errItem.options[optIdx];
+      const fb = document.getElementById('err-drawer-feedback');
+      if (!fb) return;
+
+      if (chosen.ok) {
+        speakMandarin(errItem.correctZh);
+        fb.innerHTML = `
+          <div class="correct-result-banner">
+            <div>
+              <strong>✅ ¡Error corregido!</strong>
+              <div class="hanzi-md">${escapeHtml(errItem.correctZh)}</div>
+              <div class="es-text">${escapeHtml(errItem.exp || '')}</div>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="speakMandarin(\`${escapeBacktick(errItem.correctZh)}\`)">🔊 Escuchar de nuevo</button>
+          </div>
+        `;
+        awardItem(errItem.id, true, null);
+        setTimeout(() => {
+          renderErrorDrawer();
+        }, 1600);
+      } else {
+        fb.innerHTML = `<div class="feedback-box err">❌ Aún no es correcta. ${escapeHtml(chosen.why || 'Revisa la estructura y vuelve a intentar.')}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // SUBMODULE 1: SHADOWING Y TONOS
+    // =========================================================================
+    function renderShadowing() {
+      const container = document.getElementById('panel-shadowing');
+      if (!container) return;
+      const list = SHADOWING_DATA[appState.level] || [];
+      const doneSet = new Set(appState.completed[appState.level] || []);
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🎧 Shadowing y Tonos (${list.length} frases)</h2>
+            <p class="section-desc">Escucha cada frase del Diálogo 1 o del Email y repítela en voz alta imitando los tonos.</p>
+          </div>
+          <div class="controls-row">
+            <span class="badge-tag">Velocidad:</span>
+            ${[0.6, 0.8, 1.0].map(r => `
+              <button type="button" class="btn btn-sm ${appState.speechRate === r ? 'btn-primary' : ''}" onclick="setSpeechRate(${r})">${r}x</button>
+            `).join('')}
+            <button type="button" class="btn btn-sm ${showPinyinGlobal ? 'active-toggle' : ''}" onclick="toggleGlobalPinyin()">${showPinyinGlobal ? '👁️ Ocultar Pinyin' : '👁️ Mostrar Pinyin'}</button>
+            <button type="button" class="btn btn-sm ${showEsGlobal ? 'active-toggle' : ''}" onclick="toggleGlobalEs()">${showEsGlobal ? '🇪🇸 Ocultar Español' : '🇪🇸 Mostrar Español'}</button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          ${list.map((item, idx) => {
+            const isDone = doneSet.has(item.id);
+            return `
+              <article class="shadow-card ${isDone ? 'practiced' : ''}" id="card-${item.id}">
+                <div>
+                  <div class="card-meta-row" style="margin-bottom:var(--space-xs);">
+                    <span class="badge-tag ${isDone ? 'badge-ok' : ''}">${isDone ? '✅ Practicada' : `#${idx + 1} · ${item.tag}`}</span>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="playShadowCard('${item.id}', \`${escapeBacktick(item.zh)}\`)">🔊 Escuchar</button>
+                  </div>
+                  <div class="hanzi-lg">${escapeHtml(item.zh)}</div>
+                  <div class="pinyin-text ${showPinyinGlobal ? '' : 'hidden-mask'}" id="py-${item.id}">${escapeHtml(item.py)}</div>
+                  <div class="es-text ${showEsGlobal ? '' : 'hidden-mask'}" id="es-${item.id}">${escapeHtml(item.es)}</div>
+                </div>
+                <div class="controls-row" style="margin-top:var(--space-xs);">
+                  <button type="button" class="btn btn-sm" onclick="toggleCardField('py-${item.id}')">Pinyin</button>
+                  <button type="button" class="btn btn-sm" onclick="toggleCardField('es-${item.id}')">Traducción</button>
+                  <button type="button" class="btn btn-sm" onclick="markShadowPracticed('${item.id}')">${isDone ? '✔ Repetir (+2 XP)' : '✔ Marcar practicada'}</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      saveAppState();
+      renderShadowing();
+    }
+    function toggleGlobalPinyin() {
+      showPinyinGlobal = !showPinyinGlobal;
+      renderShadowing();
+    }
+    function toggleGlobalEs() {
+      showEsGlobal = !showEsGlobal;
+      renderShadowing();
+    }
+    function toggleCardField(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.classList.toggle('hidden-mask');
+    }
+    function playShadowCard(itemId, text) {
+      speakMandarin(text);
+    }
+    function markShadowPracticed(itemId) {
+      awardItem(itemId, true, null);
+      renderShadowing();
+    }
+
+    // =========================================================================
+    // SUBMODULE 2: ROLEPLAY POR TAREA
+    // =========================================================================
+    function renderRoleplay() {
+      const container = document.getElementById('rp-dynamic');
+      const fb = document.getElementById('rp-feedback');
+      if (!container) return;
+      if (fb) fb.innerHTML = '';
+      const lvl = appState.level;
+      const list = ROLEPLAY_DATA[lvl] || [];
+      let idx = appState.roleplayIdx[lvl] || 0;
+      if (idx >= list.length) idx = 0;
+      const item = list[idx];
+      const doneSet = new Set(appState.completed[lvl] || []);
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🎭 Roleplay por Tarea (${idx + 1}/${list.length})</h2>
+            <p class="section-desc">${escapeHtml(item.scene)} · Al elegir la respuesta correcta, escucharás la pronunciación completa en mandarín.</p>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-sm" onclick="stepRoleplay(-1)" ${idx === 0 ? 'disabled' : ''}>← Anterior</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="stepRoleplay(1)" ${idx === list.length - 1 ? 'disabled' : ''}>Siguiente →</button>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          ${list.map((s, i) => `
+            <button type="button" class="step-dot ${i === idx ? 'current' : (doneSet.has(s.id) ? 'done' : '')}" onclick="jumpRoleplay(${i})">${i + 1}</button>
+          `).join('')}
+        </div>
+
+        <div class="dialogue-prompt-box">
+          <div class="card-meta-row" style="margin-bottom:var(--space-xs);">
+            <span class="badge-tag">${escapeHtml(item.speaker)}</span>
+            <button type="button" class="btn btn-sm" onclick="speakMandarin(\`${escapeBacktick(item.promptZh)}\`)">🔊 Escuchar turno</button>
+          </div>
+          <div class="hanzi-lg">${escapeHtml(item.promptZh)}</div>
+          ${item.promptPy && (lvl === 'bajo' || lvl === 'medio') ? `<div class="pinyin-text ${lvl === 'medio' ? 'hidden-mask' : ''}" id="rp-prompt-py">${escapeHtml(item.promptPy)}</div>` : ''}
+          ${item.promptEs && lvl !== 'alto' ? `<div class="es-text" id="rp-prompt-es">${escapeHtml(item.promptEs)}</div>` : ''}
+          ${lvl !== 'bajo' ? `
+            <div class="controls-row" style="margin-top:var(--space-sm);">
+              ${item.promptPy ? `<button type="button" class="btn btn-sm" onclick="toggleCardField('rp-prompt-py')">Mostrar/Ocultar Pinyin</button>` : ''}
+            </div>
+          ` : ''}
+          <p style="margin:var(--space-sm) 0 0; font-weight:600; color:var(--on-primary-container);">🎯 Tu misión: ${escapeHtml(item.task)}</p>
+        </div>
+
+        <div class="options-list" id="rp-options">
+          ${item.options.map((op, oIdx) => `
+            <button type="button" class="option-btn" id="rp-opt-${oIdx}" onclick="selectRoleplayOption(${oIdx})">
+              <span class="hanzi-md">${escapeHtml(op.zh)}</span>
+              ${lvl === 'bajo' ? `<span class="pinyin-text">${escapeHtml(op.py)}</span><span class="es-text">${escapeHtml(op.es)}</span>` : ''}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function stepRoleplay(delta) {
+      const lvl = appState.level;
+      const max = ROLEPLAY_DATA[lvl].length - 1;
+      appState.roleplayIdx[lvl] = Math.max(0, Math.min(max, (appState.roleplayIdx[lvl] || 0) + delta));
+      saveAppState();
+      renderRoleplay();
+    }
+
+    function jumpRoleplay(i) {
+      appState.roleplayIdx[appState.level] = i;
+      saveAppState();
+      renderRoleplay();
+    }
+
+    function selectRoleplayOption(oIdx) {
+      const lvl = appState.level;
+      const item = ROLEPLAY_DATA[lvl][appState.roleplayIdx[lvl] || 0];
+      if (!item) return;
+      const chosen = item.options[oIdx];
+      const fb = document.getElementById('rp-feedback');
+      if (!fb) return;
+
+      item.options.forEach((op, i) => {
+        const b = document.getElementById(`rp-opt-${i}`);
+        if (b) {
+          b.classList.remove('is-correct', 'is-wrong');
+          if (i === oIdx) b.classList.add(op.ok ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      if (chosen.ok) {
+        speakMandarin(chosen.zh);
+        awardItem(item.id, true, null);
+        fb.innerHTML = `
+          <div class="correct-result-banner">
+            <div>
+              <strong style="color:var(--positive);">✅ ¡Respuesta correcta! (+10 XP)</strong>
+              <div class="hanzi-lg">${escapeHtml(chosen.zh)}</div>
+              <div class="pinyin-text">${escapeHtml(chosen.py)}</div>
+              <div class="es-text">${escapeHtml(chosen.es)}</div>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">${escapeHtml(chosen.why)}</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="speakMandarin(\`${escapeBacktick(chosen.zh)}\`)">🔊 Escuchar de nuevo</button>
+          </div>
+        `;
+      } else {
+        const correctOpt = item.options.find(o => o.ok);
+        awardItem(item.id, false, {
+          source: `Roleplay (${lvl})`,
+          prompt: `${item.promptZh} — ${item.task}`,
+          correctZh: correctOpt ? correctOpt.zh : '',
+          exp: correctOpt ? correctOpt.why : '',
+          options: item.options.map(o => ({ text: o.zh, ok: o.ok, why: o.why }))
+        });
+        fb.innerHTML = `
+          <div class="feedback-box err">
+            <strong>❌ No es la mejor opción.</strong> ${escapeHtml(chosen.why)}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SUBMODULE 3: LABORATORIO DE GRAMÁTICA ESTRUCTURADA
+    // =========================================================================
+    function renderGrammar() {
+      const container = document.getElementById('panel-grammar');
+      if (!container) return;
+      const lvl = appState.level;
+      const doneSet = new Set(appState.completed[lvl] || []);
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📐 Laboratorio de Gramática Estructurada (7 Reglas L10)</h2>
+            <p class="section-desc">Explora las fórmulas clave antes de pasar al Constructor. Profundidad adaptada al nivel <strong>${lvl.toUpperCase()}</strong>.</p>
+          </div>
+        </div>
+
+        <div class="grammar-list">
+          ${GRAMMAR_POINTS.map(gp => {
+            const isOpen = openGrammarId === gp.id;
+            const check = gp.check[lvl];
+            const checkId = `gr_${lvl}_${gp.id}`;
+            const isDone = doneSet.has(checkId);
+
+            return `
+              <article class="grammar-card ${isOpen ? 'open' : ''}">
+                <button type="button" class="grammar-trigger" onclick="toggleGrammarCard(${gp.id})">
+                  <span style="font-weight:700; font-size:1.02rem;">${escapeHtml(gp.title)}</span>
+                  <span class="badge-tag ${isDone ? 'badge-ok' : ''}">${isDone ? '✅ Verificado' : (isOpen ? '▲ Ocultar' : '▼ Abrir')}</span>
+                </button>
+                <div class="grammar-body">
+                  <p style="margin:var(--space-md) 0 0;">${escapeHtml(gp.desc[lvl])}</p>
+                  <div class="formula-box">🧩 Fórmula: ${escapeHtml(gp.formula)}</div>
+
+                  <div>
+                    <strong style="font-size:0.88rem; color:var(--on-surface-variant);">Ejemplos del texto y práctica:</strong>
+                    <div style="margin-top:var(--space-xs);">
+                      ${gp.examples.map(ex => `
+                        <div class="example-item">
+                          <div>
+                            <div class="hanzi-md">${escapeHtml(ex.zh)}</div>
+                            ${lvl !== 'alto' ? `<div class="pinyin-text">${escapeHtml(ex.py)}</div>` : ''}
+                            <div class="es-text">${escapeHtml(ex.es)}</div>
+                          </div>
+                          <button type="button" class="btn btn-sm" onclick="speakMandarin(\`${escapeBacktick(ex.zh)}\`)">🔊 Escuchar</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="minicheck-box">
+                    <div style="font-weight:700; margin-bottom:var(--space-sm);">⚡ Mini-Check (1 clic): ${escapeHtml(check.q)}</div>
+                    <div class="options-list">
+                      ${check.opts.map((o, oi) => `
+                        <button type="button" class="option-btn" id="mc-${gp.id}-${oi}" onclick="answerGrammarMiniCheck(${gp.id}, ${oi})">
+                          <span class="hanzi-md">${escapeHtml(o.text)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                    <div id="mc-fb-${gp.id}"></div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleGrammarCard(id) {
+      openGrammarId = openGrammarId === id ? null : id;
+      renderGrammar();
+    }
+
+    function answerGrammarMiniCheck(gpId, optIdx) {
+      const lvl = appState.level;
+      const gp = GRAMMAR_POINTS.find(g => g.id === gpId);
+      if (!gp) return;
+      const check = gp.check[lvl];
+      const chosen = check.opts[optIdx];
+      const fb = document.getElementById(`mc-fb-${gpId}`);
+      if (!fb) return;
+
+      check.opts.forEach((o, i) => {
+        const b = document.getElementById(`mc-${gpId}-${i}`);
+        if (b) {
+          b.classList.remove('is-correct', 'is-wrong');
+          if (i === optIdx) b.classList.add(o.ok ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      const checkId = `gr_${lvl}_${gp.id}`;
+      if (chosen.ok) {
+        speakMandarin(chosen.full);
+        awardItem(checkId, true, null);
+        fb.innerHTML = `
+          <div class="correct-result-banner">
+            <div>
+              <strong style="color:var(--positive);">✅ ¡Correcto!</strong>
+              <div class="hanzi-md">${escapeHtml(chosen.full)}</div>
+              <div class="es-text">${escapeHtml(chosen.why)}</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakMandarin(\`${escapeBacktick(chosen.full)}\`)">🔊 Escuchar de nuevo</button>
+          </div>
+        `;
+      } else {
+        const right = check.opts.find(o => o.ok);
+        awardItem(checkId, false, {
+          source: `Gramática #${gp.id} (${lvl})`,
+          prompt: check.q,
+          correctZh: right ? right.full : '',
+          exp: right ? right.why : '',
+          options: check.opts.map(o => ({ text: o.text, ok: o.ok, why: o.why }))
+        });
+        fb.innerHTML = `<div class="feedback-box err">❌ ${escapeHtml(chosen.why)}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // SUBMODULE 4: CONSTRUCTOR DE ORACIONES Y DIAGNÓSTICO DE ERRORES
+    // =========================================================================
+    function renderBuilder() {
+      const container = document.getElementById('bd-dynamic');
+      const fb = document.getElementById('bd-feedback');
+      if (!container) return;
+      if (fb) fb.innerHTML = '';
+      const lvl = appState.level;
+      const list = BUILDER_DATA[lvl] || [];
+      let idx = appState.builderIdx[lvl] || 0;
+      if (idx >= list.length) idx = 0;
+      const item = list[idx];
+      const doneSet = new Set(appState.completed[lvl] || []);
+
+      // Deterministic shuffle for display of order tokens
+      let poolHtml = '';
+      if (item.type === 'order') {
+        const shuffled = getShuffledIndices(item.tokens, item.id);
+        poolHtml = `
+          <p style="margin:0 0 var(--space-xs); font-weight:600;">Toca los bloques en el orden correcto:</p>
+          <div class="builder-zone" id="builder-zone">
+            ${builderSelectedTokens.length === 0
+              ? `<span class="es-text">Toca las piezas de abajo para construir la oración…</span>`
+              : builderSelectedTokens.map((tIdx, pos) => `
+                  <button type="button" class="token-chip selected-token" onclick="removeBuilderToken(${pos})">${escapeHtml(item.tokens[tIdx])}</button>
+                `).join('')
+            }
+          </div>
+          <div class="word-pool">
+            ${shuffled.map(tIdx => {
+              const used = builderSelectedTokens.includes(tIdx);
+              return `<button type="button" class="token-chip" ${used ? 'disabled' : ''} onclick="addBuilderToken(${tIdx})">${escapeHtml(item.tokens[tIdx])}</button>`;
+            }).join('')}
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" onclick="checkBuilderOrder()">✔ Verificar oración</button>
+            <button type="button" class="btn" onclick="clearBuilderTokens()">↺ Limpiar</button>
+          </div>
+        `;
+      } else {
+        poolHtml = `
+          <div class="dialogue-prompt-box" style="background:var(--error-bg); border-color:var(--error-border);">
+            <span class="badge-tag" style="background:var(--error); color:var(--on-error);">🔍 Oración con error gramatical</span>
+            <div class="hanzi-lg" style="margin-top:var(--space-xs);">${escapeHtml(item.wrong)}</div>
+          </div>
+          <p style="margin:0 0 var(--space-sm); font-weight:600;">Selecciona la corrección gramatical exacta:</p>
+          <div class="options-list">
+            ${item.opts.map((op, oIdx) => `
+              <button type="button" class="option-btn" id="bd-opt-${oIdx}" onclick="checkBuilderError(${oIdx})">
+                <span class="hanzi-md">${escapeHtml(op.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🏗️ Constructor y Diagnóstico (${idx + 1}/${list.length})</h2>
+            <p class="section-desc">${item.type === 'order' ? 'Ordena los bloques para formar la frase correcta.' : 'Detecta el error gramatical y elige la versión correcta.'}</p>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-sm" onclick="stepBuilder(-1)" ${idx === 0 ? 'disabled' : ''}>← Anterior</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="stepBuilder(1)" ${idx === list.length - 1 ? 'disabled' : ''}>Siguiente →</button>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          ${list.map((s, i) => `
+            <button type="button" class="step-dot ${i === idx ? 'current' : (doneSet.has(s.id) ? 'done' : '')}" onclick="jumpBuilder(${i})">${i + 1}</button>
+          `).join('')}
+        </div>
+
+        <div style="margin-bottom:var(--space-md);">
+          <span class="badge-tag">${item.type === 'order' ? '🧩 Ordenar bloques' : '🛠️ Corregir error'}</span>
+          <p style="margin:var(--space-xs) 0 0; font-weight:600;">Objetivo: ${escapeHtml(item.es)}</p>
+        </div>
+
+        ${poolHtml}
+      `;
+    }
+
+    function getShuffledIndices(arr, seedStr) {
+      const idxs = arr.map((_, i) => i);
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) seed += seedStr.charCodeAt(i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        seed = (seed * 9301 + 49297) % 233280;
+        const j = seed % (i + 1);
+        const tmp = idxs[i]; idxs[i] = idxs[j]; idxs[j] = tmp;
+      }
+      // Ensure it is not already in exact 0..n-1 order if length > 1
+      if (idxs.length > 1 && idxs.every((v, k) => v === k)) {
+        const tmp = idxs[0]; idxs[0] = idxs[1]; idxs[1] = tmp;
+      }
+      return idxs;
+    }
+
+    function addBuilderToken(tIdx) {
+      if (!builderSelectedTokens.includes(tIdx)) {
+        builderSelectedTokens.push(tIdx);
+        renderBuilder();
+      }
+    }
+    function removeBuilderToken(pos) {
+      builderSelectedTokens.splice(pos, 1);
+      renderBuilder();
+    }
+    function clearBuilderTokens() {
+      builderSelectedTokens = [];
+      renderBuilder();
+    }
+    function stepBuilder(delta) {
+      const lvl = appState.level;
+      const max = BUILDER_DATA[lvl].length - 1;
+      appState.builderIdx[lvl] = Math.max(0, Math.min(max, (appState.builderIdx[lvl] || 0) + delta));
+      builderSelectedTokens = [];
+      saveAppState();
+      renderBuilder();
+    }
+    function jumpBuilder(i) {
+      appState.builderIdx[appState.level] = i;
+      builderSelectedTokens = [];
+      saveAppState();
+      renderBuilder();
+    }
+
+    function checkBuilderOrder() {
+      const lvl = appState.level;
+      const item = BUILDER_DATA[lvl][appState.builderIdx[lvl] || 0];
+      const fb = document.getElementById('bd-feedback');
+      if (!item || !fb) return;
+
+      if (builderSelectedTokens.length < item.tokens.length) {
+        fb.innerHTML = `<div class="feedback-box err">⚠️ Coloca todos los bloques antes de verificar.</div>`;
+        return;
+      }
+      const built = builderSelectedTokens.map(i => item.tokens[i]).join('');
+      if (built === item.answer) {
+        speakMandarin(item.answer);
+        awardItem(item.id, true, null);
+        fb.innerHTML = `
+          <div class="correct-result-banner">
+            <div>
+              <strong style="color:var(--positive);">✅ ¡Oración construida correctamente!</strong>
+              <div class="hanzi-lg">${escapeHtml(item.answer)}</div>
+              <div class="pinyin-text">${escapeHtml(item.py)}</div>
+              <div class="es-text">${escapeHtml(item.exp)}</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="speakMandarin(\`${escapeBacktick(item.answer)}\`)">🔊 Escuchar de nuevo</button>
+          </div>
+        `;
+      } else {
+        awardItem(item.id, false, {
+          source: `Constructor (${lvl})`,
+          prompt: `Ordena: ${item.es}`,
+          correctZh: item.answer,
+          exp: item.exp,
+          options: [
+            { text: item.answer, ok: true, why: item.exp },
+            { text: built, ok: false, why: `El orden de las piezas no sigue la estructura correcta.` }
+          ]
+        });
+        fb.innerHTML = `<div class="feedback-box err">❌ El orden no es correcto (${escapeHtml(built)}). Pista: ${escapeHtml(item.exp)}</div>`;
+      }
+    }
+
+    function checkBuilderError(optIdx) {
+      const lvl = appState.level;
+      const item = BUILDER_DATA[lvl][appState.builderIdx[lvl] || 0];
+      const fb = document.getElementById('bd-feedback');
+      if (!item || !fb) return;
+      const chosen = item.opts[optIdx];
+
+      item.opts.forEach((op, i) => {
+        const b = document.getElementById(`bd-opt-${i}`);
+        if (b) {
+          b.classList.remove('is-correct', 'is-wrong');
+          if (i === optIdx) b.classList.add(op.ok ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      const right = item.opts.find(o => o.ok);
+      if (chosen.ok) {
+        speakMandarin(chosen.text);
+        awardItem(item.id, true, null);
+        fb.innerHTML = `
+          <div class="correct-result-banner">
+            <div>
+              <strong style="color:var(--positive);">✅ ¡Error corregido!</strong>
+              <div class="hanzi-lg">${escapeHtml(chosen.text)}</div>
+              <div class="pinyin-text">${escapeHtml(item.py)}</div>
+              <div class="es-text">${escapeHtml(chosen.why)}</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="speakMandarin(\`${escapeBacktick(chosen.text)}\`)">🔊 Escuchar de nuevo</button>
+          </div>
+        `;
+      } else {
+        awardItem(item.id, false, {
+          source: `Diagnóstico (${lvl})`,
+          prompt: `Corrige: ${item.wrong} (${item.es})`,
+          correctZh: right ? right.text : '',
+          exp: right ? right.why : '',
+          options: item.opts.map(o => ({ text: o.text, ok: o.ok, why: o.why }))
+        });
+        fb.innerHTML = `<div class="feedback-box err">❌ ${escapeHtml(chosen.why)}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // SUBMODULE 5: PIZARRA DE ESCRITURA Y ANIMACIÓN DINÁMICA (SVG Mǐzìgé Engine)
+    // =========================================================================
+    function renderWriting() {
+      const lvl = appState.level;
+      const chars = WRITING_DATA[lvl] || [];
+      let idx = appState.writingIdx[lvl] || 0;
+      if (idx >= chars.length) idx = 0;
+      const item = chars[idx];
+      const doneSet = new Set(appState.completed[lvl] || []);
+
+      const titleEl = document.getElementById('writing-title');
+      const lblEl = document.getElementById('writing-level-label');
+      const charsPanel = document.getElementById('writing-chars-panel');
+      const infoStrip = document.getElementById('writing-info-strip');
+      const silGroup = document.getElementById('writer-silhouette');
+      const strokesGroup = document.getElementById('writer-strokes');
+      const quizHintGroup = document.getElementById('writer-quiz-hint');
+      const inkPath = document.getElementById('writer-user-ink');
+      const controlsEl = document.getElementById('writer-controls');
+      const statusEl = document.getElementById('writer-status');
+
+      if (titleEl) titleEl.textContent = `✍️ Pizarra de Escritura y Animación Dinámica (${chars.length} caracteres)`;
+      if (lblEl) lblEl.textContent = `Caracteres del nivel (${lvl}):`;
+
+      if (charsPanel) {
+        charsPanel.innerHTML = chars.map((c, i) => `
+          <button type="button" class="char-pick-btn ${i === idx ? 'active' : ''} ${doneSet.has(`wr_${lvl}_${c.ch}`) ? 'mastered' : ''}" onclick="selectWritingChar(${i})">
+            <span class="char-pick-hanzi">${escapeHtml(c.ch)}</span>
+            <span class="char-pick-py">${escapeHtml(c.py)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (infoStrip) {
+        infoStrip.innerHTML = `
+          <div class="char-info-item">
+            <span class="char-info-label">CARÁCTER</span>
+            <span class="char-info-val" style="font-size:1.35rem;">${escapeHtml(item.ch)}</span>
+          </div>
+          <div class="char-info-item">
+            <span class="char-info-label">PINYIN</span>
+            <span class="char-info-val">${escapeHtml(item.py)}</span>
+          </div>
+          <div class="char-info-item">
+            <span class="char-info-label">SIGNIFICADO</span>
+            <span class="char-info-val">${escapeHtml(item.es)}</span>
+          </div>
+          <div class="char-info-item">
+            <span class="char-info-label">TRAZOS</span>
+            <span class="char-info-val">${item.strokes.length}</span>
+          </div>
+        `;
+      }
+
+      if (silGroup) {
+        silGroup.style.display = writerGuidelineVisible ? 'inline' : 'none';
+        silGroup.innerHTML = item.strokes.map(d => `<path d="${d}" fill="none" stroke="var(--primary-container)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />`).join('');
+      }
+      if (strokesGroup) {
+        strokesGroup.innerHTML = item.strokes.map((d, sIdx) => `
+          <path id="stroke-path-${sIdx}" d="${d}" fill="none" stroke="${writerQuizMode && sIdx >= writerCompletedStrokes ? 'transparent' : 'var(--on-surface)'}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        `).join('');
+      }
+      if (quizHintGroup) quizHintGroup.innerHTML = '';
+      if (inkPath) inkPath.setAttribute('d', '');
+
+      if (controlsEl) {
+        controlsEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="animateWritingStrokes()">▶ Animar trazos</button>
+          <button type="button" class="btn" onclick="repeatWritingAnimation()">🔄 Repetir animación</button>
+          <button type="button" class="btn ${writerQuizMode ? 'active-toggle' : ''}" onclick="toggleWritingQuizMode()">✍️ Practicar</button>
+          <button type="button" class="btn" onclick="toggleWritingGuide()">${writerGuidelineVisible ? '👁️ Ocultar silueta guía' : '👁️ Mostrar silueta guía'}</button>
+          <button type="button" class="btn" onclick="speakMandarin(\`${escapeBacktick(item.ch)}\`)">🔊 Escuchar pronunciación</button>
+        `;
+      }
+
+      if (statusEl) {
+        statusEl.innerHTML = writerQuizMode
+          ? `Modo práctica activo: traza el segmento <strong>${writerCompletedStrokes + 1} de ${item.strokes.length}</strong> empezando en el punto lila.`
+          : `Toca "▶ Animar trazos" o "✍️ Practicar" para dibujar sobre la cuadrícula.`;
+      }
+
+      setupWritingPointerEvents();
+      if (writerQuizMode) renderQuizHintDot();
+    }
+
+    function selectWritingChar(i) {
+      stopWriterAnimation();
+      appState.writingIdx[appState.level] = i;
+      writerQuizMode = false;
+      writerCompletedStrokes = 0;
+      saveAppState();
+      renderWriting();
+    }
+
+    function stopWriterAnimation() {
+      if (writerAnimTimer) {
+        clearTimeout(writerAnimTimer);
+        writerAnimTimer = null;
+      }
+    }
+
+    function animateWritingStrokes() {
+      stopWriterAnimation();
+      writerQuizMode = false;
+      const lvl = appState.level;
+      const item = WRITING_DATA[lvl][appState.writingIdx[lvl] || 0];
+      if (!item) return;
+
+      // Reset all strokes hidden first
+      item.strokes.forEach((_, idx) => {
+        const p = document.getElementById(`stroke-path-${idx}`);
+        if (p) {
+          p.setAttribute('stroke', 'transparent');
+          p.style.transition = 'none';
+          p.style.strokeDasharray = '';
+          p.style.strokeDashoffset = '';
+        }
+      });
+
+      const status = document.getElementById('writer-status');
+      if (status) status.textContent = `Animando ${item.strokes.length} trazos en orden…`;
+
+      let current = 0;
+      function playNext() {
+        if (current >= item.strokes.length) {
+          if (status) status.textContent = `✅ Animación completa (${item.strokes.length} trazos).`;
+          return;
+        }
+        const p = document.getElementById(`stroke-path-${current}`);
+        if (p) {
+          const len = p.getTotalLength ? Math.max(20, p.getTotalLength()) : 120;
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+          p.setAttribute('stroke', 'var(--primary-hover)');
+          p.getBoundingClientRect();
+          p.style.transition = 'stroke-dashoffset 450ms ease-out, stroke 200ms ease';
+          p.style.strokeDashoffset = '0';
+          setTimeout(() => {
+            if (p) p.setAttribute('stroke', 'var(--on-surface)');
+          }, 460);
+        }
+        current++;
+        writerAnimTimer = setTimeout(playNext, 520);
+      }
+      playNext();
+    }
+
+    function repeatWritingAnimation() {
+      animateWritingStrokes();
+    }
+
+    function toggleWritingGuide() {
+      writerGuidelineVisible = !writerGuidelineVisible;
+      const g = document.getElementById('writer-silhouette');
+      if (g) g.style.display = writerGuidelineVisible ? 'inline' : 'none';
+      renderWriting();
+    }
+
+    function toggleWritingQuizMode() {
+      stopWriterAnimation();
+      writerQuizMode = !writerQuizMode;
+      writerCompletedStrokes = 0;
+      renderWriting();
+    }
+
+    function renderQuizHintDot() {
+      const hintGroup = document.getElementById('writer-quiz-hint');
+      if (!hintGroup) return;
+      const lvl = appState.level;
+      const item = WRITING_DATA[lvl][appState.writingIdx[lvl] || 0];
+      if (!item || writerCompletedStrokes >= item.strokes.length) {
+        hintGroup.innerHTML = '';
+        return;
+      }
+      const p = document.getElementById(`stroke-path-${writerCompletedStrokes}`);
+      if (!p || !p.getPointAtLength) return;
+      const pt = p.getPointAtLength(0);
+      const ptEnd = p.getPointAtLength(p.getTotalLength());
+      hintGroup.innerHTML = `
+        <circle cx="${pt.x}" cy="${pt.y}" r="4.2" fill="var(--primary)" opacity="0.9" />
+        <circle cx="${ptEnd.x}" cy="${ptEnd.y}" r="2.2" fill="var(--tertiary)" opacity="0.6" />
+      `;
+    }
+
+    function setupWritingPointerEvents() {
+      const svg = document.getElementById('mizige-svg');
+      const ink = document.getElementById('writer-user-ink');
+      if (!svg || !ink) return;
+
+      function toSvgCoords(evt) {
+        const rect = svg.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100)),
+          y: Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100))
+        };
+      }
+
+      svg.onpointerdown = function (evt) {
+        if (!writerQuizMode) {
+          writerQuizMode = true;
+          writerCompletedStrokes = 0;
+          renderWriting();
+          return;
+        }
+        isDrawingStroke = true;
+        currentUserPoints = [toSvgCoords(evt)];
+        ink.setAttribute('d', `M${currentUserPoints[0].x},${currentUserPoints[0].y}`);
+        if (svg.setPointerCapture) svg.setPointerCapture(evt.pointerId);
+      };
+
+      svg.onpointermove = function (evt) {
+        if (!isDrawingStroke || !writerQuizMode) return;
+        const pt = toSvgCoords(evt);
+        currentUserPoints.push(pt);
+        ink.setAttribute('d', currentUserPoints.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+      };
+
+      svg.onpointerup = function () {
+        if (!isDrawingStroke || !writerQuizMode) return;
+        isDrawingStroke = false;
+        ink.setAttribute('d', '');
+        evaluateUserStroke();
+      };
+    }
+
+    function evaluateUserStroke() {
+      const lvl = appState.level;
+      const item = WRITING_DATA[lvl][appState.writingIdx[lvl] || 0];
+      const status = document.getElementById('writer-status');
+      if (!item || writerCompletedStrokes >= item.strokes.length) return;
+
+      const targetPath = document.getElementById(`stroke-path-${writerCompletedStrokes}`);
+      if (!targetPath || !targetPath.getTotalLength || currentUserPoints.length < 2) return;
+
+      const len = targetPath.getTotalLength();
+      const startTarget = targetPath.getPointAtLength(0);
+      const endTarget = targetPath.getPointAtLength(len);
+      const startUser = currentUserPoints[0];
+      const endUser = currentUserPoints[currentUserPoints.length - 1];
+
+      const distStart = Math.hypot(startUser.x - startTarget.x, startUser.y - startTarget.y);
+      const distEnd = Math.hypot(endUser.x - endTarget.x, endUser.y - endTarget.y);
+
+      if (distStart < 24 && distEnd < 28) {
+        targetPath.setAttribute('stroke', 'var(--positive)');
+        writerCompletedStrokes += 1;
+        if (writerCompletedStrokes >= item.strokes.length) {
+          speakMandarin(item.ch);
+          awardItem(`wr_${lvl}_${item.ch}`, true, null);
+          if (status) status.innerHTML = `<strong style="color:var(--positive);">🎉 ¡Carácter ${escapeHtml(item.ch)} completado! (+10 XP)</strong>`;
+          renderQuizHintDot();
+        } else {
+          if (status) status.innerHTML = `✅ Trazo correcto. Sigue con el trazo <strong>${writerCompletedStrokes + 1} de ${item.strokes.length}</strong>.`;
+          renderQuizHintDot();
+        }
+      } else {
+        if (status) status.innerHTML = `<span style="color:var(--error);">↺ Intenta de nuevo: empieza en el círculo lila y sigue la silueta hasta el final.</span>`;
+      }
+      currentUserPoints = [];
+    }
+
+    // =========================================================================
+    // MASTER RENDERER & HELPERS
+    // =========================================================================
+    function renderCurrentTab() {
+      stopWriterAnimation();
+      const tab = appState.tab;
+      ['shadowing', 'roleplay', 'grammar', 'builder', 'writing'].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        if (panel) panel.classList.toggle('hidden-mask', t !== tab);
+      });
+      if (tab === 'shadowing') renderShadowing();
+      else if (tab === 'roleplay') renderRoleplay();
+      else if (tab === 'grammar') renderGrammar();
+      else if (tab === 'builder') renderBuilder();
+      else if (tab === 'writing') renderWriting();
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeBacktick(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+    }
+
+    // Initialization
+    (async function initApp() {
+      await loadAppState();
+      updateTopBarStats();
+      renderCurrentTab();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
