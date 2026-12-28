@@ -589,6 +589,69 @@ input[type=range]{width:100%;accent-color:#3b82f6;margin-top:6px}
   align-items: center;
   flex-wrap: wrap;
 }
+
+/* ===== 👤 Perfil y Selector de Avatar ===== */
+.profile-name-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  border-bottom: 2px dashed rgba(224, 123, 24, 0.55);
+  padding-bottom: 1px;
+}
+.profile-name-btn:active { opacity: 0.75; }
+.avatar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(224, 123, 24, 0.14);
+  border: 2px solid var(--primary);
+  font-size: 1.5rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar-badge.sm {
+  width: 30px;
+  height: 30px;
+  font-size: 1.05rem;
+  border-width: 1.5px;
+}
+.avatar-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avatar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.avatar-opt {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  font-size: 1.45rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.avatar-opt:hover { transform: scale(1.06); border-color: var(--primary); }
+.avatar-opt.active {
+  border-color: var(--primary);
+  background: rgba(224, 123, 24, 0.2);
+  box-shadow: 0 0 0 2px rgba(224, 123, 24, 0.25);
+}
 </style>
 </head>
 <body data-theme="light">
@@ -660,7 +723,7 @@ function getStore(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}
 function setStore(s){localStorage.setItem(STORAGE_KEY,JSON.stringify(s));}
 function newProfileData(name,email){
   return{
-    id:uid('p'),name:name||'Estudiante',email:email||'',
+    id:uid('p'),name:name||'Estudiante',email:email||'',avatar:'👨🏻‍🏫',
     created:new Date().toISOString(),
     xp:0,firstActiveDay:null,activeDays:[],frozenDays:[],
     streak:0,bestStreak:0,achievements:[],
@@ -682,6 +745,7 @@ function ensureStore(){
 function getProfile(){
   const s=ensureStore();
   const p=s.profiles.find(x=>x.id===s.currentProfile)||s.profiles[0];
+  p.avatar=p.avatar||'👨🏻‍🏫';
   p.settings=Object.assign({showPinyin:true,showTranslation:true,darkMode:false,timer:false,sound:true,voiceRate:0.85,voiceName:''},p.settings||{});
   return p;
 }
@@ -1985,9 +2049,18 @@ function renderScreen(name,opts={}){
   else if(name==='settings'){main.innerHTML=settingsHTML();refreshVoiceUI();}
   updateHeader(); updateBottomNav(); window.scrollTo(0,0);
 }
+function renderAvatarInner(avatar){
+  if(avatar && String(avatar).startsWith('data:image/')){
+    return `<img src="${esc(avatar)}" alt="Avatar">`;
+  }
+  return esc(avatar || '👨🏻‍🏫');
+}
 function updateHeader(){
   const p=getProfile(), lvl=getLevelInfo(p.xp||0), h=$('#headerInfo');
-  if(h)h.innerHTML=`<div class="hi-name">${esc(p.name)}</div><div class="hi-lvl">Nv ${lvl.level} · ${p.xp||0} XP</div>`;
+  if(h)h.innerHTML=`<div class="row" style="gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none" data-act="open-profile" title="Editar perfil">
+    <div><div class="hi-name">${esc(p.name)}</div><div class="hi-lvl">Nv ${lvl.level} · ${p.xp||0} XP</div></div>
+    <span class="avatar-badge sm">${renderAvatarInner(p.avatar)}</span>
+  </div>`;
 }
 function updateBottomNav(){
   const items=[
@@ -2007,6 +2080,129 @@ ACTIONS['nav']=el=>{
   goScreen(target);
 };
 ACTIONS['open-config']=el=>goScreen('config',{mode:el.dataset.mode||'quiz'});
+
+/* ---------- PERFIL / USUARIO Y AVATAR ---------- */
+const AVATAR_PRESETS = ['👨🏻‍🏫','👩🏻‍🏫','👨🏽‍🏫','👩🏾‍🏫','👨‍🏫','👩‍🏫'];
+
+ACTIONS['pick-avatar']=el=>{
+  const av=el.dataset.avatar;
+  if(!av)return;
+  updateProfile(p=>{p.avatar=av;});
+  updateHeader();
+  if(CURRENT_SCREEN==='settings')renderScreen('settings');
+  else if(CURRENT_SCREEN==='dashboard')renderScreen('dashboard');
+  showToast('✅ Avatar actualizado');
+};
+
+function handleAvatarUpload(event){
+  const file=event.target.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const size=128;
+      const canvas=document.createElement('canvas');
+      canvas.width=size; canvas.height=size;
+      const ctx=canvas.getContext('2d');
+      const minSide=Math.min(img.width,img.height);
+      const sx=(img.width-minSide)/2;
+      const sy=(img.height-minSide)/2;
+      ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
+      const dataUrl=canvas.toDataURL('image/jpeg',0.82);
+      updateProfile(p=>{p.avatar=dataUrl;});
+      updateHeader();
+      if(CURRENT_SCREEN==='settings')renderScreen('settings');
+      else if(CURRENT_SCREEN==='dashboard')renderScreen('dashboard');
+      showToast('✅ Foto de avatar guardada');
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+  event.target.value='';
+}
+
+ACTIONS['open-profile']=()=>{
+  const p=getProfile();
+  const m=showModal(`<h3>👤 Perfil / Usuario</h3>
+    <div class="row mb-12" style="gap:10px;align-items:center">
+      <span class="avatar-badge" id="profAvatarPreview">${renderAvatarInner(p.avatar)}</span>
+      <div class="muted" style="font-size:.82rem">Cambia tu nombre, correo electrónico o avatar. Todo se guarda localmente en este dispositivo.</div>
+    </div>
+    <div class="mb-12">
+      <label for="profNameInput">Nombre del usuario</label>
+      <input type="text" id="profNameInput" value="${esc(p.name)}" placeholder="Ej. Prof. Jesús Pulido" autocomplete="name">
+    </div>
+    <div class="mb-12">
+      <label for="profEmailInput">Correo electrónico (opcional)</label>
+      <input type="email" id="profEmailInput" value="${esc(p.email)}" placeholder="Ej. jeshua166@gmail.com" autocomplete="email">
+    </div>
+    <div class="mb-8">
+      <label>Avatar</label>
+      <div class="avatar-grid" id="profAvatarGrid">
+        ${AVATAR_PRESETS.map(av=>`<button type="button" class="avatar-opt ${p.avatar===av?'active':''}" data-prof-avatar="${av}">${av}</button>`).join('')}
+        <label class="avatar-opt" title="Subir foto" style="font-size:1.15rem">
+          📷
+          <input type="file" accept="image/*" style="display:none" id="profAvatarFile">
+        </label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-act="modal-close">Cancelar</button>
+      <button class="btn btn-primary" type="button" id="profSaveBtn">💾 Guardar</button>
+    </div>`);
+
+  let selectedAvatar=p.avatar||'👨🏻‍🏫';
+  const preview=$('#profAvatarPreview',m);
+  $$('[data-prof-avatar]',m).forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      selectedAvatar=btn.dataset.profAvatar;
+      $$('.avatar-opt',m).forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      if(preview)preview.innerHTML=renderAvatarInner(selectedAvatar);
+    });
+  });
+
+  const fileInput=$('#profAvatarFile',m);
+  if(fileInput){
+    fileInput.addEventListener('change',ev=>{
+      const f=ev.target.files?.[0];
+      if(!f)return;
+      const r=new FileReader();
+      r.onload=()=>{
+        const img=new Image();
+        img.onload=()=>{
+          const size=128;
+          const canvas=document.createElement('canvas');
+          canvas.width=size; canvas.height=size;
+          const ctx=canvas.getContext('2d');
+          const minSide=Math.min(img.width,img.height);
+          ctx.drawImage(img,(img.width-minSide)/2,(img.height-minSide)/2,minSide,minSide,0,0,size,size);
+          selectedAvatar=canvas.toDataURL('image/jpeg',0.82);
+          $$('.avatar-opt',m).forEach(b=>b.classList.remove('active'));
+          if(preview)preview.innerHTML=renderAvatarInner(selectedAvatar);
+        };
+        img.src=r.result;
+      };
+      r.readAsDataURL(f);
+    });
+  }
+
+  $('#profSaveBtn',m)?.addEventListener('click',()=>{
+    const newName=($('#profNameInput',m)?.value||'').trim()||'Estudiante';
+    const newEmail=($('#profEmailInput',m)?.value||'').trim();
+    updateProfile(pp=>{
+      pp.name=newName;
+      pp.email=newEmail;
+      pp.avatar=selectedAvatar;
+    });
+    m.remove();
+    updateHeader();
+    if(CURRENT_SCREEN==='settings')renderScreen('settings');
+    else if(CURRENT_SCREEN==='dashboard')renderScreen('dashboard');
+    showToast(`✅ Perfil guardado: ${newName}`);
+  });
+};
 
 /* ---------- MANUAL DE USUARIO COMPLETO ---------- */
 ACTIONS['open-manual']=()=>{
@@ -2204,7 +2400,13 @@ function dashboardHTML(){
   const lastMod=getModule(p.lastLesson||'l1');
   const attempts=p.totalAttempts||0, correct=p.totalCorrect||0, acc=attempts?Math.round(correct/attempts*100):0;
   return `<section class="screen active">
-    <div class="greeting"><h1>¡Hola, ${esc(p.name)}! 👋</h1><p>${p.email?esc(p.email)+' · ':''}Sigue avanzando en Integrated Chinese 1</p></div>
+    <div class="greeting" style="display:flex;align-items:center;gap:12px">
+      <span class="avatar-badge" data-act="open-profile" style="cursor:pointer" title="Cambiar avatar o perfil">${renderAvatarInner(p.avatar)}</span>
+      <div style="min-width:0">
+        <h1>¡Hola, <span class="profile-name-btn" data-act="open-profile" title="Toca para editar tu nombre y correo">${esc(p.name)} <span style="font-size:.95rem">✏️</span></span>! 👋</h1>
+        <p>${p.email?esc(p.email)+' · ':''}Sigue avanzando en Integrated Chinese 1</p>
+      </div>
+    </div>
     <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-bottom:12px;">
       <button class="btn btn-primary" data-act="continue-lesson" style="flex:1;min-width:0;padding:10px 12px;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">▶ Continuar · ${lastMod?(lastMod.num?'L'+lastMod.num+' ('+lastMod.title+')':'Basics'):'L1'}</button>
       <a href="bloque-b.html" class="btn" style="background:#0f172a;border-color:#0f172a;color:#ffffff;padding:10px 12px;font-size:.82rem;font-weight:800;text-decoration:none;white-space:nowrap;display:flex;align-items:center;justify-content:center;">Bloque B (L5–L7) →</a>
@@ -2464,6 +2666,28 @@ function statsHTML(){
 function settingsHTML(){
   const p=getProfile();
   return `<section class="screen active">
+    <div class="card"><h2>👤 Perfil / Usuario</h2>
+      <div class="row-between" style="gap:12px;align-items:center">
+        <div class="row" style="gap:10px;align-items:center;flex:1;min-width:0">
+          <span class="avatar-badge">${renderAvatarInner(p.avatar)}</span>
+          <div style="min-width:0">
+            <div style="font-weight:800;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</div>
+            <div class="muted" style="font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.email?esc(p.email):'Sin correo registrado'}</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" data-act="open-profile">✏️ Editar</button>
+      </div>
+      <div class="mt-12">
+        <div class="muted" style="font-size:.78rem;font-weight:700;text-transform:uppercase">Selector de Avatar</div>
+        <div class="avatar-grid">
+          ${['👨🏻‍🏫','👩🏻‍🏫','👨🏽‍🏫','👩🏾‍🏫','👨‍🏫','👩‍🏫'].map(av=>`<button type="button" class="avatar-opt ${p.avatar===av?'active':''}" data-act="pick-avatar" data-avatar="${av}" title="Usar avatar ${av}">${av}</button>`).join('')}
+          <label class="avatar-opt" title="Subir foto desde el dispositivo" style="font-size:1.15rem">
+            📷
+            <input type="file" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+          </label>
+        </div>
+      </div>
+    </div>
     <div class="card"><h2>⚙️ Ajustes</h2>
       <div class="setting-row"><div><label>abc Mostrar pinyin</label></div><div class="switch"><input type="checkbox" data-setting="showPinyin" ${p.settings.showPinyin?'checked':''}><span class="switch-slider"></span></div></div>
       <div class="setting-row"><div><label>🇪🇸 Mostrar traducción</label></div><div class="switch"><input type="checkbox" data-setting="showTranslation" ${p.settings.showTranslation?'checked':''}><span class="switch-slider"></span></div></div>
