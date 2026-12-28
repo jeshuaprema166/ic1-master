@@ -379,6 +379,216 @@ input[type=range]{width:100%;accent-color:#3b82f6;margin-top:6px}
   .ex-wrap{padding:14px}
   .stat-card .s-val{font-size:1.2rem}
 }
+
+/* ===== 📎 Recursos Complementarios (Bloque A) ===== */
+.res-panel {
+  background: var(--card, #ffffff);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border, #e2e8f0);
+  margin-top: 4px;
+}
+.res-panel p.res-desc {
+  font-size: 0.9rem;
+  color: var(--muted, #475569);
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+.res-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.res-form input,
+.res-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: var(--card, #fff);
+  color: var(--text, #0f172a);
+  box-sizing: border-box;
+}
+.res-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.res-btn-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--bg, #f1f5f9);
+  color: var(--text, #1e293b);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border, #e2e8f0);
+}
+.res-btn-add {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.res-btn-add:hover { background: #6d28d9; }
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+.res-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.res-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.res-card-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text, #0f172a);
+  line-height: 1.3;
+}
+.res-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 4px;
+  background: #fef3c7;
+  color: #b45309;
+  vertical-align: middle;
+}
+.res-badge.json { background: #ede9fe; color: #6d28d9; }
+.res-badge.audio { background: #dcfce7; color: #15803d; }
+.res-badge.video { background: #fee2e2; color: #b91c1c; }
+.res-badge.img { background: #e0f2fe; color: #0369a1; }
+.res-badge.link { background: #e2e8f0; color: #334155; }
+.res-del {
+  background: var(--card, #fff);
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.res-link {
+  display: inline-block;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border, #cbd5e1);
+  color: var(--text, #1e293b);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--bg, #f8fafc);
+  cursor: pointer;
+  width: 100%;
+}
+.res-link:hover { border-color: #7c3aed; color: #6d28d9; }
+
+/* ===== Visor Modal de Mazos NotebookLM (.json) ===== */
+.nb-progress-wrap {
+  height: 6px;
+  background: var(--border, #e2e8f0);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0 12px;
+}
+.nb-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  transition: width 0.25s ease;
+}
+.nb-card {
+  perspective: 1200px;
+  cursor: pointer;
+  margin: 8px 0 14px;
+}
+.nb-inner {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+}
+.nb-card.flipped .nb-inner { transform: rotateY(180deg); }
+.nb-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-y: auto;
+}
+.nb-front {
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border: 2px solid #7c3aed;
+  color: #2e1065;
+}
+[data-theme="dark"] .nb-front {
+  background: linear-gradient(135deg, #2e1065, #4c1d95);
+  color: #f5f3ff;
+}
+.nb-back {
+  background: var(--card, #ffffff);
+  border: 2px solid #7c3aed;
+  color: var(--text, #1e293b);
+  transform: rotateY(180deg);
+}
+.nb-main-txt {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.nb-sub-txt {
+  font-size: 0.95rem;
+  margin-top: 8px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+.nb-nav {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body data-theme="light">
@@ -1419,10 +1629,122 @@ function diffBadgeHTML(diff){
   const lbl={basico:'Básico',intermedio:'Intermedio',avanzado:'Avanzado'}[diff]||diff;
   return `<span class="diff-badge diff-${diff}">${esc(lbl)}</span>`;
 }
+
+/* ===== Barajado real de opciones (Fisher-Yates) ===== */
+function shuffleExerciseOptions(ex) {
+  if (!ex || !Array.isArray(ex.options) || typeof ex.answer !== 'number') return ex;
+  if (!['mcq', 'fill', 'pinyin', 'listen', 'error'].includes(ex.type)) return ex;
+  const correctText = ex.options[ex.answer];
+  const indexed = ex.options.map((opt, idx) => ({ opt, isCorrect: idx === ex.answer }));
+  const shuffled = shuffle(indexed);
+  return {
+    ...ex,
+    options: shuffled.map(x => x.opt),
+    answer: shuffled.findIndex(x => x.isCorrect),
+    _correctText: correctText
+  };
+}
+
+/* ===== Generadores dinámicos bidireccionales desde vocab y grammarCards ===== */
+function getModulePoolItems(mod) {
+  if (!mod) return [];
+  const items = [];
+  if (Array.isArray(mod.vocab)) {
+    mod.vocab.forEach(v => items.push({ zh: v.zh || v.hanzi, py: v.py || v.pinyin || '', es: v.es || v.meaning || v.translation || '' }));
+  }
+  if (Array.isArray(mod.grammarCards)) {
+    mod.grammarCards.forEach(g => items.push({ zh: g.zh || g.hanzi, py: g.py || g.pinyin || '', es: g.es || g.meaning || g.translation || '' }));
+  }
+  if (mod.id === 'basics' && Array.isArray(mod.usefulExpressions)) {
+    mod.usefulExpressions.forEach(e => items.push({ zh: e.zh, py: e.py || '', es: e.es || '' }));
+  }
+  return items.filter(x => x.zh && x.es);
+}
+
+function generateDynamicVocabExercises(mods, count = 20) {
+  const modList = Array.isArray(mods) ? mods : [mods];
+  const allItems = [];
+  modList.forEach(m => {
+    getModulePoolItems(m).forEach(it => allItems.push({ ...it, _lessonId: m.id }));
+  });
+  if (allItems.length < 4) return [];
+  const results = [];
+  const pool = shuffle(allItems);
+  for (let i = 0; results.length < count && i < count * 2; i++) {
+    const item = pool[i % pool.length];
+    const distractors = shuffle(allItems.filter(v => v.zh !== item.zh && v.es !== item.es)).slice(0, 3);
+    if (distractors.length < 3) continue;
+    const mode = i % 3; // 0: Hanzi -> ES, 1: Pinyin -> ES, 2: ES -> Hanzi
+    let prompt, correct, options;
+    if (mode === 0) {
+      prompt = `¿Qué significa "${item.zh}"?`;
+      correct = item.es;
+      options = [correct, ...distractors.map(d => d.es)];
+    } else if (mode === 1 && item.py) {
+      prompt = `¿Qué significa el pinyin "${item.py}"?`;
+      correct = item.es;
+      options = [correct, ...distractors.map(d => d.es)];
+    } else {
+      prompt = `¿Cómo se dice en chino "${item.es}"?`;
+      correct = item.py ? `${item.zh} (${item.py})` : item.zh;
+      options = [correct, ...distractors.map(d => d.py ? `${d.zh} (${d.py})` : d.zh)];
+    }
+    results.push(shuffleExerciseOptions({
+      _id: 'gen_v_' + item._lessonId + '_' + i + '_' + Math.random().toString(36).slice(2, 6),
+      _lessonId: item._lessonId,
+      lesson: item._lessonId,
+      difficulty: 'mixto',
+      type: 'mcq',
+      tag: 'Dinámico · ' + (item._lessonId || '').toUpperCase(),
+      prompt,
+      q: prompt,
+      options,
+      answer: 0,
+      explanation: `${item.zh}${item.py ? ' (' + item.py + ')' : ''} = ${item.es}`,
+      explain: `${item.zh}${item.py ? ' (' + item.py + ')' : ''} = ${item.es}`
+    }));
+  }
+  return results;
+}
+
+function generateDynamicListenExercises(mods, count = 15) {
+  const modList = Array.isArray(mods) ? mods : [mods];
+  const allItems = [];
+  modList.forEach(m => {
+    getModulePoolItems(m).forEach(it => allItems.push({ ...it, _lessonId: m.id }));
+  });
+  if (allItems.length < 4) return [];
+  const results = [];
+  const pool = shuffle(allItems);
+  for (let i = 0; results.length < count && i < count * 2; i++) {
+    const item = pool[i % pool.length];
+    const distractors = shuffle(allItems.filter(v => v.zh !== item.zh && v.es !== item.es)).slice(0, 3);
+    if (distractors.length < 3) continue;
+    const correct = item.py ? `${item.es} (${item.py})` : item.es;
+    const options = [correct, ...distractors.map(d => d.py ? `${d.es} (${d.py})` : d.es)];
+    results.push(shuffleExerciseOptions({
+      _id: 'gen_l_' + item._lessonId + '_' + i + '_' + Math.random().toString(36).slice(2, 6),
+      _lessonId: item._lessonId,
+      lesson: item._lessonId,
+      difficulty: 'mixto',
+      type: 'listen',
+      tag: 'Escucha Dinámica · ' + (item._lessonId || '').toUpperCase(),
+      audioText: item.zh,
+      prompt: '🔊 Escucha y elige el significado correcto:',
+      q: '🔊 Escucha y elige el significado correcto:',
+      options,
+      answer: 0,
+      explanation: `${item.zh}${item.py ? ' (' + item.py + ')' : ''} = ${item.es}`,
+      explain: `${item.zh}${item.py ? ' (' + item.py + ')' : ''} = ${item.es}`
+    }));
+  }
+  return results;
+}
+
 function startSession(exercises,opts={}){
   if(!exercises||!exercises.length){showToast('⚠️ No hay ejercicios para ese filtro');return;}
   SESSION={
-    exercises:shuffle(exercises),index:0,correct:0,wrong:0,
+    exercises:shuffle(exercises).map(shuffleExerciseOptions),index:0,correct:0,wrong:0,
     mode:opts.mode||'practice',sourceId:opts.sourceId||null,sourceName:opts.sourceName||'Práctica',
     startTime:Date.now(),timeLimit:opts.timeLimit||null,timerInterval:null,finished:false
   };
@@ -1836,18 +2158,38 @@ ACTIONS['cfg-diff']=el=>{UNIFIED_CFG.difficulty=el.dataset.val;renderScreen('con
 ACTIONS['cfg-start']=()=>{
   if(!UNIFIED_CFG.lessons.length){showToast('⚠️ Selecciona al menos una lección');return;}
   const mode=UNIFIED_CFG.mode;
+  const selectedMods=UNIFIED_CFG.lessons.map(id=>getModule(id)).filter(Boolean);
   let pool=[];
   if(mode==='listen')pool=[...LISTEN_BANK];
   else if(mode==='smart')pool=[...SMART_BANK];
   else {
     // quiz combina banco inteligente + ejercicios de cada módulo
     pool=[...SMART_BANK];
+    selectedMods.forEach(m=>{
+      (m.exercises||[]).forEach((ex,idx)=>{
+        pool.push({...ex,_id:m.id+'_ex_'+idx,_lessonId:m.id,lesson:m.id,difficulty:ex.difficulty||'mixto'});
+      });
+    });
   }
   pool=pool.filter(ex=>UNIFIED_CFG.lessons.includes(ex.lesson));
   if(UNIFIED_CFG.difficulty!=='mixto')pool=pool.filter(ex=>ex.difficulty===UNIFIED_CFG.difficulty);
+  const targetCount=UNIFIED_CFG.count==='all'?pool.length:parseInt(UNIFIED_CFG.count,10);
+  if(UNIFIED_CFG.count!=='all'&&pool.length<targetCount){
+    const needed=targetCount-pool.length;
+    const extra=mode==='listen'
+      ?generateDynamicListenExercises(selectedMods,needed)
+      :generateDynamicVocabExercises(selectedMods,needed);
+    pool=pool.concat(extra);
+  }
+  if(!pool.length){
+    const fallback=mode==='listen'
+      ?generateDynamicListenExercises(selectedMods,15)
+      :generateDynamicVocabExercises(selectedMods,15);
+    pool=fallback;
+  }
   if(!pool.length){showToast('⚠️ No hay ejercicios para esa combinación');return;}
   const shuffled=shuffle(pool);
-  const chosen=UNIFIED_CFG.count==='all'?shuffled:shuffled.slice(0,Math.min(parseInt(UNIFIED_CFG.count,10),shuffled.length));
+  const chosen=(UNIFIED_CFG.count==='all'?shuffled:shuffled.slice(0,Math.min(targetCount,shuffled.length))).map(shuffleExerciseOptions);
   const timerEl=$('#cfgTimer');
   const useTimer=(mode==='quiz'&&timerEl)?timerEl.checked:false;
   if(mode==='quiz')updateProfile(p=>{p.settings.timer=useTimer;});
@@ -1913,9 +2255,16 @@ function lessonHTML(moduleId){
   CURRENT_LESSON_ID=moduleId; updateProfile(p=>{p.lastLesson=moduleId;});
   const info=getModuleMasteryInfo(moduleId), pastel=getLessonPastel(moduleId);
   let tabsHTML='', contentHTML='';
-  if(moduleId==='basics')contentHTML=basicsContentHTML();
-  else{
-    const tabs=[{id:'dialogues',icon:'💬',label:'Diálogos'},{id:'vocab',icon:'📝',label:'Vocab'},{id:'grammar',icon:'📐',label:'Gramática'},{id:'cultural',icon:'🌏',label:'Cultural'}];
+  if(moduleId==='basics'){
+    if(!['basics','recursos'].includes(LESSON_TAB))LESSON_TAB='basics';
+    const bTabs=[{id:'basics',icon:'📚',label:'Fundamentos'},{id:'recursos',icon:'📎',label:'Recursos'}];
+    tabsHTML=`<div class="row mb-12" style="overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:4px">
+      ${bTabs.map(t=>`<button class="btn btn-sm ${LESSON_TAB===t.id?'btn-primary':''}" data-act="lesson-tab" data-tab="${t.id}" style="flex-shrink:0;${LESSON_TAB===t.id?`background:${mod.color};border-color:${mod.color};`:''}">${t.icon} ${t.label}</button>`).join('')}
+    </div>`;
+    contentHTML=LESSON_TAB==='recursos'?renderLessonResourcesHTML('basics','Basics — Fundamentos'):basicsContentHTML();
+  }else{
+    if(LESSON_TAB==='basics')LESSON_TAB='dialogues';
+    const tabs=[{id:'dialogues',icon:'💬',label:'Diálogos'},{id:'vocab',icon:'📝',label:'Vocab'},{id:'grammar',icon:'📐',label:'Gramática'},{id:'cultural',icon:'🌏',label:'Cultural'},{id:'recursos',icon:'📎',label:'Recursos'}];
     tabsHTML=`<div class="row mb-12" style="overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:4px">
       ${tabs.map(t=>`<button class="btn btn-sm ${LESSON_TAB===t.id?'btn-primary':''}" data-act="lesson-tab" data-tab="${t.id}" style="flex-shrink:0;${LESSON_TAB===t.id?`background:${mod.color};border-color:${mod.color};`:''}">${t.icon} ${t.label}</button>`).join('')}
     </div>`;
@@ -1923,6 +2272,7 @@ function lessonHTML(moduleId){
     else if(LESSON_TAB==='vocab')contentHTML=vocabHTML(mod);
     else if(LESSON_TAB==='grammar')contentHTML=grammarHTML(mod);
     else if(LESSON_TAB==='cultural')contentHTML=culturalHTML(mod);
+    else if(LESSON_TAB==='recursos')contentHTML=renderLessonResourcesHTML(mod.id,'L'+mod.num+': '+mod.title);
   }
   return `<section class="screen active">
     <div class="lesson-pastel-wrap" style="--lesson-pastel:${pastel.bg};--lesson-border:${pastel.border}">
@@ -2151,6 +2501,242 @@ document.addEventListener('input',e=>{
   if(e.target.id==='voiceRate'){const val=parseFloat(e.target.value);updateProfile(p=>{p.settings.voiceRate=val;});const d=$('#voiceRateVal');if(d)d.textContent=val.toFixed(2);}
   else if(e.target.id==='guideSearch'){const q=(e.target.value||'').toLowerCase().trim();$$('.guide-filterable tbody tr').forEach(tr=>{tr.style.display=(tr.dataset.search||'').includes(q)?'':'none';});}
 });
+
+
+/* ============================================================
+   5B. GESTOR DE 📎 RECURSOS COMPLEMENTARIOS + VISOR NOTEBOOKLM (.JSON)
+   ============================================================ */
+const RES_STORAGE_KEY = 'ic1_master_recursos_v1';
+
+function getLessonResources(lessonId) {
+  try {
+    const all = JSON.parse(localStorage.getItem(RES_STORAGE_KEY) || '{}');
+    return Array.isArray(all[lessonId]) ? all[lessonId] : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLessonResources(lessonId, list) {
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(RES_STORAGE_KEY) || '{}'); } catch { all = {}; }
+  all[lessonId] = list;
+  localStorage.setItem(RES_STORAGE_KEY, JSON.stringify(all));
+}
+
+function getLessonDisplayTitle(lessonId) {
+  const m = getModule(lessonId);
+  if (!m) return String(lessonId || '').toUpperCase();
+  return m.id === 'basics' ? 'Basics — Fundamentos' : 'L' + m.num + ': ' + m.title;
+}
+
+function renderLessonResourcesHTML(lessonId, lessonTitle) {
+  const safeTitle = esc(lessonTitle || getLessonDisplayTitle(lessonId));
+  const items = getLessonResources(lessonId);
+  const cards = items.length === 0
+    ? `<p class="res-desc">Aún no hay recursos anexados para <strong>${safeTitle}</strong>. Agrega enlaces o sube un mazo <strong>.json</strong> de NotebookLM.</p>`
+    : items.map((r, idx) => {
+        const badgeClass =
+          r.type === 'JSON' ? 'json' :
+          r.type === 'AUDIO' ? 'audio' :
+          r.type === 'VIDEO' ? 'video' :
+          r.type === 'IMG' ? 'img' :
+          r.type === 'LINK' ? 'link' : '';
+        const actionBtn = r.url
+          ? `<a class="res-link" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir enlace ↗</a>`
+          : `<button class="res-link" type="button" onclick="openNotebookDeck('${esc(lessonId)}', ${idx})">Ver / Estudiar mazo</button>`;
+        return `
+          <div class="res-card">
+            <div class="res-card-head">
+              <div class="res-card-title">${esc(r.title)}<span class="res-badge ${badgeClass}">${esc(r.type)}</span></div>
+              <button class="res-del" type="button" title="Eliminar" onclick="deleteLessonResource('${esc(lessonId)}', ${idx})">×</button>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join('');
+
+  return `
+    <div class="res-panel">
+      <p class="res-desc">
+        Anexa enlaces externos (PDFs en Drive, infografías, audios, videos) o sube directamente
+        <strong>Mazos de Flashcards de NotebookLM (.json)</strong> para <strong>${safeTitle}</strong>.
+        Todo se guarda en tu dispositivo (<code>ic1_master_recursos_v1</code>) y no se borra al actualizar el código.
+      </p>
+      <div class="res-form">
+        <input id="res-title-${esc(lessonId)}" type="text" placeholder="Título del recurso o mazo">
+        <select id="res-type-${esc(lessonId)}">
+          <option value="JSON">🧠 Mazo Flashcards NotebookLM (.json)</option>
+          <option value="PDF">📄 PDF / Presentación (Drive)</option>
+          <option value="IMG">🖼️ Infografía / Imagen</option>
+          <option value="AUDIO">🎧 Audio / Podcast</option>
+          <option value="VIDEO">🎬 Video</option>
+          <option value="LINK">🔗 Enlace externo</option>
+        </select>
+        <input id="res-url-${esc(lessonId)}" type="url" placeholder="Enlace https://... (opcional si subes .json)">
+        <div class="res-actions">
+          <label class="res-btn-file">
+            📁 Seleccionar archivo .json de NotebookLM
+            <input type="file" accept=".json,application/json" style="display:none"
+              onchange="importNotebookJSON(event, '${esc(lessonId)}')">
+          </label>
+          <button class="res-btn-add" type="button" onclick="addLessonResource('${esc(lessonId)}')">+ Agregar recurso</button>
+        </div>
+      </div>
+      <div class="res-grid">${cards}</div>
+    </div>
+  `;
+}
+
+function addLessonResource(lessonId) {
+  const titleEl = document.getElementById('res-title-' + lessonId);
+  const typeEl = document.getElementById('res-type-' + lessonId);
+  const urlEl = document.getElementById('res-url-' + lessonId);
+  const title = (titleEl?.value || '').trim();
+  const url = (urlEl?.value || '').trim();
+  if (!title) { showToast('⚠️ Escribe un título para el recurso.'); return; }
+  if (!url) { showToast('⚠️ Ingresa un enlace https://... o sube un archivo .json.'); return; }
+  const list = getLessonResources(lessonId);
+  list.unshift({ title, type: typeEl?.value || 'LINK', url, addedAt: Date.now() });
+  saveLessonResources(lessonId, list);
+  showToast('✅ Recurso agregado y guardado');
+  renderScreen('lesson', { lessonId });
+}
+
+function importNotebookJSON(event, lessonId) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      const cards = normalizeNotebookCards(data);
+      if (!cards.length) {
+        showToast('⚠️ No se encontraron tarjetas válidas en el JSON.');
+        return;
+      }
+      const titleEl = document.getElementById('res-title-' + lessonId);
+      const title = (titleEl?.value || file.name.replace(/\.json$/i, '')).trim();
+      const list = getLessonResources(lessonId);
+      list.unshift({ title, type: 'JSON', deck: data, cardCount: cards.length, addedAt: Date.now() });
+      saveLessonResources(lessonId, list);
+      showToast(`✅ Mazo "${title}" (${cards.length} tarjetas) guardado`);
+      renderScreen('lesson', { lessonId });
+    } catch {
+      showToast('⚠️ El archivo no es un JSON válido.');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function deleteLessonResource(lessonId, idx) {
+  confirmDialog('¿Eliminar este recurso?', () => {
+    const list = getLessonResources(lessonId);
+    list.splice(idx, 1);
+    saveLessonResources(lessonId, list);
+    showToast('🗑️ Recurso eliminado');
+    renderScreen('lesson', { lessonId });
+  });
+}
+
+function normalizeNotebookCards(data) {
+  let arr = [];
+  if (Array.isArray(data)) arr = data;
+  else if (data && typeof data === 'object') {
+    arr = data.cards || data.flashcards || data.items || data.deck || data.tarjetas || [];
+    if (!Array.isArray(arr)) arr = [];
+  }
+  return arr.map(c => {
+    if (typeof c === 'string') return { front: c, back: '', py: '', extra: '' };
+    const front = c.front || c.frente || c.q || c.question || c.pregunta || c.term || c.hanzi || c.zh || '';
+    const back = c.back || c.reverso || c.a || c.answer || c.respuesta || c.definition || c.meaning || c.translation || c.es || '';
+    const py = c.py || c.pinyin || '';
+    const extra = c.note || c.notes || c.example || c.ejemplo || c.explanation || '';
+    return { front: String(front).trim(), back: String(back).trim(), py: String(py).trim(), extra: String(extra).trim() };
+  }).filter(c => c.front || c.back);
+}
+
+let NB_STATE = { modal: null, title: '', cards: [], idx: 0, flipped: false };
+
+function openNotebookDeck(lessonId, idx) {
+  const list = getLessonResources(lessonId);
+  const res = list[idx];
+  if (!res || !res.deck) { showToast('⚠️ No se encontró el contenido del mazo.'); return; }
+  const cards = normalizeNotebookCards(res.deck);
+  if (!cards.length) { showToast('⚠️ Este mazo no contiene tarjetas legibles.'); return; }
+  NB_STATE = { modal: null, title: res.title || 'Mazo NotebookLM', cards, idx: 0, flipped: false };
+  NB_STATE.modal = showModal(renderNotebookModalHTML());
+}
+
+function renderNotebookModalHTML() {
+  const total = NB_STATE.cards.length;
+  const c = NB_STATE.cards[NB_STATE.idx];
+  const pct = total ? Math.round(((NB_STATE.idx + 1) / total) * 100) : 0;
+  return `
+    <div class="row-between mb-8">
+      <h3 style="margin:0">🧠 ${esc(NB_STATE.title)}</h3>
+      <span class="pill">${NB_STATE.idx + 1} / ${total}</span>
+    </div>
+    <div class="nb-progress-wrap"><div class="nb-progress-fill" style="width:${pct}%"></div></div>
+    <div class="nb-card ${NB_STATE.flipped ? 'flipped' : ''}" id="nbFlipCard" onclick="nbDeckFlip()">
+      <div class="nb-inner">
+        <div class="nb-face nb-front">
+          <div class="nb-main-txt">${esc(c.front)}</div>
+          <div class="muted mt-8" style="font-size:.8rem">Toca para girar</div>
+        </div>
+        <div class="nb-face nb-back">
+          <div class="nb-main-txt">${esc(c.back || '—')}</div>
+          ${c.py ? `<div class="nb-sub-txt">${colorPinyin(c.py)}</div>` : ''}
+          ${c.extra ? `<div class="nb-sub-txt muted">${esc(c.extra)}</div>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="nb-nav">
+      <button class="btn btn-sm" type="button" onclick="nbDeckPrev()" ${NB_STATE.idx === 0 ? 'disabled' : ''}>← Anterior</button>
+      <button class="btn btn-info btn-sm" type="button" onclick="nbDeckSpeak()">🔊 Audio zh-CN</button>
+      <button class="btn btn-primary btn-sm" type="button" onclick="nbDeckNext()" ${NB_STATE.idx >= total - 1 ? 'disabled' : ''}>Siguiente →</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-act="modal-close">Cerrar</button>
+    </div>
+  `;
+}
+
+function updateNotebookModal() {
+  if (!NB_STATE.modal) return;
+  const inner = NB_STATE.modal.querySelector('.modal');
+  if (inner) inner.innerHTML = renderNotebookModalHTML();
+}
+
+function nbDeckFlip() {
+  NB_STATE.flipped = !NB_STATE.flipped;
+  const card = document.getElementById('nbFlipCard');
+  if (card) card.classList.toggle('flipped', NB_STATE.flipped);
+}
+
+function nbDeckPrev() {
+  if (NB_STATE.idx > 0) {
+    NB_STATE.idx--;
+    NB_STATE.flipped = false;
+    updateNotebookModal();
+  }
+}
+
+function nbDeckNext() {
+  if (NB_STATE.idx < NB_STATE.cards.length - 1) {
+    NB_STATE.idx++;
+    NB_STATE.flipped = false;
+    updateNotebookModal();
+  }
+}
+
+function nbDeckSpeak() {
+  const c = NB_STATE.cards[NB_STATE.idx];
+  if (!c) return;
+  const hasZh = /[\u4e00-\u9fff]/.test(c.front);
+  const txt = hasZh ? c.front : (/[\u4e00-\u9fff]/.test(c.back) ? c.back : c.front);
+  speak(txt);
+}
 
 function authorFooter(){
   return `<div class="author-footer"><div class="af-line">Creación y Diseño con IA por:</div><div class="af-brand">Producciones e Inversiones Sathya</div><div class="af-prof">Prof. Jesús Pulido</div><div class="af-telf">Tlfs: +58 424 728.3199 / 416 291.6426</div><div class="af-email">E-mail: jeshua166@gmail.com</div></div>`;
