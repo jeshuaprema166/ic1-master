@@ -2311,20 +2311,22 @@
     // =========================================================================
     async function initApp() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            appState = Object.assign({}, appState, saved);
-          }
+        let saved = null;
+        const raw = localStorage.getItem(appState.storageKey);
+        if (raw) {
+          saved = JSON.parse(raw);
+        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (saved && typeof saved === 'object') {
+          appState = Object.assign({}, appState, saved);
+          if (!Array.isArray(appState.completedIds)) appState.completedIds = [];
+          if (!Array.isArray(appState.errors)) appState.errors = [];
         }
       } catch (e) {
         // Proceed with defaults
       }
-
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-
+    
       updateHeaderStats();
       applyLevelUI();
       renderAllModules();
@@ -2336,6 +2338,11 @@
 
     let persistTimer = null;
     function persistState() {
+      try {
+        localStorage.setItem(appState.storageKey, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota / privacy errors
+      }
       if (persistTimer) clearTimeout(persistTimer);
       persistTimer = setTimeout(async () => {
         try {
@@ -2347,7 +2354,7 @@
         }
       }, 250);
     }
-
+    
     function setGlobalLevel(lvl) {
       appState.level = lvl;
       runtime.rpIndex = 0;
