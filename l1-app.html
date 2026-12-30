@@ -1037,14 +1037,18 @@
 
     async function loadState() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            appState = Object.assign({}, DEFAULT_STATE, saved);
-            if (!Array.isArray(appState.completedIds)) appState.completedIds = [];
-            if (!Array.isArray(appState.errors)) appState.errors = [];
-            if (!Array.isArray(appState.masteredChars)) appState.masteredChars = [];
-          }
+        let saved = null;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          saved = JSON.parse(raw);
+        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (saved && typeof saved === `object`) {
+          appState = Object.assign({}, DEFAULT_STATE, saved);
+          if (!Array.isArray(appState.completedIds)) appState.completedIds = [];
+          if (!Array.isArray(appState.errors)) appState.errors = [];
+          if (!Array.isArray(appState.masteredChars)) appState.masteredChars = [];
         }
       } catch (e) {
         // Fallback silently to default state
@@ -1053,14 +1057,15 @@
 
     async function saveState() {
       try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
           await window.notebookAppApi.setAppState(appState);
         }
       } catch (e) {
-        // Ignore persistence errors in standalone preview
+        // Ignore persistence errors
       }
     }
-
+    
     // ============== SPEECH SYNTHESIS (zh-CN) ==============
     function speakMandarin(text, rateOverride) {
       if (!(`speechSynthesis` in window)) return;
