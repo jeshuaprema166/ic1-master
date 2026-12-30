@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Lección 2: 家庭 (La Familia) — Integrated Chinese Vol. 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Figtree:wght@500;600;700;800&family=Geist+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette requested + Vitals semantic foundation */
+      --background: #f6f4ef;
+      --surface-card: #ffffff;
+      --surface-container-low: #f0fdf4;
+      --surface-container: #e8f5ec;
+      --surface-container-high: #dcfce7;
+      --surface-neutral: #f1efea;
+
+      --on-surface: #18241d;
+      --on-surface-variant: #46574c;
+      --on-muted: #64756a;
+
+      --outline: #86a390;
+      --outline-variant: #dfdcd3;
+      --accent-border: #bbf7d0;
+
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --on-primary: #ffffff;
+      --primary-container: #f0fdf4;
+      --on-primary-container: #14532d;
+
+      --secondary: #1e293b;
+      --on-secondary: #ffffff;
+      --tertiary: #b45309;
+      --tertiary-bg: #fef3c7;
+      --tertiary-border: #fde68a;
+
+      --positive: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --on-error: #ffffff;
+      --focus: #16a34a;
+
+      /* Typography */
+      --font-headline: 'Noto Sans SC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans SC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+      --font-hanzi: 'Noto Sans SC', sans-serif;
+
+      /* Scale */
+      --display-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+
+      /* Shape & Elevation */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+      --shadow-card: 0 2px 8px rgb(24 36 29 / 0.04), 0 1px 2px rgb(24 36 29 / 0.06);
+      --shadow-lift: 0 8px 20px rgb(22 163 74 / 0.12);
+      --focus-ring: 0 0 0 3px rgb(22 163 74 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Sticky App Top Bar (div/nav so header reset stays clean) */
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-back-pill:hover { background: var(--on-surface); }
+    .btn-back-pill:active { transform: scale(0.98); }
+
+    .brand-badge {
+      display: flex;
+      flex-direction: column;
+      padding-left: var(--space-xs);
+    }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-hover);
+      font-weight: 600;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .level-selector {
+      display: inline-flex;
+      background: var(--surface-neutral);
+      padding: 0.25rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      gap: 0.25rem;
+    }
+
+    .level-btn {
+      min-height: 40px;
+      padding: 0 0.85rem;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .level-btn:hover { background: var(--surface-card); color: var(--on-surface); }
+    .level-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 1px 4px rgb(22 163 74 / 0.28);
+    }
+
+    .stats-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 38px;
+      padding: 0 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--accent-border);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .stat-pill.is-streak {
+      background: var(--tertiary-bg);
+      border-color: var(--tertiary-border);
+      color: var(--tertiary);
+    }
+
+    .btn-errors {
+      min-height: 40px;
+      padding: 0 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--accent-border);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-errors.has-errors {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .btn-errors:hover { filter: brightness(0.97); }
+
+    .btn-reset-xp {
+      min-height: 40px;
+      padding: 0 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-reset-xp:hover { background: var(--surface-neutral); color: var(--on-surface); }
+    .btn-reset-xp[data-armed="true"] {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Progress strip */
+    .progress-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-md) var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-neutral);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Main workspace */
+    .app-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Level Banner */
+    .level-brief {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .level-brief h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .level-brief p {
+      margin: 0.25rem 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: 0.9375rem;
+    }
+    .level-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: 1px solid var(--accent-border);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    /* Module Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .tab-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .module-panel { display: none; }
+    .module-panel.is-active { display: grid; gap: var(--space-md); }
+
+    /* Shared Cards & Controls */
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-neutral); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-soft {
+      background: var(--primary-container);
+      border-color: var(--accent-border);
+      color: var(--on-primary-container);
+    }
+    .btn-soft:hover { background: var(--surface-container); }
+
+    .btn-speed.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Typography helpers */
+    .hanzi-xl {
+      font-family: var(--font-hanzi);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+    .hanzi-lg {
+      font-family: var(--font-hanzi);
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+    .pinyin-txt {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--primary-hover);
+      font-weight: 600;
+    }
+    .spanish-txt {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .is-hidden-field {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.35;
+      transition: filter var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Tab 1: Shadowing grid */
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shadow-card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .shadow-card.is-practiced {
+      border-color: var(--accent-border);
+      background: var(--primary-container);
+    }
+    .shadow-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-neutral);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .shadow-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .btn-xs {
+      min-height: 36px;
+      padding: 0 0.65rem;
+      font-size: 0.78rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-xs:hover { background: var(--surface-neutral); }
+
+    /* Audio Correct Result Banner (Transversal Requirement) */
+    .correct-audio-banner {
+      margin-top: var(--space-md);
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .correct-audio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .correct-sentence-display {
+      font-family: var(--font-hanzi);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--on-primary-container);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-neutral);
+    }
+    .feedback-box.is-error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .feedback-box.is-success {
+      background: var(--primary-container);
+      border-color: var(--accent-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Tab 2: Roleplay */
+    .roleplay-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .dialogue-scene {
+      background: var(--surface-container-low);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      text-transform: uppercase;
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover { background: var(--primary-container); border-color: var(--primary); }
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Tab 3: Grammar Lab */
+    .grammar-accordion {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .grammar-card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .grammar-trigger {
+      width: 100%;
+      min-height: 60px;
+      padding: var(--space-md) var(--space-lg);
+      border: none;
+      background: var(--surface-card);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .grammar-trigger:hover { background: var(--surface-container-low); }
+    .grammar-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      gap: var(--space-md);
+    }
+    .grammar-card.is-open .grammar-body {
+      display: grid;
+      padding-top: var(--space-md);
+    }
+    .formula-box {
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .error-alert-box {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .example-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-neutral);
+    }
+    .mini-check-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Tab 4: Sentence Builder & Error Diagnosis */
+    .word-bank, .drop-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 64px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background: var(--surface-neutral);
+      align-items: center;
+    }
+    .drop-zone {
+      background: var(--surface-card);
+      border-color: var(--primary);
+      border-style: solid;
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--accent-border);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-family: var(--font-hanzi);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover { background: var(--primary-container); transform: translateY(-1px); }
+    .word-chip.is-used { opacity: 0.35; pointer-events: none; }
+    .word-chip-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+    }
+
+    /* Tab 5: Writing Board (米字格) */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .char-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .char-tile {
+      min-height: 64px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .char-tile:hover { background: var(--primary-container); }
+    .char-tile.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .char-tile.is-active .char-tile-py { color: var(--on-primary); opacity: 0.9; }
+    .char-tile-hz { font-family: var(--font-hanzi); font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+    .char-tile-py { font-size: 0.72rem; color: var(--on-surface-variant); font-weight: 600; }
+
+    .mizige-stage {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-md);
+    }
+    .mizige-frame {
+      position: relative;
+      width: min(300px, 100%);
+      aspect-ratio: 1 / 1;
+      background: var(--surface-card);
+      border: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      touch-action: none;
+      box-shadow: var(--shadow-card);
+    }
+    .mizige-grid-svg, .mizige-stroke-svg, .mizige-draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .mizige-draw-canvas { z-index: 3; cursor: crosshair; }
+    .mizige-stroke-svg { z-index: 2; pointer-events: none; }
+    .mizige-grid-svg { z-index: 1; pointer-events: none; }
+
+    .stroke-anim-path {
+      fill: none;
+      stroke: var(--primary-hover);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-guide-path {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-done-path {
+      fill: none;
+      stroke: var(--on-surface);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .char-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--accent-border);
+      width: 100%;
+    }
+    .char-meta-item {
+      text-align: center;
+    }
+    .char-meta-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .char-meta-val {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-primary-container);
+    }
+
+    /* Error Review Modal / Inline Drawer */
+    .error-drawer {
+      background: var(--surface-card);
+      border: 2px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-lift);
+      display: none;
+      gap: var(--space-md);
+    }
+    .error-drawer.is-open { display: grid; }
+    .error-item-card {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 820px) {
+      .writing-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-inner { padding: var(--space-sm); }
+      .card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-topbar" aria-label="Navegación principal y progreso">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="bloque-a.html" class="btn-back-pill" title="Volver al Bloque A">
+          <span aria-hidden="true">←</span> Bloque A
+        </a>
+        <div class="brand-badge">
+          <span class="brand-kicker">Integrated Chinese Vol. 1 · Lección 2</span>
+          <span class="brand-title">第二课 家庭 · La Familia</span>
+        </div>
+      </div>
+
+      <div class="level-selector" role="group" aria-label="Selector Global de Dificultad">
+        <button type="button" class="level-btn is-active" id="lvl-bajo" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+        <button type="button" class="level-btn" id="lvl-medio" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+        <button type="button" class="level-btn" id="lvl-alto" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+      </div>
+
+      <div class="stats-cluster">
+        <div class="stat-pill" title="Experiencia acumulada">⭐ <span id="stat-xp">0</span> XP</div>
+        <div class="stat-pill is-streak" title="Racha actual de aciertos">🔥 Racha: <span id="stat-streak">0</span></div>
+        <button type="button" class="btn-errors" id="btn-error-queue" onclick="toggleErrorDrawer()">
+          ✨ Sin errores pendientes (0)
+        </button>
+        <button type="button" class="btn-reset-xp" id="btn-reset-xp" onclick="handleResetXP(this)">
+          Reiniciar XP
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="level-progress-fill"></div>
+      </div>
+      <span class="progress-label" id="level-progress-label">Progreso del nivel: 0%</span>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <!-- Error Review Drawer -->
+    <section class="error-drawer" id="error-drawer" aria-label="Cola de Errores">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0; font-size:1.15rem; font-family:var(--font-headline);">🎯 Repasar mis errores</h2>
+          <p style="margin:0.2rem 0 0; font-size:0.875rem; color:var(--on-surface-variant);">
+            Escucha la forma correcta y vuelve a intentar el ejercicio hasta dominarlo.
+          </p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-soft" onclick="clearErrorQueue()">Limpiar cola</button>
+          <button type="button" class="btn" onclick="toggleErrorDrawer()">Cerrar</button>
+        </div>
+      </div>
+      <div id="error-drawer-list" style="display:grid; gap:var(--space-sm);"></div>
+    </section>
+
+    <!-- Dynamic Level Brief -->
+    <section class="level-brief" aria-live="polite">
+      <div>
+        <h1 id="level-brief-title">🌱 Nivel Bajo — Reconocimiento guiado</h1>
+        <p id="level-brief-desc">Pinyin y traducción visibles por defecto. Frases cortas para presentar a papá, mamá, hermanos e hijos con pistas claras en español.</p>
+      </div>
+      <span class="level-chip" id="level-brief-chip">Diálogos 1 y 2 · 12 ítems por módulo</span>
+    </section>
+
+    <!-- 5 Module Tabs -->
+    <div class="tabs-bar" role="tablist" aria-label="Módulos de aprendizaje">
+      <button type="button" class="tab-btn is-active" id="tab-btn-1" role="tab" aria-selected="true" onclick="switchTab(1)">
+        🎧 1. Shadowing y Tonos
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-2" role="tab" aria-selected="false" onclick="switchTab(2)">
+        🎭 2. Roleplay Familiar
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-3" role="tab" aria-selected="false" onclick="switchTab(3)">
+        📐 3. Lab de Gramática
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-4" role="tab" aria-selected="false" onclick="switchTab(4)">
+        🏗️ 4. Constructor y Errores
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-5" role="tab" aria-selected="false" onclick="switchTab(5)">
+        ✍️ 5. Pizarra 米字格
+      </button>
+    </div>
+
+    <!-- TAB 1: SHADOWING -->
+    <section class="module-panel is-active" id="panel-1" role="tabpanel">
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <span style="font-weight:700; font-size:0.875rem;">Velocidad zh-CN:</span>
+          <button type="button" class="btn btn-speed" id="spd-06" onclick="setSpeechRate(0.6)">0.6x</button>
+          <button type="button" class="btn btn-speed is-active" id="spd-08" onclick="setSpeechRate(0.8)">0.8x</button>
+          <button type="button" class="btn btn-speed" id="spd-10" onclick="setSpeechRate(1.0)">1.0x</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-soft" id="btn-toggle-all-shadow" onclick="toggleAllShadowHelpers()">
+            👁️ Ocultar / Mostrar Pinyin y Español
+          </button>
+        </div>
+      </div>
+      <div class="shadow-grid" id="shadow-grid"></div>
+    </section>
+
+    <!-- TAB 2: ROLEPLAY -->
+    <section class="module-panel" id="panel-2" role="tabpanel">
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <span style="font-weight:800;" id="rp-counter">Turno 1 de 12</span>
+          <span class="tag-source" id="rp-context-tag">Diálogo 1: Foto familiar</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn" id="rp-prev-btn" onclick="moveRoleplay(-1)">← Anterior</button>
+          <button type="button" class="btn btn-primary" id="rp-next-btn" onclick="moveRoleplay(1)">Siguiente turno →</button>
+        </div>
+      </div>
+      <div class="card roleplay-layout">
+        <div id="roleplay-stage"></div>
+        <div id="rp-feedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR LAB -->
+    <section class="module-panel" id="panel-3" role="tabpanel">
+      <div class="toolbar-row">
+        <span style="font-weight:700; color:var(--on-surface-variant);">
+          7 puntos gramaticales clave de la Lección 2 adaptados al nivel <strong id="gram-level-label">Bajo</strong>. Toca un tema para desplegar fórmula, ejemplos con audio y mini-check.
+        </span>
+        <button type="button" class="btn btn-soft" onclick="toggleAllGrammar()">Expandir / Contraer todo</button>
+      </div>
+      <div class="grammar-accordion" id="grammar-accordion"></div>
+    </section>
+
+    <!-- TAB 4: BUILDER & ERROR DIAGNOSIS -->
+    <section class="module-panel" id="panel-4" role="tabpanel">
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <span style="font-weight:800;" id="bld-counter">Ejercicio 1 de 12</span>
+          <span class="tag-source" id="bld-type-tag">Ordenar bloques</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn" id="bld-prev-btn" onclick="moveBuilder(-1)">← Anterior</button>
+          <button type="button" class="btn btn-primary" id="bld-next-btn" onclick="moveBuilder(1)">Siguiente →</button>
+        </div>
+      </div>
+      <div class="card">
+        <div id="builder-stage"></div>
+        <div id="bld-feedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WRITING BOARD -->
+    <section class="module-panel" id="panel-5" role="tabpanel">
+      <div class="writing-layout">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-md);">
+            <h2 style="margin:0; font-size:1.1rem; font-family:var(--font-headline);">12 Caracteres Clave (<span id="write-lvl-name">Bajo</span>)</h2>
+            <span class="tag-source" id="write-char-idx">1 / 12</span>
+          </div>
+          <div class="char-selector-grid" id="char-selector-grid"></div>
+        </div>
+
+        <div class="card mizige-stage">
+          <div class="char-meta-bar">
+            <div class="char-meta-item">
+              <span class="char-meta-label">Carácter</span>
+              <span class="char-meta-val" id="wm-hanzi" style="font-size:1.5rem; font-family:var(--font-hanzi);">家</span>
+            </div>
+            <div class="char-meta-item">
+              <span class="char-meta-label">Pinyin</span>
+              <span class="char-meta-val" id="wm-pinyin">jiā</span>
+            </div>
+            <div class="char-meta-item">
+              <span class="char-meta-label">Significado</span>
+              <span class="char-meta-val" id="wm-meaning">familia / hogar</span>
+            </div>
+            <div class="char-meta-item">
+              <span class="char-meta-label">Total de trazos</span>
+              <span class="char-meta-val" id="wm-strokes">10</span>
+            </div>
+          </div>
+
+          <div class="mizige-frame" id="mizige-frame">
+            <svg class="mizige-grid-svg" viewBox="0 0 300 300" aria-hidden="true">
+              <line x1="150" y1="0" x2="150" y2="300" stroke="#bbf7d0" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <line x1="0" y1="150" x2="300" y2="150" stroke="#bbf7d0" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <line x1="0" y1="0" x2="300" y2="300" stroke="#dcfce7" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <line x1="300" y1="0" x2="0" y2="300" stroke="#dcfce7" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <rect x="6" y="6" width="288" height="288" fill="none" stroke="#dcfce7" stroke-width="1"/>
+            </svg>
+            <svg class="mizige-stroke-svg" id="mizige-stroke-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <canvas class="mizige-draw-canvas" id="mizige-canvas" width="300" height="300"></canvas>
+          </div>
+
+          <div class="btn-group" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="animateCurrentChar()">▶ Animar trazos</button>
+            <button type="button" class="btn" onclick="repeatCurrentChar()">🔄 Repetir animación</button>
+            <button type="button" class="btn btn-soft" id="btn-quiz-mode" onclick="toggleWriteQuiz()">✍️ Practicar</button>
+            <button type="button" class="btn" id="btn-outline-toggle" onclick="toggleWriteOutline()">👁️ Ocultar silueta</button>
+            <button type="button" class="btn btn-soft" onclick="speakCurrentChar()">🔊 Escuchar</button>
+          </div>
+          <div class="feedback-box" id="write-feedback" style="width:100%; text-align:center;">
+            Pulsa <strong>▶ Animar trazos</strong> para observar el orden dinámico o <strong>✍️ Practicar</strong> para trazar sobre el recuadro 米字格.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi with ic1_l2_miniapp_v1 schema key)
+    // =========================================================================
+    let appState = {
+      storageKey: 'ic1_l2_miniapp_v1',
+      level: 'bajo',
+      tab: 1,
+      xp: 0,
+      streak: 0,
+      speechRate: 0.8,
+      completedIds: [],
+      errors: [] // { id, module, level, prompt, correctText, pinyin, explanation }
+    };
+
+    const runtime = {
+      rpIndex: 0,
+      bldIndex: 0,
+      bldOrderPicked: [],
+      bldChecked: false,
+      rpAnswered: false,
+      shadowRevealed: {},
+      grammarOpen: { g1: true },
+      grammarMiniChecked: {},
+      writeCharIdx: 0,
+      writeOutline: true,
+      writeQuizActive: false,
+      writeQuizStep: 0,
+      writeDrawing: false,
+      writePoints: [],
+      animTimer: null,
+      allShadowVisible: null
+    };
+
+    // =========================================================================
+    // AUDIO ENGINE (Web Speech API zh-CN)
+    // =========================================================================
+    function speakMandarin(text, rateOverride) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = rateOverride || appState.speechRate || 0.8;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh-cn'))
+                     || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Silent graceful fallback if browser restricts synthesis
+      }
+    }
+
+    function createCorrectBannerHTML(hanzi, pinyin, spanish) {
+      const safeHz = escapeHtml(hanzi);
+      const safePy = escapeHtml(pinyin || '');
+      const safeEs = escapeHtml(spanish || '');
+      return `
+        <div class="correct-audio-banner">
+          <div class="correct-audio-top">
+            <span style="font-weight:800; color:var(--on-primary-container);">✅ ¡Oración correcta!</span>
+            <button type="button" class="btn btn-primary" onclick="speakMandarin('${safeHz.replace(/'/g, "\\'")}')">
+              🔊 Escuchar de nuevo
+            </button>
+          </div>
+          <div class="correct-sentence-display">${safeHz}</div>
+          ${safePy ? `<div class="pinyin-txt">${safePy}</div>` : ''}
+          ${safeEs ? `<div class="spanish-txt">${safeEs}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // DATA BANKS — LESSON 2: 家庭 (FAMILY) — INTEGRATED CHINESE VOL. 1
+    // =========================================================================
+    const SHADOW_DATA = {
+      bajo: [
+        { id: 'sh_b1', src: 'Diálogo 1', hz: `这是我爸爸。`, py: `Zhè shì wǒ bàba.`, es: `Este es mi papá.` },
+        { id: 'sh_b2', src: 'Diálogo 1', hz: `那是我妈妈。`, py: `Nà shì wǒ māma.`, es: `Esa es mi mamá.` },
+        { id: 'sh_b3', src: 'Diálogo 1', hz: `这是我姐姐。`, py: `Zhè shì wǒ jiějie.`, es: `Esta es mi hermana mayor.` },
+        { id: 'sh_b4', src: 'Diálogo 1', hz: `他是我弟弟。`, py: `Tā shì wǒ dìdi.`, es: `Él es mi hermano menor.` },
+        { id: 'sh_b5', src: 'Diálogo 1', hz: `她是我妹妹。`, py: `Tā shì wǒ mèimei.`, es: `Ella es mi hermana menor.` },
+        { id: 'sh_b6', src: 'Diálogo 1', hz: `他是我大哥。`, py: `Tā shì wǒ dàgē.`, es: `Él es mi hermano mayor (el primero).` },
+        { id: 'sh_b7', src: 'Diálogo 1', hz: `他有儿子。`, py: `Tā yǒu érzi.`, es: `Él tiene un hijo.` },
+        { id: 'sh_b8', src: 'Diálogo 1', hz: `他没有女儿。`, py: `Tā méiyǒu nǚ'ér.`, es: `Él no tiene hija.` },
+        { id: 'sh_b9', src: 'Diálogo 2', hz: `我家有五口人。`, py: `Wǒ jiā yǒu wǔ kǒu rén.`, es: `En mi familia hay cinco personas.` },
+        { id: 'sh_b10', src: 'Diálogo 2', hz: `我有一个哥哥。`, py: `Wǒ yǒu yí gè gēge.`, es: `Tengo un hermano mayor.` },
+        { id: 'sh_b11', src: 'Diálogo 2', hz: `我有两个妹妹。`, py: `Wǒ yǒu liǎng gè mèimei.`, es: `Tengo dos hermanas menores.` },
+        { id: 'sh_b12', src: 'Diálogo 2', hz: `我爸爸是医生。`, py: `Wǒ bàba shì yīshēng.`, es: `Mi papá es médico.` }
+      ],
+      medio: [
+        { id: 'sh_m1', src: 'Diálogo 1', hz: `高文中，那是你的照片吗？`, py: `Gāo Wénzhōng, nèi shì nǐ de zhàopiàn ma?`, es: `Gao Wenzhong, ¿esa es tu foto?` },
+        { id: 'sh_m2', src: 'Diálogo 1', hz: `是，这是我爸爸，这是我妈妈。`, py: `Shì, zhè shì wǒ bàba, zhè shì wǒ māma.`, es: `Sí, este es mi papá y esta es mi mamá.` },
+        { id: 'sh_m3', src: 'Diálogo 1', hz: `这个女孩子是谁？`, py: `Zhèi gè nǚháizi shì shéi?`, es: `¿Quién es esta chica?` },
+        { id: 'sh_m4', src: 'Diálogo 1', hz: `这个男孩子是你弟弟吗？`, py: `Zhèi gè nánháizi shì nǐ dìdi ma?`, es: `¿Este chico es tu hermano menor?` },
+        { id: 'sh_m5', src: 'Diálogo 1', hz: `不是，他是我大哥的儿子。`, py: `Bú shì, tā shì wǒ dàgē de érzi.`, es: `No, él es el hijo de mi hermano mayor.` },
+        { id: 'sh_m6', src: 'Diálogo 1', hz: `你大哥有女儿吗？`, py: `Nǐ dàgē yǒu nǚ'ér ma?`, es: `¿Tu hermano mayor tiene hija?` },
+        { id: 'sh_m7', src: 'Diálogo 2', hz: `白英爱，你家有几口人？`, py: `Bái Yīng'ài, nǐ jiā yǒu jǐ kǒu rén?`, es: `Bai Ying'ai, ¿cuántas personas hay en tu familia?` },
+        { id: 'sh_m8', src: 'Diálogo 2', hz: `我家有六口人。`, py: `Wǒ jiā yǒu liù kǒu rén.`, es: `En mi familia hay seis personas.` },
+        { id: 'sh_m9', src: 'Diálogo 2', hz: `你爸爸妈妈做什么工作？`, py: `Nǐ bàba māma zuò shénme gōngzuò?`, es: `¿En qué trabajan tu papá y tu mamá?` },
+        { id: 'sh_m10', src: 'Diálogo 2', hz: `我爸爸是律师，妈妈是英文老师。`, py: `Wǒ bàba shì lǜshī, māma shì Yīngwén lǎoshī.`, es: `Mi papá es abogado y mi mamá es profesora de inglés.` },
+        { id: 'sh_m11', src: 'Diálogo 2', hz: `哥哥和妹妹都是大学生。`, py: `Gēge hé mèimei dōu shì dàxuéshēng.`, es: `Mi hermano mayor y mis hermanas menores son todos universitarios.` },
+        { id: 'sh_m12', src: 'Diálogo 2', hz: `我妈妈也是医生。`, py: `Wǒ māma yě shì yīshēng.`, es: `Mi mamá también es médica.` }
+      ],
+      alto: [
+        { id: 'sh_a1', src: 'Diálogo 1 · Nota zhèi/nèi', hz: `王朋，这（zhèi）张照片是我家人的照片。`, py: `Wáng Péng, zhèi zhāng zhàopiàn shì wǒ jiārén de zhàopiàn.`, es: `Wang Peng, esta foto es la foto de mi familia.` },
+        { id: 'sh_a2', src: 'Diálogo 1 · Posesión', hz: `他不是我弟弟，他是我大哥的儿子。`, py: `Tā bú shì wǒ dìdi, tā shì wǒ dàgē de érzi.`, es: `Él no es mi hermano menor; es el hijo de mi hermano mayor.` },
+        { id: 'sh_a3', src: 'Diálogo 1 · 有/没有', hz: `我大哥有一个儿子，没有女儿。`, py: `Wǒ dàgē yǒu yí gè érzi, méiyǒu nǚ'ér.`, es: `Mi hermano mayor tiene un hijo, pero no tiene hija.` },
+        { id: 'sh_a4', src: 'Diálogo 2 · Enumeración', hz: `我家有六口人：我爸爸、我妈妈、一个哥哥、两个妹妹和我。`, py: `Wǒ jiā yǒu liù kǒu rén: wǒ bàba, wǒ māma, yí gè gēge, liǎng gè mèimei hé wǒ.`, es: `En mi familia hay seis personas: mi papá, mi mamá, un hermano mayor, dos hermanas menores y yo.` },
+        { id: 'sh_a5', src: 'Diálogo 2 · Pregunta', hz: `李友，你家有几口人？他们都是谁？`, py: `Lǐ Yǒu, nǐ jiā yǒu jǐ kǒu rén? Tāmen dōu shì shéi?`, es: `Li You, ¿cuántas personas hay en tu familia y quiénes son todos?` },
+        { id: 'sh_a6', src: 'Diálogo 2 · 都 + Profesión', hz: `我哥哥和两个妹妹都是大学生，不是老师。`, py: `Wǒ gēge hé liǎng gè mèimei dōu shì dàxuéshēng, bú shì lǎoshī.`, es: `Mi hermano mayor y mis dos hermanas menores son todos universitarios, no profesores.` },
+        { id: 'sh_a7', src: 'Diálogo 2 · Sandhi 一', hz: `小高家也有一个姐姐和两个弟弟吗？`, py: `Xiǎo Gāo jiā yě yǒu yí gè jiějie hé liǎng gè dìdi ma?`, es: `¿La familia de Xiao Gao también tiene una hermana mayor y dos hermanos menores?` },
+        { id: 'sh_a8', src: 'Diálogo 2 · 二 vs 两', hz: `我家没有两个人，我家有五口人。`, py: `Wǒ jiā méiyǒu liǎng gè rén, wǒ jiā yǒu wǔ kǒu rén.`, es: `Mi familia no tiene dos personas; tiene cinco personas.` },
+        { id: 'sh_a9', src: 'Diálogo 2 · 都 + 没有', hz: `我爸爸妈妈都不是律师，他们都是医生。`, py: `Wǒ bàba māma dōu bú shì lǜshī, tāmen dōu shì yīshēng.`, es: `Ninguno de mis padres es abogado; ambos son médicos.` },
+        { id: 'sh_a10', src: 'Diálogo 2 · 和 solo sustantivos', hz: `我爸爸是中文老师，我妈妈是英文老师。`, py: `Wǒ bàba shì Zhōngwén lǎoshī, wǒ māma shì Yīngwén lǎoshī.`, es: `Mi papá es profesor de chino y mi mamá es profesora de inglés.` },
+        { id: 'sh_a11', src: 'Nota de lenguaje · 男孩子 vs 儿子', hz: `那个男孩子不是李友的儿子，是她弟弟。`, py: `Nèi gè nánháizi bú shì Lǐ Yǒu de érzi, shì tā dìdi.`, es: `Ese chico no es el hijo de Li You, es su hermano menor.` },
+        { id: 'sh_a12', src: 'Diálogo 2 · 都 + 没有', hz: `我和我姐姐都没有哥哥，也没有弟弟。`, py: `Wǒ hé wǒ jiějie dōu méiyǒu gēge, yě méiyǒu dìdi.`, es: `Ni mi hermana mayor ni yo tenemos hermano mayor ni hermano menor.` }
+      ]
+    };
+
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: 'rp_b1', tag: 'Diálogo 1 · Foto familiar',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `高文中，那是你的照片吗？`, linePy: `Gāo Wénzhōng, nèi shì nǐ de zhàopiàn ma?`,
+          lineEs: `Gao Wenzhong, ¿esa es tu foto?`,
+          prompt: `Confirmas que sí es tu foto y señalas a tu papá. ¿Qué dices?`,
+          options: [
+            { hz: `是，这是我爸爸。`, py: `Shì, zhè shì wǒ bàba.`, es: `Sí, este es mi papá.`, ok: true, why: `Correcto: «是» confirma y «这是我爸爸» presenta a tu papá omitiendo 的 por vínculo familiar cercano.` },
+            { hz: `不是，这是我照片。`, py: `Bú shì, zhè shì wǒ zhàopiàn.`, es: `No, esta es mi foto.`, ok: false, why: `Contradicción: dices «不是» (no) pero luego afirmas que es tu foto.` },
+            { hz: `是，我爸爸是照片。`, py: `Shì, wǒ bàba shì zhàopiàn.`, es: `Sí, mi papá es una foto.`, ok: false, why: `Orden incorrecto: estás diciendo que tu papá es una foto.` }
+          ]
+        },
+        {
+          id: 'rp_b2', tag: 'Diálogo 1 · Foto familiar',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `这是你妈妈吗？`, linePy: `Zhè shì nǐ māma ma?`,
+          lineEs: `¿Esta es tu mamá?`,
+          prompt: `Afirmas que sí, es tu mamá.`,
+          options: [
+            { hz: `是，这是我妈妈。`, py: `Shì, zhè shì wǒ māma.`, es: `Sí, esta es mi mamá.`, ok: true, why: `¡Exacto! «是，这是我妈妈» responde directamente a la pregunta con 吗.` },
+            { hz: `有，这是我妈妈。`, py: `Yǒu, zhè shì wǒ māma.`, es: `Hay, esta es mi mamá.`, ok: false, why: `La pregunta usa 是 (ser), así que se confirma con 是, no con 有 (tener).` },
+            { hz: `没有，那是我姐姐。`, py: `Méiyǒu, nà shì wǒ jiějie.`, es: `No hay, esa es mi hermana mayor.`, ok: false, why: `没有 niega el verbo 有 (tener), no el verbo 是 (ser).` }
+          ]
+        },
+        {
+          id: 'rp_b3', tag: 'Diálogo 1 · Foto familiar',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `这个女孩子是谁？`, linePy: `Zhèi gè nǚháizi shì shéi?`,
+          lineEs: `¿Quién es esta chica?`,
+          prompt: `Es tu hermana mayor. ¿Cómo la presentas?`,
+          options: [
+            { hz: `她是我姐姐。`, py: `Tā shì wǒ jiějie.`, es: `Ella es mi hermana mayor.`, ok: true, why: `Correcto: 姐姐 (jiějie) significa hermana mayor.` },
+            { hz: `她是我妹妹。`, py: `Tā shì wǒ mèimei.`, es: `Ella es mi hermana menor.`, ok: false, why: `妹妹 (mèimei) significa hermana menor, no mayor.` },
+            { hz: `她是我女儿。`, py: `Tā shì wǒ nǚ'ér.`, es: `Ella es mi hija.`, ok: false, why: `女儿 (nǚ'ér) significa hija, no hermana mayor.` }
+          ]
+        },
+        {
+          id: 'rp_b4', tag: 'Diálogo 1 · Foto familiar',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `这个男孩子是你弟弟吗？`, linePy: `Zhèi gè nánháizi shì nǐ dìdi ma?`,
+          lineEs: `¿Este chico es tu hermano menor?`,
+          prompt: `No es tu hermano menor; es tu hermano mayor (大哥). ¿Cómo corriges?`,
+          options: [
+            { hz: `不是，他是我大哥。`, py: `Bú shì, tā shì wǒ dàgē.`, es: `No, él es mi hermano mayor.`, ok: true, why: `Correcto: 不是 niega 是 y luego aclaras con 他是我大哥.` },
+            { hz: `没有，他是我大哥。`, py: `Méiyǒu, tā shì wǒ dàgē.`, es: `No tengo, él es mi hermano mayor.`, ok: false, why: `没有 niega posesión (有), mientras que aquí el verbo es 是 (ser).` },
+            { hz: `不是，她是我大哥。`, py: `Bú shì, tā shì wǒ dàgē.`, es: `No, ella es mi hermano mayor.`, ok: false, why: `她 (tā femenino) no corresponde a un hombre (大哥); se usa 他.` }
+          ]
+        },
+        {
+          id: 'rp_b5', tag: 'Diálogo 1 · Foto familiar',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `他有儿子吗？`, linePy: `Tā yǒu érzi ma?`,
+          lineEs: `¿Él tiene hijo?`,
+          prompt: `Respondes que sí, él tiene un hijo.`,
+          options: [
+            { hz: `他有一个儿子。`, py: `Tā yǒu yí gè érzi.`, es: `Él tiene un hijo.`, ok: true, why: `¡Perfecto! Número + clasificador 个 + sustantivo 儿子.` },
+            { hz: `他是一儿子。`, py: `Tā shì yī érzi.`, es: `Él es un hijo.`, ok: false, why: `Cambia el verbo (es vs tiene) y falta el clasificador 个.` },
+            { hz: `他有一儿子。`, py: `Tā yǒu yī érzi.`, es: `Él tiene uno hijo.`, ok: false, why: `Falta el clasificador 个 entre el número 一 y el sustantivo 儿子.` }
+          ]
+        },
+        {
+          id: 'rp_b6', tag: 'Diálogo 1 · Foto familiar',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `你大哥有女儿吗？`, linePy: `Nǐ dàgē yǒu nǚ'ér ma?`,
+          lineEs: `¿Tu hermano mayor tiene hija?`,
+          prompt: `Dices que NO tiene hija.`,
+          options: [
+            { hz: `他没有女儿。`, py: `Tā méiyǒu nǚ'ér.`, es: `Él no tiene hija.`, ok: true, why: `¡Excelente! 有 siempre se niega con 没 (没有), jamás con 不.` },
+            { hz: `他不有女儿。`, py: `Tā bù yǒu nǚ'ér.`, es: `Error: *不有`, ok: false, why: `Error clásico: 有 nunca acepta 不; la única negación válida es 没有.` },
+            { hz: `他不是女儿。`, py: `Tā bú shì nǚ'ér.`, es: `Él no es hija.`, ok: false, why: `不是 niega ser, pero la pregunta es sobre tener (有).` }
+          ]
+        },
+        {
+          id: 'rp_b7', tag: 'Diálogo 2 · Miembros',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你家有几口人？`, linePy: `Nǐ jiā yǒu jǐ kǒu rén?`,
+          lineEs: `¿Cuántas personas hay en tu familia?`,
+          prompt: `En tu familia hay 4 personas. ¿Qué contestas?`,
+          options: [
+            { hz: `我家有四口人。`, py: `Wǒ jiā yǒu sì kǒu rén.`, es: `En mi familia hay cuatro personas.`, ok: true, why: `Correcto: se usa 口 como clasificador tradicional para miembros de la familia.` },
+            { hz: `我家是四口人。`, py: `Wǒ jiā shì sì kǒu rén.`, es: `Mi familia es cuatro personas.`, ok: false, why: `Para expresar existencia/cantidad en un hogar se usa 有 ("haber/tener"), no 是.` },
+            { hz: `我家有几口人。`, py: `Wǒ jiā yǒu jǐ kǒu rén.`, es: `En mi familia hay cuántas personas.`, ok: false, why: `几 es el pronombre interrogativo ("cuántas"); debes sustituirlo por el número 四.` }
+          ]
+        },
+        {
+          id: 'rp_b8', tag: 'Diálogo 2 · Hermanos',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你有妹妹吗？`, linePy: `Nǐ yǒu mèimei ma?`,
+          lineEs: `¿Tienes hermanas menores?`,
+          prompt: `Tienes DOS hermanas menores.`,
+          options: [
+            { hz: `我有两个妹妹。`, py: `Wǒ yǒu liǎng gè mèimei.`, es: `Tengo dos hermanas menores.`, ok: true, why: `¡Muy bien! Delante de un clasificador (个) se usa 两 (liǎng), no 二.` },
+            { hz: `我有二个妹妹。`, py: `Wǒ yǒu èr gè mèimei.`, es: `Error: *二个`, ok: false, why: `二 (èr) no se coloca antes de clasificadores como 个; usa 两 (liǎng).` },
+            { hz: `我有两妹妹。`, py: `Wǒ yǒu liǎng mèimei.`, es: `Falta clasificador.`, ok: false, why: `Falta el clasificador 个 entre 两 y 妹妹.` }
+          ]
+        },
+        {
+          id: 'rp_b9', tag: 'Diálogo 2 · Profesiones',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `你爸爸做什么工作？`, linePy: `Nǐ bàba zuò shénme gōngzuò?`,
+          lineEs: `¿En qué trabaja tu papá?`,
+          prompt: `Tu papá es abogado.`,
+          options: [
+            { hz: `我爸爸是律师。`, py: `Wǒ bàba shì lǜshī.`, es: `Mi papá es abogado.`, ok: true, why: `Correcto: 律师 (lǜshī) significa abogado.` },
+            { hz: `我爸爸是医生。`, py: `Wǒ bàba shì yīshēng.`, es: `Mi papá es médico.`, ok: false, why: `医生 (yīshēng) significa médico.` },
+            { hz: `我爸爸是大学生。`, py: `Wǒ bàba shì dàxuéshēng.`, es: `Mi papá es estudiante universitario.`, ok: false, why: `大学生 (dàxuéshēng) es estudiante universitario.` }
+          ]
+        },
+        {
+          id: 'rp_b10', tag: 'Diálogo 2 · Profesiones',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你妈妈呢？`, linePy: `Nǐ māma ne?`,
+          lineEs: `¿Y tu mamá?`,
+          prompt: `Tu mamá es profesora de inglés.`,
+          options: [
+            { hz: `我妈妈是英文老师。`, py: `Wǒ māma shì Yīngwén lǎoshī.`, es: `Mi mamá es profesora de inglés.`, ok: true, why: `Correcto: 英文老师 es profesora de inglés.` },
+            { hz: `我妈妈是老师英文。`, py: `Wǒ māma shì lǎoshī Yīngwén.`, es: `Orden invertido.`, ok: false, why: `En chino el modificador (英文) siempre precede al sustantivo principal (老师).` },
+            { hz: `我妈妈是英文学生。`, py: `Wǒ māma shì Yīngwén xuésheng.`, es: `Estudiante de inglés.`, ok: false, why: `学生 es estudiante, mientras que 老师 es profesor/a.` }
+          ]
+        },
+        {
+          id: 'rp_b11', tag: 'Diálogo 2 · Profesiones',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你哥哥和妹妹呢？`, linePy: `Nǐ gēge hé mèimei ne?`,
+          lineEs: `¿Y tu hermano mayor y tus hermanas menores?`,
+          prompt: `Dices que todos son estudiantes universitarios.`,
+          options: [
+            { hz: `他们都是大学生。`, py: `Tāmen dōu shì dàxuéshēng.`, es: `Todos son estudiantes universitarios.`, ok: true, why: `Correcto: 都 (dōu) va inmediatamente antes del verbo 是.` },
+            { hz: `他们是大学生都。`, py: `Tāmen shì dàxuéshēng dōu.`, es: `Orden incorrecto.`, ok: false, why: `都 es un adverbio y nunca puede ir al final de la oración.` },
+            { hz: `他们是都大学生。`, py: `Tāmen shì dōu dàxuéshēng.`, es: `Orden incorrecto.`, ok: false, why: `都 debe ir antes del verbo 是, nunca después.` }
+          ]
+        },
+        {
+          id: 'rp_b12', tag: 'Diálogo 2 · Cierre',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `李友，你呢？你也是大学生吗？`, linePy: `Lǐ Yǒu, nǐ ne? Nǐ yě shì dàxuéshēng ma?`,
+          lineEs: `Li You, ¿y tú? ¿Tú también eres universitaria?`,
+          prompt: `Confirmas que tú también eres universitaria.`,
+          options: [
+            { hz: `对，我也是大学生。`, py: `Duì, wǒ yě shì dàxuéshēng.`, es: `Sí, yo también soy universitaria.`, ok: true, why: `¡Perfecto! 也 ("también") va antes del verbo 是.` },
+            { hz: `对，我是也大学生。`, py: `Duì, wǒ shì yě dàxuéshēng.`, es: `Orden incorrecto.`, ok: false, why: `El adverbio 也 siempre antecede al verbo 是.` },
+            { hz: `没有，我是大学生。`, py: `Méiyǒu, wǒ shì dàxuéshēng.`, es: `Uso erróneo de 没有.`, ok: false, why: `没有 significa "no tener", no tiene sentido para confirmar.` }
+          ]
+        }
+      ],
+      medio: [
+        {
+          id: 'rp_m1', tag: 'Diálogo 1 · Identificar foto',
+          speaker: '高文中 (Gāo Wénzhōng)',
+          lineHz: `王朋，请进！请看那张照片。`, linePy: `Wáng Péng, qǐng jìn! Qǐng kàn nèi zhāng zhàopiàn.`,
+          lineEs: `Wang Peng, ¡pasa! Mira esa foto por favor.`,
+          prompt: `Quieres preguntar si esa es la foto de su familia.`,
+          options: [
+            { hz: `那是你家的照片吗？`, py: `Nèi shì nǐ jiā de zhàopiàn ma?`, es: `¿Esa es la foto de tu familia?`, ok: true, why: `Correcto: «你家的照片» usa 的 para indicar relación/pertenencia de la foto a su familia.` },
+            { hz: `那是照片你的家吗？`, py: `Nèi shì zhàopiàn nǐ de jiā ma?`, es: `Orden invertido.`, ok: false, why: `En chino el poseedor/modificador (你家的) siempre va antes de 照片.` },
+            { hz: `那有你家的照片谁？`, py: `Nèi yǒu nǐ jiā de zhàopiàn shéi?`, es: `Error de verbo y pronombre.`, ok: false, why: `No se mezcla 有 con 谁 al final para preguntar si algo es de alguien.` }
+          ]
+        },
+        {
+          id: 'rp_m2', tag: 'Diálogo 1 · Preguntar quién es',
+          speaker: '高文中 (Gāo Wénzhōng)',
+          lineHz: `这是我爸爸，这是我妈妈。`, linePy: `Zhè shì wǒ bàba, zhè shì wǒ māma.`,
+          lineEs: `Este es mi papá y esta es mi mamá.`,
+          prompt: `Señalas a la chica en la foto y preguntas quién es.`,
+          options: [
+            { hz: `这个女孩子是谁？`, py: `Zhèi gè nǚháizi shì shéi?`, es: `¿Quién es esta chica?`, ok: true, why: `¡Exacto! «这个女孩子» lleva el clasificador 个 y 谁 mantiene el orden de la afirmación.` },
+            { hz: `谁是这个女孩子？`, py: `Shéi shì zhèi gè nǚháizi?`, es: `Calco del español.`, ok: false, why: `Aunque existe gramaticalmente con otro matiz ("¿quién de ellos es la chica?"), para identificar a la persona señalada el Diálogo 1 usa «这个女孩子是谁？».` },
+            { hz: `这个女儿是谁？`, py: `Zhèi gè nǚ'ér shì shéi?`, es: `Confusión 女孩子 vs 女儿.`, ok: false, why: `No sabes aún si es hija de alguien; para una chica joven se usa 女孩子.` }
+          ]
+        },
+        {
+          id: 'rp_m3', tag: 'Diálogo 1 · Sobrino',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `这个男孩子是你弟弟吗？`, linePy: `Zhèi gè nánháizi shì nǐ dìdi ma?`,
+          lineEs: `¿Este chico es tu hermano menor?`,
+          prompt: `Eres Gao Wenzhong: aclaras que es el hijo de tu hermano mayor.`,
+          options: [
+            { hz: `不是，他是我大哥的儿子。`, py: `Bú shì, tā shì wǒ dàgē de érzi.`, es: `No, él es el hijo de mi hermano mayor.`, ok: true, why: `Correcto: «我大哥» omite 的, pero «大哥的儿子» conserva 的.` },
+            { hz: `不是，他是我弟弟的哥哥。`, py: `Bú shì, tā shì wǒ dìdi de gēge.`, es: `Hermano mayor de mi hermano menor.`, ok: false, why: `No corresponde al Diálogo 1 (el niño es el sobrino, hijo del 大哥).` },
+            { hz: `没有，他是我大哥的男孩子。`, py: `Méiyǒu, tā shì wǒ dàgē de nánháizi.`, es: `Doble error.`, ok: false, why: `Usa 没有 en lugar de 不是, y 男孩子 en lugar de 儿子 (relación filial).` }
+          ]
+        },
+        {
+          id: 'rp_m4', tag: 'Diálogo 1 · Preguntar por hijos',
+          speaker: '高文中 (Gāo Wénzhōng)',
+          lineHz: `他是我大哥的儿子。`, linePy: `Tā shì wǒ dàgē de érzi.`,
+          lineEs: `Él es el hijo de mi hermano mayor.`,
+          prompt: `Preguntas si tu hermano mayor tiene hija.`,
+          options: [
+            { hz: `你大哥有女儿吗？`, py: `Nǐ dàgē yǒu nǚ'ér ma?`, es: `¿Tu hermano mayor tiene hija?`, ok: true, why: `¡Muy bien! Se usa 女儿 (hija) para parentesco y 吗 para pregunta sí/no.` },
+            { hz: `你大哥有女孩子吗？`, py: `Nǐ dàgē yǒu nǚháizi ma?`, es: `Confusión de término.`, ok: false, why: `Para preguntar si alguien tiene una hija biológica/familiar se usa 女儿, no 女孩子.` },
+            { hz: `你大哥是女儿吗？`, py: `Nǐ dàgē shì nǚ'ér ma?`, es: `Verbo incorrecto.`, ok: false, why: `Preguntas si "es" una hija en vez de si "tiene" (有) una hija.` }
+          ]
+        },
+        {
+          id: 'rp_m5', tag: 'Diálogo 1 · Negar posesión',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `你大哥有女儿吗？`, linePy: `Nǐ dàgē yǒu nǚ'ér ma?`,
+          lineEs: `¿Tu hermano mayor tiene hija?`,
+          prompt: `Respondes que no tiene hija.`,
+          options: [
+            { hz: `他没有女儿。`, py: `Tā méiyǒu nǚ'ér.`, es: `Él no tiene hija.`, ok: true, why: `Correcto: 有 se niega exclusivamente con 没有.` },
+            { hz: `他不有女儿。`, py: `Tā bù yǒu nǚ'ér.`, es: `Error de negación.`, ok: false, why: `*不有 es agramatical en chino.` },
+            { hz: `他没女儿的。`, py: `Tā méi nǚ'ér de.`, es: `Estructura impropia aquí.`, ok: false, why: `En nivel L2 la respuesta estándar es «他没有女儿。».` }
+          ]
+        },
+        {
+          id: 'rp_m6', tag: 'Diálogo 2 · Contar familia',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `白英爱，你家有几口人？`, linePy: `Bái Yīng'ài, nǐ jiā yǒu jǐ kǒu rén?`,
+          lineEs: `Bai Ying'ai, ¿cuántas personas hay en tu familia?`,
+          prompt: `Eres Bai Ying'ai: respondes que en tu familia hay seis personas.`,
+          options: [
+            { hz: `我家有六口人。`, py: `Wǒ jiā yǒu liù kǒu rén.`, es: `En mi familia hay seis personas.`, ok: true, why: `Correcto: «我家有六口人» es la réplica exacta del Diálogo 2.` },
+            { hz: `我家有六个人。`, py: `Wǒ jiā yǒu liù gè rén.`, es: `Clasificador menos idiomático aquí.`, ok: false, why: `Aunque 个 no es imposible al hablar, para responder a «几口人» en la L2 se emplea el clasificador 口.` },
+            { hz: `你家有六口人。`, py: `Nǐ jiā yǒu liù kǒu rén.`, es: `Pronombre cambiado.`, ok: false, why: `Debes decir 我家 (mi familia), no 你家 (tu familia).` }
+          ]
+        },
+        {
+          id: 'rp_m7', tag: 'Diálogo 2 · Enumeración',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你家有六口人，都有谁？`, linePy: `Nǐ jiā yǒu liù kǒu rén, dōu yǒu shéi?`,
+          lineEs: `Hay seis personas en tu familia, ¿quiénes son todos?`,
+          prompt: `Enumeras a papá, mamá, un hermano mayor, dos hermanas menores y tú.`,
+          options: [
+            { hz: `我爸爸、我妈妈、一个哥哥、两个妹妹和我。`, py: `Wǒ bàba, wǒ māma, yí gè gēge, liǎng gè mèimei hé wǒ.`, es: `Mi papá, mi mamá, un hermano mayor, dos hermanas menores y yo.`, ok: true, why: `¡Impecable! Enumeración con 、, 两 antes de 个, y 和 solo antes del último elemento.` },
+            { hz: `我爸爸、我妈妈、一个哥哥、二个妹妹和我。`, py: `Wǒ bàba, wǒ māma, yí gè gēge, èr gè mèimei hé wǒ.`, es: `Error con 二个.`, ok: false, why: `Delante de 个 se debe usar 两 (liǎng), nunca 二.` },
+            { hz: `我爸爸和我妈妈和一个哥哥和两个妹妹和我。`, py: `Uso excesivo de 和.`, ok: false, why: `和 solo une los dos últimos elementos de una lista; los anteriores van separados por 、.` }
+          ]
+        },
+        {
+          id: 'rp_m8', tag: 'Diálogo 2 · Profesión',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你爸爸妈妈做什么工作？`, linePy: `Nǐ bàba māma zuò shénme gōngzuò?`,
+          lineEs: `¿En qué trabajan tu papá y tu mamá?`,
+          prompt: `Tu papá es abogado y tu mamá es profesora de inglés.`,
+          options: [
+            { hz: `我爸爸是律师，妈妈是英文老师。`, py: `Wǒ bàba shì lǜshī, māma shì Yīngwén lǎoshī.`, es: `Mi papá es abogado y mi mamá es profesora de inglés.`, ok: true, why: `Correcto: se separan las dos cláusulas con coma, sin usar 和.` },
+            { hz: `我爸爸是律师，和我妈妈是英文老师。`, py: `Error de 和 entre cláusulas.`, ok: false, why: `和 nunca puede unir dos oraciones completas; solo une sustantivos o frases nominales.` },
+            { hz: `我爸爸工作律师，妈妈工作英文老师。`, py: `Verbo incorrecto.`, ok: false, why: `Para decir la profesión se usa el verbo 是 ("ser"), no 工作.` }
+          ]
+        },
+        {
+          id: 'rp_m9', tag: 'Diálogo 2 · Hermanos',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你哥哥和妹妹呢？`, linePy: `Nǐ gēge hé mèimei ne?`,
+          lineEs: `¿Y tu hermano mayor y tus hermanas menores?`,
+          prompt: `Dices que todos son estudiantes universitarios.`,
+          options: [
+            { hz: `哥哥和妹妹都是大学生。`, py: `Gēge hé mèimei dōu shì dàxuéshēng.`, es: `Mi hermano mayor y mis hermanas menores son todos universitarios.`, ok: true, why: `¡Perfecto! 和 une a los dos sustantivos y 都 va antes de 是.` },
+            { hz: `哥哥、妹妹是都大学生。`, py: `Posición errónea de 都.`, ok: false, why: `都 debe colocarse antes del verbo 是.` },
+            { hz: `哥哥和妹妹是大学生都。`, py: `都 al final.`, ok: false, why: `En chino los adverbios como 都 nunca van al final.` }
+          ]
+        },
+        {
+          id: 'rp_m10', tag: 'Diálogo 2 · Preguntar por otra familia',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `我妈妈也是医生。`, linePy: `Wǒ māma yě shì yīshēng.`,
+          lineEs: `Mi mamá también es médica.`,
+          prompt: `Quieres preguntar si la familia de Xiao Gao también tiene dos universitarios.`,
+          options: [
+            { hz: `小高家也有两个大学生吗？`, py: `Xiǎo Gāo jiā yě yǒu liǎng gè dàxuéshēng ma?`, es: `¿La familia de Xiao Gao también tiene dos universitarios?`, ok: true, why: `Correcto: «也» antes de «有», y «两个» antes de «大学生».` },
+            { hz: `小高家有也二个大学生吗？`, py: `Doble error.`, ok: false, why: `也 debe ir antes del verbo 有, y con clasificador se usa 两, no 二.` },
+            { hz: `小高家也两个大学生吗？`, py: `Falta verbo 有.`, ok: false, why: `Falta el verbo de existencia/posesión 有.` }
+          ]
+        },
+        {
+          id: 'rp_m11', tag: 'Diálogo 2 · Negación con 都',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `你有两个哥哥吗？`, linePy: `Nǐ yǒu liǎng gè gēge ma?`,
+          lineEs: `¿Tienes dos hermanos mayores?`,
+          prompt: `No tienes dos; tienes un hermano mayor y dos hermanas menores.`,
+          options: [
+            { hz: `我有一个哥哥和两个妹妹。`, py: `Wǒ yǒu yí gè gēge hé liǎng gè mèimei.`, es: `Tengo un hermano mayor y dos hermanas menores.`, ok: true, why: `Correcto: sandhi de 一 (yí gè) + 两 con clasificador + 和 uniendo dos sustantivos.` },
+            { hz: `我有二个妹妹和一个哥哥。`, py: `Error con 二.`, ok: false, why: `Ante clasificador siempre se usa 两.` },
+            { hz: `我有一哥哥和两妹妹。`, py: `Faltan clasificadores.`, ok: false, why: `Falta 个 tras los números 一 y 两.` }
+          ]
+        },
+        {
+          id: 'rp_m12', tag: 'Diálogo 2 · Profesiones',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `你的英文老师是中国人吗？`, linePy: `Nǐ de Yīngwén lǎoshī shì Zhōngguórén ma?`,
+          lineEs: `¿Tu profesora de inglés es china?`,
+          prompt: `Respondes que no es china, es estadounidense (美国人).`,
+          options: [
+            { hz: `不是，她是美国人。`, py: `Bú shì, tā shì Měiguórén.`, es: `No, ella es estadounidense.`, ok: true, why: `¡Exacto! Combinas vocabulario de L1 (美国人) con la estructura de L2.` },
+            { hz: `没有，她是美国人。`, py: `Error de negación.`, ok: false, why: `Para negar 是 se usa 不是, no 没有.` },
+            { hz: `不，他不是美国人。`, py: `Contradice el sentido.`, ok: false, why: `Aquí quieres afirmar que sí es estadounidense.` }
+          ]
+        }
+      ],
+      alto: [
+        {
+          id: 'rp_a1', tag: 'Diálogo 1 · Precisión zhèi/nèi',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `那张照片是你家的照片吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Responde en inmersión total: "Sí, esta foto es la de mi familia; este es mi papá y esta es mi mamá".`,
+          options: [
+            { hz: `是，这张照片是我家的，这是我爸爸，这是我妈妈。`, py: `Shì, zhèi zhāng zhàopiàn shì wǒ jiā de, zhè shì wǒ bàba, zhè shì wǒ māma.`, es: `Sí, esta foto es de mi familia; este es mi papá y esta es mi mamá.`, ok: true, why: `¡Exacto! Omites 的 en 我爸爸/我妈妈 y separas cláusulas con comas (sin 和).` },
+            { hz: `是，这张照片是我家，这是我的爸爸，和这是我的妈妈。`, py: `Uso innecesario de 和 entre cláusulas.`, ok: false, why: `和 no puede unir dos oraciones completas («这是我爸爸» y «这是我妈妈»).` },
+            { hz: `对，这个照片是我家人的，他是我爸爸，和妈妈。`, py: `Clasificador y estructura erróneos.`, ok: false, why: `El clasificador de 照片 es 张 (o 个 en registro muy coloquial, pero 张 es el propio de cosas planas) y 和妈妈 queda cojo sin verbo.` }
+          ]
+        },
+        {
+          id: 'rp_a2', tag: 'Diálogo 1 · 儿子 vs 男孩子',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `那个男孩子是你弟弟吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Aclara que no es tu hermano menor, sino el hijo de tu hermano mayor, y que tu hermano mayor no tiene hija.`,
+          options: [
+            { hz: `不是，他是我大哥的儿子，我大哥没有女儿。`, py: `Bú shì, tā shì wǒ dàgē de érzi, wǒ dàgē méiyǒu nǚ'ér.`, es: `No, es el hijo de mi hermano mayor; mi hermano mayor no tiene hija.`, ok: true, why: `¡Sobresaliente! Distingues 儿子/女儿 (parentesco) y niegas 有 con 没有.` },
+            { hz: `不是，他是我大哥的男孩子，我大哥不有女孩子。`, py: `Error léxico y *不有.`, ok: false, why: `*不有 es imposible y para hijos se usan 儿子/女儿, no 男孩子/女孩子.` },
+            { hz: `没有，他是我大哥儿子，我大哥没有女儿。`, py: `Error con 没有 al inicio.`, ok: false, why: `La primera pregunta usa 是 («是你弟弟吗？»), por lo que se niega con 不是.` }
+          ]
+        },
+        {
+          id: 'rp_a3', tag: 'Diálogo 2 · Enumeración completa',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `白英爱，你家有几口人？都有谁？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Responde que en tu casa hay seis personas: papá, mamá, un hermano mayor, dos hermanas menores y tú.`,
+          options: [
+            { hz: `我家有六口人：我爸爸、我妈妈、一个哥哥、两个妹妹和我。`, py: `Wǒ jiā yǒu liù kǒu rén: wǒ bàba, wǒ māma, yí gè gēge, liǎng gè mèimei hé wǒ.`, es: `En mi familia hay seis personas: papá, mamá, un hermano mayor, dos hermanas menores y yo.`, ok: true, why: `¡Perfecto! Clasificador 口 para total familiar, 两 + 个 para hermanos y 和 solo antes del último elemento.` },
+            { hz: `我家有六个人：我爸爸，我妈妈，一个哥哥，二个妹妹，和我。`, py: `Error con 二个 y puntuación.`, ok: false, why: `二个 es incorrecto (debe ser 两个) y se prefiere 、 en enumeraciones.` },
+            { hz: `我家是六口人：爸爸和妈妈和一个哥哥和两个妹妹和我。`, py: `Error de 是 y abuso de 和.`, ok: false, why: `Existencia usa 有 (no 是) y 和 no se repite en cada elemento.` }
+          ]
+        },
+        {
+          id: 'rp_a4', tag: 'Diálogo 2 · 都 + profesiones',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你哥哥和两个妹妹都是老师吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Di que ninguno de ellos es profesor; todos son estudiantes universitarios.`,
+          options: [
+            { hz: `他们都不是老师，他们都是大学生。`, py: `Tāmen dōu bú shì lǎoshī, tāmen dōu shì dàxuéshēng.`, es: `Ninguno de ellos es profesor; todos son universitarios.`, ok: true, why: `¡Excelente! «都不是» equivale a "ninguno es" (negación total).` },
+            { hz: `他们不都是老师，他们都是大学生。`, py: `Matiz lógico incorrecto.`, ok: false, why: `«不都是» significa "no todos son" (parcial), pero aquí quieres decir que NINGUNO es profesor («都不是»).` },
+            { hz: `他们没有都是老师，他们是都大学生。`, py: `Doble error.`, ok: false, why: `No se niega 是 con 没有, y 都 nunca va después de 是.` }
+          ]
+        },
+        {
+          id: 'rp_a5', tag: 'Diálogo 2 · Pregunta compleja',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `我爸爸是律师，妈妈是英文老师。你爸爸妈妈呢？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Di que ambos padres tuyos son médicos (医生).`,
+          options: [
+            { hz: `我爸爸妈妈都是医生。`, py: `Wǒ bàba māma dōu shì yīshēng.`, es: `Tanto mi papá como mi mamá son médicos.`, ok: true, why: `Correcto: sujeto plural (爸爸妈妈) + 都 + 是 + 医生.` },
+            { hz: `我爸爸和妈妈是都医生。`, py: `Posición incorrecta de 都.`, ok: false, why: `都 siempre precede al verbo 是.` },
+            { hz: `我爸爸是医生，和我妈妈也是医生。`, py: `和 uniendo dos cláusulas.`, ok: false, why: `和 no une dos oraciones completas.` }
+          ]
+        },
+        {
+          id: 'rp_a6', tag: 'Diálogo 2 · 都 + 没有',
+          speaker: '高文中 (Gāo Wénzhōng)',
+          lineHz: `李友，你有哥哥和姐姐吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Di que no tienes ni hermano mayor ni hermana mayor.`,
+          options: [
+            { hz: `我哥哥和姐姐都没有。`, py: `Wǒ gēge hé jiějie dōu méiyǒu.`, es: `No tengo ni hermano mayor ni hermana mayor.`, ok: true, why: `¡Brillante! Tópico plural + 都 + 没有 expresa "no tengo ninguno de los dos".` },
+            { hz: `我没有哥哥和姐姐都。`, py: `都 al final.`, ok: false, why: `都 nunca puede ubicarse al final de la oración.` },
+            { hz: `我不有哥哥，也不有姐姐。`, py: `Uso de *不有.`, ok: false, why: `有 siempre se niega con 没有.` }
+          ]
+        },
+        {
+          id: 'rp_a7', tag: 'Diálogo 2 · 二 vs 两',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `小高家也有两个大学生吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Responde que en la familia de Xiao Gao no hay dos universitarios, hay solo uno.`,
+          options: [
+            { hz: `小高家没有两个大学生，只有一个大学生。`, py: `Xiǎo Gāo jiā méiyǒu liǎng gè dàxuéshēng, zhǐ yǒu yí gè dàxuéshēng.`, es: `La familia de Xiao Gao no tiene dos universitarios, solo tiene uno.`, ok: true, why: `Correcto: 两 delante de 个 y sandhi de 一 en yí gè.` },
+            { hz: `小高家不有两个大学生，只有一个。`, py: `Error *不有.`, ok: false, why: `有 se niega con 没有.` },
+            { hz: `小高家没有二个大学生，有一大学生。`, py: `Error 二个 y falta 个.`, ok: false, why: `Con clasificador usa 两 y nunca omitas 个 tras 一.` }
+          ]
+        },
+        {
+          id: 'rp_a8', tag: 'Diálogo 1 · Preguntas con 谁/什么',
+          speaker: '王朋 (Wáng Péng)',
+          lineHz: `他们都是你家人吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Pregunta quién es la persona de la foto y en qué trabaja.`,
+          options: [
+            { hz: `那个人是谁？他做什么工作？`, py: `Nèi gè rén shì shéi? Tā zuò shénme gōngzuò?`, es: `¿Quién es esa persona? ¿En qué trabaja?`, ok: true, why: `Correcto: 谁 y 什么 permanecen in situ sin alterar el orden sujeto-verbo-objeto.` },
+            { hz: `谁那个人是？什么工作他做？`, py: `Orden alterado.`, ok: false, why: `En chino los pronombres interrogativos no se mueven al inicio de la pregunta.` },
+            { hz: `那个人是谁吗？他做什么工作吗？`, py: `Uso redundante de 吗.`, ok: false, why: `Nunca se añade 吗 cuando ya hay un pronombre interrogativo (谁, 什么, 几).` }
+          ]
+        },
+        {
+          id: 'rp_a9', tag: 'Diálogo 2 · Sandhi de 一',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你有几个哥哥、几个妹妹？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Di que tienes un hermano mayor (yí gè) y una hermana menor (yí gè), y que ambos son estudiantes.`,
+          options: [
+            { hz: `我有一个哥哥和一个妹妹，他们都是学生。`, py: `Wǒ yǒu yí gè gēge hé yí gè mèimei, tāmen dōu shì xuésheng.`, es: `Tengo un hermano mayor y una hermana menor; ambos son estudiantes.`, ok: true, why: `Correcto: 一 cambia a 2.º tono (yí) ante 个 (4.º tono) y 和 une los dos sustantivos.` },
+            { hz: `我有一哥哥和一妹妹，他们都学生。`, py: `Faltan clasificadores y verbo.`, ok: false, why: `Faltan 个 en ambos casos y falta el verbo 是 tras 都.` },
+            { hz: `我有一个哥哥，和一个妹妹都是学生。`, py: `和 uniendo cláusula.`, ok: false, why: `和 no puede iniciar la segunda cláusula.` }
+          ]
+        },
+        {
+          id: 'rp_a10', tag: 'Diálogo 1 · Posesión anidada',
+          speaker: '高文中 (Gāo Wénzhōng)',
+          lineHz: `这是我姐姐，这是我大哥的儿子。`, linePy: ``,
+          lineEs: ``,
+          prompt: `Pregunta si el hijo de su hermano mayor es estudiante.`,
+          options: [
+            { hz: `你大哥的儿子是学生吗？`, py: `Nǐ dàgē de érzi shì xuésheng ma?`, es: `¿El hijo de tu hermano mayor es estudiante?`, ok: true, why: `Correcto: «你大哥» sin 的, pero «大哥的儿子» con 的.` },
+            { hz: `你的大哥儿子是学生吗？`, py: `的位置 erróneo.`, ok: false, why: `的 debe ir entre 大哥 y 儿子 («大哥的儿子»), no antes de 大哥.` },
+            { hz: `你大哥的男孩子有学生吗？`, py: `Error léxico y de verbo.`, ok: false, why: `Es 儿子 (hijo) y 是 (ser), no 男孩子 ni 有.` }
+          ]
+        },
+        {
+          id: 'rp_a11', tag: 'Diálogo 2 · 口 vs 个',
+          speaker: `白英爱 (Bái Yīng'ài)`,
+          lineHz: `你家有几口人？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Di que en tu familia hay dos personas: tu mamá y tú.`,
+          options: [
+            { hz: `我家有两口人：我妈妈和我。`, py: `Wǒ jiā yǒu liǎng kǒu rén: wǒ māma hé wǒ.`, es: `En mi familia hay dos personas: mi mamá y yo.`, ok: true, why: `Correcto: 两 delante de 口 («两口人») y 和 entre 我妈妈 y 我.` },
+            { hz: `我家有二口人：我妈妈和我。`, py: `Error con 二.`, ok: false, why: `Ante el clasificador 口 también se usa 两, nunca 二.` },
+            { hz: `我家有两口：我妈妈和我。`, py: `Falta sustantivo 人.`, ok: false, why: `En L2 la expresión completa es «两口人».` }
+          ]
+        },
+        {
+          id: 'rp_a12', tag: 'Diálogo 2 · Síntesis L2',
+          speaker: '李友 (Lǐ Yǒu)',
+          lineHz: `你妹妹也是大学生吗？`, linePy: ``,
+          lineEs: ``,
+          prompt: `Di que tus dos hermanas menores no son universitarias; una es abogada y la otra es médica.`,
+          options: [
+            { hz: `我两个妹妹都不是大学生，一个是律师，一个是医生。`, py: `Wǒ liǎng gè mèimei dōu bú shì dàxuéshēng, yí gè shì lǜshī, yí gè shì yīshēng.`, es: `Ninguna de mis dos hermanas menores es universitaria; una es abogada y otra es médica.`, ok: true, why: `¡Maestría total! Combina 两 + 个, 都不是, y dos cláusulas paralelas separadas por coma.` },
+            { hz: `我二个妹妹不都是大学生，一个律师，和一个医生。`, py: `Múltiples errores.`, ok: false, why: `Usa 二个 en vez de 两个, 不都是 cambia el sentido, faltan 是 y 和 sobra.` },
+            { hz: `我两个妹妹没有是大学生，一个是律师，和医生。`, py: `Error *没有是 y 和.`, ok: false, why: `No existe *没有是 y 和 no une dos predicados verbales.` }
+          ]
+        }
+      ]
+    };
+
+    const GRAMMAR_POINTS = [
+      {
+        id: 'g1',
+        title: '1. La partícula 的 (de) (I) — Posesión y omisión familiar',
+        formula: 'Poseedor + 的 + Sustantivo  |  Yo/Tú (我/你) + [sin 的] + Familiar cercano',
+        rule: {
+          bajo: 'Se usa 的 entre el dueño y el objeto (我的照片 = mi foto). Con mamá, papá o hermanos cercanos, casi siempre se omite 的: 我爸爸, 我妈妈.',
+          medio: '的 une al poseedor con el sustantivo (大哥的儿子 = el hijo del hermano mayor). Se suele omitir entre pronombre personal y parientes cercanos (我姐姐, 你妹妹), pero se mantiene en posesiones anidadas.',
+          alto: '的 marca relación posesiva o atributiva. Aunque 我爸爸/你大哥 omiten 的 por cercanía, en cadenas posesivas como 我大哥的儿子 el segundo 的 es obligatorio; igualmente se conserva en elipsis predicativa (那张照片是我家的).'
+        },
+        errorCommon: '❌ Decir siempre «我的爸爸的儿子» o quitar 的 en «大哥儿子». Lo natural es «我大哥的儿子».',
+        examples: [
+          { hz: `这是我爸爸，那是我妈妈。`, py: `Zhè shì wǒ bàba, nà shì wǒ māma.`, es: `Este es mi papá, esa es mi mamá.` },
+          { hz: `他是我大哥的儿子。`, py: `Tā shì wǒ dàgē de érzi.`, es: `Él es el hijo de mi hermano mayor.` }
+        ],
+        check: {
+          q: {
+            bajo: '¿Cuál es la forma más natural para "el hijo de mi hermano mayor"?',
+            medio: 'Elige la opción correcta para presentar al sobrino en el Diálogo 1:',
+            alto: 'Selecciona la cadena posesiva correcta:'
+          },
+          opts: [
+            { hz: `他是我大哥的儿子。`, py: `Tā shì wǒ dàgē de érzi.`, es: `Él es el hijo de mi hermano mayor.`, ok: true },
+            { hz: `他是我的大哥儿子。`, py: `Tā shì wǒ de dàgē érzi.`, es: `的位置 erróneo de 的.`, ok: false },
+            { hz: `他是我大哥儿子是。`, py: `Tā shì wǒ dàgē érzi shì.`, es: `Orden alterado.`, ok: false }
+          ]
+        }
+      },
+      {
+        id: 'g2',
+        title: '2. Clasificadores 个 (gè) y 口 (kǒu) (I)',
+        formula: 'Número / 这 / 那 + Clasificador (个 / 口) + Sustantivo',
+        rule: {
+          bajo: 'En chino, entre un número (o 这/那) y un sustantivo siempre va un clasificador. 口 se usa para contar personas de la familia; 个 es el clasificador general.',
+          medio: 'Estructura obligatoria: Número + 个/口 + Sustantivo. Usa 口 específicamente para preguntar y responder el total de miembros de un hogar (几口人 / 五口人), y 个 para personas individuales (一个哥哥, 这个男孩子).',
+          alto: 'Además de exigir clasificador tras numerales y demostrativos (zhèi gè / nèi gè), recuerda que 这/那 delante de 个 se pronuncian coloquialmente zhèi / nèi. 口 se restringe al recuento familiar y no sustituye a 个 en «一个人».'
+        },
+        errorCommon: '❌ Omitir el clasificador (*我有一哥哥) o decir *我家有五人. Debes incluir 个 o 口.',
+        examples: [
+          { hz: `你家有几口人？我家有六口人。`, py: `Nǐ jiā yǒu jǐ kǒu rén? Wǒ jiā yǒu liù kǒu rén.`, es: `¿Cuántas personas hay en tu familia? Hay seis.` },
+          { hz: `我有一个哥哥和两个妹妹。`, py: `Wǒ yǒu yí gè gēge hé liǎng gè mèimei.`, es: `Tengo un hermano mayor y dos hermanas menores.` }
+        ],
+        check: {
+          q: {
+            bajo: 'Completa: "En mi familia hay cinco personas": 我家有五___人。',
+            medio: '¿Qué clasificador corresponde en «你家有几___人？»?',
+            alto: 'Elige la frase que respeta el uso de 口 y 个:'
+          },
+          opts: [
+            { hz: `我家有五口人，我有一个姐姐。`, py: `Wǒ jiā yǒu wǔ kǒu rén, wǒ yǒu yí gè jiějie.`, es: `En mi familia hay 5 personas; tengo una hermana mayor.`, ok: true },
+            { hz: `我家有五人，我有一姐姐。`, py: `Faltan clasificadores.`, es: `Faltan clasificadores.`, ok: false },
+            { hz: `我家有五口人，我有一口姐姐。`, py: `Uso erróneo de 口 para un hermano.`, es: `Uso erróneo de 口 para un hermano.`, ok: false }
+          ]
+        }
+      },
+      {
+        id: 'g3',
+        title: '3. Pronombres interrogativos: 谁 (shéi), 几 (jǐ), 什么 (shénme)',
+        formula: 'Sujeto + Verbo + [谁 / 几 + Cl. + Sust. / 什么 + Sust.]？（Sin 吗）',
+        rule: {
+          bajo: 'Las preguntas con quién (谁), cuántos (几) o qué (什么) NO cambian el orden de la oración. Pon la palabra interrogativa en el lugar de la respuesta.',
+          medio: 'A diferencia del español, el pronombre interrogativo queda in situ (donde iría la respuesta) y jamás se añade 吗 al final de la oración.',
+          alto: 'Orden SVO inalterado: «这个女孩子是谁？», «你家有几口人？», «你爸爸做什么工作？». 几 suele usarse para cantidades pequeñas (1–10) y requiere clasificador obligatorio antes del sustantivo.'
+        },
+        errorCommon: '❌ Poner 吗 al final (*谁是她吗？) o mover 几 al inicio (*几口人你家有？).',
+        examples: [
+          { hz: `这个女孩子是谁？`, py: `Zhèi gè nǚháizi shì shéi?`, es: `¿Quién es esta chica?` },
+          { hz: `你爸爸妈妈做什么工作？`, py: `Nǐ bàba māma zuò shénme gōngzuò?`, es: `¿En qué trabajan tu papá y tu mamá?` }
+        ],
+        check: {
+          q: {
+            bajo: '¿Cómo preguntas "¿Quién es este chico?"?',
+            medio: 'Elige la pregunta bien formada sin mover el orden ni usar 吗:',
+            alto: 'Selecciona la pregunta idiomática del Diálogo 2:'
+          },
+          opts: [
+            { hz: `你爸爸做什么工作？`, py: `Nǐ bàba zuò shénme gōngzuò?`, es: `¿En qué trabaja tu papá?`, ok: true },
+            { hz: `什么工作你爸爸做？`, py: `Orden copiado del español.`, es: `Orden erróneo.`, ok: false },
+            { hz: `你爸爸做什么工作吗？`, py: `Sobra 吗.`, es: `Sobra 吗.`, ok: false }
+          ]
+        }
+      },
+      {
+        id: 'g4',
+        title: '4. El verbo 有 (yǒu) — Posesión ("tener") y negación 没有',
+        formula: 'Afirmación: Sujeto + 有 + Objeto  |  Negación: Sujeto + 没有 + Objeto',
+        rule: {
+          bajo: '有 significa "tener". Para decir "no tener", usa SIEMPRE 没有 (méiyǒu). Nunca digas 不有.',
+          medio: 'La negación de 有 es exclusivamente 没 (没有), y en la negación de existencia/posesión general suele omitirse el clasificador antes de sustantivos indefinidos: 他没有女儿.',
+          alto: '有 es el único verbo en chino que nunca se niega con 不. En respuestas cortas se puede contestar simplemente «有» o «没有». Recuerda no confundir 不 (para 是) con 没有 (para 有).'
+        },
+        errorCommon: '❌ *我不有女儿 / *他不有哥哥. ¡Prohibido usar 不 con 有!',
+        examples: [
+          { hz: `他有一个儿子，没有女儿。`, py: `Tā yǒu yí gè érzi, méiyǒu nǚ'ér.`, es: `Él tiene un hijo y no tiene hija.` },
+          { hz: `我没有哥哥，也没有弟弟。`, py: `Wǒ méiyǒu gēge, yě méiyǒu dìdi.`, es: `No tengo hermano mayor ni hermano menor.` }
+        ],
+        check: {
+          q: {
+            bajo: '¿Cómo dices "Él no tiene hija"?',
+            medio: 'Corrige la negación de 有:',
+            alto: 'Elige la negación correcta para ambos verbos:'
+          },
+          opts: [
+            { hz: `他没有女儿。`, py: `Tā méiyǒu nǚ'ér.`, es: `Él no tiene hija.`, ok: true },
+            { hz: `他不有女儿。`, py: `Tā bù yǒu nǚ'ér.`, es: `Negación imposible (*不有).`, ok: false },
+            { hz: `他不是女儿。`, py: `Tā bú shì nǚ'ér.`, es: `Significa "no es hija".`, ok: false }
+          ]
+        }
+      },
+      {
+        id: 'g5',
+        title: '5. El verbo 有 (yǒu) — Existencia ("haber")',
+        formula: 'Lugar / Hogar (我家 / 小高家) + 有 + Cantidad + Clasificador + Persona/Cosa',
+        rule: {
+          bajo: '有 también significa "hay" (existencia). Por ejemplo: 我家有五口人 (En mi casa hay 5 personas).',
+          medio: 'Cuando el sujeto es un lugar o familia (我家, 小高家), 有 expresa "haber": 小高家也有两个大学生吗？ No uses 是 para decir cuántas personas hay.',
+          alto: 'Estructura existencial: Lugar + 有 / 没有 + SN. Funciona tanto para el total de miembros (我家有六口人) como para miembros con cierta condición (小高家有两个大学生).'
+        },
+        errorCommon: '❌ Usar 是 (*我家是五口人) en lugar de 有 (*我家有五口人).',
+        examples: [
+          { hz: `我家有六口人。`, py: `Wǒ jiā yǒu liù kǒu rén.`, es: `En mi familia hay seis personas.` },
+          { hz: `小高家也有两个大学生吗？`, py: `Xiǎo Gāo jiā yě yǒu liǎng gè dàxuéshēng ma?`, es: `¿En la familia de Xiao Gao también hay dos universitarios?` }
+        ],
+        check: {
+          q: {
+            bajo: 'Traduce: "En la familia de Xiao Gao hay dos universitarios".',
+            medio: 'Elige la oración existencial correcta:',
+            alto: 'Selecciona la pregunta existencial correcta con 也:'
+          },
+          opts: [
+            { hz: `小高家也有两个大学生吗？`, py: `Xiǎo Gāo jiā yě yǒu liǎng gè dàxuéshēng ma?`, es: `¿En casa de Xiao Gao también hay dos universitarios?`, ok: true },
+            { hz: `小高家也是两个大学生吗？`, py: `Error de verbo 是.`, es: `Error de verbo 是.`, ok: false },
+            { hz: `小高家有也两个大学生吗？`, py: `Posición errónea de 也.`, es: `Posición errónea de 也.`, ok: false }
+          ]
+        }
+      },
+      {
+        id: 'g6',
+        title: '6. Uso de 二 (èr) vs. 两 (liǎng)',
+        formula: '两 + Clasificador (个 / 口 / 张) + Sustantivo  |  二 para contar (一、二、三) y números compuestos (十二)',
+        rule: {
+          bajo: 'Para decir "dos personas / dos hermanas" antes de un clasificador (个 o 口), usa siempre 两 (liǎng), nunca 二.',
+          medio: '两 va directamente delante de cualquier clasificador: 两个人, 两口人, 两个妹妹. 二 se usa al contar (一、二、三) o en cifras compuestas como 十二 (12) o 二十 (20).',
+          alto: 'Regla estricta ante clasificadores de la L2: 两 + 个/口/张. Además, recuerda el sandhi de 一: yī cambia a yí antes de 4.º tono (yí gè) y a yì antes de 1.º, 2.º o 3.º tono (yì zhāng).'
+        },
+        errorCommon: '❌ Decir *二个妹妹 o *二口人. Siempre es 两个妹妹 y 两口人.',
+        examples: [
+          { hz: `我有两个妹妹。`, py: `Wǒ yǒu liǎng gè mèimei.`, es: `Tengo dos hermanas menores.` },
+          { hz: `我家有两口人。`, py: `Wǒ jiā yǒu liǎng kǒu rén.`, es: `En mi familia hay dos personas.` }
+        ],
+        check: {
+          q: {
+            bajo: '¿Cómo se dice "dos hermanas menores"?',
+            medio: 'Elige la opción correcta con dos universitarios:',
+            alto: 'Combina 两 + clasificador y sandhi de 一 correctamente:'
+          },
+          opts: [
+            { hz: `我有一个哥哥和两个妹妹。`, py: `Wǒ yǒu yí gè gēge hé liǎng gè mèimei.`, es: `Tengo un hermano mayor y dos hermanas menores.`, ok: true },
+            { hz: `我有一个哥哥和二个妹妹。`, py: `Error con 二个.`, es: `Error con 二个.`, ok: false },
+            { hz: `我有两妹妹。`, py: `Falta clasificador 个.`, es: `Falta clasificador 个.`, ok: false }
+          ]
+        }
+      },
+      {
+        id: 'g7',
+        title: '7. El adverbio 都 (dōu) y la conjunción 和 (hé)',
+        formula: 'A 和 B + 都 + Verbo (是 / 有 / 没有)  |  Cláusula 1，Cláusula 2 (SIN 和)',
+        rule: {
+          bajo: '都 significa "ambos" o "todos" y va SIEMPRE antes del verbo. 和 ("y") solo une palabras o personas (哥哥和妹妹), nunca dos frases.',
+          medio: 'Coloca 都 después de todo el grupo plural y justo antes del verbo: 哥哥和妹妹都是大学生. Para unir dos oraciones completas ("mi papá es abogado y mi mamá es profesora"), usa coma, jamás 和.',
+          alto: '都 modifica siempre a un sujeto/tópico plural precedente. Atención al alcance de la negación: «都不是» = ninguno es (negación total); «不都是» = no todos son (negación parcial); «都没有» = ninguno tiene. 和 solo enlaza sintagmas nominales.'
+        },
+        errorCommon: '❌ *我爸爸是老师，和我妈妈是医生 (和 uniendo cláusulas) o poner 都 después del verbo (*是都).',
+        examples: [
+          { hz: `哥哥和妹妹都是大学生。`, py: `Gēge hé mèimei dōu shì dàxuéshēng.`, es: `El hermano mayor y las hermanas menores son todos universitarios.` },
+          { hz: `我爸爸是律师，妈妈是英文老师。`, py: `Wǒ bàba shì lǜshī, māma shì Yīngwén lǎoshī.`, es: `Mi papá es abogado y mi mamá es profesora de inglés.` }
+        ],
+        check: {
+          q: {
+            bajo: '¿Dónde va 都 en "Ellos son todos estudiantes"?',
+            medio: 'Elige la frase correcta sin usar 和 entre oraciones:',
+            alto: '¿Qué frase expresa correctamente "ninguno de ellos es médico"?'
+          },
+          opts: [
+            { hz: `他们都不是医生。`, py: `Tāmen dōu bú shì yīshēng.`, es: `Ninguno de ellos es médico.`, ok: true },
+            { hz: `他们是都医生不。`, py: `Orden erróneo.`, es: `Orden erróneo.`, ok: false },
+            { hz: `他是医生，和他妈妈是医生。`, py: `和 uniendo dos cláusulas.`, es: `和 uniendo dos cláusulas.`, ok: false }
+          ]
+        }
+      }
+    ];
+
+    const BUILDER_DATA = {
+      bajo: [
+        {
+          id: 'bld_b1', type: 'order',
+          prompt: `Ordena los bloques: "Este es mi papá."`,
+          tokens: [`这`, `是`, `我`, `爸爸`],
+          answer: `这是我爸爸`,
+          py: `Zhè shì wǒ bàba.`,
+          es: `Este es mi papá.`,
+          explain: `Sujeto (这) + verbo (是) + familiar cercano sin 的 (我爸爸).`
+        },
+        {
+          id: 'bld_b2', type: 'error',
+          prompt: `Detecta y corrige el error: "*我不有女儿。" (No tengo hija)`,
+          badSentence: `我不有女儿。`,
+          options: [
+            { hz: `我没有女儿。`, py: `Wǒ méiyǒu nǚ'ér.`, ok: true },
+            { hz: `我不女儿。`, py: `Wǒ bù nǚ'ér.`, ok: false },
+            { hz: `我不是女儿。`, py: `Wǒ bú shì nǚ'ér.`, ok: false }
+          ],
+          explain: `El verbo 有 siempre se niega con 没 (没有), nunca con 不.`
+        },
+        {
+          id: 'bld_b3', type: 'order',
+          prompt: `Ordena los bloques: "Tengo dos hermanas menores."`,
+          tokens: [`我`, `有`, `两个`, `妹妹`],
+          answer: `我有两个妹妹`,
+          py: `Wǒ yǒu liǎng gè mèimei.`,
+          es: `Tengo dos hermanas menores.`,
+          explain: `Ante el clasificador 个 se utiliza 两 (liǎng), nunca 二.`
+        },
+        {
+          id: 'bld_b4', type: 'error',
+          prompt: `Corrige el error: "*我有二个妹妹。"`,
+          badSentence: `我有二个妹妹。`,
+          options: [
+            { hz: `我有两个妹妹。`, py: `Wǒ yǒu liǎng gè mèimei.`, ok: true },
+            { hz: `我有两妹妹。`, py: `Wǒ yǒu liǎng mèimei.`, ok: false },
+            { hz: `我有二妹妹。`, py: `Wǒ yǒu èr mèimei.`, ok: false }
+          ],
+          explain: `Delante de un clasificador (个) debes usar 两, no 二.`
+        },
+        {
+          id: 'bld_b5', type: 'order',
+          prompt: `Ordena los bloques: "En mi familia hay cuatro personas."`,
+          tokens: [`我家`, `有`, `四`, `口`, `人`],
+          answer: `我家有四口人`,
+          py: `Wǒ jiā yǒu sì kǒu rén.`,
+          es: `En mi familia hay cuatro personas.`,
+          explain: `Verbo existencial 有 + número + clasificador 口 + 人.`
+        },
+        {
+          id: 'bld_b6', type: 'error',
+          prompt: `Corrige el error: "*我有一哥哥。"`,
+          badSentence: `我有一哥哥。`,
+          options: [
+            { hz: `我有一个哥哥。`, py: `Wǒ yǒu yí gè gēge.`, ok: true },
+            { hz: `我是有一个哥哥。`, py: `Wǒ shì yǒu yí gè gēge.`, ok: false },
+            { hz: `我有一口哥哥。`, py: `Wǒ yǒu yì kǒu gēge.`, ok: false }
+          ],
+          explain: `No puedes omitir el clasificador 个 entre el número 一 y el sustantivo 哥哥.`
+        },
+        {
+          id: 'bld_b7', type: 'order',
+          prompt: `Ordena los bloques: "¿Quién es ella?"`,
+          tokens: [`她`, `是`, `谁`, `？`],
+          answer: `她是谁？`,
+          py: `Tā shì shéi?`,
+          es: `¿Quién es ella?`,
+          explain: `谁 ocupa la posición del predicado, igual que la respuesta.`
+        },
+        {
+          id: 'bld_b8', type: 'error',
+          prompt: `Corrige el error: "*他们是医生都。"`,
+          badSentence: `他们是医生都。`,
+          options: [
+            { hz: `他们都是医生。`, py: `Tāmen dōu shì yīshēng.`, ok: true },
+            { hz: `他们是都医生。`, py: `Tāmen shì dōu yīshēng.`, ok: false },
+            { hz: `都他们是医生。`, py: `Dōu tāmen shì yīshēng.`, ok: false }
+          ],
+          explain: `都 es un adverbio y debe ir inmediatamente antes del verbo 是.`
+        },
+        {
+          id: 'bld_b9', type: 'order',
+          prompt: `Ordena los bloques: "Mi mamá es médica."`,
+          tokens: [`我`, `妈妈`, `是`, `医生`],
+          answer: `我妈妈是医生`,
+          py: `Wǒ māma shì yīshēng.`,
+          es: `Mi mamá es médica.`,
+          explain: `Con familiares cercanos (妈妈) se omite 的 tras 我.`
+        },
+        {
+          id: 'bld_b10', type: 'error',
+          prompt: `Corrige el error: "*我爸爸是老师，和我妈妈是医生。"`,
+          badSentence: `我爸爸是老师，和我妈妈是医生。`,
+          options: [
+            { hz: `我爸爸是老师，我妈妈是医生。`, py: `Wǒ bàba shì lǎoshī, wǒ māma shì yīshēng.`, ok: true },
+            { hz: `我爸爸和妈妈是老师和医生。`, py: `Sentido ambiguo.`, ok: false },
+            { hz: `我爸爸是老师和妈妈医生。`, py: `Falta verbo.`, ok: false }
+          ],
+          explain: `和 solo une sustantivos; jamás une dos oraciones completas.`
+        },
+        {
+          id: 'bld_b11', type: 'order',
+          prompt: `Ordena los bloques: "Él es mi hermano mayor (el primero)."`,
+          tokens: [`他`, `是`, `我`, `大哥`],
+          answer: `他是我大哥`,
+          py: `Tā shì wǒ dàgē.`,
+          es: `Él es mi hermano mayor.`,
+          explain: `他 (masculino) + 是 + 我大哥.`
+        },
+        {
+          id: 'bld_b12', type: 'error',
+          prompt: `Corrige el error señalando a un hijo biológico: "*他是我大哥的男孩子。"`,
+          badSentence: `他是我大哥的男孩子。`,
+          options: [
+            { hz: `他是我大哥的儿子。`, py: `Tā shì wǒ dàgē de érzi.`, ok: true },
+            { hz: `他是我大哥儿子。`, py: `Falta 的.`, ok: false },
+            { hz: `他是我大哥的女儿。`, py: `Es masculino.`, ok: false }
+          ],
+          explain: `男孩子 significa "chico/niño" en general; para "hijo" (relación familiar) se usa 儿子.`
+        }
+      ],
+      medio: [
+        {
+          id: 'bld_m1', type: 'order',
+          prompt: `Ordena los bloques: "¿Quién es esta chica?"`,
+          tokens: [`这个`, `女孩子`, `是`, `谁`, `？`],
+          answer: `这个女孩子是谁？`,
+          py: `Zhèi gè nǚháizi shì shéi?`,
+          es: `¿Quién es esta chica?`,
+          explain: `Demostrativo + clasificador 个 + 女孩子 + 是 + 谁.`
+        },
+        {
+          id: 'bld_m2', type: 'error',
+          prompt: `Corrige el error: "*你大哥不有女儿吗？"`,
+          badSentence: `你大哥不有女儿吗？`,
+          options: [
+            { hz: `你大哥没有女儿吗？`, py: `Nǐ dàgē méiyǒu nǚ'ér ma?`, ok: true },
+            { hz: `你大哥不是女儿吗？`, py: `Nǐ dàgē bú shì nǚ'ér ma?`, ok: false },
+            { hz: `你大哥没有女孩子？`, py: `Falta 吗 y término.`, ok: false }
+          ],
+          explain: `La negación de 有 es siempre 没有.`
+        },
+        {
+          id: 'bld_m3', type: 'order',
+          prompt: `Ordena los bloques: "Mi hermano mayor y mi hermana menor son todos universitarios."`,
+          tokens: [`哥哥`, `和`, `妹妹`, `都`, `是`, `大学生`],
+          answer: `哥哥和妹妹都是大学生`,
+          py: `Gēge hé mèimei dōu shì dàxuéshēng.`,
+          es: `Mi hermano mayor y mi hermana menor son todos universitarios.`,
+          explain: `和 une ambos sustantivos y 都 precede al verbo 是.`
+        },
+        {
+          id: 'bld_m4', type: 'error',
+          prompt: `Corrige el error: "*小高家有二个大学生。"`,
+          badSentence: `小高家有二个大学生。`,
+          options: [
+            { hz: `小高家有两个大学生。`, py: `Xiǎo Gāo jiā yǒu liǎng gè dàxuéshēng.`, ok: true },
+            { hz: `小高家有两大学生。`, py: `Falta 个.`, ok: false },
+            { hz: `小高家是两个大学生。`, py: `Verbo erróneo.`, ok: false }
+          ],
+          explain: `Antes de 个 siempre va 两 (liǎng), y la existencia se expresa con 有.`
+        },
+        {
+          id: 'bld_m5', type: 'order',
+          prompt: `Ordena los bloques: "¿En qué trabajan tu papá y tu mamá?"`,
+          tokens: [`你`, `爸爸妈妈`, `做`, `什么`, `工作`, `？`],
+          answer: `你爸爸妈妈做什么工作？`,
+          py: `Nǐ bàba māma zuò shénme gōngzuò?`,
+          es: `¿En qué trabajan tu papá y tu mamá?`,
+          explain: `什么 se ubica antes de 工作 sin moverse al inicio de la oración.`
+        },
+        {
+          id: 'bld_m6', type: 'error',
+          prompt: `Corrige el error: "*我爸爸是律师，和我妈妈是英文老师。"`,
+          badSentence: `我爸爸是律师，和我妈妈是英文老师。`,
+          options: [
+            { hz: `我爸爸是律师，妈妈是英文老师。`, py: `Wǒ bàba shì lǜshī, māma shì Yīngwén lǎoshī.`, ok: true },
+            { hz: `我爸爸和妈妈都是律师和老师。`, py: `Cambia el significado.`, ok: false },
+            { hz: `我爸爸是律师，和妈妈英文老师。`, py: `Usa 和 mal y falta 是.`, ok: false }
+          ],
+          explain: `和 no enlaza cláusulas completas; basta una coma entre ambas oraciones.`
+        },
+        {
+          id: 'bld_m7', type: 'order',
+          prompt: `Ordena los bloques: "¿Cuántas personas hay en tu familia?"`,
+          tokens: [`你家`, `有`, `几`, `口`, `人`, `？`],
+          answer: `你家有几口人？`,
+          py: `Nǐ jiā yǒu jǐ kǒu rén?`,
+          es: `¿Cuántas personas hay en tu familia?`,
+          explain: `几 requiere clasificador (口) y no lleva 吗 al final.`
+        },
+        {
+          id: 'bld_m8', type: 'error',
+          prompt: `Corrige el error: "*我哥哥和妹妹是都大学生。"`,
+          badSentence: `我哥哥和妹妹是都大学生。`,
+          options: [
+            { hz: `我哥哥和妹妹都是大学生。`, py: `Wǒ gēge hé mèimei dōu shì dàxuéshēng.`, ok: true },
+            { hz: `我哥哥和妹妹是大学生都。`, py: `都 al final.`, ok: false },
+            { hz: `我哥哥、妹妹是都大学生。`, py: `都 después de 是.`, ok: false }
+          ],
+          explain: `都 va antes del verbo 是 («都是»), nunca después («是都»).`
+        },
+        {
+          id: 'bld_m9', type: 'order',
+          prompt: `Ordena los bloques: "Él no es mi hermano menor, es el hijo de mi hermano mayor."`,
+          tokens: [`他`, `不是`, `我弟弟，`, `是`, `我大哥的`, `儿子`],
+          answer: `他不是我弟弟，是我大哥的儿子`,
+          py: `Tā bú shì wǒ dìdi, shì wǒ dàgē de érzi.`,
+          es: `Él no es mi hermano menor, es el hijo de mi hermano mayor.`,
+          explain: `Oposición con 不是... 是... y posesión con 的 en 大哥的儿子.`
+        },
+        {
+          id: 'bld_m10', type: 'error',
+          prompt: `Corrige el error: "*我有一姐姐和两妹妹。"`,
+          badSentence: `我有一姐姐和两妹妹。`,
+          options: [
+            { hz: `我有一个姐姐和两个妹妹。`, py: `Wǒ yǒu yí gè jiějie hé liǎng gè mèimei.`, ok: true },
+            { hz: `我有一个姐姐和二个妹妹。`, py: `Error con 二.`, ok: false },
+            { hz: `我有一口姐姐和两口妹妹。`, py: `Error con 口.`, ok: false }
+          ],
+          explain: `Los números ante sustantivos requieren el clasificador 个.`
+        },
+        {
+          id: 'bld_m11', type: 'order',
+          prompt: `Ordena los bloques: "¿Tu hermano mayor tiene hija?"`,
+          tokens: [`你`, `大哥`, `有`, `女儿`, `吗`, `？`],
+          answer: `你大哥有女儿吗？`,
+          py: `Nǐ dàgē yǒu nǚ'ér ma?`,
+          es: `¿Tu hermano mayor tiene hija?`,
+          explain: `Para preguntar si alguien tiene una hija se usa 女儿.`
+        },
+        {
+          id: 'bld_m12', type: 'error',
+          prompt: `Corrige el error: "*王朋，那个照片是你的照片吗？" (falta clasificador o uso de 家)`,
+          badSentence: `王朋，那个女儿是你姐姐吗？`,
+          options: [
+            { hz: `王朋，那个女孩子是你姐姐吗？`, py: `Wáng Péng, nèi gè nǚháizi shì nǐ jiějie ma?`, ok: true },
+            { hz: `王朋，那女儿是你姐姐吗？`, py: `Falta clasificador y término.`, ok: false },
+            { hz: `王朋，那个女孩子有你姐姐吗？`, py: `Verbo 有 erróneo.`, ok: false }
+          ],
+          explain: `Al preguntar por una joven en una foto se usa 女孩子, no 女儿 (hija).`
+        }
+      ],
+      alto: [
+        {
+          id: 'bld_a1', type: 'order',
+          prompt: `Ordena la enumeración completa del Diálogo 2:`,
+          tokens: [`我家有`, `六口人：`, `爸爸、妈妈、`, `一个哥哥、`, `两个妹妹`, `和我`],
+          answer: `我家有六口人：爸爸、妈妈、一个哥哥、两个妹妹和我`,
+          py: `Wǒ jiā yǒu liù kǒu rén: bàba, māma, yí gè gēge, liǎng gè mèimei hé wǒ.`,
+          es: `En mi familia hay seis personas: papá, mamá, un hermano mayor, dos hermanas menores y yo.`,
+          explain: `Respeta 口 para el total, 、 entre elementos, 两+个 y 和 solo antes del último miembro.`
+        },
+        {
+          id: 'bld_a2', type: 'error',
+          prompt: `Detecta el error sutil de negación con 都: "*我爸爸和妈妈不都是律师，都是医生。" (si ninguno es abogado)`,
+          badSentence: `我爸爸和妈妈不都是律师，都是医生。`,
+          options: [
+            { hz: `我爸爸和妈妈都不是律师，都是医生。`, py: `Wǒ bàba hé māma dōu bú shì lǜshī, dōu shì yīshēng.`, ok: true },
+            { hz: `我爸爸和妈妈都是不是律师，都是医生。`, py: `*都是不是 es incorrecto.`, ok: false },
+            { hz: `我爸爸是医生，和我妈妈也不是律师。`, py: `和 uniendo cláusulas.`, ok: false }
+          ],
+          explain: `«都不是» significa "ninguno de los dos es" (total), mientras que «不都是» significa "no ambos son" (uno sí y otro no).`
+        },
+        {
+          id: 'bld_a3', type: 'order',
+          prompt: `Ordena: "Ni mi hermano mayor ni yo tenemos hermana menor."`,
+          tokens: [`我`, `哥哥`, `和我`, `都`, `没有`, `妹妹`],
+          answer: `我哥哥和我都没有妹妹`,
+          py: `Wǒ gēge hé wǒ dōu méiyǒu mèimei.`,
+          es: `Ni mi hermano mayor ni yo tenemos hermana menor.`,
+          explain: `A 和 B + 都 + 没有 + Objeto expresa negación total para ambos sujetos.`
+        },
+        {
+          id: 'bld_a4', type: 'error',
+          prompt: `Corrige el error: "*我家没有二口人，有一姐姐和两弟弟。"`,
+          badSentence: `我家没有二口人，有一姐姐和两弟弟。`,
+          options: [
+            { hz: `我家没有两口人，有一个姐姐和两个弟弟。`, py: `Wǒ jiā méiyǒu liǎng kǒu rén, yǒu yí gè jiějie hé liǎng gè dìdi.`, ok: true },
+            { hz: `我家不有两口人，有一个姐姐和两个弟弟。`, py: `Error *不有.`, ok: false },
+            { hz: `我家没有两个口人，有一口姐姐和两口弟弟。`, py: `Clasificadores erróneos.`, ok: false }
+          ],
+          explain: `Se usa 两 ante 口/个, y 个 es obligatorio antes de 姐姐 y 弟弟.`
+        },
+        {
+          id: 'bld_a5', type: 'order',
+          prompt: `Ordena: "¿En la familia de Xiao Gao también hay dos universitarios?"`,
+          tokens: [`小高家`, `也`, `有`, `两个`, `大学生`, `吗？`],
+          answer: `小高家也有两个大学生吗？`,
+          py: `Xiǎo Gāo jiā yě yǒu liǎng gè dàxuéshēng ma?`,
+          es: `¿En la familia de Xiao Gao también hay dos universitarios?`,
+          explain: `也 siempre antecede al verbo 有, y 两 precede al clasificador 个.`
+        },
+        {
+          id: 'bld_a6', type: 'error',
+          prompt: `Corrige el error de pregunta: "*这个男孩子是谁吗？他有谁的儿子？"`,
+          badSentence: `这个男孩子是谁吗？`,
+          options: [
+            { hz: `这个男孩子是谁？他是谁的儿子？`, py: `Zhèi gè nánháizi shì shéi? Tā shì shéi de érzi?`, ok: true },
+            { hz: `谁是这个男孩子吗？`, py: `Sobra 吗.`, ok: false },
+            { hz: `这个儿子是谁？他有谁的男孩子？`, py: `Confusión léxica y verbo 有.`, ok: false }
+          ],
+          explain: `Nunca se combina 吗 con pronombres interrogativos como 谁; además, la relación filial usa 是...的儿子.`
+        },
+        {
+          id: 'bld_a7', type: 'order',
+          prompt: `Ordena: "Esa foto es de la familia de mi hermana mayor."`,
+          tokens: [`那张`, `照片`, `是`, `我`, `姐姐家的`],
+          answer: `那张照片是我姐姐家的`,
+          py: `Nèi zhāng zhàopiàn shì wǒ jiějie jiā de.`,
+          es: `Esa foto es de la familia de mi hermana mayor.`,
+          explain: `Clasificador 张 para fotos, 我姐姐 sin 的, y 的 final sustantivador.`
+        },
+        {
+          id: 'bld_a8', type: 'error',
+          prompt: `Corrige el error: "*我爸爸是中文老师，和我妈妈做英文老师。"`,
+          badSentence: `我爸爸是中文老师，和我妈妈做英文老师。`,
+          options: [
+            { hz: `我爸爸是中文老师，我妈妈是英文老师。`, py: `Wǒ bàba shì Zhōngwén lǎoshī, wǒ māma shì Yīngwén lǎoshī.`, ok: true },
+            { hz: `我爸爸、妈妈是中文、英文老师。`, py: `Ambiguo.`, ok: false },
+            { hz: `我爸爸是中文老师和英文老师我妈妈。`, py: `Sintaxis rota.`, ok: false }
+          ],
+          explain: `Se elimina 和 entre cláusulas y las profesiones se introducen con 是, no 做.`
+        },
+        {
+          id: 'bld_a9', type: 'order',
+          prompt: `Ordena: "Mi hermano mayor tiene un hijo, no tiene hija."`,
+          tokens: [`我大哥`, `有`, `一个`, `儿子，`, `没有`, `女儿`],
+          answer: `我大哥有一个儿子，没有女儿`,
+          py: `Wǒ dàgē yǒu yí gè érzi, méiyǒu nǚ'ér.`,
+          es: `Mi hermano mayor tiene un hijo, no tiene hija.`,
+          explain: `Sandhi de 一 (yí gè) + 儿子 y negación con 没有.`
+        },
+        {
+          id: 'bld_a10', type: 'error',
+          prompt: `Corrige el error: "*那个女孩子不是我妹妹，她是我姐姐的女孩子。"`,
+          badSentence: `那个女孩子不是我妹妹，她是我姐姐的女孩子。`,
+          options: [
+            { hz: `那个女孩子不是我妹妹，她是我姐姐的女儿。`, py: `Nèi gè nǚháizi bú shì wǒ mèimei, tā shì wǒ jiějie de nǚ'ér.`, ok: true },
+            { hz: `那个女儿不是我妹妹，她是我姐姐的女儿。`, py: `Primera mención debe ser 女孩子.`, ok: false },
+            { hz: `那个女孩子没有我妹妹，她是我姐姐的女儿。`, py: `Negación errónea.`, ok: false }
+          ],
+          explain: `Para referirse a "la hija de mi hermana mayor" es obligatorio usar 女儿 en lugar de 女孩子.`
+        },
+        {
+          id: 'bld_a11', type: 'order',
+          prompt: `Ordena: "Ni mi papá ni mi mamá son abogados."`,
+          tokens: [`我`, `爸爸`, `妈妈`, `都`, `不是`, `律师`],
+          answer: `我爸爸妈妈都不是律师`,
+          py: `Wǒ bàba māma dōu bú shì lǜshī.`,
+          es: `Ni mi papá ni mi mamá son abogados.`,
+          explain: `爸爸妈妈 funciona como sujeto plural y 都 + 不是 produce "ninguno es".`
+        },
+        {
+          id: 'bld_a12', type: 'error',
+          prompt: `Corrige el error: "*我有两个妹妹、一个哥哥，他们是都大学生。"`,
+          badSentence: `我有两个妹妹、一个哥哥，他们是都大学生。`,
+          options: [
+            { hz: `我有两个妹妹和一个哥哥，他们都是大学生。`, py: `Wǒ yǒu liǎng gè mèimei hé yí gè gēge, tāmen dōu shì dàxuéshēng.`, ok: true },
+            { hz: `我有两个妹妹、一个哥哥，他们是大学生都。`, py: `Posición errónea de 都.`, ok: false },
+            { hz: `我有二个妹妹和一个哥哥，他们都是大学生。`, py: `Error con 二个.`, ok: false }
+          ],
+          explain: `Entre dos sustantivos usa 和, y coloca 都 antes de 是 («都是»).`
+        }
+      ]
+    };
+
+    // 36 Key Characters with authentic vector stroke paths (0-100 viewBox) in exact stroke order
+    const WRITING_DATA = {
+      bajo: [
+        { hz: '家', py: 'jiā', es: 'familia / hogar', strokes: 10, paths: ['M48 10 L52 18','M22 24 L20 36','M22 24 L78 24 L74 34','M28 36 L70 36','M48 36 Q36 46 22 50','M44 43 Q56 58 50 88 Q46 92 40 86','M46 49 Q34 62 20 69','M48 58 Q34 72 18 82','M72 44 Q60 54 52 58','M52 57 Q68 72 84 82'] },
+        { hz: '有', py: 'yǒu', es: 'tener / haber', strokes: 6, paths: ['M18 30 L84 30','M52 14 Q42 50 18 70','M38 46 L38 88','M38 46 L70 46 L70 86 Q68 90 62 84','M38 60 L70 60','M38 74 L70 74'] },
+        { hz: '几', py: 'jǐ', es: 'cuántos', strokes: 2, paths: ['M34 22 Q34 66 16 84','M34 22 L64 22 L64 78 Q66 86 78 86 L84 86 L84 74'] },
+        { hz: '口', py: 'kǒu', es: 'clasificador / boca', strokes: 3, paths: ['M24 28 L24 76','M24 28 L76 28 L76 74','M24 74 L76 74'] },
+        { hz: '爸', py: 'bà', es: 'papá', strokes: 8, paths: ['M36 16 Q26 28 16 36','M64 16 Q76 26 84 34','M60 28 Q44 48 16 58','M38 28 Q58 46 84 56','M28 56 L72 56 L72 74','M50 56 L50 74','M28 74 L72 74','M28 56 L28 84 Q28 90 42 90 L76 90 Q82 90 82 78'] },
+        { hz: '妈', py: 'mā', es: 'mamá', strokes: 6, paths: ['M28 18 Q24 48 16 62 L38 76','M38 36 Q34 66 14 84','M12 44 L44 38','M50 22 L76 22 L72 52','M54 34 L50 64 L82 64 Q78 86 70 88 L64 82','M44 48 L88 48'] },
+        { hz: '哥', py: 'gē', es: 'hermano mayor', strokes: 10, paths: ['M20 18 L80 18','M28 28 L28 42','M28 28 L56 28 L56 42','M28 42 L56 42','M72 18 L72 48','M16 54 L84 54','M28 64 L28 78','M28 64 L56 64 L56 78','M28 78 L56 78','M72 54 L72 88 Q70 92 60 86'] },
+        { hz: '姐', py: 'jiě', es: 'hermana mayor', strokes: 8, paths: ['M28 18 Q24 48 16 62 L38 76','M38 36 Q34 66 14 84','M12 44 L44 38','M52 22 L52 82','M52 22 L78 22 L78 82','M52 42 L78 42','M52 62 L78 62','M42 82 L88 82'] },
+        { hz: '弟', py: 'dì', es: 'hermano menor', strokes: 7, paths: ['M34 14 L40 24','M66 14 L58 24','M22 30 L76 30 L74 44','M24 44 L76 44','M24 44 L22 60 L78 60 Q76 78 68 80 L60 74','M50 30 L50 90','M50 60 Q36 76 16 86'] },
+        { hz: '妹', py: 'mèi', es: 'hermana menor', strokes: 8, paths: ['M28 18 Q24 48 16 62 L38 76','M38 36 Q34 66 14 84','M12 44 L44 38','M48 34 L82 34','M44 52 L86 52','M65 14 L65 88','M65 52 Q52 70 38 82','M65 52 Q76 70 88 82'] },
+        { hz: '个', py: 'gè', es: 'clasificador general', strokes: 3, paths: ['M50 14 Q36 36 14 52','M50 14 Q66 36 86 52','M50 40 L50 88'] },
+        { hz: '两', py: 'liǎng', es: 'dos (con clasificador)', strokes: 7, paths: ['M18 22 L82 22','M20 38 L20 84','M20 38 L80 38 L80 84 Q78 88 70 82','M50 22 L50 74','M36 44 Q32 62 24 72','M36 56 L46 66','M64 44 Q60 62 52 72'] }
+      ],
+      medio: [
+        { hz: '这', py: 'zhè', es: 'esto / este', strokes: 7, paths: ['M56 14 L62 24','M38 32 L82 32','M68 32 Q58 58 38 72','M46 46 Q62 58 78 70','M18 20 L28 30','M14 48 L26 48 L22 66 L26 78','M12 82 Q24 78 44 84 L86 86'] },
+        { hz: '那', py: 'nà', es: 'eso / ese', strokes: 6, paths: ['M16 24 L46 24 L42 78 Q40 86 32 80','M18 42 L44 42','M18 58 L42 58','M32 24 Q28 60 14 82','M58 20 L80 20 L68 44 Q82 54 78 68 L66 64','M58 20 L58 88'] },
+        { hz: '的', py: 'de', es: 'partícula posesiva', strokes: 8, paths: ['M30 14 L24 28','M18 30 L18 76','M18 30 L42 30 L42 76','M18 52 L42 52','M18 76 L42 76','M58 16 Q52 34 46 46','M54 34 L82 34 L78 82 Q76 88 66 82','M54 52 L64 64'] },
+        { hz: '谁', py: 'shéi', es: 'quién', strokes: 10, paths: ['M22 18 L28 28','M12 42 L32 42 L30 74 L40 62','M50 14 Q42 32 34 44','M42 34 L42 86','M66 16 L72 26','M42 32 L84 32','M62 32 L62 80','M42 48 L80 48','M42 64 L80 64','M42 80 L86 80'] },
+        { hz: '儿', py: 'ér', es: 'hijo / niño', strokes: 2, paths: ['M36 20 Q34 66 16 84','M60 18 L60 76 Q62 84 78 84 L86 84 L86 72'] },
+        { hz: '子', py: 'zǐ', es: 'hijo / sufijo', strokes: 3, paths: ['M24 22 L72 22 L50 40','M50 40 L50 84 Q48 90 38 82','M14 52 L86 52'] },
+        { hz: '女', py: 'nǚ', es: 'mujer / femenino', strokes: 3, paths: ['M44 16 Q36 42 26 54 L76 78','M66 36 Q56 68 18 84','M14 40 L86 40'] },
+        { hz: '男', py: 'nán', es: 'hombre / masculino', strokes: 7, paths: ['M26 16 L26 46','M26 16 L74 16 L74 46','M50 16 L50 46','M26 30 L74 30','M26 46 L74 46','M20 60 L74 60 L68 84 Q66 88 56 82','M50 48 Q42 74 20 86'] },
+        { hz: '孩', py: 'hái', es: 'niño / chico', strokes: 9, paths: ['M14 22 L36 22 L26 38','M26 38 L26 84 Q24 88 16 82','M12 52 L38 44','M58 14 L64 24','M42 30 L84 30','M58 30 L46 46 L64 50','M72 38 Q56 58 40 68','M78 52 Q60 72 38 84','M62 68 L84 84'] },
+        { hz: '和', py: 'hé', es: 'y (entre sustantivos)', strokes: 8, paths: ['M46 18 Q32 24 18 26','M14 42 L50 42','M34 24 L34 86','M34 42 Q24 60 12 72','M34 48 L48 60','M56 30 L56 76','M56 30 L82 30 L82 76','M56 76 L82 76'] },
+        { hz: '都', py: 'dōu', es: 'ambos / todos', strokes: 10, paths: ['M20 26 L48 26','M34 14 L34 40','M14 40 L54 40','M52 18 Q36 44 14 58','M26 54 L26 84','M26 54 L48 54 L48 84','M26 68 L48 68','M26 84 L48 84','M60 20 L82 20 L70 44 Q84 54 80 68 L68 64','M60 20 L60 88'] },
+        { hz: '没', py: 'méi', es: 'no (negar 有)', strokes: 7, paths: ['M20 18 L28 28','M14 40 L24 48','M16 80 L28 60','M44 18 L42 44','M44 18 L70 18 L70 40 L84 40','M40 52 L74 52 Q60 74 36 86','M46 56 Q62 74 84 86'] }
+      ],
+      alto: [
+        { hz: '照', py: 'zhào', es: 'foto / fotografiar', strokes: 13, paths: ['M18 18 L18 62','M18 18 L38 18 L38 62','M18 40 L38 40','M18 62 L38 62','M46 18 L78 18 L74 38 Q72 42 64 38','M60 18 Q54 34 44 42','M48 48 L48 66','M48 48 L78 48 L78 66','M48 66 L78 66','M22 76 L16 88','M40 76 L42 88','M60 76 L64 88','M78 76 L86 88'] },
+        { hz: '片', py: 'piàn', es: 'clasificador / lámina', strokes: 4, paths: ['M32 18 Q32 60 18 86','M54 14 L54 44','M32 44 L80 44','M32 60 L72 60 L72 86'] },
+        { hz: '工', py: 'gōng', es: 'trabajo', strokes: 3, paths: ['M22 26 L78 26','M50 26 L50 76','M16 76 L84 76'] },
+        { hz: '作', py: 'zuò', es: 'hacer / trabajar', strokes: 7, paths: ['M34 16 Q24 38 14 54','M26 36 L26 86','M54 14 Q46 34 38 46','M48 30 L84 30','M60 30 L60 86','M60 50 L82 50','M60 68 L82 68'] },
+        { hz: '律', py: 'lǜ', es: 'ley (en 律师)', strokes: 9, paths: ['M34 16 Q24 28 16 36','M36 32 Q26 48 14 60','M26 48 L26 86','M44 26 L76 26 L76 52','M38 39 L84 39','M44 52 L76 52','M42 66 L78 66','M60 14 L60 88'] },
+        { hz: '师', py: 'shī', es: 'maestro / especialista', strokes: 6, paths: ['M22 22 L22 58','M34 16 L34 50 Q32 70 18 84','M42 22 L84 22','M46 38 L46 72','M46 38 L80 38 L80 70 Q78 74 70 68','M63 22 L63 88'] },
+        { hz: '医', py: 'yī', es: 'medicina (en 医生)', strokes: 7, paths: ['M20 20 L82 20','M38 28 Q34 38 28 46','M36 38 L70 38','M28 54 L76 54','M52 38 Q48 64 28 74','M54 58 L76 74','M20 20 L20 82 L84 82'] },
+        { hz: '生', py: 'shēng', es: 'estudiante / nacer', strokes: 5, paths: ['M32 20 Q24 38 16 50','M28 36 L78 36','M50 14 L50 82','M24 58 L76 58','M14 82 L86 82'] },
+        { hz: '英', py: 'yīng', es: 'inglés / flor', strokes: 8, paths: ['M18 24 L82 24','M36 14 L36 32','M64 14 L64 32','M26 42 L26 62','M26 42 L74 42 L74 62','M16 62 L84 62','M50 34 Q46 72 18 86','M50 62 Q66 76 84 86'] },
+        { hz: '文', py: 'wén', es: 'idioma / escritura', strokes: 4, paths: ['M46 14 L52 24','M16 32 L84 32','M66 32 Q50 66 18 84','M32 38 Q54 66 84 84'] },
+        { hz: '什', py: 'shén', es: 'qué (en 什么)', strokes: 4, paths: ['M36 16 Q26 38 14 54','M28 36 L28 86','M42 46 L86 46','M64 16 L64 88'] },
+        { hz: '么', py: 'me', es: 'partícula (什么)', strokes: 3, paths: ['M52 16 Q38 34 22 46','M52 38 Q34 58 22 76 L76 72','M66 58 L82 82'] }
+      ]
+    };
+
+    // =========================================================================
+    // INITIALIZATION & NAVIGATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      updateHeaderStats();
+      applyLevelUI();
+      renderAllModules();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    let persistTimer = null;
+    function persistState() {
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+          }
+        } catch (e) {
+          // Non-blocking
+        }
+      }, 250);
+    }
+
+    function setGlobalLevel(lvl) {
+      appState.level = lvl;
+      runtime.rpIndex = 0;
+      runtime.bldIndex = 0;
+      runtime.bldOrderPicked = [];
+      runtime.bldChecked = false;
+      runtime.rpAnswered = false;
+      runtime.shadowRevealed = {};
+      runtime.allShadowVisible = null;
+      runtime.writeCharIdx = 0;
+      runtime.writeQuizActive = false;
+      runtime.writeQuizStep = 0;
+      applyLevelUI();
+      renderAllModules();
+      updateHeaderStats();
+      persistState();
+    }
+
+    function applyLevelUI() {
+      ['bajo', 'medio', 'alto'].forEach(l => {
+        const btn = document.getElementById('lvl-' + l);
+        if (btn) btn.classList.toggle('is-active', appState.level === l);
+      });
+
+      const meta = {
+        bajo: {
+          title: '🌱 Nivel Bajo — Reconocimiento guiado',
+          desc: 'Pinyin y traducción visibles por defecto. Frases cortas para presentar a papá, mamá, hermanos e hijos con pistas claras en español.',
+          chip: 'Pinyin visible · 12 ítems por módulo',
+          name: 'Bajo'
+        },
+        medio: {
+          title: '🌿 Nivel Medio — Producción estructurada',
+          desc: 'Pinyin oculto por defecto (activable al toque). Oraciones completas del Diálogo 1 y 2 con 口/个, 谁/几/什么 y profesiones.',
+          chip: 'Pinyin al toque · 12 ítems por módulo',
+          name: 'Medio'
+        },
+        alto: {
+          title: '🔥 Nivel Alto — Inmersión y precisión',
+          desc: 'Caracteres solos sin pinyin ni traducción inicial. Estructuras compuestas con 的, 有/没有, 二 vs 两, 都, enumeración con 、/和 y sandhi de 一.',
+          chip: 'Solo Hanzi inicial · 12 ítems por módulo',
+          name: 'Alto'
+        }
+      }[appState.level];
+
+      const t = document.getElementById('level-brief-title');
+      const d = document.getElementById('level-brief-desc');
+      const c = document.getElementById('level-brief-chip');
+      const g = document.getElementById('gram-level-label');
+      const w = document.getElementById('write-lvl-name');
+      if (t) t.textContent = meta.title;
+      if (d) d.textContent = meta.desc;
+      if (c) c.textContent = meta.chip;
+      if (g) g.textContent = meta.name;
+      if (w) w.textContent = meta.name;
+    }
+
+    function switchTab(tabNum) {
+      appState.tab = tabNum;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById('tab-btn-' + i);
+        const panel = document.getElementById('panel-' + i);
+        if (btn) {
+          btn.classList.toggle('is-active', i === tabNum);
+          btn.setAttribute('aria-selected', i === tabNum ? 'true' : 'false');
+        }
+        if (panel) panel.classList.toggle('is-active', i === tabNum);
+      }
+      if (tabNum === 5) renderWritingBoard();
+      persistState();
+    }
+
+    function renderAllModules() {
+      renderShadowing();
+      renderRoleplay();
+      renderGrammarLab();
+      renderBuilder();
+      renderWritingBoard();
+    }
+
+    // =========================================================================
+    // GAMIFICATION, XP & ERROR QUEUE
+    // =========================================================================
+    function recordSuccess(itemId, xpGain) {
+      if (!appState.completedIds.includes(itemId)) {
+        appState.completedIds.push(itemId);
+        appState.xp += xpGain;
+      } else {
+        appState.xp += Math.max(2, Math.floor(xpGain / 2));
+      }
+      appState.streak += 1;
+      // Remove from error queue if previously missed
+      appState.errors = appState.errors.filter(e => e.id !== itemId);
+      updateHeaderStats();
+      persistState();
+    }
+
+    function recordError(itemObj) {
+      appState.streak = 0;
+      if (!appState.errors.some(e => e.id === itemObj.id)) {
+        appState.errors.push(itemObj);
+      }
+      updateHeaderStats();
+      persistState();
+    }
+
+    function updateHeaderStats() {
+      const xpEl = document.getElementById('stat-xp');
+      const stEl = document.getElementById('stat-streak');
+      const errBtn = document.getElementById('btn-error-queue');
+      const pFill = document.getElementById('level-progress-fill');
+      const pLbl = document.getElementById('level-progress-label');
+
+      if (xpEl) xpEl.textContent = appState.xp;
+      if (stEl) stEl.textContent = appState.streak;
+
+      const errCount = appState.errors.length;
+      if (errBtn) {
+        if (errCount === 0) {
+          errBtn.classList.remove('has-errors');
+          errBtn.textContent = '✨ Sin errores pendientes (0)';
+        } else {
+          errBtn.classList.add('has-errors');
+          errBtn.textContent = `🎯 Repasar mis errores (${errCount})`;
+        }
+      }
+
+      // Calculate level completion across Roleplay + Builder + Shadowing (36 items per level)
+      const lvl = appState.level;
+      const lvlIds = [
+        ...SHADOW_DATA[lvl].map(x => x.id),
+        ...ROLEPLAY_DATA[lvl].map(x => x.id),
+        ...BUILDER_DATA[lvl].map(x => x.id)
+      ];
+      const done = lvlIds.filter(id => appState.completedIds.includes(id)).length;
+      const pct = Math.round((done / lvlIds.length) * 100);
+      if (pFill) pFill.style.width = pct + '%';
+      if (pLbl) pLbl.textContent = `Progreso del nivel (${lvl}): ${done}/${lvlIds.length} (${pct}%)`;
+
+      renderErrorDrawerList();
+    }
+
+    function handleResetXP(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '¿Confirmar reinicio?';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reiniciar XP';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar XP';
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.completedIds = [];
+      appState.errors = [];
+      updateHeaderStats();
+      renderAllModules();
+      persistState();
+    }
+
+    function toggleErrorDrawer() {
+      const drawer = document.getElementById('error-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('is-open');
+      renderErrorDrawerList();
+    }
+
+    function clearErrorQueue() {
+      appState.errors = [];
+      updateHeaderStats();
+      persistState();
+    }
+
+    function renderErrorDrawerList() {
+      const list = document.getElementById('error-drawer-list');
+      if (!list) return;
+      if (appState.errors.length === 0) {
+        list.innerHTML = `<div class="feedback-box is-success">✨ Sin errores pendientes (0). ¡Excelente dominio de la Lección 2!</div>`;
+        return;
+      }
+      list.innerHTML = appState.errors.map(err => `
+        <div class="error-item-card">
+          <div style="display:grid; gap:0.2rem;">
+            <span class="tag-source">${escapeHtml(err.module)} · ${escapeHtml(err.level)}</span>
+            <div style="font-weight:700;">${escapeHtml(err.prompt)}</div>
+            <div class="hanzi-lg" style="color:var(--on-primary-container);">${escapeHtml(err.correctText)}</div>
+            ${err.pinyin ? `<div class="pinyin-txt">${escapeHtml(err.pinyin)}</div>` : ''}
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">${escapeHtml(err.explanation)}</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="speakMandarin('${escapeHtml(err.correctText).replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+            <button type="button" class="btn" onclick="dismissErrorItem('${escapeHtml(err.id)}')">✓ Dominado</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function dismissErrorItem(id) {
+      appState.errors = appState.errors.filter(e => e.id !== id);
+      updateHeaderStats();
+      persistState();
+    }
+
+    // =========================================================================
+    // MODULE 1: SHADOWING Y TONOS
+    // =========================================================================
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      document.getElementById('spd-06')?.classList.toggle('is-active', rate === 0.6);
+      document.getElementById('spd-08')?.classList.toggle('is-active', rate === 0.8);
+      document.getElementById('spd-10')?.classList.toggle('is-active', rate === 1.0);
+      persistState();
+    }
+
+    function defaultFieldVisible(field) {
+      if (appState.level === 'bajo') return true;
+      if (appState.level === 'medio') return field === 'es';
+      return false; // alto: both hidden initially
+    }
+
+    function isShadowFieldVisible(id, field) {
+      const key = id + '_' + field;
+      if (typeof runtime.shadowRevealed[key] === 'boolean') return runtime.shadowRevealed[key];
+      if (typeof runtime.allShadowVisible === 'boolean') return runtime.allShadowVisible;
+      return defaultFieldVisible(field);
+    }
+
+    function toggleShadowField(id, field) {
+      const key = id + '_' + field;
+      runtime.shadowRevealed[key] = !isShadowFieldVisible(id, field);
+      renderShadowing();
+    }
+
+    function toggleAllShadowHelpers() {
+      const items = SHADOW_DATA[appState.level];
+      const anyVisible = items.some(it => isShadowFieldVisible(it.id, 'py') || isShadowFieldVisible(it.id, 'es'));
+      const next = !anyVisible;
+      runtime.allShadowVisible = next;
+      items.forEach(it => {
+        runtime.shadowRevealed[it.id + '_py'] = next;
+        runtime.shadowRevealed[it.id + '_es'] = next;
+      });
+      renderShadowing();
+    }
+
+    function playShadowItem(id, hz) {
+      speakMandarin(hz);
+      recordSuccess(id, 5);
+      renderShadowing();
+    }
+
+    function renderShadowing() {
+      const grid = document.getElementById('shadow-grid');
+      if (!grid) return;
+      const items = SHADOW_DATA[appState.level];
+      grid.innerHTML = items.map((it, idx) => {
+        const showPy = isShadowFieldVisible(it.id, 'py');
+        const showEs = isShadowFieldVisible(it.id, 'es');
+        const practiced = appState.completedIds.includes(it.id);
+        return `
+          <article class="shadow-card ${practiced ? 'is-practiced' : ''}">
+            <div class="shadow-header">
+              <span class="tag-source">#${idx + 1} · ${escapeHtml(it.src)}</span>
+              <button type="button" class="btn btn-primary" style="min-height:40px; padding:0 0.85rem;" onclick="playShadowItem('${it.id}', '${escapeHtml(it.hz).replace(/'/g, "\\'")}')">
+                🔊 Escuchar
+              </button>
+            </div>
+            <div class="hanzi-xl">${escapeHtml(it.hz)}</div>
+            <div class="pinyin-txt ${showPy ? '' : 'is-hidden-field'}">${escapeHtml(it.py)}</div>
+            <div class="spanish-txt ${showEs ? '' : 'is-hidden-field'}">${escapeHtml(it.es)}</div>
+            <div class="shadow-toggles">
+              <button type="button" class="btn-xs" onclick="toggleShadowField('${it.id}', 'py')">
+                ${showPy ? '🙈 Ocultar Pinyin' : '👁️ Ver Pinyin'}
+              </button>
+              <button type="button" class="btn-xs" onclick="toggleShadowField('${it.id}', 'es')">
+                ${showEs ? '🙈 Ocultar Español' : '👁️ Ver Español'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // MODULE 2: ROLEPLAY POR TAREA
+    // =========================================================================
+    function moveRoleplay(delta) {
+      const list = ROLEPLAY_DATA[appState.level];
+      runtime.rpIndex = Math.max(0, Math.min(list.length - 1, runtime.rpIndex + delta));
+      runtime.rpAnswered = false;
+      renderRoleplay();
+    }
+
+    function renderRoleplay() {
+      const stage = document.getElementById('roleplay-stage');
+      const counter = document.getElementById('rp-counter');
+      const tag = document.getElementById('rp-context-tag');
+      const prevBtn = document.getElementById('rp-prev-btn');
+      const nextBtn = document.getElementById('rp-next-btn');
+      if (!stage) return;
+
+      const list = ROLEPLAY_DATA[appState.level];
+      const item = list[runtime.rpIndex];
+      if (counter) counter.textContent = `Turno ${runtime.rpIndex + 1} de ${list.length}`;
+      if (tag) tag.textContent = item.tag;
+      if (prevBtn) prevBtn.disabled = runtime.rpIndex === 0;
+      if (nextBtn) nextBtn.disabled = runtime.rpIndex === list.length - 1;
+
+      const showPy = appState.level === 'bajo';
+      const showEs = appState.level === 'bajo';
+
+      stage.innerHTML = `
+        <div class="dialogue-scene">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="speaker-badge">💬 ${escapeHtml(item.speaker)}</span>
+            <button type="button" class="btn btn-soft" style="min-height:38px;" onclick="speakMandarin('${escapeHtml(item.lineHz).replace(/'/g, "\\'")}')">
+              🔊 Escuchar turno
+            </button>
+          </div>
+          <div class="hanzi-xl">${escapeHtml(item.lineHz)}</div>
+          ${showPy && item.linePy ? `<div class="pinyin-txt">${escapeHtml(item.linePy)}</div>` : ''}
+          ${showEs && item.lineEs ? `<div class="spanish-txt">${escapeHtml(item.lineEs)}</div>` : ''}
+        </div>
+
+        <div>
+          <p style="margin:0; font-weight:800; color:var(--on-surface);">🎯 Tu misión: ${escapeHtml(item.prompt)}</p>
+          <div class="options-grid" id="rp-options">
+            ${item.options.map((opt, idx) => `
+              <button type="button" class="option-btn" id="rp-opt-${idx}" onclick="chooseRoleplayOption(${idx})">
+                <span class="hanzi-lg">${escapeHtml(opt.hz)}</span>
+                ${appState.level === 'bajo' ? `<span class="pinyin-txt" style="font-size:0.875rem;">${escapeHtml(opt.py)}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const rpFb = document.getElementById('rp-feedback');
+      if (rpFb) rpFb.innerHTML = '';
+    }
+
+    function chooseRoleplayOption(idx) {
+      const list = ROLEPLAY_DATA[appState.level];
+      const item = list[runtime.rpIndex];
+      const chosen = item.options[idx];
+      const fb = document.getElementById('rp-feedback');
+      if (!fb || !chosen) return;
+
+      item.options.forEach((o, i) => {
+        const btn = document.getElementById('rp-opt-' + i);
+        if (!btn) return;
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (i === idx) btn.classList.add(chosen.ok ? 'is-correct' : 'is-wrong');
+      });
+
+      const correctOpt = item.options.find(o => o.ok);
+      if (chosen.ok) {
+        speakMandarin(chosen.hz);
+        recordSuccess(item.id, 15);
+        fb.innerHTML = `
+          ${createCorrectBannerHTML(chosen.hz, chosen.py, chosen.es)}
+          <div class="feedback-box is-success">${escapeHtml(chosen.why)}</div>
+        `;
+      } else {
+        recordError({
+          id: item.id,
+          module: 'Roleplay',
+          level: appState.level,
+          prompt: item.prompt,
+          correctText: correctOpt.hz,
+          pinyin: correctOpt.py,
+          explanation: correctOpt.why
+        });
+        fb.innerHTML = `
+          <div class="feedback-box is-error">
+            <strong>❌ Revisa esta opción:</strong> ${escapeHtml(chosen.why)}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MODULE 3: GRAMMAR LAB (7 POINTS)
+    // =========================================================================
+    function toggleGrammarCard(gid) {
+      runtime.grammarOpen[gid] = !runtime.grammarOpen[gid];
+      const el = document.getElementById('gcard-' + gid);
+      if (el) el.classList.toggle('is-open', !!runtime.grammarOpen[gid]);
+    }
+
+    function toggleAllGrammar() {
+      const anyOpen = GRAMMAR_POINTS.some(g => runtime.grammarOpen[g.id]);
+      GRAMMAR_POINTS.forEach(g => { runtime.grammarOpen[g.id] = !anyOpen; });
+      renderGrammarLab();
+    }
+
+    function renderGrammarLab() {
+      const container = document.getElementById('grammar-accordion');
+      if (!container) return;
+      const lvl = appState.level;
+
+      container.innerHTML = GRAMMAR_POINTS.map(g => {
+        const isOpen = !!runtime.grammarOpen[g.id];
+        const qText = g.check.q[lvl];
+        const mcState = runtime.grammarMiniChecked[g.id];
+        const correctOpt = g.check.opts.find(o => o.ok);
+        return `
+          <article class="grammar-card ${isOpen ? 'is-open' : ''}" id="gcard-${g.id}">
+            <button type="button" class="grammar-trigger" onclick="toggleGrammarCard('${g.id}')">
+              <span>${escapeHtml(g.title)}</span>
+              <span aria-hidden="true">${isOpen ? '▲' : '▼'}</span>
+            </button>
+            <div class="grammar-body">
+              <div class="formula-box">
+                📐 Fórmula: ${escapeHtml(g.formula)}
+              </div>
+              <p style="margin:0; color:var(--on-surface);">${escapeHtml(g.rule[lvl])}</p>
+              <div class="error-alert-box">${escapeHtml(g.errorCommon)}</div>
+              <div class="example-list">
+                ${g.examples.map(ex => `
+                  <div class="example-item">
+                    <div>
+                      <div class="hanzi-lg">${escapeHtml(ex.hz)}</div>
+                      ${lvl !== 'alto' ? `<div class="pinyin-txt">${escapeHtml(ex.py)}</div>` : ''}
+                      <div class="spanish-txt">${escapeHtml(ex.es)}</div>
+                    </div>
+                    <button type="button" class="btn btn-soft" onclick="speakMandarin('${escapeHtml(ex.hz).replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="mini-check-box">
+                <strong>⚡ Mini-Check (1 clic): ${escapeHtml(qText)}</strong>
+                <div class="btn-group">
+                  ${g.check.opts.map((opt, idx) => `
+                    <button type="button" class="btn ${mcState === idx ? (opt.ok ? 'btn-primary' : '') : ''}"
+                      onclick="answerGrammarMiniCheck('${g.id}', ${idx})">
+                      ${escapeHtml(opt.hz)}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="gmc-fb-${g.id}">
+                  ${typeof mcState === 'number' ? (
+                    g.check.opts[mcState].ok
+                      ? createCorrectBannerHTML(correctOpt.hz, correctOpt.py, correctOpt.es)
+                      : `<div class="feedback-box is-error">❌ ${escapeHtml(g.check.opts[mcState].es)}</div>`
+                  ) : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function answerGrammarMiniCheck(gid, idx) {
+      const g = GRAMMAR_POINTS.find(x => x.id === gid);
+      if (!g) return;
+      const opt = g.check.opts[idx];
+      runtime.grammarMiniChecked[gid] = idx;
+      const fb = document.getElementById('gmc-fb-' + gid);
+      if (opt.ok) {
+        speakMandarin(opt.hz);
+        recordSuccess('gram_' + gid + '_' + appState.level, 10);
+        if (fb) fb.innerHTML = createCorrectBannerHTML(opt.hz, opt.py, opt.es);
+      } else {
+        const correctOpt = g.check.opts.find(o => o.ok);
+        recordError({
+          id: 'gram_' + gid + '_' + appState.level,
+          module: 'Lab de Gramática',
+          level: appState.level,
+          prompt: g.check.q[appState.level],
+          correctText: correctOpt.hz,
+          pinyin: correctOpt.py,
+          explanation: g.errorCommon
+        });
+        if (fb) fb.innerHTML = `<div class="feedback-box is-error">❌ Incorrecto: ${escapeHtml(opt.es)}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // MODULE 4: SENTENCE BUILDER & ERROR DIAGNOSIS
+    // =========================================================================
+    function moveBuilder(delta) {
+      const list = BUILDER_DATA[appState.level];
+      runtime.bldIndex = Math.max(0, Math.min(list.length - 1, runtime.bldIndex + delta));
+      runtime.bldOrderPicked = [];
+      runtime.bldChecked = false;
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const stage = document.getElementById('builder-stage');
+      const counter = document.getElementById('bld-counter');
+      const typeTag = document.getElementById('bld-type-tag');
+      const prevBtn = document.getElementById('bld-prev-btn');
+      const nextBtn = document.getElementById('bld-next-btn');
+      if (!stage) return;
+
+      const list = BUILDER_DATA[appState.level];
+      const item = list[runtime.bldIndex];
+      if (counter) counter.textContent = `Ejercicio ${runtime.bldIndex + 1} de ${list.length}`;
+      if (typeTag) typeTag.textContent = item.type === 'order' ? '🧩 Ordenar bloques' : '🛠️ Diagnóstico de error';
+      if (prevBtn) prevBtn.disabled = runtime.bldIndex === 0;
+      if (nextBtn) nextBtn.disabled = runtime.bldIndex === list.length - 1;
+
+      const bldFb = document.getElementById('bld-feedback');
+      if (bldFb) bldFb.innerHTML = '';
+      if (item.type === 'order') {
+        // Deterministic shuffle by index so options don't start solved
+        const indexed = item.tokens.map((t, i) => ({ t, i }));
+        const shuffled = [...indexed].sort((a, b) => ((a.i * 7 + runtime.bldIndex) % 5) - ((b.i * 7 + runtime.bldIndex) % 5));
+
+        stage.innerHTML = `
+          <div style="display:grid; gap:var(--space-md);">
+            <h3 style="margin:0; font-size:1.1rem;">${escapeHtml(item.prompt)}</h3>
+            <div>
+              <span style="font-size:0.8125rem; font-weight:700; color:var(--on-surface-variant);">Tu oración (toca un bloque para quitarlo):</span>
+              <div class="drop-zone" id="bld-drop-zone">
+                ${runtime.bldOrderPicked.length === 0
+                  ? `<span style="color:var(--on-muted); font-size:0.9rem;">Toca los bloques de abajo en el orden correcto…</span>`
+                  : runtime.bldOrderPicked.map((tokIdx, pos) => `
+                    <button type="button" class="word-chip" onclick="removeOrderToken(${pos})">${escapeHtml(item.tokens[tokIdx])}</button>
+                  `).join('')}
+              </div>
+            </div>
+            <div>
+              <span style="font-size:0.8125rem; font-weight:700; color:var(--on-surface-variant);">Banco de bloques:</span>
+              <div class="word-bank">
+                ${shuffled.map(obj => {
+                  const used = runtime.bldOrderPicked.includes(obj.i);
+                  return `<button type="button" class="word-chip ${used ? 'is-used' : ''}" onclick="pickOrderToken(${obj.i})">${escapeHtml(obj.t)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" onclick="checkOrderExercise()">✓ Comprobar oración</button>
+              <button type="button" class="btn" onclick="clearOrderTokens()">↺ Limpiar</button>
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div style="display:grid; gap:var(--space-md);">
+            <h3 style="margin:0; font-size:1.1rem;">${escapeHtml(item.prompt)}</h3>
+            <div class="error-alert-box">
+              <strong>Oración con error:</strong> <span class="hanzi-lg">${escapeHtml(item.badSentence)}</span>
+            </div>
+            <div class="options-grid">
+              ${item.options.map((opt, idx) => `
+                <button type="button" class="option-btn" id="bld-err-opt-${idx}" onclick="checkErrorDiagnosis(${idx})">
+                  <span class="hanzi-lg">${escapeHtml(opt.hz)}</span>
+                  ${appState.level === 'bajo' ? `<span class="pinyin-txt" style="font-size:0.85rem;">${escapeHtml(opt.py)}</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function pickOrderToken(tokIdx) {
+      if (!runtime.bldOrderPicked.includes(tokIdx)) {
+        runtime.bldOrderPicked.push(tokIdx);
+        renderBuilder();
+      }
+    }
+
+    function removeOrderToken(pos) {
+      runtime.bldOrderPicked.splice(pos, 1);
+      renderBuilder();
+    }
+
+    function clearOrderTokens() {
+      runtime.bldOrderPicked = [];
+      renderBuilder();
+    }
+
+    function checkOrderExercise() {
+      const item = BUILDER_DATA[appState.level][runtime.bldIndex];
+      const fb = document.getElementById('bld-feedback');
+      if (!fb) return;
+
+      const built = runtime.bldOrderPicked.map(i => item.tokens[i]).join('');
+      const cleanBuilt = built.replace(/[：，。？！?!,\s]/g, '');
+      const cleanTarget = item.answer.replace(/[：，。？！?!,\s]/g, '');
+
+      if (cleanBuilt === cleanTarget) {
+        speakMandarin(item.answer);
+        recordSuccess(item.id, 15);
+        fb.innerHTML = `
+          ${createCorrectBannerHTML(item.answer, item.py, item.es)}
+          <div class="feedback-box is-success">${escapeHtml(item.explain)}</div>
+        `;
+      } else {
+        recordError({
+          id: item.id,
+          module: 'Constructor',
+          level: appState.level,
+          prompt: item.prompt,
+          correctText: item.answer,
+          pinyin: item.py,
+          explanation: item.explain
+        });
+        fb.innerHTML = `
+          <div class="feedback-box is-error">
+            <strong>❌ El orden aún no es correcto.</strong> Pista: ${escapeHtml(item.explain)}
+          </div>
+        `;
+      }
+    }
+
+    function checkErrorDiagnosis(idx) {
+      const item = BUILDER_DATA[appState.level][runtime.bldIndex];
+      const chosen = item.options[idx];
+      const fb = document.getElementById('bld-feedback');
+      if (!fb || !chosen) return;
+
+      item.options.forEach((o, i) => {
+        const btn = document.getElementById('bld-err-opt-' + i);
+        if (!btn) return;
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (i === idx) btn.classList.add(chosen.ok ? 'is-correct' : 'is-wrong');
+      });
+
+      const correctOpt = item.options.find(o => o.ok);
+      if (chosen.ok) {
+        speakMandarin(chosen.hz);
+        recordSuccess(item.id, 15);
+        fb.innerHTML = `
+          ${createCorrectBannerHTML(chosen.hz, chosen.py, '')}
+          <div class="feedback-box is-success">${escapeHtml(item.explain)}</div>
+        `;
+      } else {
+        recordError({
+          id: item.id,
+          module: 'Diagnóstico',
+          level: appState.level,
+          prompt: item.prompt,
+          correctText: correctOpt.hz,
+          pinyin: correctOpt.py,
+          explanation: item.explain
+        });
+        fb.innerHTML = `
+          <div class="feedback-box is-error">
+            <strong>❌ No corrige el problema principal.</strong> ${escapeHtml(item.explain)}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MODULE 5: WRITING BOARD (米字格 SELF-CONTAINED STROKE ANIMATION & QUIZ)
+    // =========================================================================
+    function getCurrentCharData() {
+      const list = WRITING_DATA[appState.level];
+      return list[runtime.writeCharIdx] || list[0];
+    }
+
+    function selectWriteChar(idx) {
+      runtime.writeCharIdx = idx;
+      runtime.writeQuizStep = 0;
+      clearCanvasDraw();
+      renderWritingBoard();
+      animateCurrentChar();
+    }
+
+    function renderWritingBoard() {
+      const grid = document.getElementById('char-selector-grid');
+      const idxBadge = document.getElementById('write-char-idx');
+      const list = WRITING_DATA[appState.level];
+      const cur = getCurrentCharData();
+
+      if (idxBadge) idxBadge.textContent = `${runtime.writeCharIdx + 1} / ${list.length}`;
+      if (grid) {
+        grid.innerHTML = list.map((ch, idx) => `
+          <button type="button" class="char-tile ${idx === runtime.writeCharIdx ? 'is-active' : ''}" onclick="selectWriteChar(${idx})">
+            <span class="char-tile-hz">${escapeHtml(ch.hz)}</span>
+            <span class="char-tile-py">${escapeHtml(ch.py)}</span>
+          </button>
+        `).join('');
+      }
+
+      const hzEl = document.getElementById('wm-hanzi');
+      const pyEl = document.getElementById('wm-pinyin');
+      const esEl = document.getElementById('wm-meaning');
+      const stEl = document.getElementById('wm-strokes');
+      if (hzEl) hzEl.textContent = cur.hz;
+      if (pyEl) pyEl.textContent = cur.py;
+      if (esEl) esEl.textContent = cur.es;
+      if (stEl) stEl.textContent = String(cur.strokes);
+
+      drawStrokeSVG(runtime.writeQuizActive ? runtime.writeQuizStep : cur.paths.length);
+      setupCanvasEvents();
+    }
+
+    function drawStrokeSVG(doneCount) {
+      const svg = document.getElementById('mizige-stroke-svg');
+      if (!svg) return;
+      const cur = getCurrentCharData();
+      let html = '';
+
+      if (runtime.writeOutline) {
+        cur.paths.forEach(d => {
+          html += `<path d="${d}" class="stroke-guide-path" />`;
+        });
+      }
+
+      for (let i = 0; i < Math.min(doneCount, cur.paths.length); i++) {
+        html += `<path d="${cur.paths[i]}" class="stroke-done-path" />`;
+      }
+      svg.innerHTML = html;
+    }
+
+    function animateCurrentChar() {
+      if (runtime.animTimer) clearInterval(runtime.animTimer);
+      runtime.writeQuizActive = false;
+      const qBtn = document.getElementById('btn-quiz-mode');
+      if (qBtn) qBtn.textContent = '✍️ Practicar';
+      clearCanvasDraw();
+
+      const cur = getCurrentCharData();
+      const svg = document.getElementById('mizige-stroke-svg');
+      const fb = document.getElementById('write-feedback');
+      if (!svg) return;
+
+      let step = 0;
+      const renderStep = () => {
+        let html = '';
+        if (runtime.writeOutline) {
+          cur.paths.forEach(d => { html += `<path d="${d}" class="stroke-guide-path" />`; });
+        }
+        for (let i = 0; i < step; i++) {
+          html += `<path d="${cur.paths[i]}" class="stroke-done-path" />`;
+        }
+        if (step < cur.paths.length) {
+          const activeD = cur.paths[step];
+          const num = step + 1;
+          html += `<path d="${activeD}" class="stroke-anim-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.45s" fill="freeze" />
+          </path>`;
+          if (fb) fb.innerHTML = `Animando trazo <strong>${num}</strong> de <strong>${cur.strokes}</strong> para <strong>${escapeHtml(cur.hz)}</strong> (${escapeHtml(cur.py)}).`;
+          step++;
+        } else {
+          clearInterval(runtime.animTimer);
+          runtime.animTimer = null;
+          if (fb) fb.innerHTML = `✅ Animación completa (${cur.strokes} trazos). Toca <strong>✍️ Practicar</strong> para dibujarlo tú mismo.`;
+        }
+        svg.innerHTML = html;
+      };
+
+      renderStep();
+      runtime.animTimer = setInterval(renderStep, 520);
+    }
+
+    function repeatCurrentChar() {
+      animateCurrentChar();
+    }
+
+    function toggleWriteOutline() {
+      runtime.writeOutline = !runtime.writeOutline;
+      const btn = document.getElementById('btn-outline-toggle');
+      if (btn) btn.textContent = runtime.writeOutline ? '👁️ Ocultar silueta' : '👁️ Mostrar silueta';
+      const cur = getCurrentCharData();
+      drawStrokeSVG(runtime.writeQuizActive ? runtime.writeQuizStep : cur.paths.length);
+    }
+
+    function toggleWriteQuiz() {
+      if (runtime.animTimer) { clearInterval(runtime.animTimer); runtime.animTimer = null; }
+      runtime.writeQuizActive = !runtime.writeQuizActive;
+      runtime.writeQuizStep = 0;
+      clearCanvasDraw();
+      const btn = document.getElementById('btn-quiz-mode');
+      const fb = document.getElementById('write-feedback');
+      const cur = getCurrentCharData();
+
+      if (runtime.writeQuizActive) {
+        if (btn) btn.textContent = '⏹️ Salir de práctica';
+        drawStrokeSVG(0);
+        if (fb) fb.innerHTML = `✍️ Modo práctica activo: dibuja el trazo <strong>1</strong> de <strong>${cur.strokes}</strong> sobre la cuadrícula 米字格.`;
+      } else {
+        if (btn) btn.textContent = '✍️ Practicar';
+        drawStrokeSVG(cur.paths.length);
+        if (fb) fb.textContent = `Modo observación activo.`;
+      }
+    }
+
+    function speakCurrentChar() {
+      const cur = getCurrentCharData();
+      speakMandarin(cur.hz);
+    }
+
+    function clearCanvasDraw() {
+      const canvas = document.getElementById('mizige-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function getPathEndpoints(d) {
+      const nums = d.match(/-?\d+(\.\d+)?/g);
+      if (!nums || nums.length < 4) return { x1: 50, y1: 50, x2: 50, y2: 50 };
+      return {
+        x1: parseFloat(nums[0]),
+        y1: parseFloat(nums[1]),
+        x2: parseFloat(nums[nums.length - 2]),
+        y2: parseFloat(nums[nums.length - 1])
+      };
+    }
+
+    let canvasBound = false;
+    function setupCanvasEvents() {
+      const canvas = document.getElementById('mizige-canvas');
+      if (!canvas || canvasBound) return;
+      canvasBound = true;
+      const ctx = canvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * 300,
+          y: ((clientY - rect.top) / rect.height) * 300
+        };
+      };
+
+      const startDraw = (e) => {
+        if (!runtime.writeQuizActive) return;
+        e.preventDefault();
+        runtime.writeDrawing = true;
+        const pt = getPos(e);
+        runtime.writePoints = [pt];
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!runtime.writeDrawing || !runtime.writeQuizActive) return;
+        e.preventDefault();
+        const pt = getPos(e);
+        runtime.writePoints.push(pt);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      };
+
+      const endDraw = () => {
+        if (!runtime.writeDrawing || !runtime.writeQuizActive) return;
+        runtime.writeDrawing = false;
+        validateDrawnStroke();
+      };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function validateDrawnStroke() {
+      clearCanvasDraw();
+      const cur = getCurrentCharData();
+      const fb = document.getElementById('write-feedback');
+      if (runtime.writePoints.length < 2) return;
+
+      const targetPath = cur.paths[runtime.writeQuizStep];
+      const ep = getPathEndpoints(targetPath);
+      const pStart = runtime.writePoints[0];
+      const pEnd = runtime.writePoints[runtime.writePoints.length - 1];
+
+      // Convert 300x300 canvas coords to 100x100 SVG space
+      const sx = pStart.x / 3, sy = pStart.y / 3;
+      const ex = pEnd.x / 3, ey = pEnd.y / 3;
+
+      const distStart = Math.hypot(sx - ep.x1, sy - ep.y1);
+      const distEnd = Math.hypot(ex - ep.x2, ey - ep.y2);
+
+      // Generous tablet-friendly tolerance
+      if (distStart < 38 && distEnd < 42) {
+        runtime.writeQuizStep += 1;
+        drawStrokeSVG(runtime.writeQuizStep);
+        if (runtime.writeQuizStep >= cur.paths.length) {
+          speakMandarin(cur.hz);
+          recordSuccess('write_' + cur.hz, 10);
+          if (fb) fb.innerHTML = `✅ ¡Excelente! Completaste <strong>${escapeHtml(cur.hz)}</strong> (${escapeHtml(cur.py)} — ${escapeHtml(cur.es)}).`;
+          runtime.writeQuizActive = false;
+          const btn = document.getElementById('btn-quiz-mode');
+          if (btn) btn.textContent = '✍️ Practicar';
+        } else {
+          if (fb) fb.innerHTML = `✅ Trazo ${runtime.writeQuizStep} correcto. Dibuja el trazo <strong>${runtime.writeQuizStep + 1}</strong> de ${cur.strokes}.`;
+        }
+      } else {
+        if (fb) fb.innerHTML = `❌ Intenta seguir la dirección del trazo <strong>${runtime.writeQuizStep + 1}</strong> (activa la silueta si necesitas guía).`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
