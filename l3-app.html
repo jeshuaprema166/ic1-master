@@ -1,0 +1,3459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="artifact-type" content="tool" />
+  <meta name="design-style" content="terracotta" />
+  <title>IC1 Lección 3: Fechas y Hora (时间) — Studio Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #faf8f4;
+      --surface-warm: #fff7ed;
+      --border: #e7e2d8;
+      --border-strong: #d6cfc2;
+      --border-warm: #fed7aa;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-soft: #78716c;
+      --primary: #c2410c;
+      --primary-vibrant: #ea580c;
+      --primary-hover: #9a3412;
+      --on-primary: #ffffff;
+      --pill-dark: #1c1917;
+      --pill-dark-hover: #292524;
+      --positive: #15803d;
+      --positive-bg: #f0fdf4;
+      --positive-border: #86efac;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --grid-line: #e5ded1;
+      --grid-diag: #efe9de;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --shadow-md: 0 6px 18px rgba(28, 25, 23, 0.08);
+      --focus-ring: rgba(234, 88, 12, 0.4);
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hanzi: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Fixed Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-3) var(--space-5);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background-color: var(--pill-dark);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-pill);
+      min-height: 44px;
+      transition: background-color 0.18s var(--ease-out);
+    }
+
+    .back-pill:hover {
+      background-color: var(--pill-dark-hover);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title strong {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .level-switcher {
+      display: inline-flex;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: var(--space-1);
+      border-radius: var(--radius-pill);
+      gap: var(--space-1);
+    }
+
+    .level-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-pill);
+      min-height: 40px;
+      transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+    }
+
+    .level-btn:hover {
+      color: var(--ink);
+      background-color: var(--border);
+    }
+
+    .level-btn.active {
+      background-color: var(--primary-vibrant);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border-warm);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      min-height: 38px;
+    }
+
+    .stat-pill.neutral {
+      background-color: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--ink-muted);
+    }
+
+    .stat-pill.error-btn {
+      cursor: pointer;
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .stat-pill.clean-btn {
+      background-color: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      min-height: 38px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    .reset-btn.confirming {
+      background-color: var(--error);
+      color: var(--on-primary);
+      border-color: var(--error);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-5);
+    }
+
+    /* Level Context Banner */
+    .level-banner {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-vibrant);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .level-banner-info h1 {
+      margin: 0 0 2px 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .level-banner-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .progress-wrap {
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary-vibrant);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease-out);
+    }
+
+    /* Error Review Drawer */
+    .error-drawer {
+      background-color: var(--surface);
+      border: 2px solid var(--error-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+      box-shadow: var(--shadow-md);
+    }
+
+    .error-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .error-drawer-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--error);
+    }
+
+    .error-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .error-card {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .error-card-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .error-card-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* 5 Module Navigation Tabs */
+    .module-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-2);
+      min-height: 64px;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+      transition: background-color 0.18s var(--ease-out), border-color 0.18s, color 0.18s, transform 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-vibrant);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background-color: var(--surface-warm);
+      border-color: var(--primary-vibrant);
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.14);
+    }
+
+    .tab-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    /* Shared Module Card Styles */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: var(--space-2) var(--space-4);
+      min-height: 44px;
+      transition: background-color 0.16s, border-color 0.16s, color 0.16s;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-vibrant);
+      border-color: var(--primary-vibrant);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-warm {
+      background-color: var(--surface-warm);
+      border-color: var(--border-warm);
+      color: var(--primary);
+    }
+
+    .btn-warm:hover {
+      background-color: var(--border-warm);
+    }
+
+    .btn-audio {
+      background-color: var(--surface-warm);
+      border-color: var(--border-warm);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-audio:hover {
+      background-color: var(--primary-vibrant);
+      color: var(--on-primary);
+      border-color: var(--primary-vibrant);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .hanzi-lg {
+      font-family: var(--font-hanzi);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .hanzi-md {
+      font-family: var(--font-hanzi);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pinyin-text {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .spanish-text {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Correct Sentence Green Highlight Box (Transversal Audio Rule) */
+    .correct-sentence-box {
+      background-color: var(--positive-bg);
+      border: 2px solid var(--positive-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-top: var(--space-3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .correct-sentence-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .correct-sentence-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--positive);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .correct-sentence-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    .error-feedback-box {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-top: var(--space-3);
+      color: var(--error);
+      font-size: 0.92rem;
+    }
+
+    /* Tab 1: Shadowing Grid */
+    .shadowing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .shadow-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .shadow-card.practiced {
+      border-color: var(--positive-border);
+      background-color: var(--positive-bg);
+    }
+
+    .shadow-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+    }
+
+    .hidden-slot {
+      display: inline-block;
+      background-color: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    .shadow-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-1);
+    }
+
+    /* Tab 2: Roleplay */
+    .roleplay-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .dialogue-bubble {
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      background-color: var(--primary-vibrant);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: var(--space-2);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.16s, background-color 0.16s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary-vibrant);
+      background-color: var(--surface-warm);
+    }
+
+    .choice-btn.is-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    .choice-btn.is-wrong {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .turn-sidebar {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .turn-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .turn-pill {
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .turn-pill.current {
+      border-color: var(--primary-vibrant);
+      background-color: var(--surface-warm);
+      color: var(--primary);
+    }
+
+    .turn-pill.done {
+      border-color: var(--positive);
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Tab 3: Grammar Lab */
+    .grammar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .grammar-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .grammar-header {
+      width: 100%;
+      border: none;
+      background-color: var(--surface);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      text-align: left;
+      min-height: 60px;
+    }
+
+    .grammar-header:hover {
+      background-color: var(--surface-subtle);
+    }
+
+    .grammar-header-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .grammar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border-warm);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .grammar-body {
+      padding: 0 var(--space-5) var(--space-5);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .formula-box {
+      background-color: var(--surface-warm);
+      border: 2px solid var(--primary-vibrant);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      margin-top: var(--space-4);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .error-alert {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .example-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .minicheck-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .minicheck-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .culture-note {
+      margin-top: var(--space-5);
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+    }
+
+    /* Tab 4: Sentence Builder & Error Diagnosis */
+    .builder-zone {
+      background-color: var(--surface-subtle);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      margin: var(--space-4) 0;
+    }
+
+    .token-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .word-chip {
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      min-height: 44px;
+      font-family: var(--font-hanzi);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, border-color 0.12s, background-color 0.12s;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      border-color: var(--primary-vibrant);
+      transform: translateY(-1px);
+    }
+
+    .word-chip.placed {
+      background-color: var(--surface-warm);
+      border-color: var(--primary-vibrant);
+      color: var(--primary);
+    }
+
+    .word-chip:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .word-chip small {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Tab 5: Writing Board */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .char-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .char-tile {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: var(--radius-sm);
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-hanzi);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      position: relative;
+    }
+
+    .char-tile small {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .char-tile.active {
+      background-color: var(--surface-warm);
+      border: 2px solid var(--primary-vibrant);
+      color: var(--primary);
+    }
+
+    .char-tile.mastered::after {
+      content: '✓';
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 0.7rem;
+      color: var(--positive);
+      font-weight: 800;
+    }
+
+    .board-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .char-info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-4);
+      width: 100%;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .char-info-item {
+      text-align: center;
+    }
+
+    .char-info-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .char-info-item strong {
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .mizige-box {
+      width: min(320px, 100%);
+      aspect-ratio: 1 / 1;
+      position: relative;
+      background-color: var(--surface);
+      border: 3px solid var(--primary-vibrant);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .mizige-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mizige-ghost-glyph {
+      font-family: var(--font-hanzi);
+      font-size: 76px;
+      font-weight: 400;
+      fill: var(--border);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .stroke-path-guide {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stroke-path-active {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stroke-path-quiz-done {
+      fill: none;
+      stroke: var(--positive);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stroke-path-quiz-hint {
+      fill: none;
+      stroke: var(--primary-vibrant);
+      stroke-width: 4;
+      stroke-dasharray: 4 4;
+      stroke-linecap: round;
+    }
+
+    .user-draw-path {
+      fill: none;
+      stroke: var(--primary-vibrant);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    .quiz-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 24px;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .speech-toast {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--primary);
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border-warm);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .roleplay-shell, .writing-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .module-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .workspace {
+        padding: var(--space-3);
+      }
+      .module-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .shadowing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topbar-left, .topbar-stats {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Barra principal de navegación y dificultad">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-pill" href="bloque-a.html">← Bloque A</a>
+        <div class="brand-title">
+          <strong>IC1 · Lección 3: Fechas y Hora (时间)</strong>
+          <span>Diálogos 1 y 2 · 高文中, 白英爱 y 王朋</span>
+        </div>
+      </div>
+
+      <div class="level-switcher" role="group" aria-label="Selector global de dificultad">
+        <button type="button" class="level-btn" id="lvlBtn-bajo" onclick="setGlobalLevel('bajo')">🌱 Bajo</button>
+        <button type="button" class="level-btn" id="lvlBtn-medio" onclick="setGlobalLevel('medio')">🌿 Medio</button>
+        <button type="button" class="level-btn" id="lvlBtn-alto" onclick="setGlobalLevel('alto')">🔥 Alto</button>
+      </div>
+
+      <div class="topbar-stats">
+        <span class="stat-pill" id="xpDisplay">⚡ 0 XP</span>
+        <span class="stat-pill neutral" id="streakDisplay">🔥 Racha: 0</span>
+        <button type="button" class="stat-pill clean-btn" id="errorQueueBtn" onclick="toggleErrorDrawer()">✨ Sin errores pendientes (0)</button>
+        <button type="button" class="reset-btn" id="resetXpBtn" onclick="handleResetXp()">Reiniciar XP</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <section class="level-banner" aria-live="polite">
+      <div class="level-banner-info">
+        <h1 id="levelTitle">Nivel Bajo · Reconocimiento Guiado</h1>
+        <p id="levelDesc">Pinyin y traducción visibles por defecto, fechas básicas, horas exactas/media hora y edades.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progreso del nivel</span>
+          <span id="levelProgressText">0 / 48</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="levelProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="error-drawer" id="errorDrawer" style="display: none;" aria-label="Cola de errores pendientes">
+      <div class="error-drawer-header">
+        <h2>🔁 Repaso Inteligente — Cola de Errores</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="clearAllErrors()">Marcar todo repasado</button>
+          <button type="button" class="btn btn-sm" onclick="toggleErrorDrawer()">Cerrar</button>
+        </div>
+      </div>
+      <div class="error-list" id="errorList"></div>
+    </section>
+
+    <div class="module-tabs" role="tablist" aria-label="Submódulos de aprendizaje">
+      <button type="button" role="tab" class="tab-btn active" id="tabBtn-shadowing" onclick="switchTab('shadowing')">
+        <span class="tab-icon">🎧</span>
+        <span>Shadowing y Tonos</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-roleplay" onclick="switchTab('roleplay')">
+        <span class="tab-icon">🎭</span>
+        <span>Roleplay por Tarea</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-grammar" onclick="switchTab('grammar')">
+        <span class="tab-icon">📐</span>
+        <span>Laboratorio Gramática</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-builder" onclick="switchTab('builder')">
+        <span class="tab-icon">🏗️</span>
+        <span>Constructor y Errores</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-writing" onclick="switchTab('writing')">
+        <span class="tab-icon">✍️</span>
+        <span>Pizarra de Escritura</span>
+      </button>
+    </div>
+
+    <!-- SUBMODULE 1: SHADOWING -->
+    <section id="panel-shadowing" class="card" role="tabpanel" aria-labelledby="tabBtn-shadowing">
+      <div class="module-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px 0; font-size:1.15rem;">🎧 Shadowing y Tonos — Inmersión Auditiva</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Escucha la pronunciación nativa en mandarín (zh-CN), ajusta la velocidad y repite en voz alta.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="level-switcher" role="group" aria-label="Velocidad de audio">
+            <button type="button" class="level-btn" id="speed-0.6" onclick="setSpeechRate(0.6)">0.6x</button>
+            <button type="button" class="level-btn active" id="speed-0.8" onclick="setSpeechRate(0.8)">0.8x</button>
+            <button type="button" class="level-btn" id="speed-1.0" onclick="setSpeechRate(1.0)">1.0x</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="toggleAllPinyinBtn" onclick="toggleAllShadowPinyin()">Mostrar/Ocultar Pinyin</button>
+          <button type="button" class="btn btn-sm" id="toggleAllTransBtn" onclick="toggleAllShadowTrans()">Mostrar/Ocultar Traducción</button>
+        </div>
+      </div>
+      <div id="speechStatusArea" style="margin-bottom:12px;"></div>
+      <div class="shadowing-grid" id="shadowingGrid"></div>
+    </section>
+
+    <!-- SUBMODULE 2: ROLEPLAY -->
+    <section id="panel-roleplay" class="card" style="display:none;" role="tabpanel" aria-labelledby="tabBtn-roleplay">
+      <div class="module-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px 0; font-size:1.15rem;">🎭 Roleplay por Tarea — Fechas, Cumpleaños e Invitaciones</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Turnos 1–6: Diálogo 1 (高文中 y 白英爱) · Turnos 7–12: Diálogo 2 (王朋 y 白英爱).</p>
+        </div>
+        <span class="stat-pill" id="roleplayCounter">Turno 1 / 12</span>
+      </div>
+      <div class="roleplay-shell">
+        <div id="roleplayMain"></div>
+        <aside class="turn-sidebar">
+          <strong style="font-size:0.9rem;">Mapa de la Misión (12 turnos)</strong>
+          <p style="font-size:0.8rem; color:var(--ink-muted); margin:4px 0 0 0;">Selecciona cualquier turno para practicar o avanza paso a paso.</p>
+          <div class="turn-pills" id="roleplayTurnPills"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SUBMODULE 3: GRAMMAR LAB -->
+    <section id="panel-grammar" class="card" style="display:none;" role="tabpanel" aria-labelledby="tabBtn-grammar">
+      <div class="module-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px 0; font-size:1.15rem;">📐 Laboratorio de Gramática Estructurada (7 Puntos Clave)</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Explora cada fórmula visual, alerta de error común, ejemplos con audio y mini-check interactivo.</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleAllGrammar()">Expandir / Contraer todo</button>
+      </div>
+      <div class="grammar-stack" id="grammarStack"></div>
+      <div class="culture-note">
+        <h3 style="margin:0 0 8px 0; font-size:1rem; color:var(--primary);">🏮 Notas Culturales de la Lección 3</h3>
+        <ul style="margin:0; padding-left:20px; font-size:0.9rem; color:var(--ink-muted); display:flex; flex-direction:column; gap:6px;">
+          <li><strong>Calendario solar vs. lunar:</strong> China usa el calendario solar internacional (公历 gōnglì / 阳历 yánglì) para fechas oficiales y trabajo, y el calendario lunar tradicional (农历 nónglì) para festivales como el Año Nuevo Chino y cumpleaños tradicionales.</li>
+          <li><strong>Edad tradicional (虚岁 xūsuì) vs. edad real (实岁 shísuì):</strong> En el conteo tradicional (虚岁), un bebé nace con 1 año y suma 1 año cada Año Nuevo Chino. Hoy en día en la vida cotidiana y formal se usa 实岁 / 周岁 (edad real cumplida).</li>
+          <li><strong>Cultura de invitación (请客 qǐngkè):</strong> Cuando alguien dice «今天我请你吃饭» (hoy te invito a comer), en China quien invita cubre toda la cuenta sin dividirla.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SUBMODULE 4: BUILDER & ERROR DIAGNOSIS -->
+    <section id="panel-builder" class="card" style="display:none;" role="tabpanel" aria-labelledby="tabBtn-builder">
+      <div class="module-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px 0; font-size:1.15rem;">🏗️ Constructor de Oraciones y Diagnóstico de Errores</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Alterna entre ordenar bloques (Tap-to-Order) y corregir errores típicos de hispanohablantes.</p>
+        </div>
+        <span class="stat-pill" id="builderCounter">Ejercicio 1 / 12</span>
+      </div>
+      <div id="builderMain"></div>
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+        <div id="builderNavPills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm" onclick="prevBuilderItem()">← Anterior</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="nextBuilderItem()">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMODULE 5: WRITING BOARD -->
+    <section id="panel-writing" class="card" style="display:none;" role="tabpanel" aria-labelledby="tabBtn-writing">
+      <div class="module-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px 0; font-size:1.15rem;">✍️ Pizarra de Escritura y Animación Dinámica</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Observa la animación en orden de trazos sobre la cuadrícula 米字格 y practica trazo por trazo.</p>
+        </div>
+        <span class="stat-pill" id="writingCounter">12 caracteres en este nivel</span>
+      </div>
+      <div class="writing-layout">
+        <div>
+          <strong style="display:block; font-size:0.88rem; margin-bottom:8px;">Caracteres clave del nivel</strong>
+          <div class="char-selector-grid" id="charSelectorGrid"></div>
+        </div>
+        <div class="board-stage">
+          <div class="char-info-bar" id="charInfoBar"></div>
+          <div class="mizige-box" id="mizigeBox">
+            <svg class="mizige-svg" id="mizigeSvg" viewBox="0 0 100 100" aria-label="Pizarra de escritura 米字格">
+              <line x1="50" y1="0" x2="50" y2="100" stroke="var(--grid-line)" stroke-width="0.8" stroke-dasharray="3 3" />
+              <line x1="0" y1="50" x2="100" y2="50" stroke="var(--grid-line)" stroke-width="0.8" stroke-dasharray="3 3" />
+              <line x1="0" y1="0" x2="100" y2="100" stroke="var(--grid-diag)" stroke-width="0.7" stroke-dasharray="3 3" />
+              <line x1="100" y1="0" x2="0" y2="100" stroke="var(--grid-diag)" stroke-width="0.7" stroke-dasharray="3 3" />
+              <text x="50" y="52" class="mizige-ghost-glyph" id="ghostGlyph">年</text>
+              <g id="strokesLayer"></g>
+              <g id="userDrawLayer"></g>
+            </svg>
+          </div>
+          <div class="quiz-status" id="quizStatus"></div>
+          <div class="board-controls">
+            <button type="button" class="btn btn-primary btn-sm" onclick="animateCurrentChar()">▶ Animar trazos</button>
+            <button type="button" class="btn btn-sm" onclick="replayCurrentChar()">🔄 Repetir animación</button>
+            <button type="button" class="btn btn-warm btn-sm" id="quizModeBtn" onclick="startQuizMode()">✍️ Practicar</button>
+            <button type="button" class="btn btn-sm" id="ghostToggleBtn" onclick="toggleGhostGuide()">👁️ Ocultar silueta</button>
+            <button type="button" class="btn btn-audio btn-sm" onclick="speakCurrentChar()">🔊 Escuchar pronunciación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. PERSISTENCE & GLOBAL STATE (ic1_l3_miniapp_v1)
+       ========================================================================= */
+    const STORAGE_KEY = 'ic1_l3_miniapp_v1';
+    const LEVEL_META = {
+      bajo: {
+        title: 'Nivel Bajo · Reconocimiento Guiado',
+        desc: 'Pinyin y traducción visibles por defecto. Frases cortas con fechas, días, horas exactas/media hora y edades.'
+      },
+      medio: {
+        title: 'Nivel Medio · Producción Estructurada',
+        desc: 'Pinyin oculto por defecto (toca para revelar). Oraciones completas del Diálogo 1 y 2 con 刻, 半 e invitaciones.'
+      },
+      alto: {
+        title: 'Nivel Alto · Inmersión y Precisión',
+        desc: 'Solo caracteres inicialmente. Estructuras compuestas (年→月→号→星期→点, A-not-A, 还是, 因为, 还) y errores sutiles.'
+      }
+    };
+
+    let appState = {
+      stateKey: STORAGE_KEY,
+      level: 'bajo',
+      activeTab: 'shadowing',
+      xp: 0,
+      streak: 0,
+      speechRate: 0.8,
+      completed: {
+        bajo: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+        medio: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+        alto: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] }
+      },
+      errorQueue: []
+    };
+
+    let uiTransient = {
+      shadowOverrides: {},
+      globalShadowPinyin: null,
+      globalShadowTrans: null,
+      roleplayIdx: 0,
+      roleplayFeedback: null,
+      builderIdx: 0,
+      builderPlaced: [],
+      builderFeedback: null,
+      openGrammarIds: [1],
+      grammarFeedback: {},
+      selectedCharIdx: 0,
+      showGhost: true,
+      quizActive: false,
+      quizStrokeIdx: 0,
+      quizUserPaths: [],
+      isDrawing: false,
+      currentPoints: [],
+      animTimers: [],
+      confirmReset: false,
+      errorDrawerOpen: false
+    };
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.stateKey === STORAGE_KEY) {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.completed) {
+              appState.completed = {
+                bajo: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+                medio: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+                alto: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] }
+              };
+            }
+            if (!Array.isArray(appState.errorQueue)) appState.errorQueue = [];
+          }
+        }
+      } catch (e) {
+        /* Fallback to in-memory default state */
+      }
+      renderAll();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. WEB SPEECH API (zh-CN)
+       ========================================================================= */
+    function speakMandarin(text, rateOverride) {
+      const cleanText = String(text || '').replace(/[✅❌*]/g, '').trim();
+      if (!cleanText) return;
+      const rate = typeof rateOverride === 'number' ? rateOverride : appState.speechRate;
+      const statusArea = document.getElementById('speechStatusArea');
+      if (statusArea) {
+        statusArea.innerHTML = `<span class="speech-toast">🔊 Reproduciendo (zh-CN · ${rate}x): <strong style="font-family:var(--font-hanzi);">${escapeHtml(cleanText)}</strong></span>`;
+      }
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = 'zh-CN';
+          utter.rate = rate;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh-cn')) ||
+                          voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+          if (zhVoice) utter.voice = zhVoice;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function awardCompletion(moduleName, itemId, xpAmount) {
+      const lvl = appState.level;
+      if (!appState.completed[lvl][moduleName].includes(itemId)) {
+        appState.completed[lvl][moduleName].push(itemId);
+        appState.xp += xpAmount;
+      }
+      appState.streak += 1;
+      savePersistedState();
+      renderTopStats();
+    }
+
+    function recordError(item) {
+      appState.streak = 0;
+      const exists = appState.errorQueue.some(e => e.id === item.id);
+      if (!exists) {
+        appState.errorQueue.push(item);
+      }
+      savePersistedState();
+      renderTopStats();
+    }
+
+    /* =========================================================================
+       3. LESSON 3 CONTENT BANKS (100% Grounded in IC1 Lesson 3)
+       ========================================================================= */
+
+    // --- TAB 1: SHADOWING (12 per level = 36) ---
+    const SHADOWING_DATA = {
+      bajo: [
+        { id: 'sh_b1', src: 'Diálogo 1', hanzi: `九月十二号是星期几？`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī jǐ?`, es: `¿Qué día de la semana es el 12 de septiembre?` },
+        { id: 'sh_b2', src: 'Diálogo 1', hanzi: `是星期四。`, pinyin: `Shì xīngqī sì.`, es: `Es jueves.` },
+        { id: 'sh_b3', src: 'Diálogo 1', hanzi: `那天是我的生日。`, pinyin: `Nà tiān shì wǒ de shēngrì.`, es: `Ese día es mi cumpleaños.` },
+        { id: 'sh_b4', src: 'Diálogo 1', hanzi: `你今年多大？`, pinyin: `Nǐ jīnnián duō dà?`, es: `¿Cuántos años cumples este año?` },
+        { id: 'sh_b5', src: 'Diálogo 1', hanzi: `我今年十八岁。`, pinyin: `Wǒ jīnnián shíbā suì.`, es: `Este año tengo dieciocho años.` },
+        { id: 'sh_b6', src: 'Diálogo 1', hanzi: `太好了！谢谢，谢谢！`, pinyin: `Tài hǎo le! Xièxie, xièxie!`, es: `¡Genial! ¡Gracias, gracias!` },
+        { id: 'sh_b7', src: 'Diálogo 1', hanzi: `我们吃中国菜。`, pinyin: `Wǒmen chī Zhōngguó cài.`, es: `Comamos comida china.` },
+        { id: 'sh_b8', src: 'Diálogo 1', hanzi: `星期四几点？`, pinyin: `Xīngqī sì jǐ diǎn?`, es: `¿A qué hora el jueves?` },
+        { id: 'sh_b9', src: 'Diálogo 1', hanzi: `七点半怎么样？`, pinyin: `Qī diǎn bàn zěnmeyàng?`, es: `¿Qué tal a las siete y media?` },
+        { id: 'sh_b10', src: 'Diálogo 2', hanzi: `现在几点？`, pinyin: `Xiànzài jǐ diǎn?`, es: `¿Qué hora es ahora?` },
+        { id: 'sh_b11', src: 'Diálogo 2', hanzi: `我今天很忙。`, pinyin: `Wǒ jīntiān hěn máng.`, es: `Hoy estoy muy ocupado.` },
+        { id: 'sh_b12', src: 'Diálogo 2', hanzi: `明天见！`, pinyin: `Míngtiān jiàn!`, es: `¡Nos vemos mañana!` }
+      ],
+      medio: [
+        { id: 'sh_m1', src: 'Diálogo 1', hanzi: `星期四我请你吃饭，怎么样？`, pinyin: `Xīngqī sì wǒ qǐng nǐ chī fàn, zěnmeyàng?`, es: `El jueves te invito a comer, ¿qué te parece?` },
+        { id: 'sh_m2', src: 'Diálogo 1', hanzi: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o comida estadounidense?` },
+        { id: 'sh_m3', src: 'Diálogo 1', hanzi: `我是英国人，可是我喜欢吃中国菜。`, pinyin: `Wǒ shì Yīngguó rén, kěshì wǒ xǐhuan chī Zhōngguó cài.`, es: `Soy británico, pero me gusta comer comida china.` },
+        { id: 'sh_m4', src: 'Diálogo 1', hanzi: `好，星期四晚上见。`, pinyin: `Hǎo, xīngqī sì wǎnshang jiàn.`, es: `Bien, nos vemos el jueves por la noche.` },
+        { id: 'sh_m5', src: 'Diálogo 2', hanzi: `白英爱，现在几点？`, pinyin: `Bái Yīng'ài, xiànzài jǐ diǎn?`, es: `Bai Ying'ai, ¿qué hora es ahora?` },
+        { id: 'sh_m6', src: 'Diálogo 2', hanzi: `五点三刻。`, pinyin: `Wǔ diǎn sān kè.`, es: `Las cinco y tres cuartos (5:45).` },
+        { id: 'sh_m7', src: 'Diálogo 2', hanzi: `我六点一刻有事儿。`, pinyin: `Wǒ liù diǎn yí kè yǒu shìr.`, es: `A las seis y cuarto tengo un asunto.` },
+        { id: 'sh_m8', src: 'Diálogo 2', hanzi: `你今天很忙，明天忙不忙？`, pinyin: `Nǐ jīntiān hěn máng, míngtiān máng bu máng?`, es: `Hoy estás muy ocupado, ¿mañana estás ocupado o no?` },
+        { id: 'sh_m9', src: 'Diálogo 2', hanzi: `我今天很忙，可是明天不忙。`, pinyin: `Wǒ jīntiān hěn máng, kěshì míngtiān bù máng.`, es: `Hoy estoy muy ocupado, pero mañana no estoy ocupado.` },
+        { id: 'sh_m10', src: 'Diálogo 2', hanzi: `明天我请你吃晚饭，怎么样？`, pinyin: `Míngtiān wǒ qǐng nǐ chī wǎnfàn, zěnmeyàng?`, es: `Mañana te invito a cenar, ¿qué tal?` },
+        { id: 'sh_m11', src: 'Diálogo 2', hanzi: `你为什么请我吃饭？`, pinyin: `Nǐ wèishénme qǐng wǒ chī fàn?`, es: `¿Por qué me invitas a comer?` },
+        { id: 'sh_m12', src: 'Diálogo 2', hanzi: `好，明天七点半见！`, pinyin: `Hǎo, míngtiān qī diǎn bàn jiàn!`, es: `¡Bien, nos vemos mañana a las siete y media!` }
+      ],
+      alto: [
+        { id: 'sh_a1', src: 'Diálogo 2', hanzi: `因为明天是高文中的生日。`, pinyin: `Yīnwèi míngtiān shì Gāo Wénzhōng de shēngrì.`, es: `Porque mañana es el cumpleaños de Gao Wenzhong.` },
+        { id: 'sh_a2', src: 'Diálogo 2', hanzi: `是吗？好。还请谁？`, pinyin: `Shì ma? Hǎo. Hái qǐng shéi?`, es: `¿De verdad? Bien. ¿A quién más invitas?` },
+        { id: 'sh_a3', src: 'Diálogo 2', hanzi: `我还请我的同学李友。`, pinyin: `Wǒ hái qǐng wǒ de tóngxué Lǐ Yǒu.`, es: `También invito a mi compañera de clase Li You.` },
+        { id: 'sh_a4', src: 'Diálogo 2', hanzi: `那太好了！我认识李友，她也是我的朋友。`, pinyin: `Nà tài hǎo le! Wǒ rènshi Lǐ Yǒu, tā yě shì wǒ de péngyou.`, es: `¡Qué bien! Conozco a Li You, ella también es mi amiga.` },
+        { id: 'sh_a5', src: 'Diálogo 2', hanzi: `明天晚上七点半。`, pinyin: `Míngtiān wǎnshang qī diǎn bàn.`, es: `Mañana por la noche a las siete y media.` },
+        { id: 'sh_a6', src: 'Síntesis L3', hanzi: `二零二六年九月十二号星期四晚上七点半。`, pinyin: `Èr líng èr liù nián jiǔ yuè shí'èr hào xīngqī sì wǎnshang qī diǎn bàn.`, es: `Jueves 12 de septiembre de 2026 a las 7:30 de la noche.` },
+        { id: 'sh_a7', src: 'Síntesis L3', hanzi: `你今年十八岁，还是十九岁？`, pinyin: `Nǐ jīnnián shíbā suì, háishi shíjiǔ suì?`, es: `Este año tienes dieciocho años, ¿o diecinueve?` },
+        { id: 'sh_a8', src: 'Síntesis L3', hanzi: `我今天六点一刻有事儿，可是七点半不忙。`, pinyin: `Wǒ jīntiān liù diǎn yí kè yǒu shìr, kěshì qī diǎn bàn bù máng.`, es: `Hoy a las 6:15 tengo un asunto, pero a las 7:30 no estoy ocupado.` },
+        { id: 'sh_a9', src: 'Síntesis L3', hanzi: `王朋明天晚上两点半有事儿吗？`, pinyin: `Wáng Péng míngtiān wǎnshang liǎng diǎn bàn yǒu shìr ma?`, es: `¿Wang Peng tiene algo que hacer mañana a las 2:30?` },
+        { id: 'sh_a10', src: 'Síntesis L3', hanzi: `高文中喜欢吃中国菜，我也喜欢吃。`, pinyin: `Gāo Wénzhōng xǐhuan chī Zhōngguó cài, wǒ yě xǐhuan chī.`, es: `A Gao Wenzhong le gusta comer comida china, y a mí también.` },
+        { id: 'sh_a11', src: 'Síntesis L3', hanzi: `今天九月十一号星期三，明天是你的生日吗？`, pinyin: `Jīntiān jiǔ yuè shíyī hào xīngqī sān, míngtiān shì nǐ de shēngrì ma?`, es: `Hoy es miércoles 11 de septiembre, ¿mañana es tu cumpleaños?` },
+        { id: 'sh_a12', src: 'Síntesis L3', hanzi: `我认识高文中，他还请他的美国朋友吃饭。`, pinyin: `Wǒ rènshi Gāo Wénzhōng, tā hái qǐng tā de Měiguó péngyou chī fàn.`, es: `Conozco a Gao Wenzhong; él además invita a comer a su amigo estadounidense.` }
+      ]
+    };
+
+    // --- TAB 2: ROLEPLAY (12 turns per level = 36) ---
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: 'rp_b1', scene: 'Diálogo 1 · Turno 1', partner: '高文中 (Gāo Wénzhōng)',
+          partnerLine: `白英爱，九月十二号是星期几？`, partnerPinyin: `Bái Yīng'ài, jiǔ yuè shí'èr hào shì xīngqī jǐ?`,
+          partnerEs: `Bai Ying'ai, ¿qué día de la semana es el 12 de septiembre?`,
+          prompt: `Responde que el 12 de septiembre es jueves:`,
+          options: [
+            { hanzi: `是星期四。`, pinyin: `Shì xīngqī sì.`, es: `Es jueves.`, ok: true, why: `Correcto: 星期四 significa jueves (día 4 de la semana).` },
+            { hanzi: `是四星期。`, pinyin: `*Shì sì xīngqī.`, es: `Orden incorrecto.`, ok: false, why: `El número siempre va después de 星期: 星期四, nunca *四星期.` },
+            { hanzi: `是九月四号。`, pinyin: `Shì jiǔ yuè sì hào.`, es: `Es 4 de septiembre.`, ok: false, why: `Te preguntaron el día de la semana (星期几), no la fecha del mes.` }
+          ]
+        },
+        {
+          id: 'rp_b2', scene: 'Diálogo 1 · Turno 2', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `是星期四。`, partnerPinyin: `Shì xīngqī sì.`, partnerEs: `Es jueves.`,
+          prompt: `Dile a 白英爱 que ese día es tu cumpleaños:`,
+          options: [
+            { hanzi: `那天是我的生日。`, pinyin: `Nà tiān shì wǒ de shēngrì.`, es: `Ese día es mi cumpleaños.`, ok: true, why: `¡Exacto! 那天 (ese día) + 是 + 我的生日 (mi cumpleaños).` },
+            { hanzi: `今天是你的生日。`, pinyin: `Jīntiān shì nǐ de shēngrì.`, es: `Hoy es tu cumpleaños.`, ok: false, why: `Cambiaste "ese día" (那天) por "hoy" (今天) y "mi" por "tu".` },
+            { hanzi: `那天我生日是。`, pinyin: `*Nà tiān wǒ shēngrì shì.`, es: `Orden erróneo.`, ok: false, why: `El verbo 是 debe ir antes del predicado 我的生日.` }
+          ]
+        },
+        {
+          id: 'rp_b3', scene: 'Diálogo 1 · Turno 3', partner: '高文中 (Gāo Wénzhōng)',
+          partnerLine: `那天是我的生日。`, partnerPinyin: `Nà tiān shì wǒ de shēngrì.`, partnerEs: `Ese día es mi cumpleaños.`,
+          prompt: `Pregúntale con sorpresa cuántos años cumple este año:`,
+          options: [
+            { hanzi: `是吗？你今年多大？`, pinyin: `Shì ma? Nǐ jīnnián duō dà?`, es: `¿De verdad? ¿Cuántos años cumples este año?`, ok: true, why: `Perfecto: 多大 se usa para preguntar la edad de adolescentes y adultos.` },
+            { hanzi: `是吗？你今年多少？`, pinyin: `*Shì ma? Nǐ jīnnián duōshao?`, es: `¿Cuánto?`, ok: false, why: `多少 pregunta cantidad o precio, pero para la edad se usa 多大.` },
+            { hanzi: `你今年几岁？`, pinyin: `Nǐ jīnnián jǐ suì?`, es: `¿Cuántos añitos tienes?`, ok: false, why: `几岁 se reserva normalmente para niños pequeños (≤ 10 años).` }
+          ]
+        },
+        {
+          id: 'rp_b4', scene: 'Diálogo 1 · Turno 4', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `是吗？你今年多大？`, partnerPinyin: `Shì ma? Nǐ jīnnián duō dà?`, partnerEs: `¿De verdad? ¿Cuántos años tienes este año?`,
+          prompt: `Responde que este año tienes 18 años:`,
+          options: [
+            { hanzi: `我今年十八岁。`, pinyin: `Wǒ jīnnián shíbā suì.`, es: `Este año tengo 18 años.`, ok: true, why: `Correcto: se omite 是 antes de la edad y se usa 岁 (años de edad).` },
+            { hanzi: `我是十八岁。`, pinyin: `*Wǒ shì shíbā suì.`, es: `Uso indebido de 是.`, ok: false, why: `En mandarín no se coloca 是 antes de la edad.` },
+            { hanzi: `我今年十八年。`, pinyin: `*Wǒ jīnnián shíbā nián.`, es: `Unidad incorrecta.`, ok: false, why: `年 es año calendario/duración; la edad siempre lleva 岁.` }
+          ]
+        },
+        {
+          id: 'rp_b5', scene: 'Diálogo 1 · Turno 5', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `星期四我请你吃饭，怎么样？`, partnerPinyin: `Xīngqī sì wǒ qǐng nǐ chī fàn, zěnmeyàng?`, partnerEs: `El jueves te invito a comer, ¿qué te parece?`,
+          prompt: `Acepta con entusiasmo y agradece:`,
+          options: [
+            { hanzi: `太好了！谢谢，谢谢！`, pinyin: `Tài hǎo le! Xièxie, xièxie!`, es: `¡Genial! ¡Gracias, gracias!`, ok: true, why: `¡Muy bien! 太好了！ expresa alegría y 谢谢 agradece la invitación.` },
+            { hanzi: `太不好了！不客气！`, pinyin: `Tài bù hǎo le! Bú kèqi!`, es: `¡Qué mal! ¡De nada!`, ok: false, why: `不客气 significa "de nada", no corresponde a recibir una invitación.` },
+            { hanzi: `谢谢，我有事儿。`, pinyin: `Xièxie, wǒ yǒu shìr.`, es: `Gracias, estoy ocupado.`, ok: false, why: `Eso declinaría la invitación en lugar de aceptarla.` }
+          ]
+        },
+        {
+          id: 'rp_b6', scene: 'Diálogo 1 · Turno 6', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `星期四几点？`, partnerPinyin: `Xīngqī sì jǐ diǎn?`, partnerEs: `¿A qué hora el jueves?`,
+          prompt: `Propón quedar a las 7:30:`,
+          options: [
+            { hanzi: `七点半怎么样？`, pinyin: `Qī diǎn bàn zěnmeyàng?`, es: `¿Qué tal a las 7:30?`, ok: true, why: `Exacto: 点 (hora) + 半 (y media) + 怎么样？ (¿qué te parece?).` },
+            { hanzi: `七半点怎么样？`, pinyin: `*Qī bàn diǎn zěnmeyàng?`, es: `Orden incorrecto.`, ok: false, why: `半 siempre va después de 点: 七点半.` },
+            { hanzi: `七点两刻怎么样？`, pinyin: `*Qī diǎn liǎng kè zěnmeyàng?`, es: `Forma antinatural.`, ok: false, why: `En mandarín no se dice *两刻 para media hora; se usa 半.` }
+          ]
+        },
+        {
+          id: 'rp_b7', scene: 'Diálogo 2 · Turno 7', partner: '王朋 (Wáng Péng)',
+          partnerLine: `白英爱，现在几点？`, partnerPinyin: `Bái Yīng'ài, xiànzài jǐ diǎn?`, partnerEs: `Bai Ying'ai, ¿qué hora es ahora?`,
+          prompt: `Dile que son las 5:45 (cinco y tres cuartos):`,
+          options: [
+            { hanzi: `五点三刻。`, pinyin: `Wǔ diǎn sān kè.`, es: `Las 5:45 (cinco y tres cuartos).`, ok: true, why: `¡Correcto! 一刻 son 15 min y 三刻 son 45 min.` },
+            { hanzi: `五点一刻。`, pinyin: `Wǔ diǎn yí kè.`, es: `Las 5:15.`, ok: false, why: `一刻 equivale a 15 minutos, no a 45.` },
+            { hanzi: `三刻五点。`, pinyin: `*Sān kè wǔ diǎn.`, es: `Orden invertido.`, ok: false, why: `En mandarín siempre va la hora (点) antes que los cuartos (刻).` }
+          ]
+        },
+        {
+          id: 'rp_b8', scene: 'Diálogo 2 · Turno 8', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `五点三刻。`, partnerPinyin: `Wǔ diǎn sān kè.`, partnerEs: `Las cinco y cuarenta y cinco.`,
+          prompt: `Explica que a las 6:15 tienes un asunto que hacer:`,
+          options: [
+            { hanzi: `我六点一刻有事儿。`, pinyin: `Wǒ liù diǎn yí kè yǒu shìr.`, es: `A las 6:15 tengo un asunto.`, ok: true, why: `Excelente: Sujeto + Tiempo (六点一刻) + Verbo (有事儿).` },
+            { hanzi: `我有事儿六点一刻。`, pinyin: `*Wǒ yǒu shìr liù diǎn yí kè.`, es: `Tiempo mal ubicado.`, ok: false, why: `El tiempo en chino siempre va antes del verbo, nunca al final.` },
+            { hanzi: `我六点半有事儿。`, pinyin: `Wǒ liù diǎn bàn yǒu shìr.`, es: `A las 6:30 tengo algo.`, ok: false, why: `六点半 es 6:30, pero necesitas decir 6:15 (一刻).` }
+          ]
+        },
+        {
+          id: 'rp_b9', scene: 'Diálogo 2 · Turno 9', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `你今天很忙，明天忙不忙？`, partnerPinyin: `Nǐ jīntiān hěn máng, míngtiān máng bu máng?`, partnerEs: `Hoy estás muy ocupado, ¿mañana estás ocupado?`,
+          prompt: `Responde que hoy estás muy ocupado, pero mañana no:`,
+          options: [
+            { hanzi: `我今天很忙，可是明天不忙。`, pinyin: `Wǒ jīntiān hěn máng, kěshì míngtiān bù máng.`, es: `Hoy estoy muy ocupado, pero mañana no.`, ok: true, why: `Perfecto contraste con 可是 (pero) y negación 不忙.` },
+            { hanzi: `我今天忙，明天很忙。`, pinyin: `Wǒ jīntiān máng, míngtiān hěn máng.`, es: `Mañana estoy muy ocupado.`, ok: false, why: `Esto dice que mañana también estás ocupado.` },
+            { hanzi: `我今天很忙，可是明天没忙。`, pinyin: `*Wǒ jīntiān hěn máng, kěshì míngtiān méi máng.`, es: `Negación incorrecta.`, ok: false, why: `El adjetivo 忙 siempre se niega con 不 (不忙), nunca con 没.` }
+          ]
+        },
+        {
+          id: 'rp_b10', scene: 'Diálogo 2 · Turno 10', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `明天我请你吃晚饭，怎么样？`, partnerPinyin: `Míngtiān wǒ qǐng nǐ chī wǎnfàn, zěnmeyàng?`, partnerEs: `Mañana te invito a cenar, ¿qué tal?`,
+          prompt: `Pregúntale por qué te invita a comer:`,
+          options: [
+            { hanzi: `你为什么请我吃饭？`, pinyin: `Nǐ wèishénme qǐng wǒ chī fàn?`, es: `¿Por qué me invitas a comer?`, ok: true, why: `Muy bien: 为什么 (por qué) va antes del verbo 请.` },
+            { hanzi: `你请我吃饭为什么？`, pinyin: `*Nǐ qǐng wǒ chī fàn wèishénme?`, es: `Posición incorrecta.`, ok: false, why: `为什么 precede al verbo o a la acción principal.` },
+            { hanzi: `你请谁吃饭？`, pinyin: `Nǐ qǐng shéi chī fàn?`, es: `¿A quién invitas?`, ok: false, why: `谁 pregunta "quién", no "por qué".` }
+          ]
+        },
+        {
+          id: 'rp_b11', scene: 'Diálogo 2 · Turno 11', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `因为明天是高文中的生日。`, partnerPinyin: `Yīnwèi míngtiān shì Gāo Wénzhōng de shēngrì.`, partnerEs: `Porque mañana es el cumpleaños de Gao Wenzhong.`,
+          prompt: `Pregunta a quién más invita:`,
+          options: [
+            { hanzi: `是吗？好。还请谁？`, pinyin: `Shì ma? Hǎo. Hái qǐng shéi?`, es: `¿De verdad? Bien. ¿A quién más invitas?`, ok: true, why: `Exacto: 还 (además / también) + 请 + 谁 (quién).` },
+            { hanzi: `是吗？请也谁？`, pinyin: `*Shì ma? Qǐng yě shéi?`, es: `Adverbio incorrecto.`, ok: false, why: `Los adverbios 也 y 还 van antes del verbo, y aquí corresponde 还.` },
+            { hanzi: `为什么请高文中？`, pinyin: `Wèishénme qǐng Gāo Wénzhōng?`, es: `¿Por qué invitas a Gao Wenzhong?`, ok: false, why: `Acaba de decirte que es su cumpleaños.` }
+          ]
+        },
+        {
+          id: 'rp_b12', scene: 'Diálogo 2 · Turno 12', partner: '白英爱 (Bái Yīng\'ài)',
+          partnerLine: `明天晚上七点半。`, partnerPinyin: `Míngtiān wǎnshang qī diǎn bàn.`, partnerEs: `Mañana por la noche a las 7:30.`,
+          prompt: `Despídete confirmando que nos vemos mañana a las 7:30:`,
+          options: [
+            { hanzi: `好，明天七点半见！`, pinyin: `Hǎo, míngtiān qī diǎn bàn jiàn!`, es: `¡Bien, nos vemos mañana a las 7:30!`, ok: true, why: `Perfecto: Tiempo (明天七点半) + 见 (nos vemos).` },
+            { hanzi: `好，见明天七点半！`, pinyin: `*Hǎo, jiàn míngtiān qī diǎn bàn!`, es: `Orden erróneo.`, ok: false, why: `En despedidas con 见, el tiempo siempre va antes: 明天七点半见.` },
+            { hanzi: `再见，昨天七点半见！`, pinyin: `*Zàijiàn, zuótiān qī diǎn bàn jiàn!`, es: `Tiempo pasado.`, ok: false, why: `昨天 es ayer; la cena es mañana (明天).` }
+          ]
+        }
+      ],
+      medio: [
+        {
+          id: 'rp_m1', scene: 'Diálogo 1 · Turno 1', partner: '高文中',
+          partnerLine: `白英爱，九月十二号是星期几？`, partnerPinyin: `Bái Yīng'ài, jiǔ yuè shí'èr hào shì xīngqī jǐ?`,
+          partnerEs: `Bai Ying'ai, ¿qué día de la semana es el 12 de septiembre?`,
+          prompt: `Responde usando una forma completa de fecha + día (jueves):`,
+          options: [
+            { hanzi: `九月十二号是星期四。`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī sì.`, es: `El 12 de septiembre es jueves.`, ok: true, why: `Correcto: mes (九月) antes del día (十二号) y luego 星期四.` },
+            { hanzi: `十二号九月是星期四。`, pinyin: `*Shí'èr hào jiǔ yuè shì xīngqī sì.`, es: `Fecha invertida.`, ok: false, why: `Nunca pongas el día antes del mes en chino.` },
+            { hanzi: `九月十二号是星期天。`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī tiān.`, es: `Es domingo.`, ok: false, why: `星期天 es domingo, no jueves (星期四).` }
+          ]
+        },
+        {
+          id: 'rp_m2', scene: 'Diálogo 1 · Turno 2', partner: '高文中',
+          partnerLine: `那天是我的生日。`, partnerPinyin: `Nà tiān shì wǒ de shēngrì.`, partnerEs: `Ese día es mi cumpleaños.`,
+          prompt: `Pregunta cuántos años cumple e invítalo a comer el jueves:`,
+          options: [
+            { hanzi: `是吗？你今年多大？星期四我请你吃饭。`, pinyin: `Shì ma? Nǐ jīnnián duō dà? Xīngqī sì wǒ qǐng nǐ chī fàn.`, es: `¿De verdad? ¿Cuántos años tienes? El jueves te invito a comer.`, ok: true, why: `Natural y completo: 多大 + 请 + Alguien + 吃饭.` },
+            { hanzi: `是吗？你几岁？我请吃饭星期四你。`, pinyin: `*Shì ma? Nǐ jǐ suì? Wǒ qǐng chī fàn xīngqī sì nǐ.`, es: `Errores de edad y orden.`, ok: false, why: `El objeto indirecto (你) va entre 请 y 吃饭, y el tiempo va al inicio.` },
+            { hanzi: `你今年多少岁？我请喝你茶。`, pinyin: `*Nǐ jīnnián duōshao suì? Wǒ qǐng hē nǐ chá.`, es: `Estructura incorrecta.`, ok: false, why: `Se pregunta 多大 y la estructura es 请你喝茶.` }
+          ]
+        },
+        {
+          id: 'rp_m3', scene: 'Diálogo 1 · Turno 3', partner: '高文中',
+          partnerLine: `太好了！谢谢，谢谢！`, partnerPinyin: `Tài hǎo le! Xièxie, xièxie!`, partnerEs: `¡Genial! ¡Gracias!`,
+          prompt: `Pregúntale si le gusta la comida china o la estadounidense:`,
+          options: [
+            { hanzi: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o estadounidense?`, ok: true, why: `¡Exacto! En preguntas de opción A o B se usa 还是 (háishi).` },
+            { hanzi: `你喜欢吃中国菜和中国菜吗？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài hé Zhōngguó cài ma?`, es: `Repetición sin sentido.`, ok: false, why: `Para elegir entre dos opciones diferentes se necesita 还是, no 和.` },
+            { hanzi: `你喜欢吃中国菜或者美国菜？`, pinyin: `*Nǐ xǐhuan chī Zhōngguó cài huòzhě Měiguó cài?`, es: `Conjunción afirmativa.`, ok: false, why: `或者 se usa en oraciones enunciativas, no en preguntas de elección.` }
+          ]
+        },
+        {
+          id: 'rp_m4', scene: 'Diálogo 1 · Turno 4', partner: '白英爱',
+          partnerLine: `你喜欢吃中国菜还是美国菜？`, partnerPinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, partnerEs: `¿Te gusta comer comida china o estadounidense?`,
+          prompt: `Di que eres británico/a, pero te gusta comer comida china:`,
+          options: [
+            { hanzi: `我是英国人，可是我喜欢吃中国菜。`, pinyin: `Wǒ shì Yīngguó rén, kěshì wǒ xǐhuan chī Zhōngguó cài.`, es: `Soy británico, pero me gusta comer comida china.`, ok: true, why: `Correcto: 可是 introduce el contraste tras decir tu nacionalidad.` },
+            { hanzi: `我是英国，可是我喜欢中国菜。`, pinyin: `*Wǒ shì Yīngguó, kěshì wǒ xǐhuan Zhōngguó cài.`, es: `Falta 人.`, ok: false, why: `英国 es el país (Reino Unido); necesitas 英国人 para nacionalidad.` },
+            { hanzi: `我是英国人，因为我喜欢吃美国菜。`, pinyin: `Wǒ shì Yīngguó rén, yīnwèi wǒ xǐhuan chī Měiguó cài.`, es: `Conjunción errónea.`, ok: false, why: `因为 es "porque", no expresa contraste.` }
+          ]
+        },
+        {
+          id: 'rp_m5', scene: 'Diálogo 1 · Turno 5', partner: '白英爱',
+          partnerLine: `好，我们吃中国菜。`, partnerPinyin: `Hǎo, wǒmen chī Zhōngguó cài.`, partnerEs: `Bien, comemos comida china.`,
+          prompt: `Pregunta a qué hora será el jueves:`,
+          options: [
+            { hanzi: `星期四几点？`, pinyin: `Xīngqī sì jǐ diǎn?`, es: `¿A qué hora el jueves?`, ok: true, why: `Directo y natural: día (星期四) + pregunta de hora (几点).` },
+            { hanzi: `几点星期四？`, pinyin: `*Jǐ diǎn xīngqī sì?`, es: `Orden invertido.`, ok: false, why: `La unidad mayor (星期四) siempre va antes que la hora (几点).` },
+            { hanzi: `星期四多点？`, pinyin: `*Xīngqī sì duō diǎn?`, es: `Pronombre erróneo.`, ok: false, why: `La hora se pregunta con 几点, nunca *多点.` }
+          ]
+        },
+        {
+          id: 'rp_m6', scene: 'Diálogo 1 · Turno 6', partner: '白英爱',
+          partnerLine: `七点半怎么样？`, partnerPinyin: `Qī diǎn bàn zěnmeyàng?`, partnerEs: `¿Qué tal a las 7:30?`,
+          prompt: `Confirma que nos vemos el jueves por la noche:`,
+          options: [
+            { hanzi: `好，星期四晚上见。`, pinyin: `Hǎo, xīngqī sì wǎnshang jiàn.`, es: `Bien, nos vemos el jueves por la noche.`, ok: true, why: `Correcto: 星期四 (jueves) → 晚上 (noche) → 见 (vernos).` },
+            { hanzi: `好，晚上星期四见。`, pinyin: `*Hǎo, wǎnshang xīngqī sì jiàn.`, es: `Orden temporal invertido.`, ok: false, why: `El día de la semana (mayor) precede a la parte del día (晚上).` },
+            { hanzi: `好，星期四上午见。`, pinyin: `Hǎo, xīngqī sì shàngwǔ jiàn.`, es: `Por la mañana.`, ok: false, why: `上午 es mañana; las 7:30 para cenar es 晚上.` }
+          ]
+        },
+        {
+          id: 'rp_m7', scene: 'Diálogo 2 · Turno 7', partner: '王朋',
+          partnerLine: `白英爱，现在几点？`, partnerPinyin: `Bái Yīng'ài, xiànzài jǐ diǎn?`, partnerEs: `Bai Ying'ai, ¿qué hora es ahora?`,
+          prompt: `Responde usando cuartos de hora que son las 5:45:`,
+          options: [
+            { hanzi: `现在五点三刻。`, pinyin: `Xiànzài wǔ diǎn sān kè.`, es: `Ahora son las 5:45.`, ok: true, why: `Exacto: 三刻 equivale a 45 minutos.` },
+            { hanzi: `现在五点半一刻。`, pinyin: `*Xiànzài wǔ diǎn bàn yí kè.`, es: `Combinación inválida.`, ok: false, why: `No se suman 半 y 一刻; se dice 三刻 o 四十五分.` },
+            { hanzi: `现在五点两刻。`, pinyin: `*Xiànzài wǔ diǎn liǎng kè.`, es: `Expresión inexistente.`, ok: false, why: `Para 30 minutos se usa 半, nunca *两刻.` }
+          ]
+        },
+        {
+          id: 'rp_m8', scene: 'Diálogo 2 · Turno 8', partner: '白英爱',
+          partnerLine: `你今天很忙，明天忙不忙？`, partnerPinyin: `Nǐ jīntiān hěn máng, míngtiān máng bu máng?`, partnerEs: `Hoy estás muy ocupado, ¿mañana estás ocupado o no?`,
+          prompt: `Responde que hoy estás ocupado pero mañana no, y pregunta si pasa algo:`,
+          options: [
+            { hanzi: `我今天很忙，可是明天不忙。有事儿吗？`, pinyin: `Wǒ jīntiān hěn máng, kěshì míngtiān bù máng. Yǒu shìr ma?`, es: `Hoy estoy muy ocupado, pero mañana no. ¿Pasa algo?`, ok: true, why: `Excelente fluidez tal cual el Diálogo 2.` },
+            { hanzi: `我今天很忙，所以明天不忙。`, pinyin: `Wǒ jīntiān hěn máng, suǒyǐ míngtiān bù máng.`, es: `Conjunción ilógica.`, ok: false, why: `所以 significa "por lo tanto", no "pero" (可是).` },
+            { hanzi: `明天我不忙有事儿吗？`, pinyin: `*Míngtiān wǒ bù máng yǒu shìr ma?`, es: `Falta pausa y contraste.`, ok: false, why: `Se mezclan dos cláusulas sin separación ni 可是.` }
+          ]
+        },
+        {
+          id: 'rp_m9', scene: 'Diálogo 2 · Turno 9', partner: '王朋',
+          partnerLine: `你为什么请我吃饭？`, partnerPinyin: `Nǐ wèishénme qǐng wǒ chī fàn?`, partnerEs: `¿Por qué me invitas a comer?`,
+          prompt: `Explica que es porque mañana es el cumpleaños de Gao Wenzhong:`,
+          options: [
+            { hanzi: `因为明天是高文中的生日。`, pinyin: `Yīnwèi míngtiān shì Gāo Wénzhōng de shēngrì.`, es: `Porque mañana es el cumpleaños de Gao Wenzhong.`, ok: true, why: `Correcto: 因为 responde directamente a 为什么.` },
+            { hanzi: `所以明天是高文中的生日。`, pinyin: `*Suǒyǐ míngtiān shì Gāo Wénzhōng de shēngrì.`, es: `Causa vs efecto.`, ok: false, why: `所以 introduce consecuencia ("por eso"), no causa ("porque").` },
+            { hanzi: `因为明天高文中生日的。`, pinyin: `*Yīnwèi míngtiān Gāo Wénzhōng shēngrì de.`, es: `Falta 是 y 的 mal colocado.`, ok: false, why: `Falta el verbo 是 y la partícula posesiva 的 va entre 高文中 y 生日.` }
+          ]
+        },
+        {
+          id: 'rp_m10', scene: 'Diálogo 2 · Turno 10', partner: '王朋',
+          partnerLine: `是吗？好。还请谁？`, partnerPinyin: `Shì ma? Hǎo. Hái qǐng shéi?`, partnerEs: `¿De verdad? Bien. ¿A quién más invitas?`,
+          prompt: `Responde que también invitas a tu compañera de clase Li You:`,
+          options: [
+            { hanzi: `我还请我的同学李友。`, pinyin: `Wǒ hái qǐng wǒ de tóngxué Lǐ Yǒu.`, es: `También invito a mi compañera Li You.`, ok: true, why: `Correcto: 还 (además) va inmediatamente antes del verbo 请.` },
+            { hanzi: `我请还我的同学李友。`, pinyin: `*Wǒ qǐng hái wǒ de tóngxué Lǐ Yǒu.`, es: `Adverbio después del verbo.`, ok: false, why: `还 es un adverbio y nunca va después del verbo.` },
+            { hanzi: `我也我的同学李友请。`, pinyin: `*Wǒ yě wǒ de tóngxué Lǐ Yǒu qǐng.`, es: `Orden SOV incorrecto.`, ok: false, why: `El orden en mandarín es Sujeto + Adverbio + Verbo + Objeto.` }
+          ]
+        },
+        {
+          id: 'rp_m11', scene: 'Diálogo 2 · Turno 11', partner: '白英爱',
+          partnerLine: `我还请我的同学李友。`, partnerPinyin: `Wǒ hái qǐng wǒ de tóngxué Lǐ Yǒu.`, partnerEs: `También invito a mi compañera Li You.`,
+          prompt: `Expresa entusiasmo diciendo que conoces a Li You y también es tu amiga:`,
+          options: [
+            { hanzi: `那太好了！我认识李友，她也是我的朋友。`, pinyin: `Nà tài hǎo le! Wǒ rènshi Lǐ Yǒu, tā yě shì wǒ de péngyou.`, es: `¡Qué bien! Conozco a Li You, también es mi amiga.`, ok: true, why: `Perfecto: 认识 (conocer a una persona) y 也 (también) antes de 是.` },
+            { hanzi: `我知道李友，她是也我的朋友。`, pinyin: `*Wǒ zhīdào Lǐ Yǒu, tā shì yě wǒ de péngyou.`, es: `Error léxico y de posición.`, ok: false, why: `Para personas se usa 认识, y 也 siempre va antes de 是.` },
+            { hanzi: `那太好了！我认识李友，她还是我的朋友。`, pinyin: `Nà tài hǎo le! Wǒ rènshi Lǐ Yǒu, tā háishi wǒ de péngyou.`, es: `Uso confuso de 还是.`, ok: false, why: `这里 necesitas 也 ("ella también es") antes de 是.` }
+          ]
+        },
+        {
+          id: 'rp_m12', scene: 'Diálogo 2 · Turno 12', partner: '王朋',
+          partnerLine: `明天几点？`, partnerPinyin: `Míngtiān jǐ diǎn?`, partnerEs: `¿Mañana a qué hora?`,
+          prompt: `Especifica "mañana por la noche a las 7:30":`,
+          options: [
+            { hanzi: `明天晚上七点半。`, pinyin: `Míngtiān wǎnshang qī diǎn bàn.`, es: `Mañana por la noche a las 7:30.`, ok: true, why: `Orden estricto mayor → menor: 明天 → 晚上 → 七点半.` },
+            { hanzi: `七点半明天晚上。`, pinyin: `*Qī diǎn bàn míngtiān wǎnshang.`, es: `Orden inglés/español.`, ok: false, why: `En chino el tiempo va de mayor a menor: día → parte del día → hora.` },
+            { hanzi: `明天点七半晚上。`, pinyin: `*Míngtiān diǎn qī bàn wǎnshang.`, es: `Sintaxis rota.`, ok: false, why: `El número (七) va antes de 点, y 晚上 va antes de la hora.` }
+          ]
+        }
+      ],
+      alto: [
+        {
+          id: 'rp_a1', scene: 'Precisión Temporal · Turno 1', partner: '高文中',
+          partnerLine: `今年九月十二号是星期几？`, partnerPinyin: `Jīnnián jiǔ yuè shí'èr hào shì xīngqī jǐ?`, partnerEs: `¿Qué día de la semana es el 12 de septiembre de este año?`,
+          prompt: `Responde con la fecha completa ordenada de mayor a menor (este año, 12 de sept, jueves):`,
+          options: [
+            { hanzi: `今年九月十二号是星期四。`, pinyin: `Jīnnián jiǔ yuè shí'èr hào shì xīngqī sì.`, es: `El 12 de septiembre de este año es jueves.`, ok: true, why: `Progresión impecable: 年/今年 → 月 → 号 → 星期.` },
+            { hanzi: `十二号九月今年是星期四。`, pinyin: `*Shí'èr hào jiǔ yuè jīnnián shì xīngqī sì.`, es: `Orden de menor a mayor.`, ok: false, why: `En español vamos de día a año; en chino siempre de año a día.` },
+            { hanzi: `今年九月十二日星期几是。`, pinyin: `*Jīnnián jiǔ yuè shí'èr rì xīngqī jǐ shì.`, es: `Repite la pregunta al revés.`, ok: false, why: `星期几 es la pregunta, no la respuesta.` }
+          ]
+        },
+        {
+          id: 'rp_a2', scene: 'Edad y Cortesía · Turno 2', partner: '白英爱',
+          partnerLine: `九月十二号是你的生日吗？你今年多大？`, partnerPinyin: `Jiǔ yuè shí'èr hào shì nǐ de shēngrì ma? Nǐ jīnnián duō dà?`, partnerEs: `¿El 12 de septiembre es tu cumpleaños? ¿Cuántos años cumples?`,
+          prompt: `Confirma afirmativamente con 是的 y di que cumples 18 años sin errores gramaticales:`,
+          options: [
+            { hanzi: `是的，我今年十八岁。`, pinyin: `Shì de, wǒ jīnnián shíbā suì.`, es: `Sí, este año cumplo dieciocho años.`, ok: true, why: `Correcto: no lleva 是 antes de 十八岁 ni usa *年.` },
+            { hanzi: `是的，我今年是十八岁。`, pinyin: `*Shì de, wǒ jīnnián shì shíbā suì.`, es: `Sobreañade 是.`, ok: false, why: `Nunca pongas 是 entre el sujeto/tiempo y la edad (十八岁).` },
+            { hanzi: `是的，我今年十八。`, pinyin: `Shì de, wǒ jīnnián shíbā.`, es: `Falta claridad sin 岁.`, ok: false, why: `Es mejor incluir siempre 岁 en el nivel estándar de IC1 L3.` }
+          ]
+        },
+        {
+          id: 'rp_a3', scene: 'Preguntas de Elección · Turno 3', partner: '高文中',
+          partnerLine: `谢谢你请我吃饭！`, partnerPinyin: `Xièxie nǐ qǐng wǒ chī fàn!`, partnerEs: `¡Gracias por invitarme a comer!`,
+          prompt: `Usa la estructura 还是 para preguntar si prefiere comida china o estadounidense:`,
+          options: [
+            { hanzi: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o estadounidense?`, ok: true, why: `还是 conecta dos alternativas en preguntas directas (sin 吗 al final).` },
+            { hanzi: `你喜欢吃中国菜还是美国菜吗？`, pinyin: `*Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài ma?`, es: `Doble marcador interrogativo.`, ok: false, why: `¡Error clásico! Nunca agregues 吗 al final de una pregunta con 还是.` },
+            { hanzi: `你喜欢吃中国菜或者美国菜吗？`, pinyin: `*Nǐ xǐhuan chī Zhōngguó cài huòzhě Měiguó cài ma?`, es: `Uso impropio de 或者.`, ok: false, why: `或者 no forma preguntas de elección A vs B; usa 还是.` }
+          ]
+        },
+        {
+          id: 'rp_a4', scene: 'Horas con 两 y 半 · Turno 4', partner: '高文中',
+          partnerLine: `我们星期四下午两点还是两点半见面？`, partnerPinyin: `Wǒmen xīngqī sì xiàwǔ liǎng diǎn háishi liǎng diǎn bàn jiànmiàn?`, partnerEs: `¿Nos vemos el jueves a las 2:00 o a las 2:30 p. m.?`,
+          prompt: `Elige las 2:30 de la tarde usando el numeral correcto para horas:`,
+          options: [
+            { hanzi: `星期四下午两点半怎么样？`, pinyin: `Xīngqī sì xiàwǔ liǎng diǎn bàn zěnmeyàng?`, es: `¿Qué tal el jueves a las 2:30 de la tarde?`, ok: true, why: `¡Exacto! Las 2 en punto / 2:30 siempre usa 两 (两点半), nunca 二.` },
+            { hanzi: `星期四下午二点半怎么样？`, pinyin: `*Xīngqī sì xiàwǔ èr diǎn bàn zěnmeyàng?`, es: `Error de numeral *二点.`, ok: false, why: `En horas se usa 两 (两点), jamás *二点.` },
+            { hanzi: `星期四下午两点两刻怎么样？`, pinyin: `*Xīngqī sì xiàwǔ liǎng diǎn liǎng kè zěnmeyàng?`, es: `Error *两刻.`, ok: false, why: `Para 30 minutos se dice 半, nunca *两刻.` }
+          ]
+        },
+        {
+          id: 'rp_a5', scene: 'A-not-A con Adverbio · Turno 5', partner: '白英爱',
+          partnerLine: `我今天五点三刻有事儿。`, partnerPinyin: `Wǒ jīntiān wǔ diǎn sān kè yǒu shìr.`, partnerEs: `Hoy a las 5:45 tengo un asunto.`,
+          prompt: `Pregunta correctamente con A-not-A si está ocupado mañana (recuerda la regla de 很):`,
+          options: [
+            { hanzi: `你明天忙不忙？`, pinyin: `Nǐ míngtiān máng bu máng?`, es: `¿Mañana estás ocupado o no?`, ok: true, why: `¡Perfecto! En A-not-A se omite 很: 忙不忙.` },
+            { hanzi: `你明天很忙不忙？`, pinyin: `*Nǐ míngtiān hěn máng bu máng?`, es: `Adverbio 很 prohibido en A-not-A.`, ok: false, why: `No se puede usar 很 delante de una pregunta A-not-A.` },
+            { hanzi: `你明天忙不忙吗？`, pinyin: `*Nǐ míngtiān máng bu máng ma?`, es: `Doble interrogación.`, ok: false, why: `Las preguntas A-not-A jamás llevan 吗 al final.` }
+          ]
+        },
+        {
+          id: 'rp_a6', scene: 'Minutos con 零 · Turno 6', partner: '王朋',
+          partnerLine: `现在几点？`, partnerPinyin: `Xiànzài jǐ diǎn?`, partnerEs: `¿Qué hora es ahora?`,
+          prompt: `Di que son las 8:05 en punto:`,
+          options: [
+            { hanzi: `现在八点零五分。`, pinyin: `Xiànzài bā diǎn líng wǔ fēn.`, es: `Ahora son las ocho y cinco.`, ok: true, why: `Para minutos del 01 al 09 es obligatorio decir 零 (cero) antes del dígito.` },
+            { hanzi: `现在八点五分。`, pinyin: `Xiànzài bā diǎn wǔ fēn.`, es: `Falta el 零 estándar.`, ok: false, why: `La regla estándar de IC1 exige 零 para minutos menores a 10: 八点零五(分).` },
+            { hanzi: `现在八点半五分。`, pinyin: `*Xiànzài bā diǎn bàn wǔ fēn.`, es: `Contradicción.`, ok: false, why: `半 es 30 minutos; 8:05 usa 零五.` }
+          ]
+        },
+        {
+          id: 'rp_a7', scene: 'Años Dígito a Dígito · Turno 7', partner: '高文中',
+          partnerLine: `今年的生日是什么时候？`, partnerPinyin: `Jīnnián de shēngrì shì shénme shíhou?`, partnerEs: `¿Cuándo es tu cumpleaños de este año?`,
+          prompt: `Di la fecha completa: 12 de septiembre de 2026 (recuerda leer el año dígito a dígito):`,
+          options: [
+            { hanzi: `二零二六年九月十二号。`, pinyin: `Èr líng èr liù nián jiǔ yuè shí'èr hào.`, es: `12 de septiembre de 2026.`, ok: true, why: `Correcto: los años se leen dígito a dígito (二零二六) + 年 + 月 + 号.` },
+            { hanzi: `两千零二十六年九月十二号。`, pinyin: `*Liǎng qiān líng èrshíliù nián jiǔ yuè shí'èr hào.`, es: `Lectura de cantidad, no año.`, ok: false, why: `Los años calendario en chino se leen dígito por dígito, no como "dos mil veintiséis".` },
+            { hanzi: `十二号九月二零二六年。`, pinyin: `*Shí'èr hào jiǔ yuè èr líng èr liù nián.`, es: `Orden invertido.`, ok: false, why: `El orden temporal siempre va de mayor (年) a menor (号).` }
+          ]
+        },
+        {
+          id: 'rp_a8', scene: 'Adverbio 还 vs 也 · Turno 8', partner: '王朋',
+          partnerLine: `你明天请我吃晚饭，还请谁？`, partnerPinyin: `Nǐ míngtiān qǐng wǒ chī wǎnfàn, hái qǐng shéi?`, partnerEs: `Mañana me invitas a cenar, ¿a quién más invitas?`,
+          prompt: `Di que además invitas a tu compañera Li You:`,
+          options: [
+            { hanzi: `我还请我的同学李友。`, pinyin: `Wǒ hái qǐng wǒ de tóngxué Lǐ Yǒu.`, es: `Además invito a mi compañera Li You.`, ok: true, why: `还 indica adición ("además") realizada por el mismo sujeto (yo).` },
+            { hanzi: `我也请我的同学李友。`, pinyin: `Wǒ yě qǐng wǒ de tóngxué Lǐ Yǒu.`, es: `Matiz de sujeto distinto.`, ok: false, why: `也 suele significar "yo también (como otra persona)", mientras 还 significa "además (a alguien más)".` },
+            { hanzi: `我请我的同学李友还。`, pinyin: `*Wǒ qǐng wǒ de tóngxué Lǐ Yǒu hái.`, es: `还 al final.`, ok: false, why: `还 es adverbio preverbal; nunca va al final de la oración.` }
+          ]
+        },
+        {
+          id: 'rp_a9', scene: 'Invitación con Tiempo · Turno 9', partner: '李友',
+          partnerLine: `明天晚上你有事儿吗？`, partnerPinyin: `Míngtiān wǎnshang nǐ yǒu shìr ma?`, partnerEs: `¿Tienes algo que hacer mañana por la noche?`,
+          prompt: `Responde que no estás ocupado e invítala a cenar mañana por la noche a las 7:30:`,
+          options: [
+            { hanzi: `我不忙。明天晚上七点半我请你吃晚饭。`, pinyin: `Wǒ bù máng. Míngtiān wǎnshang qī diǎn bàn wǒ qǐng nǐ chī wǎnfàn.`, es: `No estoy ocupado. Mañana a las 7:30 p. m. te invito a cenar.`, ok: true, why: `Orden temporal perfecto + estructura 请 + Alguien + 吃晚饭.` },
+            { hanzi: `我不忙。我请你吃晚饭明天晚上七点半。`, pinyin: `*Wǒ bù máng. Wǒ qǐng nǐ chī wǎnfàn míngtiān wǎnshang qī diǎn bàn.`, es: `Tiempo al final.`, ok: false, why: `Las expresiones de tiempo nunca se colocan al final como en español.` },
+            { hanzi: `我没忙。明天七点半晚上我请你。`, pinyin: `*Wǒ méi máng. Míngtiān qī diǎn bàn wǎnshang wǒ qǐng nǐ.`, es: `Negación y orden erróneos.`, ok: false, why: `忙 se niega con 不忙 y 晚上 precede a 七点半.` }
+          ]
+        },
+        {
+          id: 'rp_a10', scene: 'Causa con 因为 · Turno 10', partner: '李友',
+          partnerLine: `你明天为什么请高文中吃饭？`, partnerPinyin: `Nǐ míngtiān wèishénme qǐng Gāo Wénzhōng chī fàn?`, partnerEs: `¿Por qué invitas mañana a comer a Gao Wenzhong?`,
+          prompt: `Responde que porque mañana es su cumpleaños y tiene 18 años:`,
+          options: [
+            { hanzi: `因为明天是他的生日，他今年十八岁。`, pinyin: `Yīnwèi míngtiān shì tā de shēngrì, tā jīnnián shíbā suì.`, es: `Porque mañana es su cumpleaños y este año cumple 18.`, ok: true, why: `Excelente: 因为 + cláusula, y edad sin 是 y con 岁.` },
+            { hanzi: `因为明天他的生日，他是十八年。`, pinyin: `*Yīnwèi míngtiān tā de shēngrì, tā shì shíbā nián.`, es: `Falta 是 y error *年.`, ok: false, why: `La primera cláusula requiere 是 y la edad lleva 岁 sin 是.` },
+            { hanzi: `为什么明天是他的生日。`, pinyin: `*Wèishénme míngtiān shì tā de shēngrì.`, es: `Confunde 为什么 con 因为.`, ok: false, why: `为什么 es para preguntar ("por qué"); 因为 es para responder ("porque").` }
+          ]
+        },
+        {
+          id: 'rp_a11', scene: 'A-not-A con 喜欢 · Turno 11', partner: '高文中',
+          partnerLine: `我喜欢吃中国菜，你呢？`, partnerPinyin: `Wǒ xǐhuan chī Zhōngguó cài, nǐ ne?`, partnerEs: `Me gusta comer comida china, ¿y a ti?`,
+          prompt: `Devuélvele la pregunta usando A-not-A con un verbo bisílabo (喜欢不喜欢):`,
+          options: [
+            { hanzi: `我也很喜欢。你喜欢不喜欢吃美国菜？`, pinyin: `Wǒ yě hěn xǐhuan. Nǐ xǐhuan bu xǐhuan chī Měiguó cài?`, es: `A mí también me gusta mucho. ¿Te gusta la comida estadounidense?`, ok: true, why: `¡Exacto! En verbos de 2 sílabas como 喜欢 se acepta 喜欢不喜欢 (o 喜不喜欢).` },
+            { hanzi: `我也很喜欢。你很喜欢不喜欢吃美国菜？`, pinyin: `*Wǒ yě hěn xǐhuan. Nǐ hěn xǐhuan bu xǐhuan chī Měiguó cài?`, es: `很 dentro de A-not-A.`, ok: false, why: `El adverbio 很 no puede coaparecer en la pregunta A-not-A.` },
+            { hanzi: `我也喜欢。你喜欢不吃美国菜？`, pinyin: `*Wǒ yě xǐhuan. Nǐ xǐhuan bù chī Měiguó cài?`, es: `Forma A-not-A incompleta.`, ok: false, why: `Falta repetir el verbo tras 不: 喜欢不喜欢.` }
+          ]
+        },
+        {
+          id: 'rp_a12', scene: 'Cierre Diálogo 2 · Turno 12', partner: '白英爱',
+          partnerLine: `好，那我们明天晚上七点半见，再见！`, partnerPinyin: `Hǎo, nà wǒmen míngtiān wǎnshang qī diǎn bàn jiàn, zàijiàn!`, partnerEs: `Bien, entonces nos vemos mañana a las 7:30 p. m., ¡adiós!`,
+          prompt: `Confirma que conoces a Li You y que nos vemos mañana a las 7:30:`,
+          options: [
+            { hanzi: `太好了！我认识李友，明天晚上七点半见！`, pinyin: `Tài hǎo le! Wǒ rènshi Lǐ Yǒu, míngtiān wǎnshang qī diǎn bàn jiàn!`, es: `¡Genial! Conozco a Li You, ¡nos vemos mañana a las 7:30 p. m.!`, ok: true, why: `Cierre impecable combinando vocabulario y orden temporal de la L3.` },
+            { hanzi: `太好了！我认识李友，见明天晚上七点半！`, pinyin: `*Tài hǎo le! Wǒ rènshi Lǐ Yǒu, jiàn míngtiān wǎnshang qī diǎn bàn!`, es: `Verbo 见 antes del tiempo.`, ok: false, why: `见 siempre va al final de la frase de despedida temporal.` },
+            { hanzi: `我不认识李友，所以再见昨天。`, pinyin: `*Wǒ bú rènshi Lǐ Yǒu, suǒyǐ zàijiàn zuótiān.`, es: `Sentido y tiempo incorrectos.`, ok: false, why: `昨天 significa ayer y no encaja con 见.` }
+          ]
+        }
+      ]
+    };
+
+    // --- TAB 3: GRAMMAR LAB (7 Points, adapts to global level) ---
+    const GRAMMAR_POINTS = [
+      {
+        id: 1,
+        title: 'Números (0, 1–100), años y orden de fechas',
+        formula: `Año (dígito a dígito) + 年 → Mes + 月 → Día + 号/日 → 星期 + X`,
+        desc: {
+          bajo: `Las fechas en mandarín siempre van de la unidad más grande a la más pequeña: primero el mes (X月), luego el día (X号).`,
+          medio: `En el habla cotidiana se usa 号 (hào) para el día del mes; en documentos escritos y formales se usa 日 (rì).`,
+          alto: `Los años se leen dígito por dígito (二零二六年) y siempre preceden al mes, al día y al día de la semana en orden descendente.`
+        },
+        alert: `❌ Error común: Invertir la fecha al estilo español (*十二号九月) o leer el año como número completo (*两千零二十六).`,
+        examples: [
+          { hanzi: `九月十二号是星期几？`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī jǐ?`, es: `¿Qué día de la semana es el 12 de septiembre?` },
+          { hanzi: `二零二六年九月十二日`, pinyin: `Èr líng èr liù nián jiǔ yuè shí'èr rì`, es: `12 de septiembre de 2026 (estilo escrito).` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo se dice "12 de septiembre" en conversación?`, opts: [`九月十二号`, `十二号九月`, `十二月九号`], ans: 0, why: `Primero el mes (九月) y luego el día (十二号).` },
+          medio: { q: `¿Qué carácter prefieres en una invitación escrita formal para el día 12?`, opts: [`九月十二日`, `九月十二号`, `九月十二天`], ans: 0, why: `日 (rì) es la forma escrita estándar; 号 (hào) es coloquial.` },
+          alto: { q: `Elige la fecha completa correcta para "Jueves 12 de septiembre de 2026":`, opts: [`二零二六年九月十二号星期四`, `十二号九月二零二六年星期四`, `两千零二十六年九月十二号星期四`], ans: 0, why: `Año dígito a dígito + 年 + 月 + 号 + 星期.` }
+        }
+      },
+      {
+        id: 2,
+        title: 'Días de la semana (星期 / 礼拜 / 周)',
+        formula: `星期 + [1–6] (Lunes–Sábado) · Domingo: 星期天 (hablado) / 星期日 (escrito)`,
+        desc: {
+          bajo: `Se forma con 星期 seguido del número 1 al 6 (星期一 lunes … 星期六 sábado). Para preguntar el día se usa 星期几.`,
+          medio: `También existen 礼拜 (lǐbài, coloquial) y 周 (zhōu, breve/formal). El domingo nunca usa el 7: usa 天 o 日.`,
+          alto: `Diferencia el registro: 星期天 es hablado, 星期日 es escrito, y 星期几 sustituye directamente al número en la misma posición.`
+        },
+        alert: `❌ Error común: Decir *星期七 para el domingo o colocar el número antes (*四星期).`,
+        examples: [
+          { hanzi: `九月十二号是星期四。`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī sì.`, es: `El 12 de septiembre es jueves.` },
+          { hanzi: `今天是星期天，不是星期一。`, pinyin: `Jīntiān shì xīngqī tiān, bú shì xīngqī yī.`, es: `Hoy es domingo, no lunes.` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo se dice "jueves"?`, opts: [`星期四`, `星期五`, `四星期`], ans: 0, why: `El jueves es el día 4 de la semana: 星期四.` },
+          medio: { q: `¿Cómo se dice "domingo" de manera hablada?`, opts: [`星期天`, `星期七`, `七星期`], ans: 0, why: `Para domingo se usa 天 (hablado) o 日 (escrito), nunca 7.` },
+          alto: { q: `¿Cuál pregunta reemplaza correctamente el día de la semana?`, opts: [`明天是星期几？`, `明天是几星期？`, `明天星期什么？`], ans: 0, why: `几 va en el lugar exacto del número tras 星期.` }
+        }
+      },
+      {
+        id: 3,
+        title: 'La hora (点, 分, 刻, 半)',
+        formula: `[Hora] 点 + (零 + Minutos 分 / 一刻 / 半 / 三刻)`,
+        desc: {
+          bajo: `点 marca la hora en punto (七点 = 7:00) y 半 la media hora (七点半 = 7:30). Para preguntar la hora: 现在几点？`,
+          medio: `一刻 son 15 minutos (六点一刻 = 6:15) y 三刻 son 45 minutos (五点三刻 = 5:45). Las 2 en punto usan 两: 两点.`,
+          alto: `Para minutos del 1 al 9 se intercala 零 (八点零五分). Recuerda el orden parte del día + hora: 晚上七点半.`
+        },
+        alert: `❌ Error común: Decir *二点 en vez de 两点, o inventar *两刻 para los 30 minutos en vez de 半.`,
+        examples: [
+          { hanzi: `现在五点三刻。`, pinyin: `Xiànzài wǔ diǎn sān kè.`, es: `Ahora son las 5:45.` },
+          { hanzi: `我六点一刻有事儿。`, pinyin: `Wǒ liù diǎn yí kè yǒu shìr.`, es: `A las 6:15 tengo un asunto.` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo se dice "7:30"?`, opts: [`七点半`, `七半点`, `七点两刻`], ans: 0, why: `点 va tras el número y 半 indica la media hora.` },
+          medio: { q: `¿Cómo se dice "las 2:30"?`, opts: [`两点半`, `二点半`, `两点两刻`], ans: 0, why: `Para las 2 en horas siempre se usa 两, y para :30 se usa 半.` },
+          alto: { q: `Elige la lectura correcta de "8:05 de la noche":`, opts: [`晚上八点零五分`, `八点零五分晚上`, `晚上八点五刻`], ans: 0, why: `晚上 precede a la hora y 零 es obligatorio antes del 5.` }
+        }
+      },
+      {
+        id: 4,
+        title: 'Preguntar y decir la edad (多大 / 几岁 / 岁)',
+        formula: `Sujeto + (今年) + Número + 岁   |   Pregunta: 你今年多大？`,
+        desc: {
+          bajo: `Para preguntar la edad a jóvenes o adultos se usa 多大. Al responder, pon el número seguido de 岁 (sin verbo 是).`,
+          medio: `Con niños pequeños (≤10 años) se pregunta 几岁 y nunca debe omitirse 岁. Culturalmente distingue 实岁 (real) y 虚岁 (tradicional).`,
+          alto: `La edad funciona como predicado nominal directo: Sujeto + 今年 + Edad + 岁. Nunca insertes 是 ni uses 年.`
+        },
+        alert: `❌ Error común: Decir *我是十八岁 (poner 是) o *我十八年 (confundir 年 con 岁).`,
+        examples: [
+          { hanzi: `你今年多大？`, pinyin: `Nǐ jīnnián duō dà?`, es: `¿Cuántos años tienes este año?` },
+          { hanzi: `我今年十八岁。`, pinyin: `Wǒ jīnnián shíbā suì.`, es: `Este año tengo dieciocho años.` }
+        ],
+        checks: {
+          bajo: { q: `Elige la forma correcta de decir "tengo 18 años":`, opts: [`我今年十八岁。`, `我今年是十八岁。`, `我今年十八年。`], ans: 0, why: `No se usa 是 antes de la edad ni 年 en lugar de 岁.` },
+          medio: { q: `¿Qué pregunta es adecuada para un niño de 6 años?`, opts: [`你今年几岁？`, `你今年多大岁？`, `你今年几多大？`], ans: 0, why: `几岁 se usa para niños pequeños.` },
+          alto: { q: `¿Cuál oración contiene un error típico de hispanohablante?`, opts: [`她今年二十岁。`, `我弟弟今年八岁。`, `我今年是十九岁。`], ans: 2, why: `*我今年是十九岁 sobreañade el verbo 是 (la opción correcta no lo lleva). Wait: seleccionamos la correcta?` }
+        }
+      },
+      {
+        id: 5,
+        title: 'Oraciones de elección con 还是 (háishi)',
+        formula: `Sujeto + Verbo + Opción A + 还是 + Opción B？`,
+        desc: {
+          bajo: `还是 significa "o" únicamente en preguntas donde el oyente debe elegir entre A y B.`,
+          medio: `Nunca agregues 吗 al final de una pregunta que ya tiene 还是.`,
+          alto: `Puede unir sustantivos, verbos, horas o edades: 你十八岁还是十九岁？`
+        },
+        alert: `❌ Error común: Añadir 吗 al final (*……还是……吗？) o usar 和 ("y") en lugar de 还是.`,
+        examples: [
+          { hanzi: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o estadounidense?` },
+          { hanzi: `你喝茶还是喝咖啡？`, pinyin: `Nǐ hē chá háishi hē kāfēi?`, es: `¿Tomas té o café?` }
+        ],
+        checks: {
+          bajo: { q: `Completa: 你吃中国菜___美国菜？`, opts: [`还是`, `和`, `吗`], ans: 0, why: `还是 conecta dos opciones en una pregunta.` },
+          medio: { q: `¿Cuál pregunta de elección es gramaticalmente correcta?`, opts: [`你星期四还是星期五去？`, `你星期四还是星期五去吗？`, `你星期四或者星期五去吗？`], ans: 0, why: `还是 no lleva 吗 al final.` },
+          alto: { q: `Traduce "¿Nos vemos hoy a las 6:15 o a las 7:30?":`, opts: [`我们今天六点一刻还是七点半见？`, `我们今天六点一刻还是七点半见吗？`, `我们见六点一刻还是七点半？`], ans: 0, why: `Tiempo antes del verbo 见 y 还是 sin 吗.` }
+        }
+      },
+      {
+        id: 6,
+        title: 'Preguntas afirmativo-negativas (A-not-A)',
+        formula: `Sujeto + [Tiempo] + Verbo/Adj + 不 + Verbo/Adj？`,
+        desc: {
+          bajo: `Combina la forma afirmativa y negativa para preguntar sin 吗: 忙不忙 (¿ocupado o no?), 是不是 (¿es o no?).`,
+          medio: `En afirmaciones con adjetivos como 忙, se suele añadir 很 (我很忙) para suavizar y evitar un tono de contraste.`,
+          alto: `Prohibido usar 很 dentro de A-not-A (*很忙不忙) o añadir 吗 al final. En bisílabos: 喜欢不喜欢 o 喜不喜欢.`
+        },
+        alert: `❌ Error común: Decir *你明天很忙不忙？ o *你忙不忙吗？.`,
+        examples: [
+          { hanzi: `你今天很忙，明天忙不忙？`, pinyin: `Nǐ jīntiān hěn máng, míngtiān máng bu máng?`, es: `Hoy estás muy ocupado, ¿y mañana?` },
+          { hanzi: `明天是星期四，是不是？`, pinyin: `Míngtiān shì xīngqī sì, shì bu shì?`, es: `Mañana es jueves, ¿verdad?` }
+        ],
+        checks: {
+          bajo: { q: `Pregunta con A-not-A si está ocupado mañana:`, opts: [`你明天忙不忙？`, `你明天很忙不忙？`, `你明天忙不忙吗？`], ans: 0, why: `忙不忙 sin 很 ni 吗.` },
+          medio: { q: `Responde naturalmente "Hoy estoy ocupado":`, opts: [`我今天很忙。`, `我今天忙不忙。`, `我今天不很。`], ans: 0, why: `Se usa 很 como matiz neutro antes del adjetivo 忙.` },
+          alto: { q: `Elige la pregunta A-not-A correcta con 喜欢:`, opts: [`你喜欢不喜欢吃中国菜？`, `你很喜欢不喜欢吃中国菜？`, `你喜欢不喜欢吃中国菜吗？`], ans: 0, why: `Sin 很 y sin 吗.` }
+        }
+      },
+      {
+        id: 7,
+        title: '请 + Alguien + 吃饭, adverbio 还 y 为什么 / 因为',
+        formula: `Tiempo + 我 + (还) + 请 + Alguien + 吃(晚)饭  |  为什么？ → 因为…`,
+        desc: {
+          bajo: `请 significa "invitar (y pagar)" en 请你吃饭. 还 significa "además / también" (还请谁？ = ¿a quién más invitas?).`,
+          medio: `为什么 pregunta la razón ("¿por qué?") y 因为 la introduce ("porque..."). El tiempo siempre va antes de 请.`,
+          alto: `Distinción clave: 还 indica adición del mismo sujeto (我还请李友), mientras 也 indica otro sujeto o rasgo compartido (她也是我的朋友).`
+        },
+        alert: `❌ Error común: Poner el tiempo al final (*我请你吃饭明天) o colocar 还 después del verbo (*我请还李友).`,
+        examples: [
+          { hanzi: `星期四我请你吃饭，怎么样？`, pinyin: `Xīngqī sì wǒ qǐng nǐ chī fàn, zěnmeyàng?`, es: `El jueves te invito a comer, ¿qué tal?` },
+          { hanzi: `因为明天是高文中的生日，我还请李友。`, pinyin: `Yīnwèi míngtiān shì Gāo Wénzhōng de shēngrì, wǒ hái qǐng Lǐ Yǒu.`, es: `Porque mañana es el cumpleaños de Gao Wenzhong; además invito a Li You.` }
+        ],
+        checks: {
+          bajo: { q: `¿Cómo dices "Te invito a cenar mañana"?`, opts: [`明天我请你吃晚饭。`, `我请吃饭你明天。`, `明天我请吃晚饭你。`], ans: 0, why: `Tiempo primero y 你 entre 请 y 吃晚饭.` },
+          medio: { q: `Completa: —你为什么请我吃饭？ —___明天是他的生日。`, opts: [`因为`, `所以`, `还是`], ans: 0, why: `因为 responde a 为什么.` },
+          alto: { q: `Elige la oración correcta con 还:`, opts: [`我还请我的同学李友。`, `我请还我的同学李友。`, `我请我的同学李友还。`], ans: 0, why: `还 siempre va antes del verbo 请.` }
+        }
+      }
+    ];
+
+    // Fix grammar point 4 alto check so all checks test selecting the TRUE correct sentence ✅ for the transversal audio rule!
+    GRAMMAR_POINTS[3].checks.alto = {
+      q: `Elige la única oración 100% correcta sobre la edad:`,
+      opts: [`我今年十九岁。`, `我今年是十九岁。`, `我今年十九年。`],
+      ans: 0,
+      why: `Correcto: nunca uses 是 antes de la edad ni sustituyas 岁 por 年.`
+    };
+
+    // --- TAB 4: BUILDER & ERROR DIAGNOSIS (12 per level = 36) ---
+    const BUILDER_DATA = {
+      bajo: [
+        {
+          id: 'bd_b1', type: 'order', hint: `Ordena: "El 12 de septiembre es jueves."`,
+          tokens: [{ t: `九月`, p: `jiǔ yuè` }, { t: `十二号`, p: `shí'èr hào` }, { t: `是`, p: `shì` }, { t: `星期四。`, p: `xīngqī sì` }],
+          answer: `九月十二号是星期四。`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī sì.`, es: `El 12 de septiembre es jueves.`,
+          why: `Las fechas van de mayor a menor: mes (九月) + día (十二号) + 是 + día de la semana (星期四).`
+        },
+        {
+          id: 'bd_b2', type: 'diagnose', prompt: `Detecta y corrige el error en la edad:`,
+          badSentence: `我今年是十八岁。`, badReason: `En español decimos "soy/tengo", pero en mandarín no se usa 是 antes de la edad.`,
+          options: [
+            { text: `我今年十八岁。`, ok: true },
+            { text: `我今年是十八年。`, ok: false },
+            { text: `我是今年十八岁。`, ok: false }
+          ],
+          answer: `我今年十八岁。`, pinyin: `Wǒ jīnnián shíbā suì.`, es: `Este año tengo dieciocho años.`,
+          why: `Se elimina 是: Sujeto + 今年 + Número + 岁.`
+        },
+        {
+          id: 'bd_b3', type: 'order', hint: `Ordena: "Ese día es mi cumpleaños."`,
+          tokens: [{ t: `那天`, p: `nà tiān` }, { t: `是`, p: `shì` }, { t: `我的`, p: `wǒ de` }, { t: `生日。`, p: `shēngrì` }],
+          answer: `那天是我的生日。`, pinyin: `Nà tiān shì wǒ de shēngrì.`, es: `Ese día es mi cumpleaños.`,
+          why: `那天 (ese día) actúa como sujeto temporal seguido de 是我的生日.`
+        },
+        {
+          id: 'bd_b4', type: 'diagnose', prompt: `Corrige el error típico al decir "las 2:30":`,
+          badSentence: `现在二点半。`, badReason: `Para las 2 en punto / 2:30 no se usa 二.`,
+          options: [
+            { text: `现在两点半。`, ok: true },
+            { text: `现在两点两刻。`, ok: false },
+            { text: `现在二点两刻。`, ok: false }
+          ],
+          answer: `现在两点半。`, pinyin: `Xiànzài liǎng diǎn bàn.`, es: `Ahora son las dos y media.`,
+          why: `Siempre se dice 两点 para las 2, y 半 para :30 (jamás *两刻).`
+        },
+        {
+          id: 'bd_b5', type: 'order', hint: `Ordena: "El jueves te invito a comer."`,
+          tokens: [{ t: `星期四`, p: `Xīngqī sì` }, { t: `我`, p: `wǒ` }, { t: `请你`, p: `qǐng nǐ` }, { t: `吃饭。`, p: `chī fàn` }],
+          answer: `星期四我请你吃饭。`, pinyin: `Xīngqī sì wǒ qǐng nǐ chī fàn.`, es: `El jueves te invito a comer.`,
+          why: `El tiempo (星期四) abre la oración antes o después del sujeto, seguido de 请 + 你 + 吃饭.`
+        },
+        {
+          id: 'bd_b6', type: 'diagnose', prompt: `Corrige el error en la unidad de edad:`,
+          badSentence: `我今年十八年。`, badReason: `年 indica años calendario, no edad personal.`,
+          options: [
+            { text: `我今年十八岁。`, ok: true },
+            { text: `我今年十八号。`, ok: false },
+            { text: `我今年十八点。`, ok: false }
+          ],
+          answer: `我今年十八岁。`, pinyin: `Wǒ jīnnián shíbā suì.`, es: `Este año tengo dieciocho años.`,
+          why: `La edad siempre usa el clasificador 岁 (suì).`
+        },
+        {
+          id: 'bd_b7', type: 'order', hint: `Ordena: "¿Qué tal a las siete y media?"`,
+          tokens: [{ t: `七点`, p: `Qī diǎn` }, { t: `半`, p: `bàn` }, { t: `怎么样？`, p: `zěnmeyàng` }],
+          answer: `七点半怎么样？`, pinyin: `Qī diǎn bàn zěnmeyàng?`, es: `¿Qué tal a las siete y media?`,
+          why: `半 va inmediatamente después de 点, y 怎么样？ cierra la propuesta.`
+        },
+        {
+          id: 'bd_b8', type: 'diagnose', prompt: `Corrige el error en la fecha invertida:`,
+          badSentence: `十二号九月是星期四。`, badReason: `En español ponemos el día antes del mes, pero en chino es al revés.`,
+          options: [
+            { text: `九月十二号是星期四。`, ok: true },
+            { text: `星期四九月十二号是。`, ok: false },
+            { text: `十二月九号是星期四。`, ok: false }
+          ],
+          answer: `九月十二号是星期四。`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī sì.`, es: `El 12 de septiembre es jueves.`,
+          why: `Orden obligatorio: Mes (九月) + Día (十二号).`
+        },
+        {
+          id: 'bd_b9', type: 'order', hint: `Ordena: "Hoy estoy muy ocupado."`,
+          tokens: [{ t: `我`, p: `Wǒ` }, { t: `今天`, p: `jīntiān` }, { t: `很`, p: `hěn` }, { t: `忙。`, p: `máng` }],
+          answer: `我今天很忙。`, pinyin: `Wǒ jīntiān hěn máng.`, es: `Hoy estoy muy ocupado.`,
+          why: `Sujeto (我) + Tiempo (今天) + Adverbio (很) + Adjetivo (忙).`
+        },
+        {
+          id: 'bd_b10', type: 'diagnose', prompt: `Corrige la pregunta de elección:`,
+          badSentence: `你喜欢吃中国菜和美国菜？`, badReason: `Para preguntar "¿A o B?" no se usa 和.`,
+          options: [
+            { text: `你喜欢吃中国菜还是美国菜？`, ok: true },
+            { text: `你喜欢吃中国菜还是美国菜吗？`, ok: false },
+            { text: `你喜欢吃中国菜或者美国菜？`, ok: false }
+          ],
+          answer: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o estadounidense?`,
+          why: `还是 ("o" interrogativo) conecta dos opciones sin añadir 吗.`
+        },
+        {
+          id: 'bd_b11', type: 'order', hint: `Ordena: "A las seis y cuarto tengo un asunto."`,
+          tokens: [{ t: `我`, p: `Wǒ` }, { t: `六点`, p: `liù diǎn` }, { t: `一刻`, p: `yí kè` }, { t: `有事儿。`, p: `yǒu shìr` }],
+          answer: `我六点一刻有事儿。`, pinyin: `Wǒ liù diǎn yí kè yǒu shìr.`, es: `A las seis y cuarto tengo un asunto.`,
+          why: `Sujeto + Tiempo (六点一刻) + Verbo (有事儿).`
+        },
+        {
+          id: 'bd_b12', type: 'diagnose', prompt: `Corrige la despedida temporal:`,
+          badSentence: `见明天晚上七点半！`, badReason: `El verbo 见 no puede ir antes del tiempo.`,
+          options: [
+            { text: `明天晚上七点半见！`, ok: true },
+            { text: `七点半明天晚上见！`, ok: false },
+            { text: `晚上明天七点半见！`, ok: false }
+          ],
+          answer: `明天晚上七点半见！`, pinyin: `Míngtiān wǎnshang qī diǎn bàn jiàn!`, es: `¡Nos vemos mañana por la noche a las 7:30!`,
+          why: `El tiempo va de mayor a menor antes del verbo 见: 明天 → 晚上 → 七点半 → 见.`
+        }
+      ],
+      medio: [
+        {
+          id: 'bd_m1', type: 'order', hint: `Ordena: "¿Te gusta comer comida china o estadounidense?"`,
+          tokens: [{ t: `你`, p: `Nǐ` }, { t: `喜欢吃`, p: `xǐhuan chī` }, { t: `中国菜`, p: `Zhōngguó cài` }, { t: `还是`, p: `háishi` }, { t: `美国菜？`, p: `Měiguó cài` }],
+          answer: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o estadounidense?`,
+          why: `Estructura A + 还是 + B sin 吗 al final.`
+        },
+        {
+          id: 'bd_m2', type: 'diagnose', prompt: `Corrige el error en la media hora:`,
+          badSentence: `现在五点两刻。`, badReason: `Nunca se usa *两刻 para los 30 minutos.`,
+          options: [
+            { text: `现在五点半。`, ok: true },
+            { text: `现在五点三刻。`, ok: false },
+            { text: `现在五半点。`, ok: false }
+          ],
+          answer: `现在五点半。`, pinyin: `Xiànzài wǔ diǎn bàn.`, es: `Ahora son las cinco y media.`,
+          why: `Los 30 minutos se expresan con 半 (五点半), no con *两刻.`
+        },
+        {
+          id: 'bd_m3', type: 'order', hint: `Ordena: "Soy británico, pero me gusta comer comida china."`,
+          tokens: [{ t: `我是`, p: `Wǒ shì` }, { t: `英国人，`, p: `Yīngguó rén` }, { t: `可是`, p: `kěshì` }, { t: `我喜欢吃`, p: `wǒ xǐhuan chī` }, { t: `中国菜。`, p: `Zhōngguó cài` }],
+          answer: `我是英国人，可是我喜欢吃中国菜。`, pinyin: `Wǒ shì Yīngguó rén, kěshì wǒ xǐhuan chī Zhōngguó cài.`, es: `Soy británico, pero me gusta comer comida china.`,
+          why: `可是 une ambas cláusulas expresando contraste.`
+        },
+        {
+          id: 'bd_m4', type: 'diagnose', prompt: `Corrige la posición del tiempo en la oración:`,
+          badSentence: `我请你吃晚饭明天。`, badReason: `El tiempo nunca va al final de la oración como en español.`,
+          options: [
+            { text: `明天我请你吃晚饭。`, ok: true },
+            { text: `我明天请吃晚饭你。`, ok: false },
+            { text: `我请明天你吃晚饭。`, ok: false }
+          ],
+          answer: `明天我请你吃晚饭。`, pinyin: `Míngtiān wǒ qǐng nǐ chī wǎnfàn.`, es: `Mañana te invito a cenar.`,
+          why: `Sujeto + Tiempo (o Tiempo + Sujeto) + Verbo: 明天我请你吃晚饭.`
+        },
+        {
+          id: 'bd_m5', type: 'order', hint: `Ordena: "Hoy estoy muy ocupado, ¿mañana estás ocupado?"`,
+          tokens: [{ t: `你今天`, p: `Nǐ jīntiān` }, { t: `很忙，`, p: `hěn máng` }, { t: `明天`, p: `míngtiān` }, { t: `忙不忙？`, p: `máng bu máng` }],
+          answer: `你今天很忙，明天忙不忙？`, pinyin: `Nǐ jīntiān hěn máng, míngtiān máng bu máng?`, es: `Hoy estás muy ocupado, ¿mañana estás ocupado o no?`,
+          why: `Usa 很忙 en la afirmación y 忙不忙 (sin 很) en la pregunta A-not-A.`
+        },
+        {
+          id: 'bd_m6', type: 'diagnose', prompt: `Corrige el error en la pregunta A-not-A:`,
+          badSentence: `你明天很忙不忙？`, badReason: `No se puede colocar 很 delante de una pregunta A-not-A.`,
+          options: [
+            { text: `你明天忙不忙？`, ok: true },
+            { text: `你明天忙不忙吗？`, ok: false },
+            { text: `你明天很忙吗不忙？`, ok: false }
+          ],
+          answer: `你明天忙不忙？`, pinyin: `Nǐ míngtiān máng bu máng?`, es: `¿Mañana estás ocupado o no?`,
+          why: `Las preguntas A-not-A eliminan 很 y tampoco usan 吗.`
+        },
+        {
+          id: 'bd_m7', type: 'order', hint: `Ordena: "¿Por qué me invitas a comer?"`,
+          tokens: [{ t: `你`, p: `Nǐ` }, { t: `为什么`, p: `wèishénme` }, { t: `请我`, p: `qǐng wǒ` }, { t: `吃饭？`, p: `chī fàn` }],
+          answer: `你为什么请我吃饭？`, pinyin: `Nǐ wèishénme qǐng wǒ chī fàn?`, es: `¿Por qué me invitas a comer?`,
+          why: `为什么 precede directamente a la acción 请我吃饭.`
+        },
+        {
+          id: 'bd_m8', type: 'diagnose', prompt: `Corrige la negación de 忙:`,
+          badSentence: `我今天很忙，可是明天没忙。`, badReason: `Los adjetivos como 忙 se niegan con 不, no con 没.`,
+          options: [
+            { text: `我今天很忙，可是明天不忙。`, ok: true },
+            { text: `我今天很忙，可是明天忙不。`, ok: false },
+            { text: `我今天很忙，所以明天不忙。`, ok: false }
+          ],
+          answer: `我今天很忙，可是明天不忙。`, pinyin: `Wǒ jīntiān hěn máng, kěshì míngtiān bù máng.`, es: `Hoy estoy muy ocupado, pero mañana no.`,
+          why: `忙 siempre se niega con 不: 不忙.`
+        },
+        {
+          id: 'bd_m9', type: 'order', hint: `Ordena: "Porque mañana es el cumpleaños de Gao Wenzhong."`,
+          tokens: [{ t: `因为`, p: `Yīnwèi` }, { t: `明天是`, p: `míngtiān shì` }, { t: `高文中的`, p: `Gāo Wénzhōng de` }, { t: `生日。`, p: `shēngrì` }],
+          answer: `因为明天是高文中的生日。`, pinyin: `Yīnwèi míngtiān shì Gāo Wénzhōng de shēngrì.`, es: `Porque mañana es el cumpleaños de Gao Wenzhong.`,
+          why: `因为 introduce la razón y 的 marca posesión antes de 生日.`
+        },
+        {
+          id: 'bd_m10', type: 'diagnose', prompt: `Corrige la posición de 还:`,
+          badSentence: `我请还我的同学李友。`, badReason: `还 es adverbio y siempre precede al verbo.`,
+          options: [
+            { text: `我还请我的同学李友。`, ok: true },
+            { text: `我请我的同学李友还。`, ok: false },
+            { text: `还我请我的同学李友。`, ok: false }
+          ],
+          answer: `我还请我的同学李友。`, pinyin: `Wǒ hái qǐng wǒ de tóngxué Lǐ Yǒu.`, es: `También invito a mi compañera de clase Li You.`,
+          why: `Sujeto (我) + Adverbio (还) + Verbo (请) + Objeto.`
+        },
+        {
+          id: 'bd_m11', type: 'order', hint: `Ordena: "Conozco a Li You, ella también es mi amiga."`,
+          tokens: [{ t: `我认识`, p: `Wǒ rènshi` }, { t: `李友，`, p: `Lǐ Yǒu` }, { t: `她`, p: `tā` }, { t: `也是`, p: `yě shì` }, { t: `我的朋友。`, p: `wǒ de péngyou` }],
+          answer: `我认识李友，她也是我的朋友。`, pinyin: `Wǒ rènshi Lǐ Yǒu, tā yě shì wǒ de péngyou.`, es: `Conozco a Li You, ella también es mi amiga.`,
+          why: `也 ("también") va antes del verbo 是.`
+        },
+        {
+          id: 'bd_m12', type: 'diagnose', prompt: `Corrige la doble marca en pregunta con 还是:`,
+          badSentence: `你喜欢吃中国菜还是美国菜吗？`, badReason: `Las preguntas con 还是 no aceptan 吗 al final.`,
+          options: [
+            { text: `你喜欢吃中国菜还是美国菜？`, ok: true },
+            { text: `你喜欢吃中国菜还是吗美国菜？`, ok: false },
+            { text: `你喜欢吃中国菜和美国菜吗？`, ok: false }
+          ],
+          answer: `你喜欢吃中国菜还是美国菜？`, pinyin: `Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?`, es: `¿Te gusta comer comida china o estadounidense?`,
+          why: `Elimina 吗: 还是 ya convierte la oración en pregunta de elección.`
+        }
+      ],
+      alto: [
+        {
+          id: 'bd_a1', type: 'order', hint: `Ordena de mayor a menor: "Jueves 12 de sept. de 2026 a las 7:30 p. m."`,
+          tokens: [{ t: `二零二六年`, p: `` }, { t: `九月`, p: `` }, { t: `十二号`, p: `` }, { t: `星期四`, p: `` }, { t: `晚上`, p: `` }, { t: `七点半。`, p: `` }],
+          answer: `二零二六年九月十二号星期四晚上七点半。`, pinyin: `Èr líng èr liù nián jiǔ yuè shí'èr hào xīngqī sì wǎnshang qī diǎn bàn.`, es: `Jueves 12 de septiembre de 2026 a las 7:30 de la noche.`,
+          why: `Orden jerárquico estricto: 年 → 月 → 号 → 星期 → 晚上 → 点半.`
+        },
+        {
+          id: 'bd_a2', type: 'diagnose', prompt: `Detecta y corrige el error sutil en la edad de un niño:`,
+          badSentence: `我弟弟今年八。`, badReason: `En edades de 10 años o menos, nunca debe omitirse 岁.`,
+          options: [
+            { text: `我弟弟今年八岁。`, ok: true },
+            { text: `我弟弟今年是八岁。`, ok: false },
+            { text: `我弟弟今年八年。`, ok: false }
+          ],
+          answer: `我弟弟今年八岁。`, pinyin: `Wǒ dìdi jīnnián bā suì.`, es: `Mi hermano menor tiene ocho años este año.`,
+          why: `Obligatorio incluir 岁 sin añadir 是 ni usar 年.`
+        },
+        {
+          id: 'bd_a3', type: 'order', hint: `Ordena: "Mañana por la noche a las 2:30 te invito a cenar."`,
+          tokens: [{ t: `明天`, p: `` }, { t: `晚上`, p: `` }, { t: `两点半`, p: `` }, { t: `我请你`, p: `` }, { t: `吃晚饭。`, p: `` }],
+          answer: `明天晚上两点半我请你吃晚饭。`, pinyin: `Míngtiān wǎnshang liǎng diǎn bàn wǒ qǐng nǐ chī wǎnfàn.`, es: `Mañana por la noche a las 2:30 te invito a cenar.`,
+          why: `Tiempo de mayor a menor antes de la invitación 请 + 你 + 吃晚饭.`
+        },
+        {
+          id: 'bd_a4', type: 'diagnose', prompt: `Corrige la lectura del año y el día domingo:`,
+          badSentence: `两千零二十六年九月六号星期七。`, badReason: `Doble error: lectura del año y *星期七 para domingo.`,
+          options: [
+            { text: `二零二六年九月六号星期天。`, ok: true },
+            { text: `二零二六年六号九月星期天。`, ok: false },
+            { text: `二零二六年九月六号星期八。`, ok: false }
+          ],
+          answer: `二零二六年九月六号星期天。`, pinyin: `Èr líng èr liù nián jiǔ yuè liù hào xīngqī tiān.`, es: `Domingo 6 de septiembre de 2026.`,
+          why: `Año dígito a dígito (二零二六) y domingo como 星期天 (o 星期日).`
+        },
+        {
+          id: 'bd_a5', type: 'order', hint: `Ordena: "Porque mañana es su cumpleaños, además invito a mi compañera Li You."`,
+          tokens: [{ t: `因为`, p: `` }, { t: `明天是`, p: `` }, { t: `他的生日，`, p: `` }, { t: `我还请`, p: `` }, { t: `我的同学李友。`, p: `` }],
+          answer: `因为明天是他的生日，我还请我的同学李友。`, pinyin: `Yīnwèi míngtiān shì tā de shēngrì, wǒ hái qǐng wǒ de tóngxué Lǐ Yǒu.`, es: `Porque mañana es su cumpleaños, además invito a mi compañera Li You.`,
+          why: `因为 introduce la causa y 还 precede a 请 para sumar invitados.`
+        },
+        {
+          id: 'bd_a6', type: 'diagnose', prompt: `Corrige la oración con minutos menores a 10 y numeral 2:`,
+          badSentence: `现在二点五分。`, badReason: `Falta 两 para las 2 y 零 antes de los minutos menores a 10.`,
+          options: [
+            { text: `现在两点零五分。`, ok: true },
+            { text: `现在两点五分。`, ok: false },
+            { text: `现在二点零五分。`, ok: false }
+          ],
+          answer: `现在两点零五分。`, pinyin: `Xiànzài liǎng diǎn líng wǔ fēn.`, es: `Ahora son las dos y cinco.`,
+          why: `Las 2 en punto requieren 两点, y 05 minutos requieren 零五分.`
+        },
+        {
+          id: 'bd_a7', type: 'order', hint: `Ordena: "¿Este año tienes dieciocho o diecinueve años?"`,
+          tokens: [{ t: `你今年`, p: `` }, { t: `十八岁`, p: `` }, { t: `还是`, p: `` }, { t: `十九岁？`, p: `` }],
+          answer: `你今年十八岁还是十九岁？`, pinyin: `Nǐ jīnnián shíbā suì háishi shíjiǔ suì?`, es: `¿Este año tienes dieciocho o diecinueve años?`,
+          why: `还是 une dos predicados de edad sin usar 是 ni 吗.`
+        },
+        {
+          id: 'bd_a8', type: 'diagnose', prompt: `Corrige el orden del adverbio 也 y 还是:`,
+          badSentence: `李友也是喜欢吃中国菜，你喜欢不喜欢？`, badReason: `是 no debe insertarse antes del verbo 喜欢.`,
+          options: [
+            { text: `李友也喜欢吃中国菜，你喜欢不喜欢？`, ok: true },
+            { text: `李友喜欢也吃中国菜，你喜欢不喜欢吗？`, ok: false },
+            { text: `李友也喜欢吃中国菜，你很喜欢不喜欢？`, ok: false }
+          ],
+          answer: `李友也喜欢吃中国菜，你喜欢不喜欢？`, pinyin: `Lǐ Yǒu yě xǐhuan chī Zhōngguó cài, nǐ xǐhuan bu xǐhuan?`, es: `A Li You también le gusta comer comida china, ¿y a ti?`,
+          why: `也 va antes del verbo principal 喜欢, y A-not-A no lleva 很 ni 吗.`
+        },
+        {
+          id: 'bd_a9', type: 'order', hint: `Ordena: "Hoy a las 5:45 estoy muy ocupado, pero mañana no."`,
+          tokens: [{ t: `我今天`, p: `` }, { t: `五点三刻`, p: `` }, { t: `很忙，`, p: `` }, { t: `可是`, p: `` }, { t: `明天不忙。`, p: `` }],
+          answer: `我今天五点三刻很忙，可是明天不忙。`, pinyin: `Wǒ jīntiān wǔ diǎn sān kè hěn máng, kěshì míngtiān bù máng.`, es: `Hoy a las 5:45 estoy muy ocupado, pero mañana no.`,
+          why: `Sujeto + Día + Hora + 很忙 + 可是 + Día + 不忙.`
+        },
+        {
+          id: 'bd_a10', type: 'diagnose', prompt: `Corrige la colocación de tiempo y objeto indirecto:`,
+          badSentence: `高文中请吃饭白英爱星期四晚上七点半。`, badReason: `El tiempo está al final y 白英爱 debe ir entre 请 y 吃饭.`,
+          options: [
+            { text: `高文中星期四晚上七点半请白英爱吃饭。`, ok: true },
+            { text: `高文中请白英爱吃饭星期四晚上七点半。`, ok: false },
+            { text: `星期四七点半晚上高文中请白英爱吃饭。`, ok: false }
+          ],
+          answer: `高文中星期四晚上七点半请白英爱吃饭。`, pinyin: `Gāo Wénzhōng xīngqī sì wǎnshang qī diǎn bàn qǐng Bái Yīng'ài chī fàn.`, es: `Gao Wenzhong invita a Bai Ying'ai a comer el jueves a las 7:30 p. m.`,
+          why: `Sujeto + Tiempo (星期四晚上七点半) + 请 + Alguien + 吃饭.`
+        },
+        {
+          id: 'bd_a11', type: 'order', hint: `Ordena: "¿Mañana a las 6:15 tienes algo que hacer?"`,
+          tokens: [{ t: `你`, p: `` }, { t: `明天`, p: `` }, { t: `六点一刻`, p: `` }, { t: `有事儿`, p: `` }, { t: `吗？`, p: `` }],
+          answer: `你明天六点一刻有事儿吗？`, pinyin: `Nǐ míngtiān liù diǎn yí kè yǒu shìr ma?`, es: `¿Mañana a las 6:15 tienes algo que hacer?`,
+          why: `Sujeto + Tiempo mayor (明天) + Tiempo menor (六点一刻) + Verbo + 吗.`
+        },
+        {
+          id: 'bd_a12', type: 'diagnose', prompt: `Corrige el uso de 星期日 vs 星期天 y 还是:`,
+          badSentence: `九月十二号是星期四还是星期七吗？`, badReason: `*星期七 no existe y 还是 no lleva 吗.`,
+          options: [
+            { text: `九月十二号是星期四还是星期天？`, ok: true },
+            { text: `十二号九月是星期四还是星期天？`, ok: false },
+            { text: `九月十二号是星期四或者星期天？`, ok: false }
+          ],
+          answer: `九月十二号是星期四还是星期天？`, pinyin: `Jiǔ yuè shí'èr hào shì xīngqī sì háishi xīngqī tiān?`, es: `¿El 12 de septiembre es jueves o domingo?`,
+          why: `El domingo es 星期天 (o 星期日) y la pregunta de opción con 还是 nunca lleva 吗.`
+        }
+      ]
+    };
+
+    // --- TAB 5: WRITING BOARD (12 chars per level = 36, authentic SVG stroke paths in 0..100 viewBox) ---
+    const WRITING_DATA = {
+      bajo: [
+        { ch: '年', py: 'nián', es: 'año', strokes: ['M35,14 L22,36', 'M32,26 L78,26', 'M24,46 L74,46', 'M28,46 L28,66', 'M14,66 L86,66', 'M54,26 L54,90'] },
+        { ch: '月', py: 'yuè', es: 'mes / luna', strokes: ['M32,16 L32,54 Q31,74 18,88', 'M32,16 L72,16 L72,82 Q72,88 62,82', 'M33,40 L71,40', 'M33,60 L71,60'] },
+        { ch: '号', py: 'hào', es: 'número / día', strokes: ['M30,16 L30,36', 'M30,16 L70,16 L70,34', 'M32,34 L68,34', 'M16,48 L84,48', 'M42,48 L36,64 L68,64 Q64,86 52,84'] },
+        { ch: '日', py: 'rì', es: 'día / sol', strokes: ['M28,16 L28,84', 'M28,16 L72,16 L72,84', 'M29,48 L71,48', 'M29,82 L71,82'] },
+        { ch: '星', py: 'xīng', es: 'estrella / semana', strokes: ['M28,12 L28,38', 'M28,12 L72,12 L72,38', 'M29,25 L71,25', 'M29,37 L71,37', 'M32,44 L20,62', 'M28,54 L76,54', 'M24,69 L76,69', 'M50,42 L50,86', 'M16,86 L84,86'] },
+        { ch: '期', py: 'qī', es: 'período / semana', strokes: ['M14,28 L52,28', 'M24,14 L24,68', 'M44,14 L44,68', 'M24,42 L44,42', 'M24,55 L44,55', 'M12,68 L54,68', 'M28,74 L16,88', 'M40,74 L50,84', 'M62,18 L62,56 Q61,76 52,88', 'M62,18 L86,18 L86,84 Q86,88 78,84', 'M63,42 L85,42', 'M63,62 L85,62'] },
+        { ch: '今', py: 'jīn', es: 'hoy / actual', strokes: ['M50,14 L14,50', 'M50,14 L86,50', 'M44,40 L54,48', 'M26,60 L72,60 L54,88'] },
+        { ch: '明', py: 'míng', es: 'mañana / brillante', strokes: ['M16,22 L16,74', 'M16,22 L40,22 L40,74', 'M17,47 L39,47', 'M17,72 L39,72', 'M56,16 L56,56 Q55,76 44,88', 'M56,16 L84,16 L84,84 Q84,88 74,84', 'M57,42 L83,42', 'M57,62 L83,62'] },
+        { ch: '点', py: 'diǎn', es: 'punto / hora', strokes: ['M50,12 L50,38', 'M50,24 L76,24', 'M26,38 L26,64', 'M26,38 L74,38 L74,64', 'M27,62 L73,62', 'M22,74 L16,86', 'M38,74 L42,86', 'M58,74 L62,86', 'M78,74 L84,86'] },
+        { ch: '半', py: 'bàn', es: 'mitad / y media', strokes: ['M26,20 L34,32', 'M74,18 L64,32', 'M20,42 L80,42', 'M14,62 L86,62', 'M50,12 L50,90'] },
+        { ch: '岁', py: 'suì', es: 'años de edad', strokes: ['M50,12 L50,32', 'M24,18 L24,34 L76,34', 'M76,18 L76,34', 'M46,38 L22,66', 'M40,48 L72,48 L36,88', 'M40,60 L54,70'] },
+        { ch: '请', py: 'qǐng', es: 'por favor / invitar', strokes: ['M22,16 L30,26', 'M14,38 L30,38 L30,74 L38,64', 'M44,24 L82,24', 'M48,36 L78,36', 'M63,14 L63,48', 'M40,48 L86,48', 'M48,56 L48,86', 'M48,56 L78,56 L78,84 Q78,88 70,84', 'M49,68 L77,68', 'M49,78 L77,78'] }
+      ],
+      medio: [
+        { ch: '吃', py: 'chī', es: 'comer', strokes: ['M16,28 L16,66', 'M16,28 L36,28 L36,66', 'M17,64 L35,64', 'M54,14 L40,40', 'M48,32 L82,32', 'M44,52 L74,52 L54,76 Q52,86 78,86 L84,78'] },
+        { ch: '饭', py: 'fàn', es: 'comida / arroz', strokes: ['M28,14 L14,42', 'M24,28 L42,28 L36,36', 'M28,38 L28,82 L38,70', 'M50,20 L84,18', 'M50,20 L46,84', 'M52,44 L80,44 L54,84', 'M54,50 L86,86'] },
+        { ch: '生', py: 'shēng', es: 'nacer / vida', strokes: ['M32,18 L18,46', 'M28,34 L80,34', 'M24,58 L76,58', 'M52,14 L52,84', 'M14,84 L86,84'] },
+        { ch: '现', py: 'xiàn', es: 'ahora / presente', strokes: ['M14,24 L40,24', 'M16,48 L38,48', 'M27,24 L27,74', 'M14,78 L42,66', 'M50,18 L50,62', 'M50,18 L80,18 L80,62', 'M62,34 Q60,70 38,88', 'M68,54 L68,82 Q68,86 86,86 L88,76'] },
+        { ch: '在', py: 'zài', es: 'estar en', strokes: ['M16,30 L84,30', 'M52,14 Q36,48 14,68', 'M30,50 L30,88', 'M40,54 L80,54', 'M60,36 L60,84', 'M36,84 L86,84'] },
+        { ch: '刻', py: 'kè', es: 'cuarto de hora', strokes: ['M34,14 L42,22', 'M14,28 L58,28', 'M36,28 L22,46 L46,48', 'M46,36 L20,66', 'M48,54 L20,84', 'M38,68 L52,82', 'M68,26 L68,66', 'M82,14 L82,84 Q82,88 72,82'] },
+        { ch: '事', py: 'shì', es: 'asunto / cosa', strokes: ['M18,24 L82,24', 'M28,34 L28,48', 'M28,34 L72,34 L72,48', 'M29,48 L71,48', 'M22,58 L78,58 L78,76', 'M14,68 L86,68', 'M22,76 L78,76', 'M50,12 L50,88 Q50,92 40,86'] },
+        { ch: '很', py: 'hěn', es: 'muy', strokes: ['M32,16 L16,36', 'M34,36 L14,62', 'M26,48 L26,88', 'M46,18 L78,18 L78,48', 'M47,33 L77,33', 'M47,48 L77,48', 'M46,18 L46,84 L58,74', 'M80,54 L62,68', 'M52,54 L86,86'] },
+        { ch: '忙', py: 'máng', es: 'ocupado', strokes: ['M18,38 L14,54', 'M34,36 L40,46', 'M26,14 L26,88', 'M60,16 L66,28', 'M42,38 L86,38', 'M50,38 L50,82 L84,82'] },
+        { ch: '晚', py: 'wǎn', es: 'noche / tarde', strokes: ['M14,22 L14,72', 'M14,22 L34,22 L34,72', 'M15,46 L33,46', 'M15,70 L33,70', 'M54,12 L40,34', 'M52,20 L74,20 L62,36', 'M44,36 L44,58', 'M44,36 L80,36 L80,58', 'M45,56 L79,56', 'M60,36 Q56,74 36,88', 'M66,58 L66,82 Q66,86 86,86 L88,76'] },
+        { ch: '为', py: 'wèi', es: 'por / para', strokes: ['M30,20 L38,34', 'M54,14 Q42,56 16,86', 'M22,42 L76,42 L72,82 Q70,88 58,82', 'M48,54 L58,66'] },
+        { ch: '还', py: 'hái', es: 'también / además', strokes: ['M38,24 L82,24', 'M60,24 Q50,48 34,64', 'M58,40 L58,74', 'M64,46 L80,62', 'M18,22 L28,32', 'M14,48 L28,48 L22,64 L30,72', 'M14,78 Q34,74 52,84 L86,84'] }
+      ],
+      alto: [
+        { ch: '菜', py: 'cài', es: 'plato / comida', strokes: ['M16,22 L84,22', 'M36,12 L36,32', 'M64,12 L64,32', 'M70,34 L26,42', 'M28,46 L34,54', 'M48,43 L52,52', 'M74,40 L64,52', 'M16,60 L84,60', 'M50,52 L50,88', 'M48,60 L18,84', 'M52,60 L84,84'] },
+        { ch: '谢', py: 'xiè', es: 'agradecer', strokes: ['M18,16 L24,26', 'M12,38 L24,38 L24,72 L30,64', 'M44,14 L38,24', 'M36,24 L36,68', 'M36,24 L56,24 L56,82 Q56,88 50,82', 'M37,38 L55,38', 'M37,52 L55,52', 'M30,68 L58,60', 'M60,42 L32,84', 'M62,36 L88,36', 'M78,14 L78,86 Q78,90 70,84', 'M64,52 L72,64'] },
+        { ch: '见', py: 'jiàn', es: 'ver / encontrarse', strokes: ['M28,16 L28,64', 'M28,16 L72,16 L72,64', 'M46,34 Q44,72 16,88', 'M56,50 L56,82 Q56,86 84,86 L86,74'] },
+        { ch: '认', py: 'rèn', es: 'reconocer', strokes: ['M22,18 L30,28', 'M14,42 L30,42 L30,78 L38,68', 'M60,16 Q56,58 34,86', 'M56,48 L86,86'] },
+        { ch: '识', py: 'shí', es: 'conocer / saber', strokes: ['M22,18 L30,28', 'M14,42 L30,42 L30,78 L38,68', 'M46,20 L46,56', 'M46,20 L80,20 L80,56', 'M47,55 L79,55', 'M54,64 L38,84', 'M70,64 L84,84'] },
+        { ch: '同', py: 'tóng', es: 'mismo / igual', strokes: ['M20,16 L20,88', 'M20,16 L80,16 L80,84 Q80,88 70,82', 'M32,32 L68,32', 'M34,46 L34,68', 'M34,46 L66,46 L66,68', 'M35,67 L65,67'] },
+        { ch: '学', py: 'xué', es: 'estudiar', strokes: ['M26,14 L34,26', 'M46,12 L52,24', 'M74,14 L64,26', 'M16,34 L16,46', 'M16,34 L84,34 L76,46', 'M32,48 L66,48 L50,60', 'M50,60 L50,86 Q50,90 40,84', 'M14,68 L86,68'] },
+        { ch: '朋', py: 'péng', es: 'amigo', strokes: ['M20,18 L20,56 Q19,76 12,86', 'M20,18 L42,18 L42,82 Q42,88 34,82', 'M21,40 L41,40', 'M21,60 L41,60', 'M58,18 L58,56 Q57,76 50,86', 'M58,18 L82,18 L82,82 Q82,88 74,82', 'M59,40 L81,40', 'M59,60 L81,60'] },
+        { ch: '友', py: 'yǒu', es: 'amigo', strokes: ['M18,30 L84,30', 'M52,14 Q38,54 14,84', 'M40,50 L74,50 Q62,74 30,86', 'M42,58 L84,86'] },
+        { ch: '因', py: 'yīn', es: 'causa / porque', strokes: ['M20,16 L20,86', 'M20,16 L80,16 L80,86', 'M30,44 L70,44', 'M50,24 Q48,60 28,74', 'M52,54 L72,74', 'M21,84 L79,84'] },
+        { ch: '样', py: 'yàng', es: 'manera / aspecto', strokes: ['M14,34 L42,34', 'M28,14 L28,88', 'M28,34 L14,66', 'M30,44 L40,56', 'M50,16 L58,28', 'M78,14 L68,28', 'M46,36 L84,36', 'M48,52 L82,52', 'M44,68 L86,68', 'M65,36 L65,88'] },
+        { ch: '可', py: 'kě', es: 'poder / pero', strokes: ['M14,22 L86,22', 'M28,42 L28,68', 'M28,42 L56,42 L56,68', 'M29,66 L55,66', 'M72,22 L72,84 Q72,88 60,82'] }
+      ]
+    };
+
+    /* =========================================================================
+       4. GLOBAL NAVIGATION & RENDER ORCHESTRATION
+       ========================================================================= */
+    function setGlobalLevel(lvl) {
+      if (!LEVEL_META[lvl]) return;
+      appState.level = lvl;
+      uiTransient.shadowOverrides = {};
+      uiTransient.globalShadowPinyin = null;
+      uiTransient.globalShadowTrans = null;
+      uiTransient.roleplayIdx = 0;
+      uiTransient.roleplayFeedback = null;
+      uiTransient.builderIdx = 0;
+      uiTransient.builderPlaced = [];
+      uiTransient.builderFeedback = null;
+      uiTransient.grammarFeedback = {};
+      uiTransient.selectedCharIdx = 0;
+      uiTransient.quizActive = false;
+      uiTransient.quizStrokeIdx = 0;
+      uiTransient.quizUserPaths = [];
+      clearAnimTimers();
+      const sLayer = document.getElementById('strokesLayer');
+      if (sLayer) sLayer.innerHTML = '';
+      const qStat = document.getElementById('quizStatus');
+      if (qStat) qStat.textContent = '';
+      savePersistedState();
+      renderAll();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      clearAnimTimers();
+      savePersistedState();
+      renderTabs();
+      if (tabId === 'writing') {
+        renderWritingBoard();
+      }
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      savePersistedState();
+      renderSpeedButtons();
+    }
+
+    function handleResetXp() {
+      const btn = document.getElementById('resetXpBtn');
+      if (!btn) return;
+      if (!uiTransient.confirmReset) {
+        uiTransient.confirmReset = true;
+        btn.textContent = '¿Confirmar reinicio?';
+        btn.classList.add('confirming');
+        setTimeout(() => {
+          uiTransient.confirmReset = false;
+          renderTopStats();
+        }, 3500);
+        return;
+      }
+      uiTransient.confirmReset = false;
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.errorQueue = [];
+      appState.completed = {
+        bajo: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+        medio: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+        alto: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] }
+      };
+      uiTransient.roleplayFeedback = null;
+      uiTransient.builderFeedback = null;
+      uiTransient.grammarFeedback = {};
+      savePersistedState();
+      renderAll();
+    }
+
+    function toggleErrorDrawer() {
+      uiTransient.errorDrawerOpen = !uiTransient.errorDrawerOpen;
+      renderErrorDrawer();
+    }
+
+    function resolveErrorItem(errId) {
+      appState.errorQueue = appState.errorQueue.filter(e => e.id !== errId);
+      savePersistedState();
+      renderTopStats();
+      renderErrorDrawer();
+    }
+
+    function clearAllErrors() {
+      appState.errorQueue = [];
+      uiTransient.errorDrawerOpen = false;
+      savePersistedState();
+      renderTopStats();
+      renderErrorDrawer();
+    }
+
+    function jumpToErrorItem(errId) {
+      const item = appState.errorQueue.find(e => e.id === errId);
+      if (!item) return;
+      if (item.level && item.level !== appState.level) {
+        appState.level = item.level;
+      }
+      appState.activeTab = item.module;
+      if (item.module === 'roleplay' && typeof item.idx === 'number') {
+        uiTransient.roleplayIdx = item.idx;
+        uiTransient.roleplayFeedback = null;
+      } else if (item.module === 'builder' && typeof item.idx === 'number') {
+        uiTransient.builderIdx = item.idx;
+        uiTransient.builderPlaced = [];
+        uiTransient.builderFeedback = null;
+      } else if (item.module === 'grammar' && typeof item.idx === 'number') {
+        if (!uiTransient.openGrammarIds.includes(item.idx)) uiTransient.openGrammarIds.push(item.idx);
+      }
+      uiTransient.errorDrawerOpen = false;
+      savePersistedState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderTopStats();
+      renderLevelHeader();
+      renderTabs();
+      renderErrorDrawer();
+      renderShadowing();
+      renderRoleplay();
+      renderGrammar();
+      renderBuilder();
+      renderWritingBoard();
+    }
+
+    function renderTopStats() {
+      const xpEl = document.getElementById('xpDisplay');
+      const stEl = document.getElementById('streakDisplay');
+      const eqBtn = document.getElementById('errorQueueBtn');
+      const rstBtn = document.getElementById('resetXpBtn');
+      if (xpEl) xpEl.textContent = `⚡ ${appState.xp} XP`;
+      if (stEl) stEl.textContent = `🔥 Racha: ${appState.streak}`;
+      if (eqBtn) {
+        const count = appState.errorQueue.length;
+        if (count === 0) {
+          eqBtn.className = 'stat-pill clean-btn';
+          eqBtn.textContent = '✨ Sin errores pendientes (0)';
+        } else {
+          eqBtn.className = 'stat-pill error-btn';
+          eqBtn.textContent = `🔁 Repasar mis errores (${count})`;
+        }
+      }
+      if (rstBtn && !uiTransient.confirmReset) {
+        rstBtn.textContent = 'Reiniciar XP';
+        rstBtn.classList.remove('confirming');
+      }
+
+      ['bajo', 'medio', 'alto'].forEach(lvl => {
+        const btn = document.getElementById(`lvlBtn-${lvl}`);
+        if (btn) btn.classList.toggle('active', appState.level === lvl);
+      });
+    }
+
+    function renderLevelHeader() {
+      const meta = LEVEL_META[appState.level];
+      const titleEl = document.getElementById('levelTitle');
+      const descEl = document.getElementById('levelDesc');
+      if (titleEl) titleEl.textContent = meta.title;
+      if (descEl) descEl.textContent = meta.desc;
+
+      const comp = appState.completed[appState.level];
+      const done = comp.shadowing.length + comp.roleplay.length + comp.grammar.length + comp.builder.length + comp.writing.length;
+      const total = 12 + 12 + 7 + 12 + 12; // 55 items per level
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      const progTxt = document.getElementById('levelProgressText');
+      const progFill = document.getElementById('levelProgressFill');
+      if (progTxt) progTxt.textContent = `${done} / ${total} (${pct}%)`;
+      if (progFill) progFill.style.width = `${pct}%`;
+    }
+
+    function renderTabs() {
+      const tabs = ['shadowing', 'roleplay', 'grammar', 'builder', 'writing'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = appState.activeTab === t;
+        if (btn) {
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        if (panel) panel.style.display = isActive ? 'block' : 'none';
+      });
+    }
+
+    function renderErrorDrawer() {
+      const drawer = document.getElementById('errorDrawer');
+      const list = document.getElementById('errorList');
+      if (!drawer || !list) return;
+      if (!uiTransient.errorDrawerOpen) {
+        drawer.style.display = 'none';
+        return;
+      }
+      drawer.style.display = 'block';
+      if (appState.errorQueue.length === 0) {
+        list.innerHTML = `<div class="error-card"><strong>✨ ¡Todo limpio!</strong><span class="spanish-text">No tienes errores pendientes por repasar. Sigue practicando los 5 submódulos.</span></div>`;
+        return;
+      }
+      list.innerHTML = appState.errorQueue.map(err => `
+        <div class="error-card">
+          <div class="error-card-meta">${escapeHtml(err.moduleLabel)} · ${escapeHtml(err.level.toUpperCase())}</div>
+          <div class="error-card-hanzi">${escapeHtml(err.hanzi)}</div>
+          <div class="pinyin-text">${escapeHtml(err.pinyin || '')}</div>
+          <div class="spanish-text">${escapeHtml(err.es || '')}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="btn btn-audio btn-sm" onclick="speakByText('${escapeHtml(err.hanzi)}')">🔊 Escuchar</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="jumpToErrorItem('${escapeHtml(err.id)}')">Ir al ítem →</button>
+            <button type="button" class="btn btn-sm" onclick="resolveErrorItem('${escapeHtml(err.id)}')">✓ Resuelto</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function speakByText(text) {
+      speakMandarin(text);
+    }
+
+    /* =========================================================================
+       5. SUBMODULE 1: SHADOWING & TONES
+       ========================================================================= */
+    function renderSpeedButtons() {
+      [0.6, 0.8, 1.0].forEach(r => {
+        const b = document.getElementById(`speed-${r}`);
+        if (b) b.classList.toggle('active', Math.abs(appState.speechRate - r) < 0.01);
+      });
+    }
+
+    function getShadowDefaultVisibility() {
+      if (appState.level === 'bajo') return { py: true, es: true };
+      if (appState.level === 'medio') return { py: false, es: true };
+      return { py: false, es: false };
+    }
+
+    function toggleShadowItemField(id, field) {
+      const def = getShadowDefaultVisibility();
+      if (!uiTransient.shadowOverrides[id]) {
+        uiTransient.shadowOverrides[id] = {
+          py: uiTransient.globalShadowPinyin !== null ? uiTransient.globalShadowPinyin : def.py,
+          es: uiTransient.globalShadowTrans !== null ? uiTransient.globalShadowTrans : def.es
+        };
+      }
+      uiTransient.shadowOverrides[id][field] = !uiTransient.shadowOverrides[id][field];
+      renderShadowing();
+    }
+
+    function toggleAllShadowPinyin() {
+      const def = getShadowDefaultVisibility();
+      const curr = uiTransient.globalShadowPinyin !== null ? uiTransient.globalShadowPinyin : def.py;
+      uiTransient.globalShadowPinyin = !curr;
+      Object.keys(uiTransient.shadowOverrides).forEach(k => {
+        uiTransient.shadowOverrides[k].py = uiTransient.globalShadowPinyin;
+      });
+      renderShadowing();
+    }
+
+    function toggleAllShadowTrans() {
+      const def = getShadowDefaultVisibility();
+      const curr = uiTransient.globalShadowTrans !== null ? uiTransient.globalShadowTrans : def.es;
+      uiTransient.globalShadowTrans = !curr;
+      Object.keys(uiTransient.shadowOverrides).forEach(k => {
+        uiTransient.shadowOverrides[k].es = uiTransient.globalShadowTrans;
+      });
+      renderShadowing();
+    }
+
+    function practiceShadowItem(id, hanzi) {
+      speakMandarin(hanzi);
+      awardCompletion('shadowing', id, 10);
+      renderLevelHeader();
+      renderShadowing();
+    }
+
+    function renderShadowing() {
+      renderSpeedButtons();
+      const grid = document.getElementById('shadowingGrid');
+      if (!grid) return;
+      const items = SHADOWING_DATA[appState.level];
+      const def = getShadowDefaultVisibility();
+      const doneList = appState.completed[appState.level].shadowing;
+
+      grid.innerHTML = items.map((item, idx) => {
+        const ov = uiTransient.shadowOverrides[item.id] || {};
+        const showPy = typeof ov.py === 'boolean' ? ov.py : (uiTransient.globalShadowPinyin !== null ? uiTransient.globalShadowPinyin : def.py);
+        const showEs = typeof ov.es === 'boolean' ? ov.es : (uiTransient.globalShadowTrans !== null ? uiTransient.globalShadowTrans : def.es);
+        const isDone = doneList.includes(item.id);
+
+        return `
+          <article class="shadow-card ${isDone ? 'practiced' : ''}">
+            <div>
+              <div class="shadow-meta">
+                <span>#${idx + 1} · ${escapeHtml(item.src)}</span>
+                <span>${isDone ? '✅ Practicado' : 'Pendiente'}</span>
+              </div>
+              <div class="hanzi-lg" style="margin-top:6px;">${escapeHtml(item.hanzi)}</div>
+              <div style="margin-top:8px;">
+                ${showPy
+                  ? `<div class="pinyin-text">${escapeHtml(item.pinyin)}</div>`
+                  : `<span class="hidden-slot">Pinyin oculto (toca abajo para ver)</span>`}
+              </div>
+              <div style="margin-top:6px;">
+                ${showEs
+                  ? `<div class="spanish-text">${escapeHtml(item.es)}</div>`
+                  : `<span class="hidden-slot">Traducción oculta</span>`}
+              </div>
+            </div>
+            <div class="shadow-actions">
+              <button type="button" class="btn btn-audio btn-sm" onclick="practiceShadowItem('${item.id}', '${escapeHtml(item.hanzi)}')">🔊 Escuchar y practicar</button>
+              <button type="button" class="btn btn-sm" onclick="toggleShadowItemField('${item.id}', 'py')">${showPy ? 'Ocultar Pinyin' : 'Ver Pinyin'}</button>
+              <button type="button" class="btn btn-sm" onclick="toggleShadowItemField('${item.id}', 'es')">${showEs ? 'Ocultar Esp.' : 'Ver Esp.'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       6. SUBMODULE 2: ROLEPLAY
+       ========================================================================= */
+    function selectRoleplayTurn(idx) {
+      uiTransient.roleplayIdx = idx;
+      uiTransient.roleplayFeedback = null;
+      renderRoleplay();
+    }
+
+    function chooseRoleplayOption(optIdx) {
+      const turns = ROLEPLAY_DATA[appState.level];
+      const turn = turns[uiTransient.roleplayIdx];
+      const opt = turn.options[optIdx];
+      if (!opt) return;
+
+      uiTransient.roleplayFeedback = {
+        chosenIdx: optIdx,
+        ok: opt.ok,
+        why: opt.why,
+        hanzi: opt.hanzi,
+        pinyin: opt.pinyin,
+        es: opt.es
+      };
+
+      if (opt.ok) {
+        awardCompletion('roleplay', turn.id, 15);
+        renderLevelHeader();
+        speakMandarin(opt.hanzi);
+      } else {
+        recordError({
+          id: `err_${turn.id}`,
+          module: 'roleplay',
+          moduleLabel: 'Roleplay',
+          level: appState.level,
+          idx: uiTransient.roleplayIdx,
+          hanzi: turn.options.find(o => o.ok).hanzi,
+          pinyin: turn.options.find(o => o.ok).pinyin,
+          es: turn.prompt
+        });
+      }
+      renderRoleplay();
+    }
+
+    function nextRoleplayTurn() {
+      const turns = ROLEPLAY_DATA[appState.level];
+      if (uiTransient.roleplayIdx < turns.length - 1) {
+        uiTransient.roleplayIdx += 1;
+        uiTransient.roleplayFeedback = null;
+        renderRoleplay();
+      }
+    }
+
+    function renderRoleplay() {
+      const main = document.getElementById('roleplayMain');
+      const pills = document.getElementById('roleplayTurnPills');
+      const counter = document.getElementById('roleplayCounter');
+      if (!main || !pills) return;
+
+      const turns = ROLEPLAY_DATA[appState.level];
+      const idx = Math.min(uiTransient.roleplayIdx, turns.length - 1);
+      const turn = turns[idx];
+      const doneList = appState.completed[appState.level].roleplay;
+      const showHints = appState.level === 'bajo';
+
+      if (counter) counter.textContent = `Turno ${idx + 1} / ${turns.length}`;
+
+      pills.innerHTML = turns.map((t, i) => {
+        const isDone = doneList.includes(t.id);
+        const isCur = i === idx;
+        return `<button type="button" class="turn-pill ${isCur ? 'current' : ''} ${isDone ? 'done' : ''}" onclick="selectRoleplayTurn(${i})">${i + 1}${isDone ? '✓' : ''}</button>`;
+      }).join('');
+
+      const fb = uiTransient.roleplayFeedback;
+      let fbHtml = '';
+      if (fb) {
+        if (fb.ok) {
+          fbHtml = `
+            <div class="correct-sentence-box" aria-live="polite">
+              <div class="correct-sentence-content">
+                <span class="correct-sentence-badge">✅ ¡Respuesta correcta! Audio reproducido</span>
+                <div class="correct-sentence-hanzi">${escapeHtml(fb.hanzi)}</div>
+                <div class="pinyin-text">${escapeHtml(fb.pinyin)}</div>
+                <div class="spanish-text">${escapeHtml(fb.why)}</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-audio btn-sm" onclick="speakByText('${escapeHtml(fb.hanzi)}')">🔊 Escuchar de nuevo</button>
+                ${idx < turns.length - 1 ? `<button type="button" class="btn btn-primary btn-sm" onclick="nextRoleplayTurn()">Siguiente turno →</button>` : ''}
+              </div>
+            </div>
+          `;
+        } else {
+          fbHtml = `
+            <div class="error-feedback-box" aria-live="polite">
+              <strong>❌ Revisa esta opción:</strong> ${escapeHtml(fb.why)}
+              <div style="margin-top:6px; font-size:0.84rem;">Añadido a tu <strong>Cola de Errores</strong> para repaso inteligente. Intenta otra opción.</div>
+            </div>
+          `;
+        }
+      }
+
+      main.innerHTML = `
+        <div style="font-size:0.82rem; font-weight:700; color:var(--primary); font-family:var(--font-mono); margin-bottom:8px;">${escapeHtml(turn.scene)}</div>
+        <div class="dialogue-bubble">
+          <span class="speaker-tag">${escapeHtml(turn.partner)}</span>
+          <div class="hanzi-lg">${escapeHtml(turn.partnerLine)}</div>
+          ${showHints ? `<div class="pinyin-text" style="margin-top:4px;">${escapeHtml(turn.partnerPinyin)}</div>
+                        <div class="spanish-text">${escapeHtml(turn.partnerEs)}</div>` : ''}
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-audio btn-sm" onclick="speakByText('${escapeHtml(turn.partnerLine)}')">🔊 Escuchar intervención</button>
+          </div>
+        </div>
+
+        <p style="font-weight:700; margin:0 0 12px 0;">${escapeHtml(turn.prompt)}</p>
+
+        <div class="choice-list">
+          ${turn.options.map((opt, oIdx) => {
+            let cls = '';
+            if (fb && fb.chosenIdx === oIdx) {
+              cls = fb.ok ? 'is-correct' : 'is-wrong';
+            }
+            return `
+              <button type="button" class="choice-btn ${cls}" onclick="chooseRoleplayOption(${oIdx})">
+                <span class="hanzi-md">${escapeHtml(opt.hanzi)}</span>
+                ${appState.level === 'bajo' ? `<span class="pinyin-text">${escapeHtml(opt.pinyin)}</span><span class="spanish-text">${escapeHtml(opt.es)}</span>` : ''}
+                ${appState.level === 'medio' ? `<span class="spanish-text">${escapeHtml(opt.es)}</span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${fbHtml}
+      `;
+    }
+
+    /* =========================================================================
+       7. SUBMODULE 3: GRAMMAR LAB (7 Points)
+       ========================================================================= */
+    function toggleGrammarAccordion(id) {
+      if (uiTransient.openGrammarIds.includes(id)) {
+        uiTransient.openGrammarIds = uiTransient.openGrammarIds.filter(x => x !== id);
+      } else {
+        uiTransient.openGrammarIds.push(id);
+      }
+      renderGrammar();
+    }
+
+    function toggleAllGrammar() {
+      if (uiTransient.openGrammarIds.length === GRAMMAR_POINTS.length) {
+        uiTransient.openGrammarIds = [];
+      } else {
+        uiTransient.openGrammarIds = GRAMMAR_POINTS.map(g => g.id);
+      }
+      renderGrammar();
+    }
+
+    function answerGrammarMiniCheck(pointId, optIdx) {
+      const point = GRAMMAR_POINTS.find(g => g.id === pointId);
+      if (!point) return;
+      const check = point.checks[appState.level];
+      const ok = optIdx === check.ans;
+      const correctText = check.opts[check.ans];
+
+      uiTransient.grammarFeedback[pointId] = {
+        chosenIdx: optIdx,
+        ok,
+        correctText,
+        why: check.why
+      };
+
+      if (ok) {
+        awardCompletion('grammar', `gr_${pointId}`, 10);
+        renderLevelHeader();
+        speakMandarin(correctText);
+      } else {
+        recordError({
+          id: `err_gr_${appState.level}_${pointId}`,
+          module: 'grammar',
+          moduleLabel: 'Gramática',
+          level: appState.level,
+          idx: pointId,
+          hanzi: correctText,
+          pinyin: point.title,
+          es: check.why
+        });
+      }
+      renderGrammar();
+    }
+
+    function renderGrammar() {
+      const stack = document.getElementById('grammarStack');
+      if (!stack) return;
+      const lvl = appState.level;
+      const doneList = appState.completed[lvl].grammar;
+
+      stack.innerHTML = GRAMMAR_POINTS.map(g => {
+        const isOpen = uiTransient.openGrammarIds.includes(g.id);
+        const check = g.checks[lvl];
+        const fb = uiTransient.grammarFeedback[g.id];
+        const isDone = doneList.includes(`gr_${g.id}`);
+
+        return `
+          <article class="grammar-card">
+            <button type="button" class="grammar-header" onclick="toggleGrammarAccordion(${g.id})" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="grammar-header-title">
+                <span class="grammar-num">${g.id}</span>
+                <span>${escapeHtml(g.title)}</span>
+              </span>
+              <span style="font-size:0.85rem; font-weight:700; color:${isDone ? 'var(--positive)' : 'var(--ink-muted)'};">
+                ${isDone ? '✅ Dominado' : 'Mini-check pendiente'} · ${isOpen ? '▲' : '▼'}
+              </span>
+            </button>
+            ${isOpen ? `
+              <div class="grammar-body">
+                <div class="formula-box">Fórmula: ${escapeHtml(g.formula)}</div>
+                <p style="margin:0; font-size:0.94rem; color:var(--ink);">${escapeHtml(g.desc[lvl])}</p>
+                <div class="error-alert">${escapeHtml(g.alert)}</div>
+
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <strong style="font-size:0.85rem; color:var(--ink-muted);">Ejemplos del texto (Lección 3):</strong>
+                  ${g.examples.map(ex => `
+                    <div class="example-row">
+                      <div>
+                        <div class="hanzi-md">${escapeHtml(ex.hanzi)}</div>
+                        ${lvl !== 'alto' ? `<div class="pinyin-text">${escapeHtml(ex.pinyin)}</div>` : ''}
+                        <div class="spanish-text">${escapeHtml(ex.es)}</div>
+                      </div>
+                      <button type="button" class="btn btn-audio btn-sm" onclick="speakByText('${escapeHtml(ex.hanzi)}')">🔊 Escuchar</button>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="minicheck-box">
+                  <strong style="font-size:0.9rem; color:var(--primary);">⚡ Mini-Check (1 clic · Nivel ${lvl.toUpperCase()}):</strong>
+                  <p style="margin:6px 0 0 0; font-weight:600;">${escapeHtml(check.q)}</p>
+                  <div class="minicheck-options">
+                    ${check.opts.map((opt, idx) => `
+                      <button type="button" class="btn ${fb && fb.chosenIdx === idx ? (fb.ok ? 'btn-primary' : '') : ''}" style="font-family:var(--font-hanzi); font-size:1.05rem;" onclick="answerGrammarMiniCheck(${g.id}, ${idx})">${escapeHtml(opt)}</button>
+                    `).join('')}
+                  </div>
+                  ${fb ? (fb.ok ? `
+                    <div class="correct-sentence-box" aria-live="polite">
+                      <div class="correct-sentence-content">
+                        <span class="correct-sentence-badge">✅ ¡Correcto! Audio reproducido</span>
+                        <div class="correct-sentence-hanzi">${escapeHtml(fb.correctText)}</div>
+                        <div class="spanish-text">${escapeHtml(fb.why)}</div>
+                      </div>
+                      <button type="button" class="btn btn-audio btn-sm" onclick="speakByText('${escapeHtml(fb.correctText)}')">🔊 Escuchar de nuevo</button>
+                    </div>
+                  ` : `
+                    <div class="error-feedback-box" aria-live="polite">
+                      <strong>❌ Incorrecto:</strong> ${escapeHtml(fb.why)}
+                    </div>
+                  `) : ''}
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. SUBMODULE 4: SENTENCE BUILDER & ERROR DIAGNOSIS
+       ========================================================================= */
+    function getShuffledIndices(item) {
+      // Deterministic pseudo-shuffle based on item id so order stays stable during interaction
+      const n = item.tokens.length;
+      const arr = Array.from({ length: n }, (_, i) => i);
+      let seed = item.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
+      for (let i = n - 1; i > 0; i--) {
+        seed = (seed * 31 + 7) % 997;
+        const j = seed % (i + 1);
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      // Ensure it is not already in exact solved order if n > 1
+      if (n > 1 && arr.every((v, i) => v === i)) {
+        const tmp = arr[0];
+        arr[0] = arr[n - 1];
+        arr[n - 1] = tmp;
+      }
+      return arr;
+    }
+
+    function placeBuilderToken(tokIdx) {
+      if (uiTransient.builderPlaced.includes(tokIdx)) return;
+      uiTransient.builderPlaced.push(tokIdx);
+      uiTransient.builderFeedback = null;
+      renderBuilder();
+    }
+
+    function removePlacedToken(pos) {
+      uiTransient.builderPlaced.splice(pos, 1);
+      uiTransient.builderFeedback = null;
+      renderBuilder();
+    }
+
+    function clearBuilderPlaced() {
+      uiTransient.builderPlaced = [];
+      uiTransient.builderFeedback = null;
+      renderBuilder();
+    }
+
+    function checkBuilderOrder() {
+      const items = BUILDER_DATA[appState.level];
+      const item = items[uiTransient.builderIdx];
+      const built = uiTransient.builderPlaced.map(i => item.tokens[i].t).join('');
+      const ok = built === item.answer;
+
+      uiTransient.builderFeedback = {
+        ok,
+        built,
+        answer: item.answer,
+        pinyin: item.pinyin,
+        es: item.es,
+        why: item.why
+      };
+
+      if (ok) {
+        awardCompletion('builder', item.id, 20);
+        renderLevelHeader();
+        speakMandarin(item.answer);
+      } else {
+        recordError({
+          id: `err_${item.id}`,
+          module: 'builder',
+          moduleLabel: 'Constructor',
+          level: appState.level,
+          idx: uiTransient.builderIdx,
+          hanzi: item.answer,
+          pinyin: item.pinyin,
+          es: item.es
+        });
+      }
+      renderBuilder();
+    }
+
+    function chooseDiagnoseOption(optIdx) {
+      const items = BUILDER_DATA[appState.level];
+      const item = items[uiTransient.builderIdx];
+      const opt = item.options[optIdx];
+      if (!opt) return;
+
+      uiTransient.builderFeedback = {
+        chosenIdx: optIdx,
+        ok: opt.ok,
+        answer: item.answer,
+        pinyin: item.pinyin,
+        es: item.es,
+        why: item.why
+      };
+
+      if (opt.ok) {
+        awardCompletion('builder', item.id, 20);
+        renderLevelHeader();
+        speakMandarin(item.answer);
+      } else {
+        recordError({
+          id: `err_${item.id}`,
+          module: 'builder',
+          moduleLabel: 'Diagnóstico',
+          level: appState.level,
+          idx: uiTransient.builderIdx,
+          hanzi: item.answer,
+          pinyin: item.pinyin,
+          es: item.es
+        });
+      }
+      renderBuilder();
+    }
+
+    function jumpBuilderItem(idx) {
+      uiTransient.builderIdx = idx;
+      uiTransient.builderPlaced = [];
+      uiTransient.builderFeedback = null;
+      renderBuilder();
+    }
+
+    function prevBuilderItem() {
+      if (uiTransient.builderIdx > 0) jumpBuilderItem(uiTransient.builderIdx - 1);
+    }
+
+    function nextBuilderItem() {
+      const items = BUILDER_DATA[appState.level];
+      if (uiTransient.builderIdx < items.length - 1) jumpBuilderItem(uiTransient.builderIdx + 1);
+    }
+
+    function renderBuilder() {
+      const main = document.getElementById('builderMain');
+      const counter = document.getElementById('builderCounter');
+      const navPills = document.getElementById('builderNavPills');
+      if (!main) return;
+
+      const items = BUILDER_DATA[appState.level];
+      const idx = Math.min(uiTransient.builderIdx, items.length - 1);
+      const item = items[idx];
+      const doneList = appState.completed[appState.level].builder;
+
+      if (counter) counter.textContent = `Ejercicio ${idx + 1} / ${items.length}`;
+
+      if (navPills) {
+        navPills.innerHTML = items.map((it, i) => {
+          const isDone = doneList.includes(it.id);
+          const isCur = i === idx;
+          return `<button type="button" class="turn-pill ${isCur ? 'current' : ''} ${isDone ? 'done' : ''}" style="min-width:38px; padding:0 8px;" onclick="jumpBuilderItem(${i})">${i + 1}${isDone ? '✓' : ''}</button>`;
+        }).join('');
+      }
+
+      const fb = uiTransient.builderFeedback;
+      let fbHtml = '';
+      if (fb) {
+        if (fb.ok) {
+          fbHtml = `
+            <div class="correct-sentence-box" aria-live="polite">
+              <div class="correct-sentence-content">
+                <span class="correct-sentence-badge">✅ ¡Excelente! Audio reproducido</span>
+                <div class="correct-sentence-hanzi">${escapeHtml(fb.answer)}</div>
+                <div class="pinyin-text">${escapeHtml(fb.pinyin)}</div>
+                <div class="spanish-text">${escapeHtml(fb.es)} — ${escapeHtml(fb.why)}</div>
+              </div>
+              <button type="button" class="btn btn-audio btn-sm" onclick="speakByText('${escapeHtml(fb.answer)}')">🔊 Escuchar de nuevo</button>
+            </div>
+          `;
+        } else {
+          fbHtml = `
+            <div class="error-feedback-box" aria-live="polite">
+              <strong>❌ Todavía no coincide:</strong> ${escapeHtml(fb.why)}
+            </div>
+          `;
+        }
+      }
+
+      if (item.type === 'order') {
+        const shuffled = getShuffledIndices(item);
+        const showChipPinyin = appState.level === 'bajo';
+        main.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="speaker-tag">🧩 Ordenar Bloques (Tap-to-Order)</span>
+            <span style="font-size:0.82rem; color:var(--ink-muted); font-family:var(--font-mono);">${doneList.includes(item.id) ? '✅ Completado' : 'Sin completar'}</span>
+          </div>
+          <p style="font-weight:700; font-size:1rem; margin:8px 0 0 0;">${escapeHtml(item.hint)}</p>
+
+          <div class="builder-zone" aria-label="Zona de oración armada">
+            ${uiTransient.builderPlaced.length === 0
+              ? `<span style="color:var(--ink-soft); font-size:0.88rem;">Toca los bloques de abajo en el orden gramatical correcto…</span>`
+              : uiTransient.builderPlaced.map((tokIdx, pos) => {
+                  const tok = item.tokens[tokIdx];
+                  return `<button type="button" class="word-chip placed" onclick="removePlacedToken(${pos})">${escapeHtml(tok.t)}${showChipPinyin && tok.p ? `<small>${escapeHtml(tok.p)}</small>` : ''}</button>`;
+                }).join('')}
+          </div>
+
+          <div class="token-bank" aria-label="Banco de palabras disponibles">
+            ${shuffled.map(tokIdx => {
+              const tok = item.tokens[tokIdx];
+              const used = uiTransient.builderPlaced.includes(tokIdx);
+              return `<button type="button" class="word-chip" ${used ? 'disabled' : ''} onclick="placeBuilderToken(${tokIdx})">${escapeHtml(tok.t)}${showChipPinyin && tok.p ? `<small>${escapeHtml(tok.p)}</small>` : ''}</button>`;
+            }).join('')}
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="checkBuilderOrder()" ${uiTransient.builderPlaced.length === 0 ? 'disabled' : ''}>Comprobar oración</button>
+            <button type="button" class="btn" onclick="clearBuilderPlaced()">Limpiar bloques</button>
+          </div>
+          ${fbHtml}
+        `;
+      } else {
+        main.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="speaker-tag" style="background-color:var(--error);">🔍 Diagnóstico de Error</span>
+            <span style="font-size:0.82rem; color:var(--ink-muted); font-family:var(--font-mono);">${doneList.includes(item.id) ? '✅ Completado' : 'Sin completar'}</span>
+          </div>
+          <p style="font-weight:700; font-size:1rem; margin:10px 0 8px 0;">${escapeHtml(item.prompt)}</p>
+          <div class="error-alert" style="margin-bottom:14px;">
+            <div><strong>Oración con error:</strong> <span class="hanzi-md" style="color:var(--error); text-decoration:line-through;">${escapeHtml(item.badSentence)}</span></div>
+            <div style="margin-top:4px; font-size:0.86rem;">💡 Pista: ${escapeHtml(item.badReason)}</div>
+          </div>
+
+          <div class="choice-list">
+            ${item.options.map((opt, oIdx) => {
+              let cls = '';
+              if (fb && fb.chosenIdx === oIdx) cls = fb.ok ? 'is-correct' : 'is-wrong';
+              return `
+                <button type="button" class="choice-btn ${cls}" onclick="chooseDiagnoseOption(${oIdx})">
+                  <span class="hanzi-md">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${fbHtml}
+        `;
+      }
+    }
+
+    /* =========================================================================
+       9. SUBMODULE 5: INTERACTIVE SVG STROKE BOARD (米字格)
+       ========================================================================= */
+    function clearAnimTimers() {
+      uiTransient.animTimers.forEach(t => clearTimeout(t));
+      uiTransient.animTimers = [];
+    }
+
+    function selectWritingChar(idx) {
+      uiTransient.selectedCharIdx = idx;
+      uiTransient.quizActive = false;
+      uiTransient.quizStrokeIdx = 0;
+      uiTransient.quizUserPaths = [];
+      clearAnimTimers();
+      renderWritingBoard();
+      animateCurrentChar();
+    }
+
+    function toggleGhostGuide() {
+      uiTransient.showGhost = !uiTransient.showGhost;
+      renderWritingBoard();
+    }
+
+    function speakCurrentChar() {
+      const chars = WRITING_DATA[appState.level];
+      const item = chars[uiTransient.selectedCharIdx];
+      if (item) speakMandarin(item.ch);
+    }
+
+    function replayCurrentChar() {
+      uiTransient.quizActive = false;
+      animateCurrentChar();
+    }
+
+    function animateCurrentChar() {
+      clearAnimTimers();
+      uiTransient.quizActive = false;
+      uiTransient.quizUserPaths = [];
+      const chars = WRITING_DATA[appState.level];
+      const item = chars[uiTransient.selectedCharIdx];
+      const layer = document.getElementById('strokesLayer');
+      const userLayer = document.getElementById('userDrawLayer');
+      const status = document.getElementById('quizStatus');
+      const quizBtn = document.getElementById('quizModeBtn');
+      if (!item || !layer) return;
+
+      if (userLayer) userLayer.innerHTML = '';
+      if (status) status.textContent = `Animando ${item.strokes.length} trazos en orden…`;
+      if (quizBtn) quizBtn.textContent = '✍️ Practicar';
+
+      // Render faint guides first
+      layer.innerHTML = item.strokes.map((d, i) => `
+        <path class="stroke-path-guide" d="${d}" />
+        <path class="stroke-path-active" id="animStroke-${i}" d="${d}" style="opacity:0;" />
+      `).join('');
+
+      item.strokes.forEach((_, i) => {
+        const timer = setTimeout(() => {
+          const el = document.getElementById(`animStroke-${i}`);
+          if (!el) return;
+          const len = el.getTotalLength ? el.getTotalLength() : 120;
+          el.style.strokeDasharray = `${len}`;
+          el.style.strokeDashoffset = `${len}`;
+          el.style.opacity = '1';
+          el.style.transition = 'stroke-dashoffset 0.45s linear';
+          // Force layout
+          el.getBoundingClientRect();
+          el.style.strokeDashoffset = '0';
+          if (status) status.textContent = `Trazo ${i + 1} de ${item.strokes.length}`;
+          if (i === item.strokes.length - 1 && status) {
+            const doneTimer = setTimeout(() => {
+              status.textContent = `✨ Animación completa (${item.strokes.length} trazos). Toca "✍️ Practicar" para dibujar.`;
+            }, 480);
+            uiTransient.animTimers.push(doneTimer);
+          }
+        }, i * 540);
+        uiTransient.animTimers.push(timer);
+      });
+    }
+
+    function startQuizMode() {
+      clearAnimTimers();
+      uiTransient.quizActive = true;
+      uiTransient.quizStrokeIdx = 0;
+      uiTransient.quizUserPaths = [];
+      renderWritingBoard();
+    }
+
+    function renderWritingBoard() {
+      const grid = document.getElementById('charSelectorGrid');
+      const infoBar = document.getElementById('charInfoBar');
+      const ghost = document.getElementById('ghostGlyph');
+      const ghostBtn = document.getElementById('ghostToggleBtn');
+      const quizBtn = document.getElementById('quizModeBtn');
+      const layer = document.getElementById('strokesLayer');
+      const userLayer = document.getElementById('userDrawLayer');
+      const status = document.getElementById('quizStatus');
+      if (!grid || !infoBar) return;
+
+      const chars = WRITING_DATA[appState.level];
+      const idx = Math.min(uiTransient.selectedCharIdx, chars.length - 1);
+      const item = chars[idx];
+      const doneList = appState.completed[appState.level].writing;
+
+      grid.innerHTML = chars.map((c, i) => `
+        <button type="button" class="char-tile ${i === idx ? 'active' : ''} ${doneList.includes(c.ch) ? 'mastered' : ''}" onclick="selectWritingChar(${i})">
+          <span>${escapeHtml(c.ch)}</span>
+          <small>${escapeHtml(c.py)}</small>
+        </button>
+      `).join('');
+
+      // Strictly show ONLY pinyin, significado, and número total de trazos
+      infoBar.innerHTML = `
+        <div class="char-info-item"><span>Pinyin</span><strong style="color:var(--primary); font-family:var(--font-mono);">${escapeHtml(item.py)}</strong></div>
+        <div class="char-info-item"><span>Significado</span><strong>${escapeHtml(item.es)}</strong></div>
+        <div class="char-info-item"><span>Trazos totales</span><strong style="font-family:var(--font-mono);">${item.strokes.length}</strong></div>
+      `;
+
+      if (ghost) {
+        ghost.textContent = item.ch;
+        ghost.style.opacity = uiTransient.showGhost ? '1' : '0';
+      }
+      if (ghostBtn) ghostBtn.textContent = uiTransient.showGhost ? '👁️ Ocultar silueta' : '👁️ Mostrar silueta';
+
+      if (uiTransient.quizActive) {
+        if (quizBtn) quizBtn.textContent = '🔄 Reiniciar práctica';
+        if (layer) {
+          layer.innerHTML = item.strokes.map((d, i) => {
+            if (i < uiTransient.quizStrokeIdx) {
+              return `<path class="stroke-path-quiz-done" d="${d}" />`;
+            }
+            if (i === uiTransient.quizStrokeIdx) {
+              return `<path class="stroke-path-quiz-hint" d="${d}" />`;
+            }
+            return `<path class="stroke-path-guide" d="${d}" style="opacity:0.35;" />`;
+          }).join('');
+        }
+        if (userLayer) userLayer.innerHTML = '';
+        if (status) {
+          if (uiTransient.quizStrokeIdx >= item.strokes.length) {
+            status.textContent = `✅ ¡Excelente! Completaste todos los trazos de ${item.ch}.`;
+          } else {
+            status.textContent = `✍️ Modo práctica: dibuja sobre la guía punteada (Trazo ${uiTransient.quizStrokeIdx + 1} / ${item.strokes.length})`;
+          }
+        }
+      } else {
+        if (quizBtn) quizBtn.textContent = '✍️ Practicar';
+        if (layer && layer.children.length === 0) {
+          layer.innerHTML = item.strokes.map(d => `<path class="stroke-path-active" d="${d}" />`).join('');
+        }
+        if (status && !status.textContent) {
+          status.textContent = `Toca "▶ Animar trazos" o "✍️ Practicar" para escribir ${item.ch}.`;
+        }
+      }
+    }
+
+    function getSvgCoords(evt) {
+      const svg = document.getElementById('mizigeSvg');
+      if (!svg) return { x: 50, y: 50 };
+      const rect = svg.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * 100,
+        y: ((clientY - rect.top) / rect.height) * 100
+      };
+    }
+
+    function evaluateQuizStroke(points) {
+      if (!points || points.length < 2) return;
+      const chars = WRITING_DATA[appState.level];
+      const item = chars[uiTransient.selectedCharIdx];
+      const sIdx = uiTransient.quizStrokeIdx;
+      if (!item || sIdx >= item.strokes.length) return;
+
+      // Measure proximity of user stroke start/end against expected SVG path endpoints
+      const tempPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      tempPath.setAttribute('d', item.strokes[sIdx]);
+      const totalLen = tempPath.getTotalLength();
+      const targetStart = tempPath.getPointAtLength(0);
+      const targetEnd = tempPath.getPointAtLength(totalLen);
+
+      const uStart = points[0];
+      const uEnd = points[points.length - 1];
+      const distStart = Math.hypot(uStart.x - targetStart.x, uStart.y - targetStart.y);
+      const distEnd = Math.hypot(uEnd.x - targetEnd.x, uEnd.y - targetEnd.y);
+
+      const status = document.getElementById('quizStatus');
+      if (distStart < 28 && distEnd < 30) {
+        uiTransient.quizStrokeIdx += 1;
+        if (uiTransient.quizStrokeIdx >= item.strokes.length) {
+          awardCompletion('writing', item.ch, 15);
+          renderLevelHeader();
+          speakMandarin(item.ch);
+        }
+        renderWritingBoard();
+      } else {
+        if (status) {
+          status.textContent = `🔁 Trazo fuera de la guía punteada. Sigue la dirección del trazo ${sIdx + 1} e inténtalo de nuevo.`;
+        }
+      }
+    }
+
+    function bindDrawingEvents() {
+      const box = document.getElementById('mizigeBox');
+      if (!box) return;
+
+      const onDown = (e) => {
+        if (!uiTransient.quizActive) return;
+        e.preventDefault();
+        uiTransient.isDrawing = true;
+        uiTransient.currentPoints = [getSvgCoords(e)];
+      };
+
+      const onMove = (e) => {
+        if (!uiTransient.quizActive || !uiTransient.isDrawing) return;
+        e.preventDefault();
+        uiTransient.currentPoints.push(getSvgCoords(e));
+        const userLayer = document.getElementById('userDrawLayer');
+        if (userLayer && uiTransient.currentPoints.length > 1) {
+          const d = uiTransient.currentPoints.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          userLayer.innerHTML = `<path class="user-draw-path" d="${d}" />`;
+        }
+      };
+
+      const onUp = () => {
+        if (!uiTransient.quizActive || !uiTransient.isDrawing) return;
+        uiTransient.isDrawing = false;
+        const pts = uiTransient.currentPoints.slice();
+        uiTransient.currentPoints = [];
+        const userLayer = document.getElementById('userDrawLayer');
+        if (userLayer) userLayer.innerHTML = '';
+        evaluateQuizStroke(pts);
+      };
+
+      box.addEventListener('pointerdown', onDown);
+      box.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    /* =========================================================================
+       10. BOOTSTRAP
+       ========================================================================= */
+    renderAll();
+    bindDrawingEvents();
+    loadPersistedState();
+  </script>
+</body>
+</html>
