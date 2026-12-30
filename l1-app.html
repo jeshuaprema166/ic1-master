@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>IC1 Lección 1 · 问好 Saludos — Bloque A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: IC1 Master Bloque A adapted on Haven structure */
+      --background: #f6f4ef;
+      --surface-container-low: #ffffff;
+      --surface-container: #eff6ff;
+      --surface-container-high: #e2e8f0;
+      --surface-muted: #f8fafc;
+
+      /* Ink */
+      --on-surface: #1e293b;
+      --on-surface-variant: #475569;
+      --ink-dark: #0f172a;
+      --ink-on-dark: #f8fafc;
+
+      /* Rules */
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+      --accent-border: #bfdbfe;
+
+      /* Primary & Semantic */
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --on-primary: #ffffff;
+      --primary-container: #eff6ff;
+      --on-primary-container: #1e40af;
+      --secondary: #1d4ed8;
+      --tertiary: #3b82f6;
+
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --positive-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --on-error: #ffffff;
+      --focus: #2563eb;
+
+      /* Grid guide ink */
+      --grid-line: #cbd5e1;
+      --stroke-ghost: #cbd5e1;
+      --stroke-ink: #1e293b;
+      --stroke-active: #2563eb;
+      --stroke-done: #15803d;
+
+      /* Fonts */
+      --font-headline: 'Outfit', 'Noto Sans SC', sans-serif;
+      --font-body: 'Hanken Grotesk', 'Noto Sans SC', sans-serif;
+      --font-label: 'Outfit', 'Noto Sans SC', sans-serif;
+      --font-hanzi: 'Noto Sans SC', 'Outfit', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+
+      /* Shape & effects */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-xl: 1.125rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --hairline-accent: 1px solid var(--accent-border);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top fixed/sticky bar using nav to respect header static rule */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .pill-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ink-dark);
+      color: var(--ink-on-dark);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-back:hover { background: var(--on-surface); }
+
+    .diff-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-muted);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      padding: 3px;
+    }
+    .diff-btn {
+      min-height: 38px;
+      padding: 0 0.85rem;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .diff-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .diff-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 38px;
+      padding: 0 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: var(--hairline-accent);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-ghost-sm {
+      min-height: 38px;
+      padding: 0 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost-sm:hover { background: var(--surface-muted); color: var(--on-surface); }
+
+    .btn-review {
+      min-height: 38px;
+      padding: 0 0.85rem;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-accent);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-review.has-errors {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    /* Main Container */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Lesson Header Banner */
+    .lesson-banner {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .lesson-title strong { font-weight: 600; color: var(--primary); }
+    .lesson-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+    .progress-box {
+      min-width: 220px;
+      flex: 0 1 280px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-muted);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Module Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 46px;
+      padding: var(--space-sm);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-muted); color: var(--on-surface); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+    .section-heading strong { font-weight: 600; }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Shared Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-muted); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-soft {
+      background: var(--primary-container);
+      border-color: var(--accent-border);
+      color: var(--on-primary-container);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--accent-border); }
+    .btn-positive {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+
+    .btn:focus-visible, .diff-btn:focus-visible, .tab-btn:focus-visible, .pill-back:focus-visible, .btn-ghost-sm:focus-visible, .btn-review:focus-visible, .char-chip:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hanzi / Pinyin / Spanish typography */
+    .hanzi-lg {
+      font-family: var(--font-hanzi);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .hanzi-xl {
+      font-family: var(--font-hanzi);
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .pinyin-text {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .es-text {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .hidden-mask {
+      display: inline-block;
+      background: var(--surface-muted);
+      border: 1px dashed var(--outline);
+      color: var(--on-surface-variant);
+      padding: 2px 10px;
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+
+    /* Tab 1: Shadowing */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speed-group {
+      display: inline-flex;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .speed-btn {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border: 0;
+      border-right: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-btn:last-child { border-right: 0; }
+    .speed-btn.active { background: var(--primary); color: var(--on-primary); }
+
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .shadow-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .shadow-card.practiced {
+      border-color: var(--positive-border);
+      background: var(--surface-muted);
+    }
+    .shadow-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: var(--hairline-accent);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .shadow-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Correct Answer Banner (Transversal Audio Requirement) */
+    .correct-banner {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .correct-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .correct-hanzi {
+      font-family: var(--font-hanzi);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--positive);
+    }
+    .feedback-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--error);
+    }
+
+    /* Tab 2: Roleplay */
+    .roleplay-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scene-box {
+      background: var(--primary-container);
+      border: var(--hairline-accent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .speaker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .nav-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Tab 3: Grammar Lab */
+    .grammar-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .grammar-card {
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .grammar-toggle {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    .grammar-toggle:hover { background: var(--surface-muted); }
+    .grammar-body {
+      padding: var(--space-md);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .formula-box {
+      background: var(--primary-container);
+      border: var(--hairline-accent);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .error-alert {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--error);
+      font-size: 0.9375rem;
+    }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .example-tile {
+      background: var(--surface-muted);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .minicheck-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Tab 4: Builder & Diagnosis */
+    .word-bank, .answer-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 60px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-control);
+      background: var(--surface-muted);
+      align-items: center;
+    }
+    .answer-zone {
+      background: var(--primary-container);
+      border-color: var(--accent-border);
+      border-style: dashed;
+    }
+    .token-chip {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-hanzi);
+      font-size: 1.125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+    }
+    .token-chip:hover { border-color: var(--primary); background: var(--primary-container); }
+    .token-sub {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--primary);
+    }
+
+    /* Tab 5: Writing Board (米字格) */
+    .writer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .char-chip {
+      min-height: 68px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .char-chip:hover { background: var(--surface-muted); border-color: var(--primary); }
+    .char-chip.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .char-chip.mastered {
+      border-color: var(--positive);
+    }
+    .char-chip-hz {
+      font-family: var(--font-hanzi);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .char-chip-py {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .board-stage {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      background: var(--surface-muted);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .char-meta-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mizige-box {
+      width: min(290px, 100%);
+      aspect-ratio: 1 / 1;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      position: relative;
+      touch-action: none;
+      user-select: none;
+    }
+    .mizige-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Error Queue Drawer */
+    .review-panel {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 820px) {
+      .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roleplay-layout, .writer-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .tabs-bar { grid-template-columns: 1fr; }
+      .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .panel { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Barra de navegación y progreso">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="bloque-a.html" class="pill-back">← Bloque A</a>
+        <div class="diff-group" role="group" aria-label="Selector global de dificultad">
+          <button type="button" class="diff-btn active" id="diff-bajo" onclick="setDifficulty('bajo')">🌱 Bajo</button>
+          <button type="button" class="diff-btn" id="diff-medio" onclick="setDifficulty('medio')">🌿 Medio</button>
+          <button type="button" class="diff-btn" id="diff-alto" onclick="setDifficulty('alto')">🔥 Alto</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="stat-pill" id="xp-badge">⭐ 0 XP</span>
+        <span class="stat-pill" id="streak-badge">🔥 Racha: 0</span>
+        <button type="button" class="btn-review" id="review-queue-btn" onclick="toggleReviewDrawer()">✨ Sin errores pendientes (0)</button>
+        <button type="button" class="btn-ghost-sm" id="reset-xp-btn" onclick="handleResetXp(this)">Reiniciar XP</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app-shell">
+    <header class="lesson-banner">
+      <div>
+        <h1 class="lesson-title">Lección 1: <strong>问好 Saludos</strong> — Integrated Chinese Vol. 1</h1>
+        <p class="lesson-subtitle" id="level-mode-desc">Nivel Bajo · Reconocimiento guiado: pinyin y español visibles por defecto, saludos y presentaciones esenciales.</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span id="progress-label">Progreso del nivel 🌱 Bajo</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="review-panel" id="review-drawer" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+        <strong>📌 Cola de Repaso Inteligente</strong>
+        <div style="display:flex;gap:var(--space-xs);">
+          <button type="button" class="btn-ghost-sm" onclick="clearErrors()">Limpiar cola</button>
+          <button type="button" class="btn-ghost-sm" onclick="toggleReviewDrawer()">Cerrar</button>
+        </div>
+      </div>
+      <div id="review-list"></div>
+    </section>
+
+    <div class="tabs-bar" role="tablist" aria-label="Módulos de práctica">
+      <button type="button" class="tab-btn active" role="tab" id="tab-shadow" onclick="switchTab('shadow')">🎧 Shadowing y Tonos</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-roleplay" onclick="switchTab('roleplay')">🎭 Roleplay por Tarea</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-grammar" onclick="switchTab('grammar')">📐 Laboratorio de Gramática</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-builder" onclick="switchTab('builder')">🏗️ Constructor y Diagnóstico</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-writer" onclick="switchTab('writer')">✍️ Pizarra 米字格</button>
+    </div>
+
+    <!-- SUBMODULE 1: SHADOWING -->
+    <section class="panel" id="panel-shadow">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading"><strong>Shadowing</strong> e Inmersión Auditiva</h2>
+          <p class="section-desc">Escucha cada oración del Diálogo 1 y 2 en mandarín (zh-CN), ajusta la velocidad y practica tu entonación.</p>
+        </div>
+        <div class="controls-row">
+          <div class="speed-group" role="group" aria-label="Velocidad de audio">
+            <button type="button" class="speed-btn" id="spd-06" onclick="setSpeechRate(0.6)">0.6x</button>
+            <button type="button" class="speed-btn active" id="spd-08" onclick="setSpeechRate(0.8)">0.8x</button>
+            <button type="button" class="speed-btn" id="spd-10" onclick="setSpeechRate(1.0)">1.0x</button>
+          </div>
+          <button type="button" class="btn btn-soft" id="global-toggle-btn" onclick="toggleAllShadowHints()">👁️ Ocultar / Mostrar todo</button>
+        </div>
+      </div>
+      <div class="shadow-grid" id="shadow-grid"></div>
+    </section>
+
+    <!-- SUBMODULE 2: ROLEPLAY -->
+    <section class="panel" id="panel-roleplay" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading"><strong>Roleplay</strong> por Tarea: Saludos y Presentaciones</h2>
+          <p class="section-desc">Completa cada turno del diálogo entre 王朋 y 李友. Al acertar se reproducirá el audio completo.</p>
+        </div>
+        <span class="badge-tag" id="roleplay-counter">Turno 1 / 12</span>
+      </div>
+      <div class="roleplay-layout">
+        <div style="display:grid;gap:var(--space-md);">
+          <div class="scene-box" id="roleplay-prompt-box"></div>
+          <div id="roleplay-feedback"></div>
+        </div>
+        <div style="display:grid;gap:var(--space-md);">
+          <div class="options-list" id="roleplay-options"></div>
+          <div class="nav-pager">
+            <button type="button" class="btn" id="rp-prev" onclick="moveRoleplay(-1)">← Anterior</button>
+            <button type="button" class="btn btn-primary" id="rp-next" onclick="moveRoleplay(1)">Siguiente turno →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMODULE 3: GRAMMAR LAB -->
+    <section class="panel" id="panel-grammar" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading"><strong>Laboratorio</strong> de Gramática Estructurada (7 Puntos L1)</h2>
+          <p class="section-desc">Explora fórmulas visuales, evita errores comunes y resuelve el mini-check con audio automático.</p>
+        </div>
+        <span class="badge-tag" id="grammar-level-tag">Adaptado a nivel Bajo</span>
+      </div>
+      <div class="grammar-list" id="grammar-list"></div>
+    </section>
+
+    <!-- SUBMODULE 4: BUILDER & ERROR DIAGNOSIS -->
+    <section class="panel" id="panel-builder" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading"><strong>Constructor</strong> de Oraciones y Diagnóstico</h2>
+          <p class="section-desc">Alterna entre armar oraciones toque a toque y detectar errores típicos del español al mandarín.</p>
+        </div>
+        <span class="badge-tag" id="builder-counter">Ejercicio 1 / 12</span>
+      </div>
+      <div id="builder-stage" style="display:grid;gap:var(--space-md);"></div>
+      <div class="nav-pager">
+        <button type="button" class="btn" id="bd-prev" onclick="moveBuilder(-1)">← Anterior</button>
+        <button type="button" class="btn btn-primary" id="bd-next" onclick="moveBuilder(1)">Siguiente ejercicio →</button>
+      </div>
+    </section>
+
+    <!-- SUBMODULE 5: WRITING BOARD -->
+    <section class="panel" id="panel-writer" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-heading"><strong>Pizarra de Escritura</strong> en Cuadrícula 米字格</h2>
+          <p class="section-desc">Observa la animación de trazos, activa o oculta la silueta guía y practica el orden interactivo.</p>
+        </div>
+        <span class="badge-tag" id="writer-counter">12 caracteres del nivel</span>
+      </div>
+      <div class="writer-layout">
+        <div class="char-grid" id="char-grid"></div>
+        <div class="board-stage">
+          <div class="char-meta-row">
+            <div>
+              <span class="hanzi-xl" id="w-char">你</span>
+              <span class="pinyin-text" id="w-pinyin" style="margin-left:8px;">nǐ</span>
+              <div class="es-text" id="w-meaning">tú</div>
+            </div>
+            <span class="badge-tag" id="w-strokes">7 trazos</span>
+          </div>
+          <div class="mizige-box" id="mizige-box">
+            <svg class="mizige-svg" id="mizige-svg" viewBox="0 0 240 240" aria-label="Pizarra de trazos 米字格"></svg>
+          </div>
+          <div class="controls-row" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="animateChar()">▶ Animar trazos</button>
+            <button type="button" class="btn" onclick="replayChar()">🔄 Repetir animación</button>
+            <button type="button" class="btn btn-soft" id="quiz-mode-btn" onclick="startStrokeQuiz()">✍️ Practicar</button>
+            <button type="button" class="btn" id="ghost-toggle-btn" onclick="toggleGhostOutline()">👁️ Ocultar silueta</button>
+            <button type="button" class="btn" onclick="speakSelectedChar()">🔊 Escuchar</button>
+          </div>
+          <div id="writer-status" class="es-text" style="text-align:center;min-height:24px;">Pulsa "Animar trazos" para ver el orden o "Practicar" para dibujar en orden.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ============== STATE & PERSISTENCE (notebookAppApi with ic1_l1_miniapp_v1 key) ==============
+    const STORAGE_KEY = `ic1_l1_miniapp_v1`;
+    const DEFAULT_STATE = {
+      schemaKey: STORAGE_KEY,
+      difficulty: `bajo`,
+      activeTab: `shadow`,
+      speechRate: 0.8,
+      xp: 0,
+      streak: 0,
+      completedIds: [],
+      errors: [],
+      masteredChars: []
+    };
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentRoleplayIdx = 0;
+    let currentBuilderIdx = 0;
+    let currentCharIdx = 0;
+    let showGhostOutline = true;
+    let isQuizMode = false;
+    let quizStrokeIdx = 0;
+    let isDrawing = false;
+    let activePointerPoints = [];
+    let animTimers = [];
+    let builderSelectedTokens = [];
+    let builderPoolTokens = [];
+    let shadowOverrides = {};
+    let globalShadowVisible = null;
+    let reviewOpen = false;
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!Array.isArray(appState.completedIds)) appState.completedIds = [];
+            if (!Array.isArray(appState.errors)) appState.errors = [];
+            if (!Array.isArray(appState.masteredChars)) appState.masteredChars = [];
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // ============== SPEECH SYNTHESIS (zh-CN) ==============
+    function speakMandarin(text, rateOverride) {
+      if (!(`speechSynthesis` in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `zh-CN`;
+        utter.rate = typeof rateOverride === `number` ? rateOverride : appState.speechRate;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`zh-cn`))
+                     || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`zh`));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech errors
+      }
+    }
+
+    // ============== LESSON 1 DATASET (12 items per level across Shadowing, Roleplay, Builder, Writer; 7 Grammar Labs) ==============
+    const SHADOW_DATA = {
+      bajo: [
+        { id: `sh-b1`, tag: `D1 · Saludo`, zh: `你好！`, py: `Nǐ hǎo!`, es: `¡Hola!` },
+        { id: `sh-b2`, tag: `D1 · Cortesía`, zh: `请问，你贵姓？`, py: `Qǐngwèn, nǐ guìxìng?`, es: `Disculpe, ¿cuál es su honorable apellido?` },
+        { id: `sh-b3`, tag: `D1 · Apellido`, zh: `我姓李。`, py: `Wǒ xìng Lǐ.`, es: `Me apellido Li.` },
+        { id: `sh-b4`, tag: `D1 · Devolver`, zh: `你呢？`, py: `Nǐ ne?`, es: `¿Y tú?` },
+        { id: `sh-b5`, tag: `D1 · Apellido`, zh: `我姓王。`, py: `Wǒ xìng Wáng.`, es: `Me apellido Wang.` },
+        { id: `sh-b6`, tag: `D1 · Nombre`, zh: `我叫李友。`, py: `Wǒ jiào Lǐ Yǒu.`, es: `Me llamo Li You.` },
+        { id: `sh-b7`, tag: `D1 · Nombre`, zh: `我叫王朋。`, py: `Wǒ jiào Wáng Péng.`, es: `Me llamo Wang Peng.` },
+        { id: `sh-b8`, tag: `D1 · Título`, zh: `李小姐，你好！`, py: `Lǐ xiǎojiě, nǐ hǎo!`, es: `¡Señorita Li, hola!` },
+        { id: `sh-b9`, tag: `D1 · Título`, zh: `王先生，你好！`, py: `Wáng xiānsheng, nǐ hǎo!`, es: `¡Señor Wang, hola!` },
+        { id: `sh-b10`, tag: `D2 · Rol`, zh: `我是学生。`, py: `Wǒ shì xuésheng.`, es: `Soy estudiante.` },
+        { id: `sh-b11`, tag: `D2 · Negación`, zh: `我不是老师。`, py: `Wǒ bú shì lǎoshī.`, es: `No soy profesor(a).` },
+        { id: `sh-b12`, tag: `D2 · País`, zh: `我是中国人。`, py: `Wǒ shì Zhōngguórén.`, es: `Soy chino(a).` }
+      ],
+      medio: [
+        { id: `sh-m1`, tag: `D1 · Cortesía`, zh: `请问，你贵姓？`, py: `Qǐngwèn, nǐ guìxìng?`, es: `Disculpe, ¿cuál es su apellido?` },
+        { id: `sh-m2`, tag: `D1 · Respuesta`, zh: `我姓李，你呢？`, py: `Wǒ xìng Lǐ, nǐ ne?`, es: `Me apellido Li, ¿y usted?` },
+        { id: `sh-m3`, tag: `D1 · Pregunta`, zh: `李小姐，你叫什么名字？`, py: `Lǐ xiǎojiě, nǐ jiào shénme míngzi?`, es: `Señorita Li, ¿cómo se llama?` },
+        { id: `sh-m4`, tag: `D1 · Respuesta`, zh: `我叫李友。王先生，你叫什么名字？`, py: `Wǒ jiào Lǐ Yǒu. Wáng xiānsheng, nǐ jiào shénme míngzi?`, es: `Me llamo Li You. Señor Wang, ¿cómo se llama?` },
+        { id: `sh-m5`, tag: `D1 · Presentación`, zh: `我叫王朋。`, py: `Wǒ jiào Wáng Péng.`, es: `Me llamo Wang Peng.` },
+        { id: `sh-m6`, tag: `D2 · Pregunta`, zh: `王先生，你是老师吗？`, py: `Wáng xiānsheng, nǐ shì lǎoshī ma?`, es: `Señor Wang, ¿es usted profesor?` },
+        { id: `sh-m7`, tag: `D2 · Negación`, zh: `我不是老师，我是学生。`, py: `Wǒ bú shì lǎoshī, wǒ shì xuésheng.`, es: `No soy profesor, soy estudiante.` },
+        { id: `sh-m8`, tag: `D2 · 也`, zh: `李友，你呢？你也是学生吗？`, py: `Lǐ Yǒu, nǐ ne? Nǐ yě shì xuésheng ma?`, es: `Li You, ¿y tú? ¿También eres estudiante?` },
+        { id: `sh-m9`, tag: `D2 · 也`, zh: `我也是学生。`, py: `Wǒ yě shì xuésheng.`, es: `Yo también soy estudiante.` },
+        { id: `sh-m10`, tag: `D2 · Nacionalidad`, zh: `你是中国人吗？`, py: `Nǐ shì Zhōngguórén ma?`, es: `¿Eres chino(a)?` },
+        { id: `sh-m11`, tag: `D2 · Nacionalidad`, zh: `是，我是北京人。你呢？`, py: `Shì, wǒ shì Běijīngrén. Nǐ ne?`, es: `Sí, soy de Pekín. ¿Y tú?` },
+        { id: `sh-m12`, tag: `D2 · Nacionalidad`, zh: `我是美国人。`, py: `Wǒ shì Měiguórén.`, es: `Soy estadounidense.` }
+      ],
+      alto: [
+        { id: `sh-a1`, tag: `D1 · Formal`, zh: `请问，这位先生贵姓？`, py: `Qǐngwèn, zhè wèi xiānsheng guìxìng?`, es: `Disculpe, ¿cuál es el apellido de este señor?` },
+        { id: `sh-a2`, tag: `D1 · Títulos`, zh: `他姓王，我们都叫他王先生。`, py: `Tā xìng Wáng, wǒmen dōu jiào tā Wáng xiānsheng.`, es: `Él se apellida Wang; todos lo llamamos señor Wang.` },
+        { id: `sh-a3`, tag: `D1 · Títulos`, zh: `李小姐，请问您叫什么名字？`, py: `Lǐ xiǎojiě, qǐngwèn nín jiào shénme míngzi?`, es: `Señorita Li, disculpe, ¿cómo se llama usted?` },
+        { id: `sh-a4`, tag: `D2 · Sandhi 不`, zh: `我不是老师，也不是北京人。`, py: `Wǒ bú shì lǎoshī, yě bú shì Běijīngrén.`, es: `No soy profesor y tampoco soy pekinés.` },
+        { id: `sh-a5`, tag: `D2 · 也 + 不`, zh: `他不是美国人，我也不是美国人。`, py: `Tā bú shì Měiguórén, wǒ yě bú shì Měiguórén.`, es: `Él no es estadounidense, y yo tampoco soy estadounidense.` },
+        { id: `sh-a6`, tag: `D2 · Ciudad`, zh: `李友是美国人，她是纽约人。`, py: `Lǐ Yǒu shì Měiguórén, tā shì Niǔyuērén.`, es: `Li You es estadounidense; ella es neoyorquina.` },
+        { id: `sh-a7`, tag: `D2 · Ciudad`, zh: `王朋是中国人，他是北京人。`, py: `Wáng Péng shì Zhōngguórén, tā shì Běijīngrén.`, es: `Wang Peng es chino; él es de Pekín.` },
+        { id: `sh-a8`, tag: `D2 · Pregunta 吗`, zh: `王先生，李小姐也是你的学生吗？`, py: `Wáng xiānsheng, Lǐ xiǎojiě yě shì nǐ de xuésheng ma?`, es: `Señor Wang, ¿la señorita Li también es su estudiante?` },
+        { id: `sh-a9`, tag: `D2 · Aclaración`, zh: `不是，我不是老师，我们都是学生。`, py: `Bú shì, wǒ bú shì lǎoshī, wǒmen dōu shì xuésheng.`, es: `No, no soy profesor; todos somos estudiantes.` },
+        { id: `sh-a10`, tag: `D1 · 呢`, zh: `我叫王朋，请问你叫什么名字呢？`, py: `Wǒ jiào Wáng Péng, qǐngwèn nǐ jiào shénme míngzi ne?`, es: `Me llamo Wang Peng, ¿y tú cómo te llamas?` },
+        { id: `sh-a11`, tag: `D2 · Contraste`, zh: `王老师是中国人，李友不是中国人。`, py: `Wáng lǎoshī shì Zhōngguórén, Lǐ Yǒu bú shì Zhōngguórén.`, es: `El profesor Wang es chino; Li You no es china.` },
+        { id: `sh-a12`, tag: `D2 · Síntesis`, zh: `请问，你是中国人还是美国人？`, py: `Qǐngwèn, nǐ shì Zhōngguórén háishi Měiguórén?`, es: `Disculpe, ¿es usted chino o estadounidense?` }
+      ]
+    };
+
+    const ROLEPLAY_DATA = {
+      bajo: [
+        {
+          id: `rp-b1`, speaker: `王朋 (Wang Peng)`, prompt: `你好！`, py: `Nǐ hǎo!`, es: `¡Hola!`,
+          task: `Responde al saludo inicial de manera natural.`,
+          options: [
+            { zh: `你好！`, py: `Nǐ hǎo!`, es: `¡Hola!`, ok: true, why: `Correcto: "你好" (nǐ hǎo) se responde igualmente con "你好".` },
+            { zh: `我姓王。`, py: `Wǒ xìng Wáng.`, es: `Me apellido Wang.`, ok: false, why: `Aún no te han preguntado tu apellido.` },
+            { zh: `是。`, py: `Shì.`, es: `Sí.`, ok: false, why: `"是" responde preguntas con 吗 o 是, no un saludo.` }
+          ]
+        },
+        {
+          id: `rp-b2`, speaker: `王朋`, prompt: `请问，你贵姓？`, py: `Qǐngwèn, nǐ guìxìng?`, es: `Disculpe, ¿cuál es su honorable apellido?`,
+          task: `Responde con el apellido Li (李).`,
+          options: [
+            { zh: `我姓李。`, py: `Wǒ xìng Lǐ.`, es: `Me apellido Li.`, ok: true, why: `Correcto: "姓" (xìng) funciona como verbo: "yo me apellido Li".` },
+            { zh: `我贵姓李。`, py: `Wǒ guìxìng Lǐ.`, es: `Uso incorrecto de 贵姓`, ok: false, why: `Nunca uses "贵姓" para ti mismo; es una palabra honorífica solo para el interlocutor.` },
+            { zh: `我是李。`, py: `Wǒ shì Lǐ.`, es: `Soy Li.`, ok: false, why: `Para dar solo el apellido en mandarín se usa "姓", no "是".` }
+          ]
+        },
+        {
+          id: `rp-b3`, speaker: `李友 (Li You)`, prompt: `我姓李。`, py: `Wǒ xìng Lǐ.`, es: `Me apellido Li.`,
+          task: `Ahora devuélvele la misma pregunta sobre su apellido de forma breve.`,
+          options: [
+            { zh: `你呢？`, py: `Nǐ ne?`, es: `¿Y tú?`, ok: true, why: `Correcto: "呢" al final devuelve exactamente la pregunta anterior.` },
+            { zh: `你吗？`, py: `Nǐ ma?`, es: `Forma incorrecta`, ok: false, why: `"吗" convierte afirmaciones en preguntas sí/no, no devuelve preguntas.` },
+            { zh: `什么？`, py: `Shénme?`, es: `¿Qué?`, ok: false, why: `"什么" significa "¿qué?", suena brusco y no pregunta "¿y tú?".` }
+          ]
+        },
+        {
+          id: `rp-b4`, speaker: `王朋`, prompt: `李小姐，你叫什么名字？`, py: `Lǐ xiǎojiě, nǐ jiào shénme míngzi?`, es: `Señorita Li, ¿cómo se llama?`,
+          task: `Di tu nombre completo: Li You (李友).`,
+          options: [
+            { zh: `我叫李友。`, py: `Wǒ jiào Lǐ Yǒu.`, es: `Me llamo Li You.`, ok: true, why: `Correcto: "叫" (jiào) introduce tu nombre completo.` },
+            { zh: `我姓李友。`, py: `Wǒ xìng Lǐ Yǒu.`, es: `Error de verbo`, ok: false, why: `"姓" solo introduce el apellido (李), no el nombre completo.` },
+            { zh: `李友叫我。`, py: `Lǐ Yǒu jiào wǒ.`, es: `Li You me llama.`, ok: false, why: `Invierte sujeto y objeto: quien se llama así eres tú (我叫…).` }
+          ]
+        },
+        {
+          id: `rp-b5`, speaker: `李友`, prompt: `我叫李友。王先生，你叫什么名字？`, py: `Wǒ jiào Lǐ Yǒu. Wáng xiānsheng, nǐ jiào shénme míngzi?`, es: `Me llamo Li You. Señor Wang, ¿cómo se llama?`,
+          task: `Responde como Wang Peng (王朋).`,
+          options: [
+            { zh: `我叫王朋。`, py: `Wǒ jiào Wáng Péng.`, es: `Me llamo Wang Peng.`, ok: true, why: `Correcto: "我叫王朋" sigue el orden Sujeto + 叫 + Nombre.` },
+            { zh: `我叫先生王朋。`, py: `Error de título`, es: `Orden incorrecto`, ok: false, why: `No se incluye el título "先生" al presentarse a sí mismo.` },
+            { zh: `你叫王朋。`, py: `Nǐ jiào Wáng Péng.`, es: `Tú te llamas Wang Peng.`, ok: false, why: `Confunde el pronombre "我" (yo) con "你" (tú).` }
+          ]
+        },
+        {
+          id: `rp-b6`, speaker: `王朋`, prompt: `你遇到姓李的女士。`, py: `Nǐ yùdào xìng Lǐ de nǚshì.`, es: `Encuentras a una dama de apellido Li.`,
+          task: `Salúdala usando su apellido y el título "小姐".`,
+          options: [
+            { zh: `李小姐，你好！`, py: `Lǐ xiǎojiě, nǐ hǎo!`, es: `¡Señorita Li, hola!`, ok: true, why: `Correcto: en chino el apellido siempre va ANTES del título (李 + 小姐).` },
+            { zh: `小姐李，你好！`, py: `Xiǎojiě Lǐ, nǐ hǎo!`, es: `Orden español`, ok: false, why: `En español decimos "Señorita Li", pero en chino el título va después del apellido.` },
+            { zh: `友小姐，你好！`, py: `Yǒu xiǎojiě, nǐ hǎo!`, es: `Usa el nombre de pila`, ok: false, why: `Los títulos como 小姐/先生 se combinan con el apellido (李), nunca con el nombre.` }
+          ]
+        },
+        {
+          id: `rp-b7`, speaker: `李友`, prompt: `你遇到姓王的男士。`, py: `Nǐ yùdào xìng Wáng de nánshì.`, es: `Encuentras a un caballero de apellido Wang.`,
+          task: `Salúdalo usando "先生" correctamente.`,
+          options: [
+            { zh: `王先生，你好！`, py: `Wáng xiānsheng, nǐ hǎo!`, es: `¡Señor Wang, hola!`, ok: true, why: `Correcto: Apellido (王) + Título (先生).` },
+            { zh: `先生王，你好！`, py: `Xiānsheng Wáng, nǐ hǎo!`, es: `Orden invertido`, ok: false, why: `Error típico: en mandarín el título nunca precede al apellido.` },
+            { zh: `王贵姓，你好！`, py: `Wáng guìxìng, nǐ hǎo!`, es: `Vocabulario erróneo`, ok: false, why: `"贵姓" significa "honorable apellido", no "señor".` }
+          ]
+        },
+        {
+          id: `rp-b8`, speaker: `李友`, prompt: `王先生，你是老师吗？`, py: `Wáng xiānsheng, nǐ shì lǎoshī ma?`, es: `Señor Wang, ¿es usted profesor?`,
+          task: `Niega que eres profesor y di que eres estudiante.`,
+          options: [
+            { zh: `我不是老师，我是学生。`, py: `Wǒ bú shì lǎoshī, wǒ shì xuésheng.`, es: `No soy profesor, soy estudiante.`, ok: true, why: `Correcto: "不是" niega al verbo "是" y "不" cambia a 2.º tono (bú shì).` },
+            { zh: `我不老师，我是学生。`, py: `Wǒ bù lǎoshī...`, es: `Falta el verbo 是`, ok: false, why: `No puedes omitir el verbo "是" después de "不" ante un sustantivo.` },
+            { zh: `我是学生不老师。`, py: `Orden erróneo`, es: `Posición de 不`, ok: false, why: `"不" siempre va inmediatamente antes del verbo.` }
+          ]
+        },
+        {
+          id: `rp-b9`, speaker: `王朋`, prompt: `我也是学生。`, py: `Wǒ yě shì xuésheng.`, es: `Yo también soy estudiante.`,
+          task: `Confirma que tú también eres estudiante.`,
+          options: [
+            { zh: `我也是学生。`, py: `Wǒ yě shì xuésheng.`, es: `Yo también soy estudiante.`, ok: true, why: `Correcto: "也" (también) se coloca siempre ANTES del verbo "是".` },
+            { zh: `我是学生也。`, py: `Wǒ shì xuésheng yě.`, es: `也 al final`, ok: false, why: `Calco del español ("soy estudiante también"): en chino 也 nunca va al final.` },
+            { zh: `也我是学生。`, py: `Yě wǒ shì xuésheng.`, es: `也 antes del sujeto`, ok: false, why: `El adverbio 也 debe ir después del sujeto (我) y antes del verbo (是).` }
+          ]
+        },
+        {
+          id: `rp-b10`, speaker: `王朋`, prompt: `你是中国人吗？`, py: `Nǐ shì Zhōngguórén ma?`, es: `¿Eres chino(a)?`,
+          task: `Di que sí eres chino(a).`,
+          options: [
+            { zh: `是，我是中国人。`, py: `Shì, wǒ shì Zhōngguórén.`, es: `Sí, soy chino(a).`, ok: true, why: `Correcto: "是" confirma la pregunta y [中国] + 人 forma la nacionalidad.` },
+            { zh: `是，我是中国。`, py: `Shì, wǒ shì Zhōngguó.`, es: `Soy China`, ok: false, why: `Falta "人" (persona): sin 人 estás diciendo "Soy el país China".` },
+            { zh: `有，我是中国人。`, py: `Yǒu...`, es: `Verbo incorrecto`, ok: false, why: `Las preguntas con "是…吗" se confirman con "是", no con "有" (tener).` }
+          ]
+        },
+        {
+          id: `rp-b11`, speaker: `李友`, prompt: `你是中国人吗？`, py: `Nǐ shì Zhōngguórén ma?`, es: `¿Eres chino(a)?`,
+          task: `Di que no, que eres estadounidense (美国人).`,
+          options: [
+            { zh: `不是，我是美国人。`, py: `Bú shì, wǒ shì Měiguórén.`, es: `No, soy estadounidense.`, ok: true, why: `Correcto: "不是" niega y "美国人" significa estadounidense.` },
+            { zh: `不是，我是美国。`, py: `Bú shì, wǒ shì Měiguó.`, es: `Falta 人`, ok: false, why: `Falta "人" después del país 美国.` },
+            { zh: `没是，我是美国人。`, py: `Méi shì...`, es: `Negación incorrecta`, ok: false, why: `El verbo "是" se niega exclusivamente con "不" (不是), nunca con "没".` }
+          ]
+        },
+        {
+          id: `rp-b12`, speaker: `王朋`, prompt: `你想礼貌地问一位先生怎么称呼。`, py: `Nǐ xiǎng lǐmào de wèn yí wèi xiānsheng zěnme chēnghu.`, es: `Quieres preguntar cortésmente el nombre a un señor.`,
+          task: `Inicia con 请问 y pregunta su nombre completo.`,
+          options: [
+            { zh: `请问，你叫什么名字？`, py: `Qǐngwèn, nǐ jiào shénme míngzi?`, es: `Disculpe, ¿cómo se llama?`, ok: true, why: `Correcto: "请" inicia la frase cortés y "什么" mantiene el orden Sujeto + Verbo + 什么.` },
+            { zh: `什么名字你叫，请问？`, py: `Orden erróneo`, es: `请 al final e inversión`, ok: false, why: `Doble error: "请" va siempre al inicio y en chino no se invierte la pregunta con 什么.` },
+            { zh: `请问，你叫名字吗？`, py: `Qǐngwèn, nǐ jiào míngzi ma?`, es: `Pregunta sí/no`, ok: false, why: `Esto preguntaría "¿te llamas 'nombre'?" en lugar de "¿cómo te llamas?".` }
+          ]
+        }
+      ],
+      medio: [
+        {
+          id: `rp-m1`, speaker: `王朋`, prompt: `你好！请问，你贵姓？`, py: `Nǐ hǎo! Qǐngwèn, nǐ guìxìng?`, es: `¡Hola! Disculpe, ¿cuál es su apellido?`,
+          task: `Responde que te apellidas Li y devuelve la pregunta.`,
+          options: [
+            { zh: `你好！我姓李，你呢？`, py: `Nǐ hǎo! Wǒ xìng Lǐ, nǐ ne?`, es: `¡Hola! Me apellido Li, ¿y tú?`, ok: true, why: `Excelente: responde el saludo, da el apellido con "姓" y devuelve con "你呢？".` },
+            { zh: `你好！我叫李，你吗？`, py: `Nǐ hǎo! Wǒ jiào Lǐ, nǐ ma?`, es: `Error de verbo y partícula`, ok: false, why: `Para un apellido solo se prefiere "姓", y para devolver la pregunta se usa "呢", no "吗".` },
+            { zh: `我贵姓李，请问你呢？`, py: `Uso erróneo de 贵姓`, es: `贵姓 contigo mismo`, ok: false, why: `No se usa "贵姓" para responder el propio apellido.` }
+          ]
+        },
+        {
+          id: `rp-m2`, speaker: `王朋`, prompt: `我姓王。请问李小姐，你叫什么名字？`, py: `Wǒ xìng Wáng. Qǐngwèn Lǐ xiǎojiě, nǐ jiào shénme míngzi?`, es: `Me apellido Wang. Señorita Li, ¿cómo se llama?`,
+          task: `Responde tu nombre (李友) y pregunta el nombre del señor Wang.`,
+          options: [
+            { zh: `我叫李友。王先生，你叫什么名字？`, py: `Wǒ jiào Lǐ Yǒu. Wáng xiānsheng, nǐ jiào shénme míngzi?`, es: `Me llamo Li You. Señor Wang, ¿cómo se llama?`, ok: true, why: `Correcto: título correcto "王先生" y pregunta sin inversión "你叫什么名字？".` },
+            { zh: `我叫李友。先生王，什么你叫名字？`, py: `Orden invertido`, es: `Dos errores de orden`, ok: false, why: `El título va tras el apellido (王先生) y "什么" permanece en la posición del objeto.` },
+            { zh: `我姓李友。王先生，你叫什么名字？`, py: `Error de 姓`, es: `姓 con nombre completo`, ok: false, why: `Usa "叫" para el nombre completo "李友".` }
+          ]
+        },
+        {
+          id: `rp-m3`, speaker: `李友`, prompt: `王先生，你是老师吗？`, py: `Wáng xiānsheng, nǐ shì lǎoshī ma?`, es: `Señor Wang, ¿es usted profesor?`,
+          task: `Aclara que no eres profesor, que eres estudiante, y pregunta a Li You.`,
+          options: [
+            { zh: `我不是老师，我是学生。你呢？`, py: `Wǒ bú shì lǎoshī, wǒ shì xuésheng. Nǐ ne?`, es: `No soy profesor, soy estudiante. ¿Y tú?`, ok: true, why: `Correcto: negación con "不是" (bú shì), afirmación y "你呢？".` },
+            { zh: `我不老师，是学生。你吗？`, py: `Falta 是 y error de 吗`, ok: false, why: `Falta "是" tras "不" y usa "吗" en lugar de "呢".` },
+            { zh: `我不是老师吗，我是学生。`, py: `吗 mal ubicado`, ok: false, why: `"吗" solo cierra preguntas sí/no, nunca afirmaciones.` }
+          ]
+        },
+        {
+          id: `rp-m4`, speaker: `王朋`, prompt: `我是学生。李小姐，你也是学生吗？`, py: `Wǒ shì xuésheng. Lǐ xiǎojiě, nǐ yě shì xuésheng ma?`, es: `Soy estudiante. Señorita Li, ¿tú también eres estudiante?`,
+          task: `Confirma que tú también eres estudiante.`,
+          options: [
+            { zh: `是，我也是学生。`, py: `Shì, wǒ yě shì xuésheng.`, es: `Sí, yo también soy estudiante.`, ok: true, why: `Correcto: "也" va justo antes del verbo "是".` },
+            { zh: `是，我是学生也。`, py: `也 al final`, ok: false, why: `En mandarín el adverbio "也" nunca va al final de la oración.` },
+            { zh: `是，我也学生。`, py: `Falta 是`, ok: false, why: `Un adverbio como "也" no reemplaza al verbo "是".` }
+          ]
+        },
+        {
+          id: `rp-m5`, speaker: `李友`, prompt: `王朋，你是中国人吗？`, py: `Wáng Péng, nǐ shì Zhōngguórén ma?`, es: `Wang Peng, ¿eres chino?`,
+          task: `Responde que sí eres chino y pregunta si Li You es estadounidense.`,
+          options: [
+            { zh: `是，我是中国人。你是美国人吗？`, py: `Shì, wǒ shì Zhōngguórén. Nǐ shì Měiguórén ma?`, es: `Sí, soy chino. ¿Eres estadounidense?`, ok: true, why: `Correcto: ambas nacionalidades llevan "人" y la pregunta cierra con "吗".` },
+            { zh: `是，我是中国。你美国人吗？`, py: `Falta 人 y 是`, ok: false, why: `Falta "人" en 中国人 y el verbo "是" en la pregunta.` },
+            { zh: `是，我是中国人。你呢美国人？`, py: `Uso incorrecto de 呢`, ok: false, why: `"呢" no introduce una pregunta nueva; para eso va "吗" al final.` }
+          ]
+        },
+        {
+          id: `rp-m6`, speaker: `王朋`, prompt: `你是美国人吗？`, py: `Nǐ shì Měiguórén ma?`, es: `¿Eres estadounidense?`,
+          task: `Confirma que sí eres estadounidense y que eres de Nueva York (纽约人).`,
+          options: [
+            { zh: `是，我是美国人，我是纽约人。`, py: `Shì, wǒ shì Měiguórén, wǒ shì Niǔyuērén.`, es: `Sí, soy estadounidense, soy de Nueva York.`, ok: true, why: `Correcto: [País/Ciudad] + 人 forma el gentilicio.` },
+            { zh: `是，我是美国，纽约人。`, py: `Falta 人`, ok: false, why: `美国 sin 人 significa el país, no la nacionalidad.` },
+            { zh: `有，我是美国人。`, py: `Verbo incorrecto`, ok: false, why: `Confirma preguntas con 是 usando "是".` }
+          ]
+        },
+        {
+          id: `rp-m7`, speaker: `同学 (Compañero)`, prompt: `他也不是老师吗？`, py: `Tā yě bú shì lǎoshī ma?`, es: `¿Él tampoco es profesor?`,
+          task: `Responde que tú tampoco eres profesor.`,
+          options: [
+            { zh: `我也不是老师。`, py: `Wǒ yě bú shì lǎoshī.`, es: `Yo tampoco soy profesor.`, ok: true, why: `Correcto: el orden obligatorio es Sujeto + 也 + 不 + Verbo (我也不是…).` },
+            { zh: `我不是也老师。`, py: `Orden erróneo`, ok: false, why: `"也" siempre precede a "不" cuando se combinan.` },
+            { zh: `我不是老师也。`, py: `也 al final`, ok: false, why: `"也" nunca puede ubicarse al final de la oración.` }
+          ]
+        },
+        {
+          id: `rp-m8`, speaker: `老师 (Profesor)`, prompt: `请问，那位先生姓什么？`, py: `Qǐngwèn, nà wèi xiānsheng xìng shénme?`, es: `Disculpe, ¿cómo se apellida aquel señor?`,
+          task: `Responde que se apellida Wang y es el señor Wang.`,
+          options: [
+            { zh: `他姓王，他是王先生。`, py: `Tā xìng Wáng, tā shì Wáng xiānsheng.`, es: `Se apellida Wang, es el señor Wang.`, ok: true, why: `Correcto: uso preciso de 姓 y Apellido + 先生.` },
+            { zh: `他姓王，他是先生王。`, py: `Orden invertido`, ok: false, why: `El título va después del apellido.` },
+            { zh: `他叫王，他是王先生。`, py: `叫 con apellido solo`, ok: false, why: `Para el apellido aislado se usa "姓", no "叫".` }
+          ]
+        },
+        {
+          id: `rp-m9`, speaker: `李友`, prompt: `王朋是中国人，你呢？`, py: `Wáng Péng shì Zhōngguórén, nǐ ne?`, es: `Wang Peng es chino, ¿y tú?`,
+          task: `Di que no eres chino, que eres estadounidense.`,
+          options: [
+            { zh: `我不是中国人，我是美国人。`, py: `Wǒ bú shì Zhōngguórén, wǒ shì Měiguórén.`, es: `No soy chino, soy estadounidense.`, ok: true, why: `Correcto: negación con sandhi (bú shì) + afirmación paralela.` },
+            { zh: `我不是中国，我是美国人。`, py: `Falta 人`, ok: false, why: `Debes usar 中国人 para referirte a la persona.` },
+            { zh: `我没是中国人，我是美国人。`, py: `Negación errónea`, ok: false, why: `No se usa 没 para negar 是.` }
+          ]
+        },
+        {
+          id: `rp-m10`, speaker: `同学`, prompt: `李友是老师吗？`, py: `Lǐ Yǒu shì lǎoshī ma?`, es: `¿Li You es profesora?`,
+          task: `Niega que sea profesora y di que también es estudiante.`,
+          options: [
+            { zh: `李友不是老师，她也是学生。`, py: `Lǐ Yǒu bú shì lǎoshī, tā yě shì xuésheng.`, es: `Li You no es profesora, ella también es estudiante.`, ok: true, why: `Correcto: "不是" + "也" antes de "是".` },
+            { zh: `李友不是老师，她是也学生。`, py: `也 tras 是`, ok: false, why: `"也" nunca va después del verbo "是".` },
+            { zh: `李友不老师，她也是学生。`, py: `Falta 是`, ok: false, why: `Se requiere "是" después de "不".` }
+          ]
+        },
+        {
+          id: `rp-m11`, speaker: `王朋`, prompt: `Quieres confirmar si la persona frente a ti se llama Wang Peng.`,
+          py: `Qǐngwèn`, es: `Pregunta cortés sí/no.`,
+          task: `Formula la pregunta poniendo 吗 correctamente al final.`,
+          options: [
+            { zh: `请问，你叫王朋吗？`, py: `Qǐngwèn, nǐ jiào Wáng Péng ma?`, es: `Disculpe, ¿te llamas Wang Peng?`, ok: true, why: `Correcto: "请问" al inicio y "吗" al final sin alterar el orden.` },
+            { zh: `请问，你叫吗王朋？`, py: `吗 en medio`, ok: false, why: `"吗" siempre cierra la oración.` },
+            { zh: `你叫王朋请问吗？`, py: `请 al final`, ok: false, why: `"请问" siempre inicia la pregunta.` }
+          ]
+        },
+        {
+          id: `rp-m12`, speaker: `老师`, prompt: `你是北京人吗？`, py: `Nǐ shì Běijīngrén ma?`, es: `¿Eres de Pekín?`,
+          task: `Di que no, que eres de Nueva York (纽约人).`,
+          options: [
+            { zh: `不是，我不是北京人，我是纽约人。`, py: `Bú shì, wǒ bú shì Běijīngrén, wǒ shì Niǔyuērén.`, es: `No, no soy de Pekín, soy de Nueva York.`, ok: true, why: `Correcto: negación completa y gentilicio correcto.` },
+            { zh: `不是，我北京人不是，我是纽约。`, py: `Orden erróneo`, ok: false, why: `"不是" precede al sustantivo y falta 人 en 纽约人.` },
+            { zh: `不，我是纽约人不是北京人。`, py: `Uso de 不 solo`, ok: false, why: `Al responder "no" a una pregunta con 是, se responde "不是", no "不" solo.` }
+          ]
+        }
+      ],
+      alto: [
+        {
+          id: `rp-a1`, speaker: `王先生`, prompt: `请问，那位小姐贵姓？她也是美国人吗？`, py: `Qǐngwèn, nà wèi xiǎojiě guìxìng? Tā yě shì Měiguórén ma?`, es: `Disculpe, ¿cuál es el apellido de esa señorita? ¿También es estadounidense?`,
+          task: `Responde que se apellida Li, se llama Li You y también es estadounidense.`,
+          options: [
+            { zh: `她姓李，叫李友，她也是美国人。`, py: `Tā xìng Lǐ, jiào Lǐ Yǒu, tā yě shì Měiguórén.`, es: `Se apellida Li, se llama Li You y también es estadounidense.`, ok: true, why: `Preciso: distingue 姓 (apellido) de 叫 (nombre completo) y coloca 也 antes de 是.` },
+            { zh: `她贵姓李，叫李友，她是美国人也。`, py: `Dos errores`, es: `贵姓 en 3.ª persona y 也 al final`, ok: false, why: `No respondas con "贵姓" ni coloques "也" al final.` },
+            { zh: `她姓李友，叫李，她也是美国。`, py: `Tres errores`, es: `姓/叫 invertidos y falta 人`, ok: false, why: `姓 va con el apellido, 叫 con el nombre completo y 美国 requiere 人.` }
+          ]
+        },
+        {
+          id: `rp-a2`, speaker: `李小姐`, prompt: `王朋，你不是老师，他也不是老师吗？`, py: `Wáng Péng, nǐ bú shì lǎoshī, tā yě bú shì lǎoshī ma?`, es: `Wang Peng, tú no eres profesor, ¿él tampoco es profesor?`,
+          task: `Confirma que él tampoco es profesor y aclara que ambos son estudiantes.`,
+          options: [
+            { zh: `对，他也不是老师，我们都是学生。`, py: `Duì, tā yě bú shì lǎoshī, wǒmen dōu shì xuésheng.`, es: `Así es, él tampoco es profesor; ambos somos estudiantes.`, ok: true, why: `Correcto: 也 precede a 不是 (tā yě bú shì) y 都 precede a 是.` },
+            { zh: `对，他不是也老师，我们是都学生。`, py: `Orden erróneo de 也 y 都`, ok: false, why: `Tanto 也 como 都 son adverbios que preceden a la negación y al verbo.` },
+            { zh: `对，他也老师不是，我们都学生。`, py: `Verbo final y omisión`, ok: false, why: `不是 precede al sustantivo y 都 no reemplaza al verbo 是.` }
+          ]
+        },
+        {
+          id: `rp-a3`, speaker: `王老师`, prompt: `李友，你是中国人吗？还是美国人？`, py: `Lǐ Yǒu, nǐ shì Zhōngguórén ma? Háishi Měiguórén?`, es: `Li You, ¿eres china o estadounidense?`,
+          task: `Responde que no eres china, que eres estadounidense de Nueva York.`,
+          options: [
+            { zh: `我不是中国人，我是美国人，纽约人。`, py: `Wǒ bú shì Zhōngguórén, wǒ shì Měiguórén, Niǔyuērén.`, es: `No soy china, soy estadounidense, neoyorquina.`, ok: true, why: `Correcto: usa 不是 (bú shì) y gentilicios con 人.` },
+            { zh: `我不是中国，我是纽约美国人。`, py: `Falta 人 y orden`, ok: false, why: `中国 sin 人 no expresa nacionalidad y en chino la unidad mayor va antes o se separan las cláusulas.` },
+            { zh: `我没是中国人，我是美国人。`, py: `Negación errónea`, ok: false, why: `是 nunca se niega con 没.` }
+          ]
+        },
+        {
+          id: `rp-a4`, speaker: `张先生`, prompt: `请问，您的中文老师姓什么？叫什么名字？`, py: `Qǐngwèn, nín de Zhōngwén lǎoshī xìng shénme? Jiào shénme míngzi?`, es: `Disculpe, ¿cómo se apellida y cómo se llama su profesor de chino?`,
+          task: `Di que se apellida Wang, lo llamamos profesor Wang y es pekinés.`,
+          options: [
+            { zh: `他姓王，我们叫他王老师，他是北京人。`, py: `Tā xìng Wáng, wǒmen jiào tā Wáng lǎoshī, tā shì Běijīngrén.`, es: `Se apellida Wang, lo llamamos profesor Wang, es de Pekín.`, ok: true, why: `Correcto: Apellido + Título (王老师) y 北京 + 人.` },
+            { zh: `他姓王，我们叫他老师王，他是北京。`, py: `Título invertido y falta 人`, ok: false, why: `El título 老师 sigue al apellido (王老师) y 北京 necesita 人 para indicar origen.` },
+            { zh: `他叫王老师，姓王，北京人不是。`, py: `Verbo al final`, ok: false, why: `El orden declarativo exige Sujeto + 是 + Complemento.` }
+          ]
+        },
+        {
+          id: `rp-a5`, speaker: `李友`, prompt: `Necesitas preguntar con máxima cortesía el apellido de un profesor mayor.`,
+          py: `Cortesía formal`, es: `Registro formal con 您.`,
+          task: `Elige la fórmula más respetuosa y gramaticalmente exacta.`,
+          options: [
+            { zh: `请问，您贵姓？`, py: `Qǐngwèn, nín guìxìng?`, es: `Disculpe, ¿cuál es su honorable apellido?`, ok: true, why: `Correcto: 请问 + 您 (usted) + 贵姓 es el estándar de cortesía formal.` },
+            { zh: `请问，您叫什么贵姓？`, py: `Redundancia`, ok: false, why: `No se combina "叫什么" con "贵姓"; 贵姓 ya contiene la pregunta.` },
+            { zh: `您贵姓，请问？`, py: `请 al final`, ok: false, why: `En chino "请" siempre encabeza la petición.` }
+          ]
+        },
+        {
+          id: `rp-a6`, speaker: `王朋`, prompt: `李小姐，王先生也不是北京人吗？`, py: `Lǐ xiǎojiě, Wáng xiānsheng yě bú shì Běijīngrén ma?`, es: `Señorita Li, ¿el señor Wang tampoco es de Pekín?`,
+          task: `Corrige la suposición: di que él SÍ es pekinés, y que tú eres quien no lo es.`,
+          options: [
+            { zh: `他是北京人，我不是北京人。`, py: `Tā shì Běijīngrén, wǒ bú shì Běijīngrén.`, es: `Él es de Pekín; yo no soy de Pekín.`, ok: true, why: `Correcto: contraste limpio entre 是 y 不是.` },
+            { zh: `他是北京人，我也不是北京。`, py: `Falta 人 y 也 mal usado`, ok: false, why: `No puedes usar 也 ("tampoco") si él sí lo es, y falta 人 en 北京人.` },
+            { zh: `他不是不北京人，我不是。`, py: `Doble negación artificial`, ok: false, why: `Construcción antinatural e incorrecta.` }
+          ]
+        },
+        {
+          id: `rp-a7`, speaker: `同学`, prompt: `请问，你是王朋还是李友？`, py: `Qǐngwèn, nǐ shì Wáng Péng háishi Lǐ Yǒu?`, es: `Disculpe, ¿eres Wang Peng o Li You?`,
+          task: `Responde que no eres ninguno de los dos, sino Wang Xiansheng.`,
+          options: [
+            { zh: `我不是王朋，也不是李友，我姓王。`, py: `Wǒ bú shì Wáng Péng, yě bú shì Lǐ Yǒu, wǒ xìng Wáng.`, es: `No soy Wang Peng ni tampoco Li You; me apellido Wang.`, ok: true, why: `Correcto: "不是…, 也不是…" enlaza negaciones con 也 antes de 不.` },
+            { zh: `我不是王朋，不是也李友，我姓王。`, py: `Orden de 也`, ok: false, why: `"也" siempre va antes de "不".` },
+            { zh: `我不是王朋和李友。`, py: `Calco del español`, ok: false, why: `En negaciones coordinadas de cláusulas se usa "也不是", no "和".` }
+          ]
+        },
+        {
+          id: `rp-a8`, speaker: `老师`, prompt: `Alguien afirma: *"我的朋友是学生也。"`, py: `Detección en diálogo`, es: `Corrección directa.`,
+          task: `Responde con la versión corregida confirmando que tu amigo también es estudiante.`,
+          options: [
+            { zh: `我的朋友也是学生。`, py: `Wǒ de péngyou yě shì xuésheng.`, es: `Mi amigo también es estudiante.`, ok: true, why: `Correcto: 也 va antes de 是.` },
+            { zh: `也我的朋友是学生。`, py: `也 al inicio`, ok: false, why: `也 debe ir después del sujeto.` },
+            { zh: `我的朋友是也学生。`, py: `也 después de 是`, ok: false, why: `也 precede al verbo, nunca lo sigue.` }
+          ]
+        },
+        {
+          id: `rp-a9`, speaker: `李友`, prompt: `你问一位女士：“你叫什么名字？” Pero quieres incluir su título antes de la pregunta.`,
+          py: `Uso de título`, es: `Apellido + 小姐.`,
+          task: `Se apellida Wang (王). Elige la forma natural.`,
+          options: [
+            { zh: `王小姐，请问你叫什么名字？`, py: `Wáng xiǎojiě, qǐngwèn nǐ jiào shénme míngzi?`, es: `Señorita Wang, disculpe, ¿cómo se llama?`, ok: true, why: `Correcto: vocativo 王小姐 + 请问 + pregunta en orden declarativo.` },
+            { zh: `小姐王，请问什么你叫名字？`, py: `Doble inversión`, ok: false, why: `Invierte el título y el pronombre interrogativo.` },
+            { zh: `王小姐，你叫什么名字请？`, py: `请 al final`, ok: false, why: `请 nunca va al final en mandarín.` }
+          ]
+        },
+        {
+          id: `rp-a10`, speaker: `王朋`, prompt: `李友，我是学生。你也是学生，那他呢？`, py: `Lǐ Yǒu, wǒ shì xuésheng. Nǐ yě shì xuésheng, nà tā ne?`, es: `Li You, soy estudiante. Tú también eres estudiante, ¿y él?`,
+          task: `Di que él no es estudiante, que es profesor.`,
+          options: [
+            { zh: `他不是学生，他是老师。`, py: `Tā bú shì xuésheng, tā shì lǎoshī.`, es: `Él no es estudiante, es profesor.`, ok: true, why: `Correcto: contraste directo con 不是 (bú shì) y 是.` },
+            { zh: `他不是学生，他也老师。`, py: `Falta 是 y error de 也`, ok: false, why: `Falta el verbo 是 y "也" no aplica si su rol es distinto.` },
+            { zh: `他不学生，他是老师。`, py: `Falta 是`, ok: false, why: `不 requiere 是 antes de un sustantivo.` }
+          ]
+        },
+        {
+          id: `rp-a11`, speaker: `同学`, prompt: `Sobre el tono de 不 en 不是 (bú shì): ¿cómo se pronuncia al hablar?`,
+          py: `Sandhi de tono`, es: `Regla fonética de 不.`,
+          task: `Selecciona la explicación y lectura correcta.`,
+          options: [
+            { zh: `不是 (bú shì): 不 cambia al 2.º tono antes de 4.º tono.`, py: `bú shì`, es: `Correcto`, ok: true, why: `Correcto: 不 (4.º tono original bù) sube a 2.º tono (bú) delante de otro 4.º tono como 是 (shì).` },
+            { zh: `不是 (bù shì): 不 siempre mantiene el 4.º tono.`, py: `bù shì`, es: `Incorrecto`, ok: false, why: `En el habla natural, dos cuartos tonos seguidos con 不 provocan el sandhi a bú shì.` },
+            { zh: `不是 (bū shì): 不 cambia al 1.er tono.`, py: `bū shì`, es: `Incorrecto`, ok: false, why: `El sandhi de 不 ante 4.º tono es siempre 2.º tono (bú), nunca 1.er tono.` }
+          ]
+        },
+        {
+          id: `rp-a12`, speaker: `王朋`, prompt: `Cierre del diálogo: confirma que ambos son estudiantes y pregunta cortésmente de qué ciudad es Li You.`,
+          py: `Síntesis L1`, es: `Producción integral.`,
+          task: `Elige la oración sintácticamente impecable.`,
+          options: [
+            { zh: `我们都是学生。请问，你是美国哪儿人？`, py: `Wǒmen dōu shì xuésheng. Qǐngwèn, nǐ shì Měiguó nǎr rén?`, es: `Ambos somos estudiantes. Disculpe, ¿de qué parte de EE. UU. eres?`, ok: true, why: `Excelente: integra 都 antes de 是, 请问 al inicio y [Lugar]+人.` },
+            { zh: `我们是都学生。请问，哪儿美国人你是？`, py: `Múltiples errores`, ok: false, why: `都 debe ir antes de 是 y la interrogación no se mueve al inicio.` },
+            { zh: `我们都是学生也。你美国人吗？`, py: `也 redundante al final`, ok: false, why: `也 nunca va al final y falta el verbo 是.` }
+          ]
+        }
+      ]
+    };
+
+    const GRAMMAR_POINTS = [
+      {
+        id: `gr-1`,
+        title: `1. Orden de apellidos, nombres y títulos (Apellido + 小姐 / 先生)`,
+        formula: `[Apellido 姓] + [Título 先生 / 小姐 / 老师]   →   王先生 · 李小姐`,
+        explain: {
+          bajo: `En chino, el apellido siempre va primero y el título (先生 señor, 小姐 señorita, 老师 profesor) va después. Nunca pongas el título antes del apellido.`,
+          medio: `Los títulos honoríficos y profesionales se colocan detrás del apellido (王先生, 李小姐). No se combinan con el nombre de pila (*友小姐) ni se usan para hablar de uno mismo.`,
+          alto: `El orden nominal chino va de lo general (apellido familiar) a lo específico (título o nombre dado): 李小姐, 王朋. Al decir 王先生 en lugar de 我的先生 ("mi esposo"), la presencia del apellido fija el sentido de cortesía "señor Wang".`
+        },
+        errorNote: `❌ Error común: *先生王 (calco de "Señor Wang") o *小姐李. ✅ Correcto: 王先生, 李小姐.`,
+        examples: [
+          { zh: `李小姐，你好！`, py: `Lǐ xiǎojiě, nǐ hǎo!`, es: `¡Hola, señorita Li!` },
+          { zh: `王先生，请问你贵姓？`, py: `Wáng xiānsheng, qǐngwèn nǐ guìxìng?`, es: `Señor Wang, disculpe, ¿cuál es su apellido?` }
+        ],
+        check: {
+          q: `¿Cómo saludas correctamente al señor Wang?`,
+          options: [
+            { zh: `王先生，你好！`, py: `Wáng xiānsheng, nǐ hǎo!`, es: `¡Señor Wang, hola!`, ok: true },
+            { zh: `先生王，你好！`, py: `Xiānsheng Wáng, nǐ hǎo!`, es: `Orden invertido`, ok: false },
+            { zh: `朋先生，你好！`, py: `Péng xiānsheng, nǐ hǎo!`, es: `Usa el nombre de pila`, ok: false }
+          ]
+        }
+      },
+      {
+        id: `gr-2`,
+        title: `2. Cortesía con 请问 y 贵姓 (请 siempre al inicio)`,
+        formula: `请问 + [Oración / Pregunta]   |   你 / 您 + 贵姓？  →  我姓 [Apellido]`,
+        explain: {
+          bajo: `Para hacer una pregunta con educación empieza siempre con 请问 ("disculpe / ¿puedo preguntar?"). Para preguntar el apellido se usa 贵姓 ("honorable apellido"), pero al responder dices solo 我姓…`,
+          medio: `El verbo 请 ("por favor") siempre encabeza la oración en chino (请问…, 请坐). 贵姓 es un término honorífico reservado exclusivamente para preguntar el apellido de otra persona, nunca el propio.`,
+          alto: `La estructura cortesía [请 + Verbo] no admite colocación final como en español ("¿cuál es su apellido, por favor?"). Al responder a 你/您贵姓？ se usa el verbo 姓 seguido únicamente del apellido de 1 o 2 sílabas (我姓李).`
+        },
+        errorNote: `❌ Error común: *我贵姓李 o *你姓什么，请问？ ✅ Correcto: 请问，你贵姓？ → 我姓李。`,
+        examples: [
+          { zh: `请问，你贵姓？`, py: `Qǐngwèn, nǐ guìxìng?`, es: `Disculpe, ¿cuál es su honorable apellido?` },
+          { zh: `我姓李。`, py: `Wǒ xìng Lǐ.`, es: `Me apellido Li.` }
+        ],
+        check: {
+          q: `Te preguntan "请问，你贵姓？". ¿Qué respondes si tu apellido es Wang?`,
+          options: [
+            { zh: `我姓王。`, py: `Wǒ xìng Wáng.`, es: `Me apellido Wang.`, ok: true },
+            { zh: `我贵姓王。`, py: `Wǒ guìxìng Wáng.`, es: `Usa 贵姓 para sí mismo`, ok: false },
+            { zh: `你姓王，请问。`, py: `Nǐ xìng Wáng, qǐngwèn.`, es: `Pronombre y 请 al final`, ok: false }
+          ]
+        }
+      },
+      {
+        id: `gr-3`,
+        title: `3. Preguntas con 什么 sin invertir el orden de la oración`,
+        formula: `[Sujeto] + 叫 + 什么 + 名字？   →   你叫什么名字？`,
+        explain: {
+          bajo: `En español movemos "¿qué/cómo?" al principio. En chino NO se mueve nada: 什么 ("qué") se queda en el mismo lugar donde irá la respuesta.`,
+          medio: `El orden declarativo se conserva intacto en las preguntas informativas: 你叫 [李友] → 你叫 [什么名字]？ Solo sustituyes el dato desconocido por 什么.`,
+          alto: `El mandarín es una lengua wh-in-situ: los pronombres interrogativos (什么, 谁, 哪儿) ocupan exactamente la posición sintáctica del constituyente que interrogan, y jamás llevan la partícula 吗 al final.`
+        },
+        errorNote: `❌ Error común: *什么你叫名字？ o *你叫什么名字吗？ ✅ Correcto: 你叫什么名字？`,
+        examples: [
+          { zh: `你叫什么名字？`, py: `Nǐ jiào shénme míngzi?`, es: `¿Cómo te llamas? (Lit. ¿Tú te llamas qué nombre?)` },
+          { zh: `我叫王朋。`, py: `Wǒ jiào Wáng Péng.`, es: `Me llamo Wang Peng.` }
+        ],
+        check: {
+          q: `Elige la traducción correcta para "¿Cómo se llama?" (Señorita Li):`,
+          options: [
+            { zh: `李小姐，你叫什么名字？`, py: `Lǐ xiǎojiě, nǐ jiào shénme míngzi?`, es: `Señorita Li, ¿cómo se llama?`, ok: true },
+            { zh: `李小姐，什么你叫名字？`, py: `Orden invertido`, es: `Error de orden`, ok: false },
+            { zh: `李小姐，你叫什么名字吗？`, py: `吗 redundante con 什么`, es: `Error de partícula`, ok: false }
+          ]
+        }
+      },
+      {
+        id: `gr-4`,
+        title: `4. Partícula 呢 para devolver la pregunta (你呢？)`,
+        formula: `[Tema / Persona] + 呢？   →   你呢？ ("¿Y tú?")`,
+        explain: {
+          bajo: `Pon 呢 al final de un nombre o pronombre para devolver la misma pregunta que te acaban de hacer sin tener que repetirla.`,
+          medio: `呢 funciona como pregunta elíptica ("¿y tú? / ¿y él?"): depende siempre del contexto previo (apellido, nombre, profesión o nacionalidad).`,
+          alto: `A diferencia de 吗 (que forma preguntas cerradas sí/no sobre una proposición completa), 呢 retoma el predicado del turno inmediatamente anterior y lo aplica a un nuevo tópico: 我姓李，你呢？`
+        },
+        errorNote: `❌ Error común: *你吗？ para decir "¿y tú?". ✅ Correcto: 你呢？`,
+        examples: [
+          { zh: `我姓李，你呢？`, py: `Wǒ xìng Lǐ, nǐ ne?`, es: `Me apellido Li, ¿y tú?` },
+          { zh: `我是学生，李友呢？`, py: `Wǒ shì xuésheng, Lǐ Yǒu ne?`, es: `Soy estudiante, ¿y Li You?` }
+        ],
+        check: {
+          q: `Dices "我是中国人" y quieres preguntar "¿Y tú?". Elige la forma natural:`,
+          options: [
+            { zh: `我是中国人，你呢？`, py: `Wǒ shì Zhōngguórén, nǐ ne?`, es: `Soy chino, ¿y tú?`, ok: true },
+            { zh: `我是中国人，你吗？`, py: `Error con 吗`, es: `Uso incorrecto de 吗`, ok: false },
+            { zh: `我是中国人，呢你？`, py: `呢 al inicio`, ok: false }
+          ]
+        }
+      },
+      {
+        id: `gr-5`,
+        title: `5. Verbo 是 (invariable) y negación 不是 (sandhi de 不)`,
+        formula: `[Sujeto] + 是 + [Sustantivo]   |   [Sujeto] + 不是 (bú shì) + [Sustantivo]`,
+        explain: {
+          bajo: `是 equivale a "ser" (soy, eres, es, somos, son) y nunca cambia de forma. Para negar, pon 不 delante: 不是. ¡Ojo! Se pronuncia bú shì (2.º tono + 4.º tono).`,
+          medio: `是 une dos sustantivos (我是学生, 王朋是中国人). Su única negación es 不 (不是). Por regla de sandhi tonal, 不 (4.º tono) cambia a 2.º tono (bú) antes de 是 (4.º tono).`,
+          alto: `El verbo copulativo 是 es invariable en persona y tiempo, y jamás se niega con 没. En el habla estándar, la secuencia 不 (bù) + 是 (shì) dispara obligatoriamente el sandhi tonal a bú shì.`
+        },
+        errorNote: `❌ Error común: *我不老师 (omitir 是) o *我没是老师. ✅ Correcto: 我不是老师 (wǒ bú shì lǎoshī).`,
+        examples: [
+          { zh: `我是学生。`, py: `Wǒ shì xuésheng.`, es: `Soy estudiante.` },
+          { zh: `我不是老师。`, py: `Wǒ bú shì lǎoshī.`, es: `No soy profesor(a).` }
+        ],
+        check: {
+          q: `¿Cómo dices correctamente "No soy profesor"?`,
+          options: [
+            { zh: `我不是老师。`, py: `Wǒ bú shì lǎoshī.`, es: `No soy profesor.`, ok: true },
+            { zh: `我不老师。`, py: `Wǒ bù lǎoshī.`, es: `Falta el verbo 是`, ok: false },
+            { zh: `我没是老师。`, py: `Wǒ méi shì lǎoshī.`, es: `Negación errónea con 没`, ok: false }
+          ]
+        }
+      },
+      {
+        id: `gr-6`,
+        title: `6. Preguntas sí/no con 吗 al final de la oración`,
+        formula: `[Oración afirmativa] + 吗？   →   你是老师吗？`,
+        explain: {
+          bajo: `Para convertir cualquier afirmación en una pregunta de "sí o no", solo agrega 吗 al final. No cambies el orden de las palabras.`,
+          medio: `吗 siempre va al final absoluto de la cláusula y transforma una oración declarativa (你是学生) en interrogativa (你是学生吗？). Nunca coexiste con 什么 o 呢.`,
+          alto: `Las interrogativas polares con 吗 preservan intacta la sintaxis SVO. No se puede anteponer 吗 al objeto (*你叫吗王朋？) ni añadirla a preguntas que ya tienen palabra interrogativa (*你叫什么吗？).`
+        },
+        errorNote: `❌ Error común: *你是吗老师？ o *你叫什么名字吗？ ✅ Correcto: 你是老师吗？`,
+        examples: [
+          { zh: `你是老师吗？`, py: `Nǐ shì lǎoshī ma?`, es: `¿Eres profesor(a)?` },
+          { zh: `你是中国人吗？`, py: `Nǐ shì Zhōngguórén ma?`, es: `¿Eres chino(a)?` }
+        ],
+        check: {
+          q: `Convierte "王朋是学生" en pregunta de sí o no:`,
+          options: [
+            { zh: `王朋是学生吗？`, py: `Wáng Péng shì xuésheng ma?`, es: `¿Wang Peng es estudiante?`, ok: true },
+            { zh: `王朋是吗学生？`, py: `吗 en medio`, ok: false },
+            { zh: `是王朋学生吗？`, py: `Verbo movido al inicio`, ok: false }
+          ]
+        }
+      },
+      {
+        id: `gr-7`,
+        title: `7. Posición de 也 antes del verbo y nacionalidades ([País] + 人)`,
+        formula: `[Sujeto] + 也 + (不) + [Verbo]   |   [País / Ciudad] + 人`,
+        explain: {
+          bajo: `也 ("también / tampoco") SIEMPRE va antes del verbo (我也是学生). Para decir la nacionalidad, agrega 人 ("persona") al nombre del país: 中国人, 美国人.`,
+          medio: `也 es un adverbio y precede obligatoriamente al verbo o a 不 (我也是学生 / 我也不是老师). Sin 人, 中国 y 美国 significan solo el país, no la persona.`,
+          alto: `La regla de posición adverbial exige [Sujeto + 也 + (不) + Verbo]; colocar 也 al final (*我是学生也) es agramatical. La derivación de gentilicios es productiva y regular: [Topónimo] + 人 (中国人, 美国人, 北京人, 纽约人).`
+        },
+        errorNote: `❌ Error común: *我是学生也 (calco del español) o *我是美国. ✅ Correcto: 我也是学生 · 我是美国人.`,
+        examples: [
+          { zh: `我也是学生。`, py: `Wǒ yě shì xuésheng.`, es: `Yo también soy estudiante.` },
+          { zh: `李友是美国人。`, py: `Lǐ Yǒu shì Měiguórén.`, es: `Li You es estadounidense.` }
+        ],
+        check: {
+          q: `Elige la oración que combina correctamente 也 y la nacionalidad:`,
+          options: [
+            { zh: `我也是美国人。`, py: `Wǒ yě shì Měiguórén.`, es: `Yo también soy estadounidense.`, ok: true },
+            { zh: `我是美国也。`, py: `也 al final y falta 人`, ok: false },
+            { zh: `我是也美国人。`, py: `也 después de 是`, ok: false }
+          ]
+        }
+      }
+    ];
+
+    const BUILDER_DATA = {
+      bajo: [
+        { id: `bd-b1`, type: `order`, prompt: `Ordena: "¿Cuál es su honorable apellido?"`, tokens: [`请问，`, `你`, `贵姓？`], answer: `请问，你贵姓？`, py: `Qǐngwèn, nǐ guìxìng?`, es: `Disculpe, ¿cuál es su honorable apellido?`, why: `请 siempre inicia la pregunta y 贵姓 va al final tras 你.` },
+        { id: `bd-b2`, type: `diag`, prompt: `Detecta y corrige el error: *"先生王，你好！"`, bad: `先生王，你好！`, options: [
+          { zh: `王先生，你好！`, py: `Wáng xiānsheng, nǐ hǎo!`, ok: true },
+          { zh: `王朋先生，你好！`, py: `Wáng Péng xiānsheng, nǐ hǎo!`, ok: false },
+          { zh: `你好，先生王！`, py: `Nǐ hǎo, xiānsheng Wáng!`, ok: false }
+        ], why: `En chino el apellido (王) siempre precede al título (先生).` },
+        { id: `bd-b3`, type: `order`, prompt: `Ordena: "Me llamo Li You."`, tokens: [`我`, `叫`, `李友。`], answer: `我叫李友。`, py: `Wǒ jiào Lǐ Yǒu.`, es: `Me llamo Li You.`, why: `Sujeto (我) + verbo 叫 + nombre completo (李友).` },
+        { id: `bd-b4`, type: `diag`, prompt: `Detecta y corrige el error: *"我是学生也。"`, bad: `我是学生也。`, options: [
+          { zh: `我也是学生。`, py: `Wǒ yě shì xuésheng.`, ok: true },
+          { zh: `也我是学生。`, py: `Yě wǒ shì xuésheng.`, ok: false },
+          { zh: `我是也学生。`, py: `Wǒ shì yě xuésheng.`, ok: false }
+        ], why: `El adverbio 也 ("también") siempre va antes del verbo 是.` },
+        { id: `bd-b5`, type: `order`, prompt: `Ordena: "No soy profesor."`, tokens: [`我`, `不是`, `老师。`], answer: `我不是老师。`, py: `Wǒ bú shì lǎoshī.`, es: `No soy profesor.`, why: `Sujeto + 不是 (negación de 是) + sustantivo.` },
+        { id: `bd-b6`, type: `diag`, prompt: `Detecta y corrige el error: *"我是美国。"`, bad: `我是美国。`, options: [
+          { zh: `我是美国人。`, py: `Wǒ shì Měiguórén.`, ok: true },
+          { zh: `我是人美国。`, py: `Wǒ shì rén Měiguó.`, ok: false },
+          { zh: `我美国人。`, py: `Wǒ Měiguórén.`, ok: false }
+        ], why: `Para decir la nacionalidad se añade 人 después del país (美国 + 人).` },
+        { id: `bd-b7`, type: `order`, prompt: `Ordena: "¿Eres estudiante?"`, tokens: [`你`, `是`, `学生`, `吗？`], answer: `你是学生吗？`, py: `Nǐ shì xuésheng ma?`, es: `¿Eres estudiante?`, why: `La partícula 吗 se añade al final sin cambiar el orden.` },
+        { id: `bd-b8`, type: `diag`, prompt: `Detecta y corrige el error: *"什么你叫名字？"`, bad: `什么你叫名字？`, options: [
+          { zh: `你叫什么名字？`, py: `Nǐ jiào shénme míngzi?`, ok: true },
+          { zh: `你什么叫名字？`, py: `Nǐ shénme jiào míngzi?`, ok: false },
+          { zh: `你叫名字什么？`, py: `Nǐ jiào míngzi shénme?`, ok: false }
+        ], why: `什么 permanece en la posición del objeto, detrás del verbo 叫.` },
+        { id: `bd-b9`, type: `order`, prompt: `Ordena: "Hola, señorita Li."`, tokens: [`李小姐，`, `你好！`], answer: `李小姐，你好！`, py: `Lǐ xiǎojiě, nǐ hǎo!`, es: `¡Señorita Li, hola!`, why: `Vocativo Apellido + 小姐 seguido del saludo.` },
+        { id: `bd-b10`, type: `diag`, prompt: `Detecta y corrige el error: *"你叫吗王朋？"`, bad: `你叫吗王朋？`, options: [
+          { zh: `你叫王朋吗？`, py: `Nǐ jiào Wáng Péng ma?`, ok: true },
+          { zh: `吗你叫王朋？`, py: `Ma nǐ jiào Wáng Péng?`, ok: false },
+          { zh: `你吗叫王朋？`, py: `Nǐ ma jiào Wáng Péng?`, ok: false }
+        ], why: `吗 siempre va al final absoluto de la pregunta.` },
+        { id: `bd-b11`, type: `order`, prompt: `Ordena: "Me apellido Wang, ¿y tú?"`, tokens: [`我`, `姓王，`, `你呢？`], answer: `我姓王，你呢？`, py: `Wǒ xìng Wáng, nǐ ne?`, es: `Me apellido Wang, ¿y tú?`, why: `呢 al final devuelve la misma pregunta al interlocutor.` },
+        { id: `bd-b12`, type: `diag`, prompt: `Detecta y corrige el error: *"我贵姓李。"`, bad: `我贵姓李。`, options: [
+          { zh: `我姓李。`, py: `Wǒ xìng Lǐ.`, ok: true },
+          { zh: `我叫贵姓李。`, py: `Wǒ jiào guìxìng Lǐ.`, ok: false },
+          { zh: `贵姓我李。`, py: `Guìxìng wǒ Lǐ.`, ok: false }
+        ], why: `贵姓 es honorífico y solo se usa al preguntar al otro, nunca para ti.` }
+      ],
+      medio: [
+        { id: `bd-m1`, type: `order`, prompt: `Ordena: "Disculpe, ¿cómo se llama?"`, tokens: [`请问，`, `你`, `叫`, `什么`, `名字？`], answer: `请问，你叫什么名字？`, py: `Qǐngwèn, nǐ jiào shénme míngzi?`, es: `Disculpe, ¿cómo se llama?`, why: `请问 al inicio + orden declarativo 你叫什么名字.` },
+        { id: `bd-m2`, type: `diag`, prompt: `Corrige la frase: *"王先生，你是老师吗？— 我不老师。"`, bad: `我不老师。`, options: [
+          { zh: `我不是老师。`, py: `Wǒ bú shì lǎoshī.`, ok: true },
+          { zh: `我没是老师。`, py: `Wǒ méi shì lǎoshī.`, ok: false },
+          { zh: `不是我老师。`, py: `Bú shì wǒ lǎoshī.`, ok: false }
+        ], why: `No se puede omitir 是 después de 不 ante un sustantivo.` },
+        { id: `bd-m3`, type: `order`, prompt: `Ordena: "Yo también soy estudiante."`, tokens: [`我`, `也`, `是`, `学生。`], answer: `我也是学生。`, py: `Wǒ yě shì xuésheng.`, es: `Yo también soy estudiante.`, why: `Sujeto + 也 + Verbo 是 + Sustantivo.` },
+        { id: `bd-m4`, type: `diag`, prompt: `Corrige la frase: *"我是中国人，我是学生也。"`, bad: `我是学生也。`, options: [
+          { zh: `我是中国人，我也是学生。`, py: `Wǒ shì Zhōngguórén, wǒ yě shì xuésheng.`, ok: true },
+          { zh: `我是中国人，我也学生。`, py: `Falta 是`, ok: false },
+          { zh: `我是中国人，也是我学生。`, py: `Orden erróneo`, ok: false }
+        ], why: `也 va delante de 是, nunca al final.` },
+        { id: `bd-m5`, type: `order`, prompt: `Ordena: "Señor Wang, ¿es usted chino?"`, tokens: [`王先生，`, `你`, `是`, `中国人`, `吗？`], answer: `王先生，你是中国人吗？`, py: `Wáng xiānsheng, nǐ shì Zhōngguórén ma?`, es: `Señor Wang, ¿es usted chino?`, why: `Vocativo Apellido + 先生, luego pregunta cerrada con 吗.` },
+        { id: `bd-m6`, type: `diag`, prompt: `Corrige la frase: *"小姐李，你是美国吗？"`, bad: `小姐李，你是美国吗？`, options: [
+          { zh: `李小姐，你是美国人吗？`, py: `Lǐ xiǎojiě, nǐ shì Měiguórén ma?`, ok: true },
+          { zh: `小姐李，你是美国人吗？`, py: `Título invertido`, ok: false },
+          { zh: `李小姐，你是美国吗？`, py: `Falta 人`, ok: false }
+        ], why: `Se corrigen dos errores: Apellido + 小姐 y País + 人.` },
+        { id: `bd-m7`, type: `order`, prompt: `Ordena: "Yo tampoco soy profesor."`, tokens: [`我`, `也`, `不是`, `老师。`], answer: `我也不是老师。`, py: `Wǒ yě bú shì lǎoshī.`, es: `Yo tampoco soy profesor.`, why: `Cuando se combinan 也 y 不, el orden fijo es 也 + 不是.` },
+        { id: `bd-m8`, type: `diag`, prompt: `Corrige la frase: *"你叫什么名字吗？"`, bad: `你叫什么名字吗？`, options: [
+          { zh: `你叫什么名字？`, py: `Nǐ jiào shénme míngzi?`, ok: true },
+          { zh: `吗你叫什么名字？`, py: `吗 al inicio`, ok: false },
+          { zh: `你叫名字吗？`, py: `Cambia el sentido`, ok: false }
+        ], why: `Una pregunta con 什么 nunca lleva 吗 al final.` },
+        { id: `bd-m9`, type: `order`, prompt: `Ordena: "No soy chino, soy estadounidense."`, tokens: [`我`, `不是`, `中国人，`, `我是`, `美国人。`], answer: `我不是中国人，我是美国人。`, py: `Wǒ bú shì Zhōngguórén, wǒ shì Měiguórén.`, es: `No soy chino, soy estadounidense.`, why: `Contraste directo entre 不是 y 是 con gentilicios en 人.` },
+        { id: `bd-m10`, type: `diag`, prompt: `Corrige la frase: *"我姓李，你吗？"`, bad: `我姓李，你吗？`, options: [
+          { zh: `我姓李，你呢？`, py: `Wǒ xìng Lǐ, nǐ ne?`, ok: true },
+          { zh: `我姓李，吗你？`, py: `Orden erróneo`, ok: false },
+          { zh: `我姓李，你是吗？`, py: `No devuelve la pregunta`, ok: false }
+        ], why: `Para devolver una pregunta previa se usa 呢, no 吗.` },
+        { id: `bd-m11`, type: `order`, prompt: `Ordena: "Li You es de Nueva York."`, tokens: [`李友`, `是`, `纽约`, `人。`], answer: `李友是纽约人。`, py: `Lǐ Yǒu shì Niǔyuērén.`, es: `Li You es neoyorquina.`, why: `Ciudad (纽约) + 人 forma el origen de la persona.` },
+        { id: `bd-m12`, type: `diag`, prompt: `Corrige la frase: *"你贵姓，请问？"`, bad: `你贵姓，请问？`, options: [
+          { zh: `请问，你贵姓？`, py: `Qǐngwèn, nǐ guìxìng?`, ok: true },
+          { zh: `你请问贵姓？`, py: `请 tras el sujeto`, ok: false },
+          { zh: `贵姓你，请问？`, py: `Orden invertido`, ok: false }
+        ], why: `En chino 请问 siempre encabeza la oración.` }
+      ],
+      alto: [
+        { id: `bd-a1`, type: `order`, prompt: `Ordena: "Señorita Li, disculpe, ¿cómo se llama usted?"`, tokens: [`李小姐，`, `请问`, `您`, `叫`, `什么`, `名字？`], answer: `李小姐，请问您叫什么名字？`, py: `Lǐ xiǎojiě, qǐngwèn nín jiào shénme míngzi?`, es: `Señorita Li, disculpe, ¿cómo se llama usted?`, why: `Vocativo + 请问 + pronombre formal 您 + verbo + 什么 + sustantivo.` },
+        { id: `bd-a2`, type: `diag`, prompt: `Detecta el error sutil: *"他不是老师，我不是也老师。"`, bad: `我不是也老师。`, options: [
+          { zh: `他不是老师，我也不是老师。`, py: `Tā bú shì lǎoshī, wǒ yě bú shì lǎoshī.`, ok: true },
+          { zh: `他不是老师，我是不也老师。`, py: `Orden erróneo`, ok: false },
+          { zh: `他不是老师，我也老师不是。`, py: `Verbo al final`, ok: false }
+        ], why: `也 siempre precede a la partícula negativa 不 (我也不是…).` },
+        { id: `bd-a3`, type: `order`, prompt: `Ordena: "Él no es estadounidense, tampoco es de Pekín."`, tokens: [`他`, `不是`, `美国人，`, `也`, `不是`, `北京人。`], answer: `他不是美国人，也不是北京人。`, py: `Tā bú shì Měiguórén, yě bú shì Běijīngrén.`, es: `Él no es estadounidense y tampoco es pekinés.`, why: `也 conecta la segunda negación justo antes de 不是.` },
+        { id: `bd-a4`, type: `diag`, prompt: `Detecta el error: *"王朋是中国人，老师王也是北京人。"`, bad: `老师王也是北京人。`, options: [
+          { zh: `王朋是中国人，王老师也是北京人。`, py: `Wáng Péng shì Zhōngguórén, Wáng lǎoshī yě shì Běijīngrén.`, ok: true },
+          { zh: `王朋是中国人，王老师是也北京人。`, py: `也 tras 是`, ok: false },
+          { zh: `王朋是中国，王老师也是北京人。`, py: `Falta 人`, ok: false }
+        ], why: `El título 老师 también sigue al apellido (王老师), nunca lo precede.` },
+        { id: `bd-a5`, type: `order`, prompt: `Ordena: "Ambos somos estudiantes."`, tokens: [`我们`, `都`, `是`, `学生。`], answer: `我们都是学生。`, py: `Wǒmen dōu shì xuésheng.`, es: `Ambos somos estudiantes.`, why: `Al igual que 也, el adverbio 都 precede siempre al verbo 是.` },
+        { id: `bd-a6`, type: `diag`, prompt: `Detecta el error: *"请问，王先生，你的学生叫什么名字呢？— 他姓王朋友。"`, bad: `他姓王朋友。`, options: [
+          { zh: `他姓王，叫王朋。`, py: `Tā xìng Wáng, jiào Wáng Péng.`, ok: true },
+          { zh: `他贵姓王，叫王朋。`, py: `贵姓 en 3.ª persona`, ok: false },
+          { zh: `他姓王朋，叫王。`, py: `姓/叫 invertidos`, ok: false }
+        ], why: `姓 solo toma el apellido (王), mientras 叫 toma el nombre completo (王朋).` },
+        { id: `bd-a7`, type: `order`, prompt: `Ordena: "Disculpe, ¿este señor es el profesor Wang?"`, tokens: [`请问，`, `这位`, `先生`, `是`, `王老师`, `吗？`], answer: `请问，这位先生是王老师吗？`, py: `Qǐngwèn, zhè wèi xiānsheng shì Wáng lǎoshī ma?`, es: `Disculpe, ¿este señor es el profesor Wang?`, why: `请问 al inicio, Sujeto + 是 + 王老师 + 吗 al final.` },
+        { id: `bd-a8`, type: `diag`, prompt: `Detecta el error: *"李小姐是纽约美国人也。"`, bad: `李小姐是纽约美国人也。`, options: [
+          { zh: `李小姐也是美国纽约人。`, py: `Lǐ xiǎojiě yě shì Měiguó Niǔyuērén.`, ok: true },
+          { zh: `李小姐是也美国纽约人。`, py: `也 tras 是`, ok: false },
+          { zh: `李小姐也是纽约人美国。`, py: `Orden geográfico invertido`, ok: false }
+        ], why: `也 va antes de 是, y en chino lo mayor (美国) precede a lo menor (纽约).` },
+        { id: `bd-a9`, type: `order`, prompt: `Ordena: "No soy profesor, todos somos estudiantes."`, tokens: [`我`, `不是`, `老师，`, `我们`, `都`, `是`, `学生。`], answer: `我不是老师，我们都是学生。`, py: `Wǒ bú shì lǎoshī, wǒmen dōu shì xuésheng.`, es: `No soy profesor, todos somos estudiantes.`, why: `Combina negación con sandhi (bú shì) y 都 antes de 是.` },
+        { id: `bd-a10`, type: `diag`, prompt: `Detecta el error de sandhi y negación: *"我没是美国人。"`, bad: `我没是美国人。`, options: [
+          { zh: `我不是美国人。(bú shì)`, py: `Wǒ bú shì Měiguórén.`, ok: true },
+          { zh: `我不是美国人。(bù shì)`, py: `Tono sin sandhi`, ok: false },
+          { zh: `我不美国人。`, py: `Falta 是`, ok: false }
+        ], why: `是 se niega con 不 y cambia a 2.º tono (bú shì).` },
+        { id: `bd-a11`, type: `order`, prompt: `Ordena: "El señor Wang es chino, ¿y la señorita Li?"`, tokens: [`王先生`, `是`, `中国人，`, `李小姐`, `呢？`], answer: `王先生是中国人，李小姐呢？`, py: `Wáng xiānsheng shì Zhōngguórén, Lǐ xiǎojiě ne?`, es: `El señor Wang es chino, ¿y la señorita Li?`, why: `Tópicos paralelos con título tras apellido y partícula 呢.` },
+        { id: `bd-a12`, type: `diag`, prompt: `Detecta el error: *"请问，什么名字李小姐叫？"`, bad: `请问，什么名字李小姐叫？`, options: [
+          { zh: `请问，李小姐叫什么名字？`, py: `Qǐngwèn, Lǐ xiǎojiě jiào shénme míngzi?`, ok: true },
+          { zh: `请问，小姐李叫什么名字？`, py: `Título invertido`, ok: false },
+          { zh: `请问，李小姐叫什么名字吗？`, py: `吗 con 什么`, ok: false }
+        ], why: `Sujeto (李小姐) + 叫 + 什么名字 sin inversión ni 吗.` }
+      ]
+    };
+
+    // ============== WRITING DATA: 36 CHARACTERS (12 per level) + STROKE MEDIANS (0..240 SVG coordinate space) ==============
+    const CHAR_DATA = {
+      bajo: [
+        { c: `你`, py: `nǐ`, es: `tú`, strokes: [[ [72,40],[45,105] ], [ [60,82],[60,200] ], [ [122,36],[95,88] ], [ [112,68],[186,68],[172,96] ], [ [142,72],[142,195],[124,180] ], [ [115,112],[92,162] ], [ [165,112],[192,162] ]] },
+        { c: `好`, py: `hǎo`, es: `bueno / bien`, strokes: [[ [65,42],[44,125],[95,165] ], [ [94,85],[64,175],[36,195] ], [ [30,104],[108,98] ], [ [124,52],[182,52],[152,85] ], [ [152,88],[152,196],[132,180] ], [ [112,122],[198,122] ]] },
+        { c: `我`, py: `wǒ`, es: `yo`, strokes: [[ [95,46],[46,66] ], [ [36,105],[198,92] ], [ [74,60],[74,195],[54,180] ], [ [38,150],[102,122] ], [ [128,36],[152,160],[188,196],[196,170] ], [ [178,116],[112,175] ], [ [162,48],[184,70] ]] },
+        { c: `是`, py: `shì`, es: `ser`, strokes: [[ [74,42],[74,102] ], [ [74,42],[166,42],[166,100] ], [ [76,70],[164,70] ], [ [76,98],[164,98] ], [ [38,122],[202,122] ], [ [120,122],[120,185] ], [ [120,152],[178,152] ], [ [72,145],[46,194] ], [ [64,166],[135,192],[204,194] ]] },
+        { c: `不`, py: `bù`, es: `no`, strokes: [[ [40,56],[200,56] ], [ [128,58],[50,154] ], [ [120,90],[120,202] ], [ [132,102],[196,158] ]] },
+        { c: `也`, py: `yě`, es: `también`, strokes: [[ [42,122],[185,78],[178,136],[162,130] ], [ [132,36],[132,155] ], [ [82,66],[82,184],[108,192],[190,192],[198,162] ]] },
+        { c: `人`, py: `rén`, es: `persona`, strokes: [[ [120,42],[92,130],[42,194] ], [ [108,98],[152,158],[200,194] ]] },
+        { c: `叫`, py: `jiào`, es: `llamarse`, strokes: [[ [40,78],[40,148] ], [ [40,78],[94,78],[94,144] ], [ [42,144],[94,144] ], [ [126,64],[126,156],[172,136] ], [ [174,36],[174,204] ]] },
+        { c: `姓`, py: `xìng`, es: `apellidarse`, strokes: [[ [64,40],[42,125],[92,165] ], [ [90,84],[60,174],[34,194] ], [ [28,104],[102,98] ], [ [126,60],[108,112] ], [ [118,86],[192,86] ], [ [154,38],[154,186] ], [ [118,136],[186,136] ], [ [102,188],[204,188] ]] },
+        { c: `王`, py: `Wáng`, es: `Wang (apellido)`, strokes: [[ [54,56],[186,56] ], [ [62,118],[178,118] ], [ [120,56],[120,186] ], [ [40,186],[200,186] ]] },
+        { c: `李`, py: `Lǐ`, es: `Li (apellido)`, strokes: [[ [48,68],[192,68] ], [ [120,34],[120,118] ], [ [118,68],[46,120] ], [ [122,68],[194,120] ], [ [82,126],[158,126],[120,148] ], [ [120,148],[120,204],[100,188] ], [ [40,164],[200,164] ]] },
+        { c: `吗`, py: `ma`, es: `partícula ¿?`, strokes: [[ [40,74],[40,148] ], [ [40,74],[90,74],[90,144] ], [ [42,144],[90,144] ], [ [114,56],[178,56],[168,102] ], [ [114,56],[108,126],[184,126],[174,192],[152,184] ], [ [98,160],[158,156] ]] }
+      ],
+      medio: [
+        { c: `请`, py: `qǐng`, es: `por favor`, strokes: [[ [48,42],[64,62] ], [ [32,90],[76,90],[76,170],[96,144] ], [ [104,54],[188,54] ], [ [112,82],[182,82] ], [ [146,34],[146,108] ], [ [96,110],[198,110] ], [ [116,126],[116,198] ], [ [116,126],[176,126],[176,196],[160,182] ], [ [118,150],[174,150] ], [ [118,172],[174,172] ]] },
+        { c: `问`, py: `wèn`, es: `preguntar`, strokes: [[ [54,48],[70,68] ], [ [42,74],[42,196] ], [ [84,48],[194,48],[194,196],[174,180] ], [ [86,102],[86,158] ], [ [86,102],[154,102],[154,156] ], [ [88,156],[154,156] ]] },
+        { c: `贵`, py: `guì`, es: `honorable / caro`, strokes: [[ [66,46],[66,86] ], [ [66,46],[174,46],[174,84] ], [ [68,84],[172,84] ], [ [120,28],[120,106] ], [ [38,108],[202,108] ], [ [76,126],[76,178] ], [ [76,126],[164,126],[164,178] ], [ [120,142],[76,198] ], [ [134,172],[180,200] ]] },
+        { c: `呢`, py: `ne`, es: `partícula ¿y tú?`, strokes: [[ [38,74],[38,148] ], [ [38,74],[86,74],[86,144] ], [ [40,144],[86,144] ], [ [108,48],[184,48],[184,88] ], [ [110,88],[182,88] ], [ [108,48],[96,190] ], [ [178,120],[130,144] ], [ [126,106],[126,188],[188,188],[194,162] ]] },
+        { c: `小`, py: `xiǎo`, es: `pequeño`, strokes: [[ [120,38],[120,196],[98,176] ], [ [74,90],[46,150] ], [ [166,90],[196,150] ]] },
+        { c: `姐`, py: `jiě`, es: `hermana mayor / Srta.`, strokes: [[ [64,42],[42,126],[92,164] ], [ [90,86],[60,174],[34,194] ], [ [28,104],[100,98] ], [ [118,52],[118,184] ], [ [118,52],[174,52],[174,184] ], [ [120,96],[172,96] ], [ [120,140],[172,140] ], [ [96,186],[198,186] ]] },
+        { c: `先`, py: `xiān`, es: `primero`, strokes: [[ [74,48],[52,102] ], [ [66,76],[180,76] ], [ [120,36],[120,122] ], [ [40,122],[200,122] ], [ [96,124],[52,196] ], [ [138,124],[138,188],[194,188],[200,162] ]] },
+        { c: `生`, py: `shēng`, es: `nacer / estudiante`, strokes: [[ [76,48],[48,106] ], [ [68,78],[182,78] ], [ [120,36],[120,186] ], [ [62,130],[178,130] ], [ [40,186],[200,186] ]] },
+        { c: `老`, py: `lǎo`, es: `viejo / maestro`, strokes: [[ [56,64],[168,64] ], [ [114,34],[114,98] ], [ [38,100],[196,100] ], [ [174,44],[44,162] ], [ [174,124],[110,154] ], [ [104,118],[104,188],[188,188],[194,162] ]] },
+        { c: `师`, py: `shī`, es: `maestro`, strokes: [[ [54,68],[54,142] ], [ [78,42],[78,184],[54,168] ], [ [104,52],[196,52] ], [ [110,94],[110,164] ], [ [110,94],[188,94],[188,162],[170,148] ], [ [150,54],[150,202] ]] },
+        { c: `学`, py: `xué`, es: `estudiar`, strokes: [[ [64,40],[78,66] ], [ [112,34],[122,62] ], [ [174,40],[154,68] ], [ [44,78],[40,104] ], [ [44,78],[196,78],[184,102] ], [ [82,106],[158,106],[120,130] ], [ [120,130],[120,198],[100,180] ], [ [42,150],[198,150] ]] },
+        { c: `朋`, py: `péng`, es: `amigo`, strokes: [[ [48,48],[48,150],[34,190] ], [ [48,48],[98,48],[98,188],[82,174] ], [ [50,94],[96,94] ], [ [50,136],[96,136] ], [ [136,48],[136,150],[120,190] ], [ [136,48],[188,48],[188,188],[172,174] ], [ [138,94],[186,94] ], [ [138,136],[186,136] ]] }
+      ],
+      alto: [
+        { c: `什`, py: `shén`, es: `qué (en 什么)`, strokes: [[ [78,38],[42,118] ], [ [66,94],[66,202] ], [ [98,102],[198,102] ], [ [150,36],[150,202] ]] },
+        { c: `么`, py: `me`, es: `partícula (什么)`, strokes: [[ [116,40],[62,102] ], [ [142,66],[70,158],[174,148] ], [ [154,126],[188,176] ]] },
+        { c: `名`, py: `míng`, es: `nombre`, strokes: [[ [108,34],[58,92] ], [ [104,52],[166,52],[72,136] ], [ [82,76],[112,98] ], [ [74,138],[74,196] ], [ [74,138],[172,138],[172,192] ], [ [76,192],[172,192] ]] },
+        { c: `字`, py: `zì`, es: `carácter / palabra`, strokes: [[ [114,34],[126,56] ], [ [48,66],[42,96] ], [ [48,66],[192,66],[180,92] ], [ [80,98],[160,98],[120,126] ], [ [120,126],[120,200],[98,182] ], [ [42,148],[198,148] ]] },
+        { c: `友`, py: `yǒu`, es: `amigo`, strokes: [[ [44,74],[196,74] ], [ [118,38],[48,188] ], [ [92,116],[168,116],[80,196] ], [ [104,136],[196,196] ]] },
+        { c: `中`, py: `Zhōng`, es: `centro / China`, strokes: [[ [54,78],[54,146] ], [ [54,78],[186,78],[186,142] ], [ [56,142],[186,142] ], [ [120,34],[120,204] ]] },
+        { c: `国`, py: `guó`, es: `país`, strokes: [[ [48,44],[48,196] ], [ [48,44],[192,44],[192,196] ], [ [78,78],[162,78] ], [ [82,118],[158,118] ], [ [120,78],[120,160] ], [ [144,130],[162,150] ], [ [72,160],[168,160] ], [ [50,192],[190,192] ]] },
+        { c: `美`, py: `Měi`, es: `hermoso / EE. UU.`, strokes: [[ [82,34],[98,54] ], [ [156,34],[140,54] ], [ [56,64],[184,64] ], [ [68,92],[172,92] ], [ [120,64],[120,118] ], [ [44,118],[196,118] ], [ [44,148],[196,148] ], [ [120,120],[48,198] ], [ [124,148],[196,198] ]] },
+        { c: `纽`, py: `Niǔ`, es: `Nueva (York)`, strokes: [[ [64,42],[40,98],[78,96] ], [ [82,70],[42,140],[86,130] ], [ [38,174],[90,156] ], [ [108,54],[178,54],[164,186] ], [ [130,56],[122,186] ], [ [98,116],[192,116] ], [ [92,186],[198,186] ]] },
+        { c: `约`, py: `Yuē`, es: `(Nueva) York`, strokes: [[ [66,42],[42,98],[80,96] ], [ [84,70],[44,140],[88,130] ], [ [40,174],[92,156] ], [ [126,38],[100,104] ], [ [116,74],[188,74],[174,192],[150,176] ], [ [122,114],[146,138] ]] },
+        { c: `哪`, py: `nǎ`, es: `cuál / dónde`, strokes: [[ [36,72],[36,146] ], [ [36,72],[72,72],[72,142] ], [ [38,142],[72,142] ], [ [86,52],[134,52],[128,186],[112,172] ], [ [90,94],[130,94] ], [ [90,132],[130,132] ], [ [108,54],[84,182] ], [ [152,48],[192,48],[170,96],[194,140],[170,134] ], [ [152,48],[152,202] ]] },
+        { c: `谁`, py: `shéi`, es: `quién`, strokes: [[ [50,42],[64,64] ], [ [34,90],[76,90],[76,170],[96,144] ], [ [116,40],[88,110] ], [ [104,84],[104,192] ], [ [144,40],[132,68] ], [ [106,72],[188,72] ], [ [148,74],[148,184] ], [ [106,108],[182,108] ], [ [106,144],[182,144] ], [ [106,184],[194,184] ]] }
+      ]
+    };
+
+    // ============== CORE UI & NAVIGATION ==============
+    function getLevelLabel(diff) {
+      if (diff === `bajo`) return `🌱 Bajo`;
+      if (diff === `medio`) return `🌿 Medio`;
+      return `🔥 Alto`;
+    }
+
+    function setDifficulty(diff) {
+      appState.difficulty = diff;
+      currentRoleplayIdx = 0;
+      currentBuilderIdx = 0;
+      currentCharIdx = 0;
+      shadowOverrides = {};
+      globalShadowVisible = null;
+      isQuizMode = false;
+      saveState();
+      renderAll();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      const tabs = [`shadow`, `roleplay`, `grammar`, `builder`, `writer`];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-` + t);
+        const panel = document.getElementById(`panel-` + t);
+        if (btn) btn.classList.toggle(`active`, t === tabId);
+        if (panel) panel.hidden = t !== tabId;
+      });
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      saveState();
+      const rates = [0.6, 0.8, 1.0];
+      rates.forEach(r => {
+        const el = document.getElementById(`spd-` + String(r).replace(`.`, ``));
+        if (el) el.classList.toggle(`active`, r === rate);
+      });
+    }
+
+    function markCompleted(itemId, xpGain) {
+      if (!appState.completedIds.includes(itemId)) {
+        appState.completedIds.push(itemId);
+        appState.xp += xpGain || 10;
+      }
+      appState.streak += 1;
+      // Remove from error queue if fixed
+      appState.errors = appState.errors.filter(e => e.id !== itemId);
+      saveState();
+      updateTopStats();
+    }
+
+    function recordError(itemObj) {
+      appState.streak = 0;
+      const exists = appState.errors.some(e => e.id === itemObj.id);
+      if (!exists) {
+        appState.errors.push(itemObj);
+      }
+      saveState();
+      updateTopStats();
+    }
+
+    function clearErrors() {
+      appState.errors = [];
+      saveState();
+      updateTopStats();
+      renderReviewDrawer();
+    }
+
+    function toggleReviewDrawer() {
+      reviewOpen = !reviewOpen;
+      const drawer = document.getElementById(`review-drawer`);
+      if (drawer) drawer.hidden = !reviewOpen;
+      if (reviewOpen) renderReviewDrawer();
+    }
+
+    function renderReviewDrawer() {
+      const list = document.getElementById(`review-list`);
+      if (!list) return;
+      if (!appState.errors.length) {
+        list.innerHTML = `<p class="es-text" style="margin:0;">✨ No tienes errores pendientes. ¡Excelente trabajo en la Lección 1!</p>`;
+        return;
+      }
+      list.innerHTML = appState.errors.map(err => `
+        <div class="review-item">
+          <div>
+            <strong>${err.label}</strong>
+            <div class="es-text">${err.tip}</div>
+          </div>
+          <div style="display:flex;gap:var(--space-xs);">
+            <button type="button" class="btn btn-soft" onclick="speakMandarin('${err.zh.replace(/'/g, ``)}')">🔊 Escuchar</button>
+            <button type="button" class="btn btn-primary" onclick="jumpToError('${err.tab}','${err.diff}',${err.idx})">Practicar</button>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function jumpToError(tab, diff, idx) {
+      if (diff && diff !== appState.difficulty) setDifficulty(diff);
+      switchTab(tab);
+      if (tab === `roleplay`) {
+        currentRoleplayIdx = idx || 0;
+        renderRoleplay();
+      } else if (tab === `builder`) {
+        currentBuilderIdx = idx || 0;
+        renderBuilder();
+      }
+      reviewOpen = false;
+      const drawer = document.getElementById(`review-drawer`);
+      if (drawer) drawer.hidden = true;
+    }
+
+    function handleResetXp(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `¿Confirmar reinicio?`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar XP`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar XP`;
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.completedIds = [];
+      appState.errors = [];
+      appState.masteredChars = [];
+      saveState();
+      renderAll();
+    }
+
+    function updateTopStats() {
+      const xpEl = document.getElementById(`xp-badge`);
+      const stEl = document.getElementById(`streak-badge`);
+      const revBtn = document.getElementById(`review-queue-btn`);
+      if (xpEl) xpEl.textContent = `⭐ ${appState.xp} XP`;
+      if (stEl) stEl.textContent = `🔥 Racha: ${appState.streak}`;
+      if (revBtn) {
+        const count = appState.errors.length;
+        if (count === 0) {
+          revBtn.textContent = `✨ Sin errores pendientes (0)`;
+          revBtn.classList.remove(`has-errors`);
+        } else {
+          revBtn.textContent = `📌 Repasar mis errores (${count})`;
+          revBtn.classList.add(`has-errors`);
+        }
+      }
+
+      // Calculate level progress across Shadowing (12) + Roleplay (12) + Grammar (7) + Builder (12) + Writer (12) = 55 items
+      const d = appState.difficulty;
+      const lvlIds = [
+        ...SHADOW_DATA[d].map(x => x.id),
+        ...ROLEPLAY_DATA[d].map(x => x.id),
+        ...GRAMMAR_POINTS.map(x => x.id + `-` + d),
+        ...BUILDER_DATA[d].map(x => x.id),
+        ...CHAR_DATA[d].map(x => `wr-` + d + `-` + x.c)
+      ];
+      const done = lvlIds.filter(id => appState.completedIds.includes(id) || appState.masteredChars.includes(id)).length;
+      const pct = Math.round((done / lvlIds.length) * 100);
+      const pLabel = document.getElementById(`progress-label`);
+      const pPct = document.getElementById(`progress-pct`);
+      const pFill = document.getElementById(`progress-fill`);
+      if (pLabel) pLabel.textContent = `Progreso del nivel ${getLevelLabel(d)} (${done}/${lvlIds.length})`;
+      if (pPct) pPct.textContent = `${pct}%`;
+      if (pFill) pFill.style.width = `${pct}%`;
+    }
+
+    // ============== MODULE 1: SHADOWING ==============
+    function isShadowFieldVisible(id, field) {
+      if (shadowOverrides[id] && typeof shadowOverrides[id][field] === `boolean`) {
+        return shadowOverrides[id][field];
+      }
+      if (globalShadowVisible !== null) return globalShadowVisible;
+      if (appState.difficulty === `bajo`) return true;
+      if (appState.difficulty === `medio`) return field === `es`;
+      return false;
+    }
+
+    function toggleShadowField(id, field) {
+      if (!shadowOverrides[id]) shadowOverrides[id] = {};
+      shadowOverrides[id][field] = !isShadowFieldVisible(id, field);
+      renderShadowing();
+    }
+
+    function toggleAllShadowHints() {
+      const items = SHADOW_DATA[appState.difficulty];
+      const anyHidden = items.some(it => !isShadowFieldVisible(it.id, `py`) || !isShadowFieldVisible(it.id, `es`));
+      globalShadowVisible = anyHidden ? true : false;
+      shadowOverrides = {};
+      renderShadowing();
+    }
+
+    function playShadowItem(id, zhText) {
+      speakMandarin(zhText);
+      markCompleted(id, 5);
+      renderShadowing();
+    }
+
+    function renderShadowing() {
+      const grid = document.getElementById(`shadow-grid`);
+      if (!grid) return;
+      const items = SHADOW_DATA[appState.difficulty];
+      grid.innerHTML = items.map((item, idx) => {
+        const showPy = isShadowFieldVisible(item.id, `py`);
+        const showEs = isShadowFieldVisible(item.id, `es`);
+        const done = appState.completedIds.includes(item.id);
+        return `
+          <article class="shadow-card ${done ? `practiced` : ``}">
+            <div class="shadow-card-top">
+              <span class="badge-tag">${idx + 1}. ${item.tag}</span>
+              ${done ? `<span class="es-text" style="color:var(--positive);font-weight:600;">✓ Practicada</span>` : ``}
+            </div>
+            <div class="hanzi-lg">${item.zh}</div>
+            <div>
+              ${showPy
+                ? `<span class="pinyin-text" onclick="toggleShadowField('${item.id}','py')" style="cursor:pointer;">${item.py}</span>`
+                : `<button type="button" class="hidden-mask" onclick="toggleShadowField('${item.id}','py')">Mostrar Pinyin</button>`}
+            </div>
+            <div>
+              ${showEs
+                ? `<span class="es-text" onclick="toggleShadowField('${item.id}','es')" style="cursor:pointer;">${item.es}</span>`
+                : `<button type="button" class="hidden-mask" onclick="toggleShadowField('${item.id}','es')">Mostrar Español</button>`}
+            </div>
+            <div class="shadow-actions">
+              <button type="button" class="btn btn-primary" onclick="playShadowItem('${item.id}','${item.zh}')">🔊 Escuchar (${appState.speechRate}x)</button>
+              <button type="button" class="btn" onclick="toggleShadowField('${item.id}','py')">Pinyin</button>
+              <button type="button" class="btn" onclick="toggleShadowField('${item.id}','es')">Español</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // ============== MODULE 2: ROLEPLAY ==============
+    function renderRoleplay() {
+      const items = ROLEPLAY_DATA[appState.difficulty];
+      if (currentRoleplayIdx >= items.length) currentRoleplayIdx = 0;
+      if (currentRoleplayIdx < 0) currentRoleplayIdx = items.length - 1;
+      const item = items[currentRoleplayIdx];
+
+      const counter = document.getElementById(`roleplay-counter`);
+      if (counter) counter.textContent = `Turno ${currentRoleplayIdx + 1} / ${items.length}`;
+
+      const promptBox = document.getElementById(`roleplay-prompt-box`);
+      const showHints = appState.difficulty === `bajo`;
+      if (promptBox) {
+        promptBox.innerHTML = `
+          <div class="speaker-pill">💬 ${item.speaker}</div>
+          <div class="hanzi-xl">${item.prompt}</div>
+          ${showHints ? `<div class="pinyin-text">${item.py}</div><div class="es-text">${item.es}</div>` : ``}
+          <div style="border-top:1px solid var(--accent-border);padding-top:var(--space-sm);font-weight:600;color:var(--on-primary-container);">
+            🎯 Misión: ${item.task}
+          </div>
+          <div>
+            <button type="button" class="btn btn-soft" onclick="speakMandarin('${item.prompt}')">🔊 Escuchar intervención</button>
+          </div>
+        `;
+      }
+
+      const optList = document.getElementById(`roleplay-options`);
+      const fb = document.getElementById(`roleplay-feedback`);
+      if (fb) fb.innerHTML = ``;
+      if (optList) {
+        optList.innerHTML = item.options.map((opt, idx) => `
+          <button type="button" class="option-btn" id="rp-opt-${idx}" onclick="selectRoleplayOption(${idx})">
+            <span class="hanzi-lg" style="font-size:1.25rem;">${opt.zh}</span>
+            ${appState.difficulty === `bajo` ? `<span class="pinyin-text">${opt.py}</span><span class="es-text">${opt.es}</span>` : ``}
+          </button>
+        `).join(``);
+      }
+    }
+
+    function selectRoleplayOption(optIdx) {
+      const items = ROLEPLAY_DATA[appState.difficulty];
+      const item = items[currentRoleplayIdx];
+      const opt = item.options[optIdx];
+      const fb = document.getElementById(`roleplay-feedback`);
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`rp-opt-${idx}`);
+        if (!btn) return;
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === optIdx) {
+          btn.classList.add(opt.ok ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      if (opt.ok) {
+        markCompleted(item.id, 15);
+        speakMandarin(opt.zh);
+        if (fb) {
+          fb.innerHTML = `
+            <div class="correct-banner">
+              <div class="correct-banner-top">
+                <span class="correct-hanzi">✅ ${opt.zh}</span>
+                <button type="button" class="btn btn-positive" onclick="speakMandarin('${opt.zh}')">🔊 Escuchar de nuevo</button>
+              </div>
+              <div class="pinyin-text">${opt.py} · <span class="es-text">${opt.es}</span></div>
+              <div class="es-text" style="color:var(--positive);">${opt.why}</div>
+            </div>
+          `;
+        }
+      } else {
+        recordError({
+          id: item.id,
+          tab: `roleplay`,
+          diff: appState.difficulty,
+          idx: currentRoleplayIdx,
+          label: `Roleplay · ${item.task}`,
+          tip: opt.why,
+          zh: item.options.find(o => o.ok).zh
+        });
+        if (fb) {
+          fb.innerHTML = `
+            <div class="feedback-error">
+              <strong>❌ No es la mejor opción:</strong> ${opt.why}
+            </div>
+          `;
+        }
+      }
+    }
+
+    function moveRoleplay(delta) {
+      const len = ROLEPLAY_DATA[appState.difficulty].length;
+      currentRoleplayIdx = (currentRoleplayIdx + delta + len) % len;
+      renderRoleplay();
+    }
+
+    // ============== MODULE 3: GRAMMAR LAB ==============
+    function renderGrammar() {
+      const list = document.getElementById(`grammar-list`);
+      const tag = document.getElementById(`grammar-level-tag`);
+      if (tag) tag.textContent = `Adaptado a nivel ${getLevelLabel(appState.difficulty)}`;
+      if (!list) return;
+
+      const d = appState.difficulty;
+      list.innerHTML = GRAMMAR_POINTS.map((gp, idx) => {
+        const done = appState.completedIds.includes(gp.id + `-` + d);
+        return `
+          <article class="grammar-card">
+            <button type="button" class="grammar-toggle" onclick="toggleGrammarBody('${gp.id}')">
+              <span>${gp.title} ${done ? `<span style="color:var(--positive);font-size:0.875rem;">✓ Dominado</span>` : ``}</span>
+              <span id="gr-arrow-${gp.id}">${idx === 0 ? `▲` : `▼`}</span>
+            </button>
+            <div class="grammar-body" id="gr-body-${gp.id}" ${idx === 0 ? `` : `hidden`}>
+              <div class="formula-box">📐 Fórmula: ${gp.formula}</div>
+              <p style="margin:0;">${gp.explain[d]}</p>
+              <div class="error-alert">${gp.errorNote}</div>
+              <div class="examples-grid">
+                ${gp.examples.map(ex => `
+                  <div class="example-tile">
+                    <div>
+                      <div class="hanzi-lg">${ex.zh}</div>
+                      ${d !== `alto` ? `<div class="pinyin-text">${ex.py}</div>` : ``}
+                      <div class="es-text">${ex.es}</div>
+                    </div>
+                    <button type="button" class="btn btn-soft" onclick="speakMandarin('${ex.zh}')">🔊</button>
+                  </div>
+                `).join(``)}
+              </div>
+              <div class="minicheck-box">
+                <strong>🧪 Mini-Check rápido: ${gp.check.q}</strong>
+                <div class="options-list">
+                  ${gp.check.options.map((opt, oIdx) => `
+                    <button type="button" class="option-btn" id="gr-opt-${gp.id}-${oIdx}" onclick="checkGrammarMini('${gp.id}',${oIdx})">
+                      <span class="hanzi-lg" style="font-size:1.125rem;">${opt.zh}</span>
+                      ${d === `bajo` ? `<span class="pinyin-text">${opt.py}</span>` : ``}
+                    </button>
+                  `).join(``)}
+                </div>
+                <div id="gr-fb-${gp.id}"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleGrammarBody(gpId) {
+      const body = document.getElementById(`gr-body-` + gpId);
+      const arrow = document.getElementById(`gr-arrow-` + gpId);
+      if (!body) return;
+      body.hidden = !body.hidden;
+      if (arrow) arrow.textContent = body.hidden ? `▼` : `▲`;
+    }
+
+    function checkGrammarMini(gpId, optIdx) {
+      const gp = GRAMMAR_POINTS.find(g => g.id === gpId);
+      if (!gp) return;
+      const opt = gp.check.options[optIdx];
+      const fb = document.getElementById(`gr-fb-` + gpId);
+
+      gp.check.options.forEach((_, idx) => {
+        const btn = document.getElementById(`gr-opt-` + gpId + `-` + idx);
+        if (!btn) return;
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === optIdx) btn.classList.add(opt.ok ? `is-correct` : `is-wrong`);
+      });
+
+      const compId = gpId + `-` + appState.difficulty;
+      if (opt.ok) {
+        markCompleted(compId, 15);
+        speakMandarin(opt.zh);
+        if (fb) {
+          fb.innerHTML = `
+            <div class="correct-banner">
+              <div class="correct-banner-top">
+                <span class="correct-hanzi">✅ ${opt.zh}</span>
+                <button type="button" class="btn btn-positive" onclick="speakMandarin('${opt.zh}')">🔊 Escuchar de nuevo</button>
+              </div>
+              <div class="pinyin-text">${opt.py} · <span class="es-text">${opt.es}</span></div>
+            </div>
+          `;
+        }
+      } else {
+        recordError({
+          id: compId,
+          tab: `grammar`,
+          diff: appState.difficulty,
+          idx: 0,
+          label: `Gramática · ${gp.title}`,
+          tip: gp.errorNote,
+          zh: gp.check.options.find(o => o.ok).zh
+        });
+        if (fb) {
+          fb.innerHTML = `<div class="feedback-error">❌ Revisa la fórmula: ${opt.es}. ${gp.errorNote}</div>`;
+        }
+      }
+    }
+
+    // ============== MODULE 4: SENTENCE BUILDER & ERROR DIAGNOSIS ==============
+    function initBuilderItem(item) {
+      builderSelectedTokens = [];
+      if (item.type === `order`) {
+        // Deterministic shuffle based on index
+        builderPoolTokens = item.tokens.map((t, i) => ({ text: t, key: i }));
+        builderPoolTokens.sort((a, b) => ((a.text.charCodeAt(0) + a.key * 7) % 13) - ((b.text.charCodeAt(0) + b.key * 7) % 13));
+      } else {
+        builderPoolTokens = [];
+      }
+    }
+
+    function renderBuilder() {
+      const items = BUILDER_DATA[appState.difficulty];
+      if (currentBuilderIdx >= items.length) currentBuilderIdx = 0;
+      const item = items[currentBuilderIdx];
+      initBuilderItem(item);
+
+      const counter = document.getElementById(`builder-counter`);
+      if (counter) counter.textContent = `Ejercicio ${currentBuilderIdx + 1} / ${items.length}`;
+
+      const stage = document.getElementById(`builder-stage`);
+      if (!stage) return;
+
+      if (item.type === `order`) {
+        stage.innerHTML = `
+          <div class="scene-box">
+            <span class="badge-tag">🧩 Ordenar bloques (Tap-to-Order)</span>
+            <strong style="font-size:1.0625rem;">${item.prompt}</strong>
+            ${appState.difficulty === `bajo` ? `<div class="pinyin-text">${item.py}</div>` : ``}
+          </div>
+          <div>
+            <div class="es-text" style="margin-bottom:var(--space-xs);font-weight:600;">Tu oración armada:</div>
+            <div class="answer-zone" id="bd-answer-zone">
+              <span class="es-text">Toca los bloques de abajo en el orden correcto…</span>
+            </div>
+          </div>
+          <div>
+            <div class="es-text" style="margin-bottom:var(--space-xs);font-weight:600;">Bloques disponibles:</div>
+            <div class="word-bank" id="bd-word-bank"></div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" onclick="verifyBuilderOrder()">✓ Comprobar oración</button>
+            <button type="button" class="btn" onclick="resetBuilderOrder()">↺ Limpiar bloques</button>
+          </div>
+          <div id="bd-feedback"></div>
+        `;
+        renderOrderTokens();
+      } else {
+        stage.innerHTML = `
+          <div class="scene-box">
+            <span class="badge-tag">🩺 Diagnóstico y corrección de errores</span>
+            <strong style="font-size:1.0625rem;">${item.prompt}</strong>
+            <div class="error-alert" style="margin-top:var(--space-xs);">❌ Frase con error: <span class="hanzi-lg">${item.bad}</span></div>
+          </div>
+          <div class="options-list">
+            ${item.options.map((opt, idx) => `
+              <button type="button" class="option-btn" id="bd-diag-${idx}" onclick="selectBuilderDiag(${idx})">
+                <span class="hanzi-lg" style="font-size:1.25rem;">${opt.zh}</span>
+                ${appState.difficulty === `bajo` ? `<span class="pinyin-text">${opt.py}</span>` : ``}
+              </button>
+            `).join(``)}
+          </div>
+          <div id="bd-feedback"></div>
+        `;
+      }
+    }
+
+    function renderOrderTokens() {
+      const zone = document.getElementById(`bd-answer-zone`);
+      const bank = document.getElementById(`bd-word-bank`);
+      if (!zone || !bank) return;
+
+      if (builderSelectedTokens.length === 0) {
+        zone.innerHTML = `<span class="es-text">Toca los bloques de abajo en el orden correcto…</span>`;
+      } else {
+        zone.innerHTML = builderSelectedTokens.map((tok, i) => `
+          <button type="button" class="token-chip" onclick="removeOrderToken(${i})">${tok.text}</button>
+        `).join(``);
+      }
+
+      bank.innerHTML = builderPoolTokens.map((tok, i) => `
+        <button type="button" class="token-chip" onclick="pickOrderToken(${i})">${tok.text}</button>
+      `).join(``);
+    }
+
+    function pickOrderToken(poolIdx) {
+      const tok = builderPoolTokens.splice(poolIdx, 1)[0];
+      if (tok) builderSelectedTokens.push(tok);
+      renderOrderTokens();
+    }
+
+    function removeOrderToken(selIdx) {
+      const tok = builderSelectedTokens.splice(selIdx, 1)[0];
+      if (tok) builderPoolTokens.push(tok);
+      renderOrderTokens();
+    }
+
+    function resetBuilderOrder() {
+      const item = BUILDER_DATA[appState.difficulty][currentBuilderIdx];
+      initBuilderItem(item);
+      renderOrderTokens();
+      const fb = document.getElementById(`bd-feedback`);
+      if (fb) fb.innerHTML = ``;
+    }
+
+    function verifyBuilderOrder() {
+      const item = BUILDER_DATA[appState.difficulty][currentBuilderIdx];
+      const built = builderSelectedTokens.map(t => t.text).join(``);
+      const fb = document.getElementById(`bd-feedback`);
+      if (!built) return;
+
+      if (built === item.answer) {
+        markCompleted(item.id, 15);
+        speakMandarin(item.answer);
+        if (fb) {
+          fb.innerHTML = `
+            <div class="correct-banner">
+              <div class="correct-banner-top">
+                <span class="correct-hanzi">✅ ${item.answer}</span>
+                <button type="button" class="btn btn-positive" onclick="speakMandarin('${item.answer}')">🔊 Escuchar de nuevo</button>
+              </div>
+              <div class="pinyin-text">${item.py} · <span class="es-text">${item.es}</span></div>
+              <div class="es-text" style="color:var(--positive);">${item.why}</div>
+            </div>
+          `;
+        }
+      } else {
+        recordError({
+          id: item.id,
+          tab: `builder`,
+          diff: appState.difficulty,
+          idx: currentBuilderIdx,
+          label: `Constructor · ${item.prompt}`,
+          tip: item.why,
+          zh: item.answer
+        });
+        if (fb) {
+          fb.innerHTML = `<div class="feedback-error">❌ Armaste: <strong class="hanzi-lg">${built}</strong>. Pista: ${item.why}</div>`;
+        }
+      }
+    }
+
+    function selectBuilderDiag(optIdx) {
+      const item = BUILDER_DATA[appState.difficulty][currentBuilderIdx];
+      const opt = item.options[optIdx];
+      const fb = document.getElementById(`bd-feedback`);
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`bd-diag-` + idx);
+        if (!btn) return;
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === optIdx) btn.classList.add(opt.ok ? `is-correct` : `is-wrong`);
+      });
+
+      if (opt.ok) {
+        markCompleted(item.id, 15);
+        speakMandarin(opt.zh);
+        if (fb) {
+          fb.innerHTML = `
+            <div class="correct-banner">
+              <div class="correct-banner-top">
+                <span class="correct-hanzi">✅ ${opt.zh}</span>
+                <button type="button" class="btn btn-positive" onclick="speakMandarin('${opt.zh}')">🔊 Escuchar de nuevo</button>
+              </div>
+              <div class="pinyin-text">${opt.py}</div>
+              <div class="es-text" style="color:var(--positive);">${item.why}</div>
+            </div>
+          `;
+        }
+      } else {
+        recordError({
+          id: item.id,
+          tab: `builder`,
+          diff: appState.difficulty,
+          idx: currentBuilderIdx,
+          label: `Diagnóstico · ${item.bad}`,
+          tip: item.why,
+          zh: item.options.find(o => o.ok).zh
+        });
+        if (fb) {
+          fb.innerHTML = `<div class="feedback-error">❌ Esa opción aún tiene error. Recuerda: ${item.why}</div>`;
+        }
+      }
+    }
+
+    function moveBuilder(delta) {
+      const len = BUILDER_DATA[appState.difficulty].length;
+      currentBuilderIdx = (currentBuilderIdx + delta + len) % len;
+      renderBuilder();
+    }
+
+    // ============== MODULE 5: MIZIGE WRITING BOARD (Self-Contained Vector Stroke Engine) ==============
+    function strokeToSvgPath(pts) {
+      if (!pts || pts.length === 0) return ``;
+      return pts.map((p, i) => (i === 0 ? `M ${p[0]} ${p[1]}` : `L ${p[0]} ${p[1]}`)).join(` `);
+    }
+
+    function clearAnimTimers() {
+      animTimers.forEach(t => clearTimeout(t));
+      animTimers = [];
+    }
+
+    function renderWriterGrid() {
+      const grid = document.getElementById(`char-grid`);
+      if (!grid) return;
+      const list = CHAR_DATA[appState.difficulty];
+      if (currentCharIdx >= list.length) currentCharIdx = 0;
+
+      grid.innerHTML = list.map((ch, idx) => {
+        const mastered = appState.masteredChars.includes(`wr-` + appState.difficulty + `-` + ch.c);
+        return `
+          <button type="button" class="char-chip ${idx === currentCharIdx ? `active` : ``} ${mastered ? `mastered` : ``}" onclick="selectChar(${idx})">
+            <span class="char-chip-hz">${ch.c}</span>
+            <span class="char-chip-py">${ch.py}</span>
+          </button>
+        `;
+      }).join(``);
+      renderWriterBoard();
+    }
+
+    function selectChar(idx) {
+      currentCharIdx = idx;
+      isQuizMode = false;
+      quizStrokeIdx = 0;
+      clearAnimTimers();
+      renderWriterGrid();
+      const ch = CHAR_DATA[appState.difficulty][currentCharIdx];
+      speakMandarin(ch.c);
+    }
+
+    function renderWriterBoard(completedCount) {
+      const ch = CHAR_DATA[appState.difficulty][currentCharIdx];
+      const hzEl = document.getElementById(`w-char`);
+      const pyEl = document.getElementById(`w-pinyin`);
+      const esEl = document.getElementById(`w-meaning`);
+      const stEl = document.getElementById(`w-strokes`);
+      const ghostBtn = document.getElementById(`ghost-toggle-btn`);
+      const quizBtn = document.getElementById(`quiz-mode-btn`);
+
+      if (hzEl) hzEl.textContent = ch.c;
+      if (pyEl) pyEl.textContent = ch.py;
+      if (esEl) esEl.textContent = ch.es;
+      if (stEl) stEl.textContent = `${ch.strokes.length} trazos`;
+      if (ghostBtn) ghostBtn.textContent = showGhostOutline ? `👁️ Ocultar silueta` : `👁️ Mostrar silueta`;
+      if (quizBtn) quizBtn.textContent = isQuizMode ? `✍️ Practicando (${quizStrokeIdx}/${ch.strokes.length})` : `✍️ Practicar`;
+
+      const svg = document.getElementById(`mizige-svg`);
+      if (!svg) return;
+
+      const doneCount = typeof completedCount === `number` ? completedCount : (isQuizMode ? quizStrokeIdx : ch.strokes.length);
+
+      let svgContent = `
+        <g aria-hidden="true">
+          <line x1="120" y1="0" x2="120" y2="240" stroke="var(--grid-line)" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <line x1="0" y1="120" x2="240" y2="120" stroke="var(--grid-line)" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <line x1="0" y1="0" x2="240" y2="240" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="4 6"/>
+          <line x1="240" y1="0" x2="0" y2="240" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="4 6"/>
+        </g>
+      `;
+
+      if (showGhostOutline) {
+        svgContent += `<text x="120" y="182" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="168" fill="var(--stroke-ghost)" opacity="0.55" style="pointer-events:none;">${ch.c}</text>`;
+      }
+
+      ch.strokes.forEach((pts, i) => {
+        const d = strokeToSvgPath(pts);
+        if (i < doneCount) {
+          const color = isQuizMode ? `var(--stroke-done)` : `var(--stroke-ink)`;
+          svgContent += `<path d="${d}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (isQuizMode && i === quizStrokeIdx) {
+          // Subtle start dot cue for current stroke in quiz mode
+          svgContent += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="7" fill="var(--primary)" opacity="0.5"/>`;
+        }
+      });
+
+      svgContent += `<g id="user-ink-layer"></g>`;
+      svg.innerHTML = svgContent;
+    }
+
+    function animateChar() {
+      clearAnimTimers();
+      isQuizMode = false;
+      const ch = CHAR_DATA[appState.difficulty][currentCharIdx];
+      const status = document.getElementById(`writer-status`);
+      if (status) status.textContent = `Animando ${ch.c} (${ch.strokes.length} trazos)…`;
+      renderWriterBoard(0);
+
+      ch.strokes.forEach((_, idx) => {
+        const t = setTimeout(() => {
+          renderWriterBoard(idx + 1);
+          if (idx === ch.strokes.length - 1 && status) {
+            status.textContent = `✅ Animación completa de ${ch.c}. Pulsa "Practicar" para trazarlo tú.`;
+          }
+        }, (idx + 1) * 420);
+        animTimers.push(t);
+      });
+    }
+
+    function replayChar() {
+      animateChar();
+    }
+
+    function toggleGhostOutline() {
+      showGhostOutline = !showGhostOutline;
+      renderWriterBoard();
+    }
+
+    function speakSelectedChar() {
+      const ch = CHAR_DATA[appState.difficulty][currentCharIdx];
+      speakMandarin(ch.c);
+    }
+
+    function startStrokeQuiz() {
+      clearAnimTimers();
+      isQuizMode = true;
+      quizStrokeIdx = 0;
+      const ch = CHAR_DATA[appState.difficulty][currentCharIdx];
+      const status = document.getElementById(`writer-status`);
+      if (status) status.textContent = `Trazo 1 de ${ch.strokes.length}: dibuja siguiendo el punto azul.`;
+      renderWriterBoard();
+    }
+
+    function initWriterPointerEvents() {
+      const box = document.getElementById(`mizige-box`);
+      if (!box) return;
+
+      box.addEventListener(`pointerdown`, function(ev) {
+        if (!isQuizMode) return;
+        isDrawing = true;
+        activePointerPoints = [getSvgCoords(box, ev)];
+        box.setPointerCapture(ev.pointerId);
+      });
+
+      box.addEventListener(`pointermove`, function(ev) {
+        if (!isDrawing || !isQuizMode) return;
+        activePointerPoints.push(getSvgCoords(box, ev));
+        const inkLayer = document.getElementById(`user-ink-layer`);
+        if (inkLayer) {
+          inkLayer.innerHTML = `<path d="${strokeToSvgPath(activePointerPoints)}" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>`;
+        }
+      });
+
+      box.addEventListener(`pointerup`, function() {
+        if (!isDrawing || !isQuizMode) return;
+        isDrawing = false;
+        evaluateUserStroke();
+      });
+    }
+
+    function getSvgCoords(box, ev) {
+      const rect = box.getBoundingClientRect();
+      const x = ((ev.clientX - rect.left) / rect.width) * 240;
+      const y = ((ev.clientY - rect.top) / rect.height) * 240;
+      return [Math.max(0, Math.min(240, x)), Math.max(0, Math.min(240, y))];
+    }
+
+    function dist(a, b) {
+      return Math.hypot(a[0] - b[0], a[1] - b[1]);
+    }
+
+    function evaluateUserStroke() {
+      const ch = CHAR_DATA[appState.difficulty][currentCharIdx];
+      const target = ch.strokes[quizStrokeIdx];
+      const status = document.getElementById(`writer-status`);
+      if (!target || activePointerPoints.length < 2) {
+        renderWriterBoard();
+        return;
+      }
+
+      const uStart = activePointerPoints[0];
+      const uEnd = activePointerPoints[activePointerPoints.length - 1];
+      const tStart = target[0];
+      const tEnd = target[target.length - 1];
+
+      const startOk = dist(uStart, tStart) < 58;
+      const endOk = dist(uEnd, tEnd) < 68;
+
+      if (startOk && endOk) {
+        quizStrokeIdx += 1;
+        if (quizStrokeIdx >= ch.strokes.length) {
+          const masterId = `wr-` + appState.difficulty + `-` + ch.c;
+          if (!appState.masteredChars.includes(masterId)) {
+            appState.masteredChars.push(masterId);
+          }
+          markCompleted(masterId, 15);
+          speakMandarin(ch.c);
+          if (status) status.textContent = `🎉 ¡Excelente! Completaste "${ch.c}" (${ch.py}) en orden.`;
+          isQuizMode = false;
+          renderWriterGrid();
+        } else {
+          if (status) status.textContent = `✓ Bien. Sigue con el trazo ${quizStrokeIdx + 1} de ${ch.strokes.length}.`;
+          renderWriterBoard();
+        }
+      } else {
+        if (status) status.textContent = `↺ Inténtalo de nuevo: comienza en el punto azul y sigue la dirección del trazo ${quizStrokeIdx + 1}.`;
+        renderWriterBoard();
+      }
+    }
+
+    // ============== RENDER ALL & BOOT ==============
+    function renderAll() {
+      const d = appState.difficulty;
+      [`bajo`, `medio`, `alto`].forEach(lvl => {
+        const btn = document.getElementById(`diff-` + lvl);
+        if (btn) btn.classList.toggle(`active`, lvl === d);
+      });
+
+      const desc = document.getElementById(`level-mode-desc`);
+      if (desc) {
+        if (d === `bajo`) desc.textContent = `Nivel Bajo · Reconocimiento guiado: pinyin y traducción visibles por defecto, saludos y datos básicos.`;
+        else if (d === `medio`) desc.textContent = `Nivel Medio · Producción estructurada: pinyin oculto por defecto (toca para revelar) y diálogos completos.`;
+        else desc.textContent = `Nivel Alto · Inmersión y precisión: caracteres solos, gramática combinada y detección de errores sutiles.`;
+      }
+
+      setSpeechRate(appState.speechRate);
+      switchTab(appState.activeTab);
+      updateTopStats();
+      renderShadowing();
+      renderRoleplay();
+      renderGrammar();
+      renderBuilder();
+      renderWriterGrid();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      await loadState();
+      initWriterPointerEvents();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
