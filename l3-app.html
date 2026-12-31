@@ -1374,19 +1374,23 @@
 
     async function loadPersistedState() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && saved.stateKey === STORAGE_KEY) {
-            appState = Object.assign({}, appState, saved);
-            if (!appState.completed) {
-              appState.completed = {
-                bajo: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
-                medio: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
-                alto: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] }
-              };
-            }
-            if (!Array.isArray(appState.errorQueue)) appState.errorQueue = [];
+        let saved = null;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          saved = JSON.parse(raw);
+        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (saved && saved.stateKey === STORAGE_KEY) {
+          appState = Object.assign({}, appState, saved);
+          if (!appState.completed) {
+            appState.completed = {
+              bajo: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+              medio: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] },
+              alto: { shadowing: [], roleplay: [], grammar: [], builder: [], writing: [] }
+            };
           }
+          if (!Array.isArray(appState.errorQueue)) appState.errorQueue = [];
         }
       } catch (e) {
         /* Fallback to in-memory default state */
@@ -1400,6 +1404,9 @@
     }
 
     function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
           window.notebookAppApi.setAppState(appState);
