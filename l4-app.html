@@ -1298,13 +1298,20 @@
 
     async function loadPersistedState() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        let savedData = null;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          savedData = JSON.parse(raw);
+        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
           const saved = await window.notebookAppApi.getAppState();
           if (saved && saved[STORAGE_KEY]) {
-            appState = Object.assign({}, appState, saved[STORAGE_KEY]);
+            savedData = saved[STORAGE_KEY];
           }
         } else if (memoryFallbackState && memoryFallbackState[STORAGE_KEY]) {
-          appState = Object.assign({}, appState, memoryFallbackState[STORAGE_KEY]);
+          savedData = memoryFallbackState[STORAGE_KEY];
+        }
+        if (savedData && typeof savedData === `object`) {
+          appState = Object.assign({}, appState, savedData);
         }
       } catch (e) {
         // Ignore storage errors gracefully
@@ -1312,6 +1319,11 @@
     }
 
     async function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota / privacy errors
+      }
       try {
         const payload = {};
         payload[STORAGE_KEY] = appState;
